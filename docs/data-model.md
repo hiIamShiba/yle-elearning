@@ -1,0 +1,184 @@
+# Core Data Model
+
+## 1. Tables
+
+### profiles
+
+```text
+id UUID PK -> auth.users.id
+role TEXT NOT NULL CHECK (role IN ('student', 'teacher', 'admin'))
+display_name TEXT
+created_at TIMESTAMPTZ
+updated_at TIMESTAMPTZ
+```
+
+### courses
+
+```text
+id UUID PK
+slug TEXT UNIQUE
+name TEXT
+level TEXT NULL
+description TEXT NULL
+is_published BOOLEAN
+created_at TIMESTAMPTZ
+updated_at TIMESTAMPTZ
+```
+
+### skills
+
+```text
+id UUID PK
+code TEXT UNIQUE
+name TEXT
+```
+
+Suggested initial rows:
+
+```text
+LISTENING
+READING
+WRITING
+SPEAKING
+VOCABULARY
+GRAMMAR
+```
+
+### course_skills
+
+```text
+course_id UUID FK -> courses.id
+skill_id UUID FK -> skills.id
+PRIMARY KEY (course_id, skill_id)
+```
+
+### exercises
+
+```text
+id UUID PK
+skill_id UUID FK -> skills.id
+slug TEXT
+external_code TEXT NULL
+title TEXT
+exercise_type TEXT
+instructions TEXT NULL
+difficulty TEXT NULL
+settings JSONB
+is_published BOOLEAN
+created_by UUID FK -> profiles.id
+created_at TIMESTAMPTZ
+updated_at TIMESTAMPTZ
+UNIQUE (skill_id, slug)
+```
+
+### exercise_items
+
+```text
+id UUID PK
+exercise_id UUID FK -> exercises.id
+position INTEGER
+prompt TEXT NULL
+content JSONB
+media_segment_id UUID NULL
+created_at TIMESTAMPTZ
+UNIQUE (exercise_id, position)
+```
+
+### answer_keys
+
+```text
+id UUID PK
+exercise_item_id UUID UNIQUE FK -> exercise_items.id
+answer JSONB
+scoring_config JSONB
+created_at TIMESTAMPTZ
+updated_at TIMESTAMPTZ
+```
+
+Do not query answer keys from a student-facing request.
+
+### media_assets
+
+```text
+id UUID PK
+provider TEXT NOT NULL DEFAULT 'r2'
+object_key TEXT UNIQUE
+mime_type TEXT
+duration_ms INTEGER NULL
+size_bytes BIGINT NULL
+metadata JSONB
+created_by UUID FK -> profiles.id
+created_at TIMESTAMPTZ
+```
+
+### media_segments
+
+```text
+id UUID PK
+media_asset_id UUID FK -> media_assets.id
+start_ms INTEGER
+end_ms INTEGER
+position INTEGER NULL
+metadata JSONB
+```
+
+Constraint: `end_ms > start_ms`.
+
+### enrollments
+
+```text
+id UUID PK
+user_id UUID FK -> profiles.id
+course_id UUID FK -> courses.id
+status TEXT
+created_at TIMESTAMPTZ
+UNIQUE (user_id, course_id)
+```
+
+### attempts
+
+```text
+id UUID PK
+user_id UUID FK -> profiles.id
+exercise_id UUID FK -> exercises.id
+started_at TIMESTAMPTZ
+submitted_at TIMESTAMPTZ NULL
+score NUMERIC NULL
+max_score NUMERIC NULL
+metadata JSONB
+```
+
+### attempt_answers
+
+```text
+id UUID PK
+attempt_id UUID FK -> attempts.id
+exercise_item_id UUID FK -> exercise_items.id
+response JSONB
+is_correct BOOLEAN NULL
+score NUMERIC NULL
+feedback JSONB NULL
+answered_at TIMESTAMPTZ
+UNIQUE (attempt_id, exercise_item_id)
+```
+
+## 2. Ownership and authorization
+
+Students can read only their own:
+
+- profile;
+- enrollments;
+- attempts;
+- attempt answers.
+
+Students can read published course/skill/exercise content but not answer keys.
+
+Teachers can manage content they are authorized to manage.
+
+Admins can manage all application content.
+
+Enforce these rules with RLS plus server-side authorization.
+
+## 3. Why answer keys are separate
+
+If answer keys live in the same payload fetched for the exercise, a student can inspect them in browser developer tools. Keep answer keys server-only and perform grading on the server.
