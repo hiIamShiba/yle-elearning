@@ -1,6 +1,7 @@
 # Phase 01 — Completion Note
 
-Status: **complete.** All acceptance criteria verified against the live project.
+Status: **complete.** All acceptance criteria verified against both the hosted project and
+a local stack.
 
 Date: 2026-10-02
 Project: Supabase `hbnnihfhhrouwtuicvfs` (hosted), linked via Supabase CLI 2.119.0
@@ -44,6 +45,16 @@ Changed: `AGENTS.md`, `docs/security.md`, `specs/auth-and-data-model.md`,
 Four, grouped by dependency layer rather than one per table, so each `db push` is a
 coherent reviewable unit. All 12 tables verified `rls_enabled = true`.
 
+A fifth migration, `20261003100000_revoke_rls_auto_enable`, revokes EXECUTE on
+`public.rls_auto_enable()` — a `SECURITY DEFINER` function that the project's automatic-RLS
+setting had installed in the exposed `public` schema. Turning that setting off does not
+remove the function, so it stayed callable by `anon`. It is revoked rather than dropped so
+Supabase can still recreate it if the setting is restored. The statement is guarded because a
+local stack never has that function and `REVOKE` has no `IF EXISTS` form.
+
+A local `supabase start` replays every migration from scratch, which is what proves the
+migrations are portable rather than only valid against hosted.
+
 ## 3. Security model, as verified against the live database
 
 Privilege escalation is blocked in layers, because RLS restricts rows and never columns:
@@ -78,6 +89,18 @@ supabase db push --dry-run · pnpm test:integration · pnpm seed · pnpm test:e2
 | E2E | `E2E_AUTH=1 pnpm test:e2e` | **16 passed** (2 smoke + 14 auth) |
 | lint / typecheck / build | | all clean |
 
+RLS integration was run against **both** targets:
+
+| Target | Result | Time |
+|---|---|---|
+| Hosted `hbnnihfhhrouwtuicvfs` | 19 passed | ~15s |
+| Local `127.0.0.1:54321` | 19 passed | 1.6s |
+
+Parity checked directly, not inferred: identical 12 tables, `relrowsecurity` set on all of
+them, and identical `anon` grants — denied on `profiles`, `answer_keys`, `attempts`,
+`attempt_answers`, `enrollments`, `media_assets`, `media_segments`; granted on `courses`,
+`skills`, `exercises`, `exercise_items`, `course_skills`.
+
 ## 6. Registration is closed
 
 The project has `disable_signup = true` and `mailer_autoconfirm = true`, verified by
@@ -110,9 +133,8 @@ the page is not.
   History was realigned manually once.
 - **E2E is not in CI.** CI runs lint → typecheck → unit → build; the E2E job is Phase 06.
   The 16 passing tests are locally verified only.
-- **`supabase start` needs Docker Desktop running.** The daemon is down, so the local half
-  of the "local to iterate, hosted to sign off" plan is untested. All integration results
-  so far are hosted-only.
+- **Leaked-password protection is off** — the one remaining security advisor warning. Low
+  priority while registration is closed, but required before password reset.
 - **Free-tier email quota is exhausted.** Irrelevant while signup is closed; it would block
   any password reset flow. Re-enable confirmation before shipping that.
 - `enrollments.status` is plain text with no CHECK; values are still settling.
@@ -146,6 +168,6 @@ the page is not.
 1. Rotate `SUPABASE_SERVICE_ROLE_KEY` — the current value appeared in a chat transcript.
    It bypasses RLS entirely.
 2. Commit; push; confirm CI green.
-3. Start Docker Desktop and verify the RLS suite against a local stack for parity.
-4. Phase 04: teacher-facing account creation, which replaces the manual `pnpm seed` path.
-5. Re-enable email confirmation before deploying password reset.
+3. Phase 04: teacher-facing account creation, which replaces the manual `pnpm seed` path.
+4. Re-enable email confirmation before deploying password reset.
+5. Enable leaked-password protection before deploying password reset.
