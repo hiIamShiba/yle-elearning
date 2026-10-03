@@ -1,11 +1,19 @@
-# Session Report — Phase 00 Foundation (Complete)
+# Session Report — Phase 01 Auth + Database (Complete)
 
-Date: 2026-09-24  
+> **Superseded.** This file originally reported Phase 00 and was kept as the resume file
+> while Phase 01 was implemented. Both phases are now done. For current state read
+> `notes/phase-01-completion.md`, `specs/auth-and-data-model.md`, and
+> `notes/future-work.md`. Sections 1–11 below describe the **Phase 00** session and are
+> retained for history only.
+>
+> **Next phase: Phase 02 — R2 Audio** (`phases/phase-02-r2-audio.md`).
+
+Date: 2026-09-24 (Phase 00 report; Phase 01 completed 2026-10-03)  
 Repo: https://github.com/hiIamShiba/yle-elearning (private)  
-Branch: `main` @ `fe5ea37` (synced with `origin/main`, clean working tree)  
-CI: GitHub Actions `CI` — success (lint → typecheck → unit → build)
+Branch: `main`  
+CI: GitHub Actions `CI` — lint → typecheck → unit → build
 
-Use this file to resume in a new session. Next phase: **Phase 01 — Authentication and Database**.
+Use this file to resume in a new session. Next phase: **Phase 02 — R2 Audio**.
 
 ---
 
@@ -114,23 +122,27 @@ Playwright Chromium installed locally. CI does **not** run E2E yet (Phase 06).
 
 ## 8. Next phase: Phase 01 — Auth + Database
 
-Source of truth: `phases/phase-01-auth-database.md`.
+Source of truth: `phases/phase-01-auth-database.md`. **This phase is complete** — see
+`notes/phase-01-completion.md`. The outline below is the original plan, retained for history.
 
-### Prerequisites (user must do before/while agent works)
+### Prerequisites — all complete as of 2026-10-02
 
-1. Create a **Supabase** free project.
-2. Put real `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` into local `.env.local`.
-3. Optionally set `SUPABASE_SERVICE_ROLE_KEY` (server-only; use sparingly).
-4. Decide: local Supabase CLI vs hosted project (hosted is simpler for a single developer).
+1. Supabase free project **created**: `hbnnihfhhrouwtuicvfs`.
+2. `.env.local` populated with `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SERVICE_ROLE_KEY`.
+3. Supabase CLI 2.119.0 installed (via `pnpm add -g`); `supabase init` and `supabase link` done.
+4. Environment decided: **both** — local stack to iterate, hosted to sign off. Only the hosted leg has actually been exercised so far; `supabase start` still needs Docker Desktop running.
 
-### Work outline
+The Phase 01 design was **finalized in `specs/auth-and-data-model.md`** (§0 records the locked
+decisions) before implementation.
+
+### Work outline (as planned)
 
 1. Finalize `specs/auth-and-data-model.md` (RLS matrix → testable policies).
 2. Migrations for 12 tables per `docs/data-model.md` (profiles → … → attempt_answers).
 3. Enable RLS + policies; verify phase-01 minimum (no answer_keys for students; attempt isolation; anon denied unpublished).
-4. Auth UI: sign-up / sign-in / sign-out; middleware session via `@supabase/ssr`; profile on signup.
+4. Auth UI: sign-in / sign-out; session refresh in `src/proxy.ts`; profile created by an `auth.users` trigger. Public registration is closed, so there is no sign-up form — see `docs/architecture.md` §4.
 5. Server helpers: `getUser`, `getProfile`, `requireAuth`, `requireRole` — never trust client `user_id`.
-6. Seed: 6 skills, course `b1-preliminary`, local test users.
+6. Seed: 6 skills, course `b1-preliminary`, dev test users via `pnpm seed`.
 7. Tests: RLS integration + Playwright E2E (sign-in, protected page, redirect, role gate).
 8. Completion note: `notes/phase-01-completion.md`.
 

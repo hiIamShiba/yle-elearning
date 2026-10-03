@@ -29,6 +29,37 @@ Minimum policy categories:
 - teacher/admin content management;
 - admin-only operations.
 
+### Role checks inside policies
+
+A policy that reads the table it governs recurses infinitely and Postgres aborts the
+statement with `infinite recursion detected in policy`. A policy on `profiles` that
+inspects `role` to decide visibility is the common instance.
+
+Prefer a subquery that only ever matches the caller's own row:
+
+```sql
+exists (select 1 from public.profiles where id = auth.uid() and role in ('teacher','admin'))
+```
+
+That is safe on any table other than `profiles`, and needs no helper. When a policy genuinely
+must read other rows of the table it governs, use a `security definer` function in a
+non-exposed schema with `set search_path = ''` and schema-qualified names — an unqualified
+name in a `security definer` body resolves through the caller's `search_path`, which is the
+actual exploit path.
+
+### RLS does not restrict columns
+
+Row policies limit rows, not columns. A policy of `using (id = auth.uid()) with check
+(id = auth.uid())` still lets a user rewrite any column of their own row — including a role
+or price column. Pair the row policy with column-level grants:
+
+```sql
+revoke update on public.profiles from authenticated;
+grant  update (display_name) on public.profiles to authenticated;
+```
+
+Never rely on an RLS policy alone to prevent privilege escalation through an updatable column.
+
 ## Audio
 
 R2 bucket is private by default.

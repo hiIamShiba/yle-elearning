@@ -26,6 +26,8 @@ Then inspect the existing repository. Do not assume files or APIs that are not p
 - React Server Components by default
 - Client Components only when interactivity/browser APIs require them
 - Server Actions or Route Handlers for server-side mutations and privileged operations
+- Request interception uses `src/proxy.ts` exporting `proxy`; Next.js 16 renamed Middleware to Proxy and `middleware.ts` is deprecated. Only one proxy file is allowed.
+- Proxy performs optimistic cookie/session refresh only. It is never the authorization boundary — enforce identity and role in Server Components, Server Actions, and RLS.
 
 ### Backend
 - Supabase PostgreSQL is the system of record for application data.
@@ -41,7 +43,7 @@ Then inspect the existing repository. Do not assume files or APIs that are not p
 - Use short-lived presigned URLs for private audio access when required.
 
 ### Domain
-Never hard-code PET into generic domain model names.
+Use generic domain model names.
 
 Good:
 - `Course`
@@ -52,13 +54,6 @@ Good:
 - `Answer`
 - `DictationExercise`
 
-Bad:
-- `PetExercise`
-- `PetDictationTable`
-- `CambridgeQuestions`
-
-PET-specific content is data, not architecture.
-
 ## 4. Security rules
 
 - Never expose service-role secrets or R2 secret keys to client code.
@@ -67,6 +62,9 @@ PET-specific content is data, not architecture.
 - Enforce authorization server-side and in RLS where database access is involved.
 - Do not trust a client-provided `user_id` for ownership checks.
 - Do not build object storage keys from unsanitized arbitrary user input.
+- Read environment variables only through `getPublicEnv()` / `getServerEnv()` in `src/lib/env.ts`; never read `process.env` directly. Only `NEXT_PUBLIC_*` may be referenced in client components.
+- Commit `.env.example` with placeholders only. `.env.local` and all `.env.*` files stay gitignored; real credentials are never committed.
+- Only import or publish content the project has the right to use. Keep provenance and permission metadata (`permissionStatus`) available for enforcement.
 
 ## 5. Coding rules
 
@@ -78,6 +76,8 @@ PET-specific content is data, not architecture.
 - Do not change unrelated code.
 - Do not delete comments or existing lines unless the active phase explicitly requires it.
 - Preserve behavior outside the requested scope.
+- Import across the project with the `@/*` alias, which maps to `src/*`; never hand-write relative `../../../` paths.
+- shadcn/ui CSS is ejected into `globals.css`. Do not add the `shadcn` CLI as a project dependency; run it as `pnpm dlx shadcn <command>`.
 
 ## 6. Data rules
 
@@ -87,6 +87,11 @@ PET-specific content is data, not architecture.
 - Store timestamps in UTC.
 - Use enums only for stable, closed sets. Use text/code columns when future extensibility is expected.
 - JSONB is allowed for exercise-type-specific configuration, but core relational relationships must remain relational.
+- Every migration that creates a table must enable RLS on it in that same migration (`alter table <table> enable row level security;`).
+- Grant table privileges explicitly per migration. Do not rely on the Supabase project setting "automatically expose new tables".
+- Grant `anon` only on genuinely public content. Never grant `anon` on user-owned or privileged tables such as `answer_keys`, `attempts`, or `profiles`.
+- A table with RLS enabled and no policy denies all access. That fails closed, but treat it as a bug rather than a valid end state.
+- Verify RLS as the `anon` and `authenticated` roles, never `service_role`. `service_role` bypasses RLS, so tests written against it pass regardless of whether the policies are correct.
 
 ## 7. Testing rules
 
@@ -99,10 +104,29 @@ Every implementation task must include appropriate tests:
 
 A green TypeScript build is not sufficient evidence of correctness.
 
+Test placement is fixed by the runner globs:
+
+- unit tests live at `src/**/__tests__/**/*.test.{ts,tsx}`; a test outside that glob is silently skipped and reported as a pass, so confirm the reported test count increased after adding tests;
+- E2E tests live in `tests/e2e/`; the two sets are mutually exclusive by design;
+- database-backed integration tests live at `src/**/__tests__/**/*.integration.test.ts`. They match the unit glob, so the Vitest unit config excludes them explicitly — otherwise CI, which runs `pnpm test` with placeholder credentials, would fail on every database test. Run them with `pnpm test:integration`. They deliberately stay inside the documented tree rather than being moved elsewhere, because the one thing worse than a failing database test is one that never runs;
+- `pnpm test:e2e` starts its own dev server on port 3000 unless `PLAYWRIGHT_BASE_URL` is set, so do not expect a second manually started server to be used.
+
+Before reporting any task or phase complete, run and pass the full gate:
+
+```text
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build
+pnpm test:e2e   # for phases containing user-facing flows
+```
+
 ## 8. Phase discipline
 
 Do not implement future phases unless a small prerequisite is necessary for the current phase.
 If a future concern is discovered, record it in `notes/future-work.md` instead of expanding scope.
+
+A phase is not complete until `notes/phase-XX-completion.md` has been written, in addition to the report required by section 9.
 
 ## 9. Completion report
 
@@ -114,3 +138,39 @@ At the end of a phase, report:
 4. tests and results;
 5. known limitations;
 6. deviations from the phase specification.
+
+## 10. Tooling and commands
+
+### Package manager
+
+- pnpm is the only package manager. `package.json` pins `packageManager` to pnpm 12.6.0, and both CI and the Playwright web server assume it.
+- Never run `npm install`, `npm ci`, `yarn`, or `bun`, and never hand-edit `pnpm-lock.yaml`. That produces a competing lockfile and breaks CI's `pnpm install --frozen-lockfile`.
+- Verify `pnpm -v` reports 12.6.0 before installing anything.
+- Use `pnpm dlx <tool>` for one-off tools so they never enter the dependency tree.
+
+### Commands
+
+| Command | Runs |
+|---|---|
+| `pnpm dev` | Next.js dev server on http://localhost:3000 |
+| `pnpm build` | production build |
+| `pnpm start` | serve the production build |
+| `pnpm lint` | ESLint |
+| `pnpm typecheck` | `next typegen && tsc --noEmit` |
+| `pnpm test` | Vitest, single run |
+| `pnpm test:watch` | Vitest, watch mode |
+| `pnpm test:e2e` | Playwright |
+
+- `pnpm typecheck` is `next typegen && tsc --noEmit` and must not be replaced with a bare `tsc --noEmit`, which fails on generated route types. Re-run `next typegen` after adding or renaming routes.
+- Use `pnpm test`, never `pnpm test:watch`, when verifying.
+- CI runs Node 22. A higher local Node version can mask incompatibilities, so verify against Node 22 before declaring a phase complete.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

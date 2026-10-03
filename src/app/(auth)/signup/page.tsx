@@ -1,0 +1,44 @@
+import Link from "next/link";
+
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+
+/**
+ * Registration is closed. Accounts are provisioned by a teacher or administrator
+ * through the service-role client, so the signup endpoint is disabled on the project
+ * and there is no form here to submit.
+ */
+export default function SignupPage() {
+  return (
+    <div className="flex flex-1 flex-col items-center justify-center px-6 py-16">
+      <Card className="w-full max-w-sm">
+        <CardHeader>
+          <CardTitle role="heading" aria-level={1}>
+            Accounts are created by your teacher
+          </CardTitle>
+          <CardDescription>
+            Self-registration is closed for this platform.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <p className="text-sm text-muted-foreground">
+            Ask your teacher or administrator to create an account for you. They will
+            give you an email address and password to sign in with.
+          </p>
+          <p className="text-sm text-muted-foreground">
+            If you already have credentials,{" "}
+            <Link href="/login" className="underline">
+              sign in here
+            </Link>
+            .
+          </p>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}

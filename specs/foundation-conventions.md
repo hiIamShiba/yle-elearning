@@ -53,7 +53,9 @@ Domain logic later lives under `src/features/...` or `src/lib/<domain>/`, not in
 | `pnpm lint` | ESLint |
 | `pnpm typecheck` | `tsc --noEmit` |
 | `pnpm test` | Vitest run (CI: non-watch) |
+| `pnpm test:integration` | Vitest run of `*.integration.test.ts`; needs live Supabase credentials |
 | `pnpm test:e2e` | Playwright |
+| `pnpm seed` | Seed skills, course, and dev test users (service role) |
 
 ## 4. Environment variable rules
 
@@ -73,6 +75,10 @@ Domain logic later lives under `src/features/...` or `src/lib/<domain>/`, not in
 ## 6. Test layout
 
 - Unit: Vitest, colocated as `__tests__/` next to the module under test (e.g. `src/features/**/__tests__/`).
+- Integration (database-backed): same tree, named `*.integration.test.ts`. The Vitest unit
+  config excludes this pattern so CI — which runs `pnpm test` with placeholder credentials —
+  stays green. Run explicitly via `pnpm test:integration`. They stay in the documented tree
+  so they cannot be silently skipped.
 - E2E: Playwright under `tests/e2e/` (or Playwright default `e2e/`), config at repo root (`playwright.config.ts`).
 - Phase 00 minimum: one unit test that proves Vitest runs; one Playwright smoke test that loads `/`.
 

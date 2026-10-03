@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { createServerClient } from "@supabase/ssr";
 
 import { getPublicEnv } from "@/lib/env";
+import type { Database } from "@/lib/supabase/database.types";
 
 /**
  * Cookie-based SSR server client (App Router).
@@ -11,7 +12,7 @@ export async function getSupabaseServerClient() {
   const env = getPublicEnv();
   const cookieStore = await cookies();
 
-  return createServerClient(
+  return createServerClient<Database>(
     env.NEXT_PUBLIC_SUPABASE_URL,
     env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
     {
@@ -25,7 +26,7 @@ export async function getSupabaseServerClient() {
               cookieStore.set(name, value, options),
             );
           } catch {
-            // Called from a Server Component; middleware refreshes sessions.
+            // Called from a Server Component; src/proxy.ts refreshes sessions.
           }
         },
       },

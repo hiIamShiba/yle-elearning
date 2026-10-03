@@ -1,23 +1,10 @@
+import { redirect } from "next/navigation";
+
+/**
+ * The login page is the default landing page. Public registration is closed, so there
+ * is nothing useful to show an anonymous visitor before they authenticate. The platform
+ * description lives at /about for anyone who wants the background.
+ */
 export default function HomePage() {
-  return (
-    <div className="flex flex-1 flex-col items-center justify-center bg-zinc-50 px-6 py-16 dark:bg-black">
-      <main className="w-full max-w-2xl rounded-2xl border border-zinc-200 bg-white p-10 shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
-        <p className="text-sm font-medium uppercase tracking-wide text-zinc-500">
-          Phase 00 · Foundation
-        </p>
-        <h1 className="mt-3 text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
-          English Learning Platform
-        </h1>
-        <p className="mt-4 text-lg leading-7 text-zinc-600 dark:text-zinc-400">
-          A reusable platform for structured English practice. The first course
-          is B1 Preliminary (PET), starting with listening dictation exercises.
-        </p>
-        <ul className="mt-6 list-disc space-y-1 pl-6 text-sm text-zinc-600 dark:text-zinc-400">
-          <li>Courses and skills are data, not hard-coded routes</li>
-          <li>Server-side grading keeps answer keys private</li>
-          <li>Audio streams from private object storage</li>
-        </ul>
-      </main>
-    </div>
-  );
+  redirect("/login");
 }

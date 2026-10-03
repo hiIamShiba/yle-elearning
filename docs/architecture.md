@@ -80,12 +80,25 @@ Cloudflare documents R2 as S3-compatible and supports presigned GET/PUT/HEAD/DEL
 
 Use cookie-based SSR integration with `@supabase/ssr`.
 
-Keep two explicit clients:
+Keep three explicit clients:
 
-- browser client;
-- server client.
+- browser client — public data and auth-allowed operations only;
+- server client — cookie-based, resolves the current user for Server Components,
+  Server Actions, and Route Handlers;
+- admin client — service-role key, server-only. Used for seeding, test fixtures, and
+  server-side grading. It bypasses RLS, so every caller must do its own authorization
+  check. Never import it from a Client Component; a unit test enforces that.
 
-Server-only operations must use server-side credentials and authorization checks.
+Session refresh runs in `src/proxy.ts` (Next.js 16 renamed Middleware to Proxy). Proxy only
+renews cookies optimistically — it is not the authorization boundary. Enforcement belongs
+in Server Components, Server Actions, and RLS.
+
+### Registration is closed
+
+Public self-registration is disabled on the project (`disable_signup`). Accounts are
+provisioned by a teacher or administrator through the admin client, never through a public
+form. This is a server-side control: the publishable key is public by design, so hiding a
+sign-up page would not stop anyone from calling the auth endpoint directly.
 
 Official references:
 

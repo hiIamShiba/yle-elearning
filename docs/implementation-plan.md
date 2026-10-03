@@ -43,17 +43,25 @@ Specs are written just ahead of their phase. Phase docs in `phases/` remain the 
 - No secret referenced by a client component.
 - Only `.env.example` committed; no real credentials.
 
-## 3. Phase 01 — Auth + Database (after Phase 00)
+## 3. Phase 01 — Auth + Database (after Phase 00) — **complete**
 
 **Prereq:** create Supabase project; put real URL/publishable key in local `.env.local`.
 
-- Write `specs/auth-and-data-model.md`, then:
-- Migrations for all 12 tables per `docs/data-model.md` (UUID PKs, FKs, checks, UTC timestamps).
-- RLS enabled + policy matrix; verify phase-01 RLS minimum (students cannot read `answer_keys` or others' attempts; anon blocked from unpublished content).
-- Auth: sign-up/in/out, middleware session via `@supabase/ssr`, profile-on-signup, roles.
-- Server helpers: `getUser`, role/ownership checks; protected route examples.
-- Seed: skill rows, `b1-preliminary` course, local test users.
-- Tests: RLS integration tests + Playwright E2E (sign-in, protected page, redirect, role gate).
+See `notes/phase-01-completion.md` for what was built and `specs/auth-and-data-model.md`
+for the finalized design. Summary of the delivered scope:
+
+- Migrations for all 12 tables per `docs/data-model.md` (UUID PKs, FKs, checks, UTC timestamps),
+  grouped into four files by dependency layer.
+- RLS enabled on every table with an explicit policy matrix; verified by 19 integration
+  tests run against the live project as `anon` and `authenticated`.
+- Auth: sign-in/sign-out, session refresh in `src/proxy.ts`, profile created by an
+  `auth.users` trigger, roles granted by operator promotion only. Public registration is
+  closed — see `docs/architecture.md` §4.
+- Server helpers: `getUser`, `getProfile`, `requireAuth`, `requireRole`; none accept a
+  user id, so identity is never caller-supplied.
+- Seed: skill rows, `b1-preliminary` course, dev test users via `pnpm seed`.
+- Tests: RLS integration suite + Playwright E2E (sign-in, session persistence, sign-out,
+  protected route redirect, role gate).
 
 ## 4. Phase 02 — R2 Audio (after Phase 01)
 
