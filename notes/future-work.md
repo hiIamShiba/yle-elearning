@@ -8,10 +8,10 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
 - **Rotate the service role key.** The `sb_secret_…` value was shared in a chat transcript
   during Phase 01 setup. Regenerate in Project Settings → API and update `.env.local`. It
   bypasses RLS entirely, so this is the one credential worth rotating.
-- **Enable leaked-password protection** (Supabase Auth → check against HaveIBeenPwned).
-  Currently the only remaining security advisor warning. Low priority while registration is
-  closed — admin-provisioned passwords bypass the signup validator — but required before
-  password reset ships, or a student could reset to a known-breached password.
+- **Leaked-password screening is Pro-gated.** The toggle in Supabase Auth → Email refuses to
+  save on the Free plan, so it is not active. It stays off deliberately rather than appearing
+  enabled while enforcing nothing. Revisit if the project moves to Pro. The rest of the
+  password policy is documented in `docs/security.md`.
 
 ## Phase 02 prerequisites
 
@@ -56,6 +56,10 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
 - `public.rls_auto_enable()` revoked from PUBLIC by migration
   `20261003100000_revoke_rls_auto_enable`. The automatic-RLS toggle does not remove that
   function, so it stayed callable by `anon` until this migration.
+- **Password policy decided and documented** in `docs/security.md`: minimum length 8 in both
+  Supabase Auth and the Zod schema, no composition rules, no rotation. Composition rules were
+  considered and rejected on the NIST SP 800-63B grounds recorded there. Confirmed the admin
+  API enforces the minimum, so provisioning would break if the policy is ever tightened.
 - MCP `apply_migration` corrupts migration versions — use `supabase db push` instead.
 - Local/hosted parity verified: same 12 tables, same RLS flags, identical `anon` grants,
   19/19 RLS tests green on both.

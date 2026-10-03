@@ -133,8 +133,8 @@ the page is not.
   History was realigned manually once.
 - **E2E is not in CI.** CI runs lint → typecheck → unit → build; the E2E job is Phase 06.
   The 16 passing tests are locally verified only.
-- **Leaked-password protection is off** — the one remaining security advisor warning. Low
-  priority while registration is closed, but required before password reset.
+- **Leaked-password protection is off** — gated to the Pro plan, and this project is on
+  Free, so the toggle refuses to save. The only remaining security advisor warning.
 - **Free-tier email quota is exhausted.** Irrelevant while signup is closed; it would block
   any password reset flow. Re-enable confirmation before shipping that.
 - `enrollments.status` is plain text with no CHECK; values are still settling.
@@ -162,6 +162,13 @@ the page is not.
 - **`getServerEnv()` split.** A service-role-only accessor was added
   (`getSupabaseAdminClient`) because bundling the R2 credentials with the service role key
   meant seeding and admin work could not run before Phase 02.
+- **Password policy: minimum length 8, no composition rules, no rotation.** Composition rules
+  were considered and rejected — NIST SP 800-63B (2023) removed them because they push users
+  toward predictable patterns. Length is enforced twice, by Supabase Auth and by the Zod
+  schema, so the two layers agree. Leaked-password screening is Pro-only and could not be
+  enabled on the Free plan. Verified that the admin API enforces the minimum as well, so
+  tightening the policy later would break `scripts/seed.ts` and the E2E suite rather than
+  just the sign-up path. See `docs/security.md`.
 
 ## 8. Follow-up
 
@@ -170,4 +177,4 @@ the page is not.
 2. Commit; push; confirm CI green.
 3. Phase 04: teacher-facing account creation, which replaces the manual `pnpm seed` path.
 4. Re-enable email confirmation before deploying password reset.
-5. Enable leaked-password protection before deploying password reset.
+5. Revisit leaked-password screening if the project moves off the Free plan.

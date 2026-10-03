@@ -94,6 +94,39 @@ Validate:
 
 Use Zod schemas at server boundaries.
 
+## Password policy
+
+| Rule | Value | Enforced by |
+|---|---|---|
+| Minimum length | 8 | Supabase Auth **and** `src/lib/auth/schemas.ts` |
+| Composition rules | none | — |
+| Periodic rotation | none | — |
+| Leaked-password screening | unavailable | Pro plan and above |
+
+Both layers enforce the same minimum on purpose. A password that passes application
+validation but fails at the identity provider produces confusing errors, and the reverse lets
+a weak password through any path that skips the app.
+
+**Composition rules are deliberately not enabled.** NIST SP 800-63B (2023 revision) removed
+them: they push users toward predictable shapes like `Password1!`, which appear in every
+credential-stuffing list, while adding little against an attacker using leaked credentials.
+Length plus breached-password screening is the current recommendation. The same revision also
+advises against periodic forced rotation.
+
+Accounts are provisioned by a teacher or administrator rather than chosen by students, so a
+composition requirement here would make the teacher's job harder without making the stored
+passwords safer — a complex password handed over verbally gets written down, reused, or shared.
+
+**Leaked-password screening could not be enabled.** It is gated to the Pro plan and above, and
+this project is on Free. Leave it off rather than leaving a toggle that appears enabled but
+enforces nothing, which is worse than absent. Revisit if the plan changes.
+
+**The admin API enforces password rules too.** Verified: `auth.admin.createUser` rejects a
+7-character password with *"Password should be at least 8 characters."* This matters because
+accounts are created server-side via the service role — `scripts/seed.ts` and the E2E suite —
+not through public signup. Tightening this policy later will therefore break programmatic
+provisioning, not just the sign-up path.
+
 ## Anti-cheating baseline
 
 Do not send answer keys to the client before submission.
