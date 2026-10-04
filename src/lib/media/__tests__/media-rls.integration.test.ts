@@ -39,6 +39,8 @@ const ids = {
   publishedAsset: "",
   pendingAsset: "",
   draftAsset: "",
+  publishedSegment: "",
+  draftSegment: "",
 };
 
 async function createUser(email: string, password: string): Promise<string> {
@@ -79,12 +81,16 @@ function objectKeyFor(label: string): string {
  * unattached asset is denied for a reason the tests cannot tell apart from the one under
  * test. Errors are thrown rather than ignored for the same reason: a silently missing
  * fixture reads as a broken policy.
+ *
+ * Both ids come back because the two tables are asserted separately: media_assets and
+ * media_segments have their own policies, and either can be denied for a reason that has
+ * nothing to do with the other.
  */
 async function attachAsset(opts: {
   label: string;
   uploadState: "pending" | "ready";
   itemId: string;
-}): Promise<string> {
+}): Promise<{ assetId: string; segmentId: string }> {
   const ready = opts.uploadState === "ready";
 
   const { data: asset, error: assetError } = await admin
@@ -115,7 +121,7 @@ async function attachAsset(opts: {
     .eq("id", opts.itemId);
   if (linkError) throw linkError;
 
-  return asset!.id;
+  return { assetId: asset!.id, segmentId: segment!.id };
 }
 
 beforeAll(async () => {
@@ -189,21 +195,28 @@ beforeAll(async () => {
     .single();
   ids.draftItem = draftItem!.id;
 
-  ids.publishedAsset = await attachAsset({
+  const readyAsset = await attachAsset({
     label: "ready",
     uploadState: "ready",
     itemId: ids.publishedItem,
   });
-  ids.pendingAsset = await attachAsset({
+  ids.publishedAsset = readyAsset.assetId;
+  ids.publishedSegment = readyAsset.segmentId;
+
+  const pendingAsset = await attachAsset({
     label: "pending",
     uploadState: "pending",
     itemId: ids.pendingItem,
   });
-  ids.draftAsset = await attachAsset({
+  ids.pendingAsset = pendingAsset.assetId;
+
+  const draftAsset = await attachAsset({
     label: "draft",
     uploadState: "ready",
     itemId: ids.draftItem,
   });
+  ids.draftAsset = draftAsset.assetId;
+  ids.draftSegment = draftAsset.segmentId;
 }, 60_000);
 
 afterAll(async () => {
@@ -226,17 +239,24 @@ afterAll(async () => {
 }, 60_000);
 
 describe.skipIf(!RUN)("RLS: student media read", () => {
+  // All five granted columns, not just one. Task 5's playback path reads duration_ms and
+  // size_bytes, and an over-narrow grant would otherwise surface as a broken audio player
+  // rather than as a failing test here.
   it("sees a published asset row", async () => {
     const student = await signInAs(`media-rls-s-${stamp}@example.com`, PASSWORD);
 
     const { data, error } = await student
       .from("media_assets")
-      .select("id, mime_type")
+      .select("id, mime_type, duration_ms, size_bytes, created_at")
       .eq("id", ids.publishedAsset);
 
     expect(error).toBeNull();
     expect(data).toHaveLength(1);
+    expect(data![0].id).toBe(ids.publishedAsset);
     expect(data![0].mime_type).toBe("audio/mpeg");
+    expect(data![0].duration_ms).toBe(1000);
+    expect(data![0].size_bytes).toBe(2048);
+    expect(data![0].created_at).toBeTruthy();
   });
 
   it("cannot see a draft asset row", async () => {
@@ -279,14 +299,46 @@ describe.skipIf(!RUN)("RLS: student media read", () => {
     expect(error).toBeNull();
     expect(data).toHaveLength(0);
   });
+
+  // The two-column grant on media_segments exists so the exists() inside
+  // media_assets_select_published can resolve. Asserting the table directly is the only way to
+  // notice that RLS is off on it: with row security disabled, the second query returns the
+  // draft segment and hands every signed-in student the segment-to-asset map of unpublished
+  // exercises, while every media_assets assertion above keeps passing. Verified by mutation
+  // against local -- disabling RLS flips this query from 0 rows to 1.
+  //
+  // Dropping media_segments_select_published is NOT enough to break it: RLS policies are
+  // permissive-OR, and the Phase 01 media_segments_select_staff policy still denies a student.
+  // So the first query is the half that pins the new policy, and the second only pins that
+  // nothing has widened visibility.
+  it("reads a segment of a published exercise, but not of a draft one", async () => {
+    const student = await signInAs(`media-rls-s-${stamp}@example.com`, PASSWORD);
+
+    const published = await student
+      .from("media_segments")
+      .select("id, media_asset_id")
+      .eq("id", ids.publishedSegment);
+
+    expect(published.error).toBeNull();
+    expect(published.data).toHaveLength(1);
+    expect(published.data![0].media_asset_id).toBe(ids.publishedAsset);
+
+    const draft = await student
+      .from("media_segments")
+      .select("id, media_asset_id")
+      .eq("id", ids.draftSegment);
+
+    expect(draft.error).toBeNull();
+    expect(draft.data).toHaveLength(0);
+  });
 });
 
 describe.skipIf(!RUN)("RLS: staff media read", () => {
-  it("reads a draft asset and its object key", async () => {
+  it("reads a draft asset, but not its object key", async () => {
     const teacher = await signInAs(`media-rls-t-${stamp}@example.com`, PASSWORD);
 
-    // The *_staff policies are untouched by the grant change, so a teacher still reads the
-    // draft row -- through the columns the grant leaves them.
+    // The *_staff policy is untouched by the grant change, so a teacher still reads the draft
+    // row -- through the columns the grant leaves the role.
     const { data, error } = await teacher
       .from("media_assets")
       .select("id, mime_type")
@@ -295,17 +347,16 @@ describe.skipIf(!RUN)("RLS: staff media read", () => {
     expect(error).toBeNull();
     expect(data).toHaveLength(1);
 
-    // object_key stays unreadable for `authenticated` as a role, teacher included: a column
-    // grant cannot be narrowed per user. Staff reach it the way playback does, through the
-    // service role, once the row is already proven visible.
-    const { data: asService, error: serviceError } = await admin
+    // A column grant applies to a role, not to a user, so nothing in a policy can widen it
+    // back for staff. This is the assertion that keeps that property from being assumed:
+    // without it, "teachers cannot read object_key" would be a claim in a comment that no test
+    // checked, and widening the grant to include object_key would break nothing visible.
+    const { data: key, error: keyError } = await teacher
       .from("media_assets")
-      .select("object_key")
-      .eq("id", ids.draftAsset)
-      .single();
+      .select("object_key");
 
-    expect(serviceError).toBeNull();
-    expect(asService!.object_key).toContain("draft");
+    expect(keyError).not.toBeNull();
+    expect(key).toBeNull();
   });
 });
 

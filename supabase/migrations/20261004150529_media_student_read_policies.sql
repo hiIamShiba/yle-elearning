@@ -8,6 +8,17 @@
 -- Column grants are part of this migration, not a follow-up. Row policies limit rows, not
 -- columns, and `authenticated` already holds table-level select -- so the policy alone
 -- would publish every R2 object key to any signed-in student's browser.
+--
+-- This supersedes three statements about these tables, all of which described the design it
+-- replaces. They are left unedited in place because a migration is an append-only history, and
+-- 20261004152129_media_student_read_policy_comments.sql corrects the live database comment:
+--
+--   20261002170000_exercises.sql -- "No anon or student policy at all. Students receive
+--   presigned URLs minted server-side after an authorization check; they never query these
+--   tables." and, on media_assets, "Clients get short-lived presigned URLs, never this row."
+--
+--   20261004140644_media_upload_state.sql -- "media_assets still has no student policy [...]
+--   they never query this table."
 
 create policy media_assets_select_published
   on public.media_assets
