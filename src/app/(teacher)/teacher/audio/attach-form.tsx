@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { attachMediaToItem } from "@/lib/media/actions";
 import type { UploadCatalog } from "@/lib/media/register";
+import { SelectField } from "./select-field";
 
 /**
  * File one finished recording against one exercise item.
@@ -27,20 +28,33 @@ export function AttachForm({ catalog }: { catalog: UploadCatalog }) {
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
 
-  const items = catalog.items.map((item) => ({
-    ...item,
-    // The owning exercise is named in the option text. A flat list of `Item 1`, `Item 2` across
-    // several exercises is a list where picking the wrong row attaches audio to the wrong exercise,
-    // and nothing downstream would report the mistake. A nested `<optgroup>` would group them
-    // properly, but the two names are concatenated here so the option reads identically whichever
-    // browser renders it.
-    label: item.prompt
-      ? `Item ${item.position}: ${item.prompt.slice(0, 60)}`
-      : `Item ${item.position}`,
-    exerciseTitle:
-      catalog.exercises.find((exercise) => exercise.id === item.exerciseId)?.title ??
-      "(unknown exercise)",
-  }));
+  // The exercise title is needed once per item, and `catalog.exercises.find` inside the map would
+  // scan the whole list for every item. Small either way; the map is the shape that does not get
+  // slower as the catalog grows.
+  const exerciseTitleById = new Map(catalog.exercises.map((exercise) => [exercise.id, exercise.title]));
+
+  const items = catalog.items.map((item) => {
+    const exerciseTitle = exerciseTitleById.get(item.exerciseId) ?? "(unknown exercise)";
+
+    // Three things, because any two of them can collide and picking the wrong row attaches audio to
+    // the wrong exercise with nothing downstream to report it:
+    //
+    // - the owning exercise, because `position` restarts at 1 in every exercise;
+    // - the position within it;
+    // - the leading characters of the prompt, which is the part a teacher actually recognises.
+    //
+    // The prompt is truncated because these are listbox options and an untruncated prompt makes the
+    // dropdown unusable; the truncation is also why the row needs the other two names. The id suffix
+    // is what makes the label unique when two items genuinely share an exercise title, a position
+    // *and* a 60-character prompt prefix -- two options a teacher cannot tell apart are worse than a
+    // long one, since nothing after the attach would ever reveal the mistake. Eight characters is
+    // enough to separate them and short enough to stay readable.
+    const label = item.prompt
+      ? `${exerciseTitle} — item ${item.position}: ${item.prompt.slice(0, 60)} (${item.id.slice(0, 8)})`
+      : `${exerciseTitle} — item ${item.position} (${item.id.slice(0, 8)})`;
+
+    return { ...item, label };
+  });
 
   async function handleSubmit(formEvent: React.FormEvent<HTMLFormElement>) {
     formEvent.preventDefault();
@@ -109,20 +123,19 @@ export function AttachForm({ catalog }: { catalog: UploadCatalog }) {
 
       <div className="space-y-2">
         <Label htmlFor="attach-item">Exercise item</Label>
-        <select
+        <SelectField
           id="attach-item"
           data-testid="attach-item"
           name="exerciseItemId"
-          className="h-8 w-full rounded-lg border border-input bg-transparent px-2.5 text-sm"
           value={exerciseItemId}
           onChange={(event) => setExerciseItemId(event.target.value)}
         >
           {items.map((item) => (
             <option key={item.id} value={item.id}>
-              {item.exerciseTitle} — {item.label}
+              {item.label}
             </option>
           ))}
-        </select>
+        </SelectField>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">

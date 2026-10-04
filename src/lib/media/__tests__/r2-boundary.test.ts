@@ -84,19 +84,16 @@ const STORAGE_MODULE = join(process.cwd(), "src", "lib", "media", "storage.ts");
 const REGISTER_MODULE = join(process.cwd(), "src", "lib", "media", "register.ts");
 
 /**
- * The teacher's two audio client components, spelled out rather than picked out of the walk.
+ * The teacher's two audio client components, spelled out as paths rather than picked out of the walk.
  *
- * The walk above already covers the `R2_` prefix for every client component in the tree, and
- * `admin-boundary.test.ts` already covers the admin import, so neither of those is repeated here.
- * What this file adds is the service-role *name* against these two components specifically, and the
- * file names in the failure: a walk that finds three offenders says "one of these files", which is
- * a slower thing to act on than being handed the path.
+ * The point of spelling them is existence, not coverage -- the credentials themselves are refused by
+ * the two tree sweeps elsewhere, which is stated plainly in the test below rather than implied. Read
+ * directly, a renamed or moved component fails with `ENOENT` naming the file.
  *
  * A plain substring match rather than a call match, unlike `CONSOLE_CALL` below. A comment that
  * names the variable to say why it must not be read is exactly the kind of comment worth writing,
- * and this check has no way to tell it from the read -- so the convention in these two files is to
- * refer to "the service role key" in prose and never to spell the variable. That is also what makes
- * the assertion match what the brief asked for.
+ * and this check has no way to tell it from the read -- so the convention in those two files is to
+ * refer to "the service role key" in prose and never to spell the variable.
  */
 const AUDIO_CLIENT_COMPONENTS = [
   join(process.cwd(), "src", "app", "(teacher)", "teacher", "audio", "upload-form.tsx"),
@@ -245,18 +242,26 @@ describe("r2 boundary", () => {
   });
 
   it("no teacher audio client component names a credential", () => {
-    // The reason this is separate from the walk above, which already refuses the `R2_` prefix in any
-    // client component, is the other credential: the service role key. `admin-boundary.test.ts`
-    // refuses the *import* of the admin module but not the name itself, and the audio page is
-    // exactly where someone would reach for it — the page has to read drafts, drafts are invisible
-    // to `authenticated`, and "just read it with the admin key on the server" becomes "read it with
-    // the admin key" one refactor later. Naming the two files also means a violation is reported
-    // against the file that committed it instead of as an anonymous offender.
+    // This guards nothing the two tree sweeps do not already guard, and it is worth being straight
+    // about that rather than dressing it up:
     //
-    // Both files are read directly rather than through the walk, so moving one fails with `ENOENT`
-    // and says which file is missing. A walk that quietly stopped matching would report this as
-    // passing with the components unchecked, which is the failure mode the "finds client components"
-    // test exists to rule out for the walk.
+    // - `admin-boundary.test.ts` already refuses `SUPABASE_SERVICE_ROLE_KEY` in every client
+    //   component in `src`;
+    // - the "no client component references an R2 env var" walk above already refuses `R2_` in every
+    //   client component in `src`.
+    //
+    // So a violation here would already fail a test, and an earlier version of this comment claimed
+    // it added the service-role name specifically to these two files. It did not, and the claim was
+    // worse than useless: it would have led a future reader to believe the audio page had dedicated
+    // credential coverage and to delete one of the sweeps as redundant.
+    //
+    // What it does add is narrower and real. The sweeps are only as good as the walk that finds the
+    // client components, and both of them pass vacuously if that walk returns nothing -- which the
+    // "finds client components" test above partially covers, but only for emptiness, not for a walk
+    // that finds files while missing these two specifically. Spelling the two paths out and reading
+    // them directly means a rename or a move fails loudly with `ENOENT` naming the file, instead of
+    // the audio page quietly dropping out of a directory listing that no longer matches. Two real
+    // files are therefore pinned to exist, which is the actual guarantee.
     const offenders: string[] = [];
 
     for (const file of AUDIO_CLIENT_COMPONENTS) {

@@ -9,6 +9,7 @@ import { finalizeUpload, requestUploadUrl } from "@/lib/media/actions";
 import { MAX_UPLOAD_BYTES } from "@/lib/media/limits";
 import { ALLOWED_AUDIO_MIME_TYPES, isAllowedAudioMimeType } from "@/lib/media/mime";
 import type { CatalogExercise, CatalogSkill, UploadCatalog } from "@/lib/media/register";
+import { SelectField } from "./select-field";
 
 /**
  * Upload one recording for one exercise: sign, PUT, finalize.
@@ -23,25 +24,22 @@ import type { CatalogExercise, CatalogSkill, UploadCatalog } from "@/lib/media/r
  * invisible in the code and each produces a misleading message to the teacher when it goes wrong.
  */
 
-/** What the teacher sees once the row is `ready`, and what they paste into the attach form. */
-type Finished = { mediaAssetId: string; objectKey: string; durationMs: number | null };
-
 export function UploadForm({ catalog }: { catalog: UploadCatalog }) {
-  const [courseSlug, setCourseSlug] = useState(catalog.courses[0]?.slug ?? "");
-  // Initialised from the first course and skill rather than from the head of each list, because a
-  // course with no skills -- or a skill with no exercises -- would otherwise leave these pointing at
-  // a value the dropdown does not offer. The browser would show the first option while the state
-  // said something else, and the upload would be filed against a selection nobody made.
-  const [skillCode, setSkillCode] = useState(
-    () => skillsInCourse(catalog, catalog.courses[0]?.slug ?? "")[0]?.code ?? "",
-  );
-  const [exerciseSlug, setExerciseSlug] = useState(
-    () => exercisesInSkill(catalog, skillCode)[0]?.slug ?? "",
-  );
+  // One initialiser for all three levels, derived from the first course/skill that actually has an
+  // exercise. The naive alternative -- first course, first skill, that skill's first exercise -- is
+  // broken in a way the seeded data hides: `readUploadCatalog` orders skills by `code`, so the
+  // default is `GRAMMAR`, and nothing guarantees Grammar has an exercise while something else does.
+  // That renders a populated course dropdown, a populated skill dropdown and an exercise dropdown with
+  // zero options, and the teacher's only feedback is a wasted round trip answering "Choose an
+  // exercise for this recording." Choosing the first triple that is actually complete means the form
+  // is always in a state a submit can succeed from.
+  const [selection, setSelection] = useState(() => firstUploadableSelection(catalog));
+  const { courseSlug, skillCode, exerciseSlug } = selection;
+
   const [status, setStatus] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
-  const [finished, setFinished] = useState<Finished | null>(null);
+  const [measuredDurationMs, setMeasuredDurationMs] = useState<number | null>(null);
 
   // Cascading filters, derived rather than stored. A second piece of state for "the skills in this
   // course" is state that can disagree with the first, and every bug from that disagreement is a
@@ -50,19 +48,40 @@ export function UploadForm({ catalog }: { catalog: UploadCatalog }) {
   const skills = skillsInCourse(catalog, courseSlug);
   const exercises = exercisesInSkill(catalog, skillCode);
 
-  // Changing a level invalidates every level below it, and the state is reset here rather than
-  // patched in the handler: one place decides what a selection implies, so the dropdowns and the
-  // action argument cannot be updated in two places and drift.
+  // Changing a level invalidates every level below it, and the levels below are re-derived through
+  // the same function the initialiser uses, rather than patched inline: one place decides what a
+  // selection implies, so the dropdowns and the action argument cannot be updated in two places and
+  // disagree. This is also what keeps the default honest after a teacher picks a skill with no
+  // exercises -- there is no exercise to fall back to, so the selection clears rather than inventing
+  // one, and the empty case below says so.
   function chooseCourse(nextCourseSlug: string) {
-    setCourseSlug(nextCourseSlug);
-    const nextSkillCode = skillsInCourse(catalog, nextCourseSlug)[0]?.code ?? "";
-    setSkillCode(nextSkillCode);
-    setExerciseSlug(exercisesInSkill(catalog, nextSkillCode)[0]?.slug ?? "");
+    setSelection(firstUploadableSelection(catalog, nextCourseSlug));
   }
 
   function chooseSkill(nextSkillCode: string) {
-    setSkillCode(nextSkillCode);
-    setExerciseSlug(exercisesInSkill(catalog, nextSkillCode)[0]?.slug ?? "");
+    setSelection({
+      courseSlug,
+      skillCode: nextSkillCode,
+      exerciseSlug: exercisesInSkill(catalog, nextSkillCode)[0]?.slug ?? "",
+    });
+  }
+
+  function chooseExercise(nextExerciseSlug: string) {
+    setSelection({ ...selection, exerciseSlug: nextExerciseSlug });
+  }
+
+  /**
+   * Every failure path funnels through here, and the clearing is the point.
+   *
+   * `audio-status` and `audio-error` are separate elements a later E2E asserts on independently, so
+   * a status left over from a previous successful upload renders both at once: the screen says a
+   * recording was made while an error explains why the one just attempted was not. Setting the error
+   * without clearing the status is how a rejected second submit looks like a successful first one.
+   */
+  function fail(message: string) {
+    setStatus(null);
+    setMeasuredDurationMs(null);
+    setError(message);
   }
 
   async function handleSubmit(formEvent: React.FormEvent<HTMLFormElement>) {
@@ -72,20 +91,28 @@ export function UploadForm({ catalog }: { catalog: UploadCatalog }) {
     const file = fileInput?.files?.[0];
 
     if (!file) {
-      setError("Choose a file to upload.");
+      fail("Choose a file to upload.");
       return;
     }
 
-    // The server re-checks everything this checks. These two are here to save a teacher a round trip
-    // and a pending row they would have to abandon: the copy is read from `mime.ts` and `limits.ts`
-    // rather than written out, so the client cannot drift from the server's wording (spec §9 asks for
-    // a precise, actionable reason, and a client that says "too big" is not that).
+    // Deliberately *this form's own* short message, not a copy of the server's. Two sentences that
+    // read alike are worse than one correct sentence and one obviously-local one: when the wording
+    // drifts apart it is impossible to tell from the message alone which check refused the file, and
+    // the natural reading of a precise server-shaped message is that the server refused it.
+    //
+    // Consequence worth stating for whoever writes the E2E: because this check runs first, the
+    // oversize branch inside `requestUploadUrl` is unreachable through this form, so an "oversize is
+    // rejected" assertion here exercises the client and says nothing about `actions.ts`. The server
+    // branch is still reachable by any other caller and is covered by `actions.test.ts`.
+    //
+    // The cap itself is imported from `limits.ts` rather than restated, so the number cannot drift
+    // from the one the server enforces; only the phrasing is local.
     if (file.size > MAX_UPLOAD_BYTES) {
-      setError(`Audio files must be ${MAX_UPLOAD_MB} MB or smaller (${MAX_UPLOAD_BYTES} bytes).`);
+      fail(`That file is too large. Choose a recording of ${MAX_UPLOAD_MB} MB or less.`);
       return;
     }
     if (!isAllowedAudioMimeType(file.type)) {
-      setError(
+      fail(
         `"${file.type}" is not an accepted audio type. Use one of: ${ALLOWED_AUDIO_MIME_TYPES.join(", ")}.`,
       );
       return;
@@ -101,7 +128,7 @@ export function UploadForm({ catalog }: { catalog: UploadCatalog }) {
     setPending(true);
     setError(null);
     setStatus(null);
-    setFinished(null);
+    setMeasuredDurationMs(null);
 
     try {
       const requested = await requestUploadUrl({
@@ -113,7 +140,7 @@ export function UploadForm({ catalog }: { catalog: UploadCatalog }) {
       });
 
       if (!requested.ok) {
-        setError(requested.error);
+        fail(requested.error);
         return;
       }
 
@@ -132,7 +159,7 @@ export function UploadForm({ catalog }: { catalog: UploadCatalog }) {
         // which is a different problem from the one they have, and points them at the wrong file.
         // The status is reported because a 403 means the signed content type did not match (or the
         // bucket has no CORS rule for this origin, spec §10) while a 5xx means R2 itself.
-        setError(
+        fail(
           `The audio store refused the file (HTTP ${put.status}). ` +
             `Nothing was recorded, so the upload can be tried again.`,
         );
@@ -147,16 +174,17 @@ export function UploadForm({ catalog }: { catalog: UploadCatalog }) {
       );
 
       if (!finalized.ok) {
-        setError(finalized.error);
+        fail(finalized.error);
         return;
       }
 
+      // Only the media asset id is confirmed. `finalizeUpload` answers `{ ok: true }` and nothing
+      // else, and it is free to drop a duration it considers unusable -- so the measured length is
+      // remembered separately and worded as the browser's own reading rather than as something the
+      // server checked. Nothing reads back `duration_ms` to confirm it, because spec §4.2 makes it an
+      // untrusted hint.
       setStatus(requested.mediaAssetId);
-      setFinished({
-        mediaAssetId: requested.mediaAssetId,
-        objectKey: requested.objectKey,
-        durationMs,
-      });
+      setMeasuredDurationMs(durationMs);
 
       // Cleared so the same file cannot be submitted twice by accident: a second submit would mint a
       // second pending row and orphan the first.
@@ -166,7 +194,7 @@ export function UploadForm({ catalog }: { catalog: UploadCatalog }) {
       // recorded and the teacher can try again; the underlying message is dropped rather than shown
       // because it is an SDK or driver string that names hosts and tells the teacher nothing they can
       // act on (spec §9).
-      setError("The upload could not be completed. Please try again.");
+      fail("The upload could not be completed. Please try again.");
     } finally {
       setPending(false);
     }
@@ -176,10 +204,9 @@ export function UploadForm({ catalog }: { catalog: UploadCatalog }) {
     <form onSubmit={handleSubmit} className="space-y-4">
       <div className="space-y-2">
         <Label htmlFor="audio-course">Course</Label>
-        <select
+        <SelectField
           id="audio-course"
           data-testid="audio-course"
-          className="h-8 w-full rounded-lg border border-input bg-transparent px-2.5 text-sm"
           value={courseSlug}
           onChange={(event) => chooseCourse(event.target.value)}
         >
@@ -188,15 +215,14 @@ export function UploadForm({ catalog }: { catalog: UploadCatalog }) {
               {course.name}
             </option>
           ))}
-        </select>
+        </SelectField>
       </div>
 
       <div className="space-y-2">
         <Label htmlFor="audio-skill">Skill</Label>
-        <select
+        <SelectField
           id="audio-skill"
           data-testid="audio-skill"
-          className="h-8 w-full rounded-lg border border-input bg-transparent px-2.5 text-sm"
           value={skillCode}
           onChange={(event) => chooseSkill(event.target.value)}
         >
@@ -205,24 +231,35 @@ export function UploadForm({ catalog }: { catalog: UploadCatalog }) {
               {skill.name}
             </option>
           ))}
-        </select>
+        </SelectField>
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="audio-exercise">Exercise</Label>
-        <select
-          id="audio-exercise"
-          data-testid="audio-exercise"
-          className="h-8 w-full rounded-lg border border-input bg-transparent px-2.5 text-sm"
-          value={exerciseSlug}
-          onChange={(event) => setExerciseSlug(event.target.value)}
-        >
-          {exercises.map((exercise) => (
-            <option key={exercise.slug} value={exercise.slug}>
-              {exercise.isPublished ? exercise.title : `${exercise.title} (draft)`}
-            </option>
-          ))}
-        </select>
+        {/* A sentence rather than an empty dropdown. The alternative -- a select with no options and
+            no explanation -- is a control that looks usable, submits, and comes back with a
+            validation message; saying what is missing is the difference between a form and a dead
+            end. `htmlFor` is dropped with the control it points at, since a label associated with a
+            paragraph announces nothing useful; the text itself carries the meaning. */}
+        <Label htmlFor={exercises.length === 0 ? undefined : "audio-exercise"}>Exercise</Label>
+        {exercises.length === 0 ? (
+          <p data-testid="audio-exercise" className="text-sm text-muted-foreground">
+            This skill has no exercises yet, so there is nothing to record audio for. Pick a different
+            skill, or add an exercise first.
+          </p>
+        ) : (
+          <SelectField
+            id="audio-exercise"
+            data-testid="audio-exercise"
+            value={exerciseSlug}
+            onChange={(event) => chooseExercise(event.target.value)}
+          >
+            {exercises.map((exercise) => (
+              <option key={exercise.slug} value={exercise.slug}>
+                {exercise.isPublished ? exercise.title : `${exercise.title} (draft)`}
+              </option>
+            ))}
+          </SelectField>
+        )}
       </div>
 
       <div className="space-y-2">
@@ -248,13 +285,30 @@ export function UploadForm({ catalog }: { catalog: UploadCatalog }) {
       ) : null}
 
       {status ? (
-        <p data-testid="audio-status" className="text-sm">
-          Media asset {status}
-          {finished?.durationMs ? ` (${finished.durationMs} ms)` : ""} recorded.
-        </p>
+        <div data-testid="audio-status" className="space-y-1">
+          <p className="text-sm">Media asset {status} recorded.</p>
+          {/* Worded as the browser's reading, because that is what it is. `finalizeUpload` returns
+              only `{ ok: true }` and is free to discard the value it was given, so appending the
+              number to "recorded" would assert something the server never confirmed -- and a teacher
+              told a recording is 625398 ms long who later finds otherwise has no way to tell which
+              of the two numbers was wrong. */}
+          {measuredDurationMs !== null ? (
+            <p className="text-xs text-muted-foreground">
+              The browser measured this recording at {measuredDurationMs} ms. The server stores that
+              as an unverified hint.
+            </p>
+          ) : null}
+        </div>
       ) : null}
 
-      <Button type="submit" data-testid="audio-submit" disabled={pending} className="w-full">
+      <Button
+        type="submit"
+        data-testid="audio-submit"
+        // Disabled rather than letting the submit reach the server when no exercise can be chosen:
+        // the sentence above already says what is missing, and the round trip would only restate it.
+        disabled={pending || exerciseSlug === ""}
+        className="w-full"
+      >
         {pending ? "Uploading…" : "Upload"}
       </Button>
     </form>
@@ -262,12 +316,12 @@ export function UploadForm({ catalog }: { catalog: UploadCatalog }) {
 }
 
 /**
- * The cap in the unit the message uses, read from `limits.ts` rather than written out here.
+ * The cap in megabytes, for the one sentence on this page that says so.
  *
- * A second copy of the number is a second thing to change when the cap changes: the constant is
- * what the server enforces, and a stale client copy would either refuse a file the server accepts or
- * -- worse -- let a teacher through to a round trip that is going to be refused anyway. The unit is
- * derived the same way `mime.ts` derives it, so the two messages read identically.
+ * Derived from the imported `MAX_UPLOAD_BYTES` rather than written out, so there is still exactly one
+ * number in the codebase. Note that this is *not* a copy of `mime.ts`'s private `MAX_UPLOAD_MB`: the
+ * message using it is deliberately different wording, and two derivations of one constant cannot
+ * disagree with each other even when they sit in different modules.
  */
 const MAX_UPLOAD_MB = MAX_UPLOAD_BYTES / (1024 * 1024);
 
@@ -338,9 +392,9 @@ async function measureDurationMs(file: File): Promise<number | null> {
 /**
  * The two cascade filters, as module functions rather than inline expressions.
  *
- * They are referenced by the state initialisers above, which run during the first render, so they
- * cannot be values computed after them -- and giving them names is what makes the reset rules
- * readable at the point they are used rather than three times in three slightly different forms.
+ * They are referenced by `firstUploadableSelection` below, which runs during the first render as a
+ * state initialiser, so they cannot be values computed after them -- and naming them is what keeps the
+ * reset rule in one place rather than three slightly different copies of it.
  */
 function skillsInCourse(catalog: UploadCatalog, courseSlug: string): CatalogSkill[] {
   return catalog.skills.filter((skill) => skill.courseSlugs.includes(courseSlug));
@@ -348,6 +402,51 @@ function skillsInCourse(catalog: UploadCatalog, courseSlug: string): CatalogSkil
 
 function exercisesInSkill(catalog: UploadCatalog, skillCode: string): CatalogExercise[] {
   return catalog.exercises.filter((exercise) => exercise.skillCode === skillCode);
+}
+
+/** What the three dropdowns are set to, and all that one action call needs from them. */
+type UploadSelection = { courseSlug: string; skillCode: string; exerciseSlug: string };
+
+/**
+ * The first course/skill/exercise triple that a submit could actually succeed from.
+ *
+ * "First" in the catalog's own order -- courses by slug, skills by code -- so the default a teacher
+ * sees is the first thing in the database rather than something chosen for them. The walk stops at
+ * the first skill that has at least one exercise, which is the entire reason this function exists:
+ * taking `courses[0]` and `skills[0]` independently lands on a skill with no exercises whenever the
+ * alphabetically-first skill happens to be empty, and the form then renders an exercise dropdown with
+ * zero options and no explanation.
+ *
+ * When `courseSlug` is given the walk is confined to that course, which is how the cascade resets
+ * after a teacher picks a course.
+ */
+function firstUploadableSelection(catalog: UploadCatalog, courseSlug?: string): UploadSelection {
+  const courses =
+    courseSlug === undefined
+      ? catalog.courses
+      : catalog.courses.filter((course) => course.slug === courseSlug);
+
+  for (const course of courses) {
+    for (const skill of skillsInCourse(catalog, course.slug)) {
+      const exercises = exercisesInSkill(catalog, skill.code);
+      if (exercises.length > 0) {
+        return { courseSlug: course.slug, skillCode: skill.code, exerciseSlug: exercises[0].slug };
+      }
+    }
+  }
+
+  // Nothing reachable has an exercise. Fall back to the first course and its first skill so the two
+  // dropdowns agree with each other -- a skill dropdown that offers something makes the exercise
+  // dropdown's emptiness explainable rather than mysterious -- and leave the exercise empty, which the
+  // form renders as a sentence and a submit reports as "Choose an exercise".
+  const course = courses[0] ?? catalog.courses[0];
+  const skill = course ? skillsInCourse(catalog, course.slug)[0] : undefined;
+
+  return {
+    courseSlug: course?.slug ?? "",
+    skillCode: skill?.code ?? "",
+    exerciseSlug: "",
+  };
 }
 
 /**
