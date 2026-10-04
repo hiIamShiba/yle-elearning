@@ -512,21 +512,29 @@ test.afterAll(async () => {
     .eq("created_by", ids.teacher);
 
   // A failed read is treated as "there may be rows I could not see", never as "there is nothing to
-  // clean up" — and it deliberately does not `throw`, because throwing here skips the rest of this
-  // function including the account deletes, which is a *worse* outcome than the one throwing prevents.
-  // (`scripts/cleanup-media.ts` throws, and is right to: it is a human-run tool where stopping is the
-  // safe answer. A test teardown has no human reading it, so the safe answer is to keep everything.)
+  // clean up". If it silently returned `null` data, `assets ?? []` would iterate nothing,
+  // `keptAssetIds` would stay empty, and the account delete at the end would fire — stripping
+  // `created_by` from rows whose objects are still in the bucket and whose keys nothing had read. That
+  // is precisely the permanent orphan the keep-accounts branch exists to prevent, reached by a
+  // different route: a transient PostgREST 5xx instead of an R2 error. Both routes must be closed, or
+  // the second is a hole around the first.
   //
-  // The reasoning: every other branch below is decided by whether this read succeeded. If it silently
-  // returned `null` data, `assets ?? []` would iterate nothing, `keptAssetIds` would stay empty, and
-  // the account delete at the end would fire — stripping `created_by` from rows whose objects are still
-  // in the bucket and whose keys nothing had read. That is precisely the permanent orphan the
-  // keep-account branch exists to prevent, reached by a different route: a transient PostgREST 5xx
-  // instead of an R2 error. Both must be closed, or the second is a hole around the first.
+  // **It does not `throw`, and that is a trade rather than a free choice.** Throwing here would also be
+  // safe for the rows, and for a subtle reason worth stating plainly so nobody "fixes" the reasoning:
+  // the orphan is created *by* the account delete via `ON DELETE SET NULL`, so a throw that skips that
+  // delete leaves `created_by` intact, exactly as the flag below does. What a throw costs is the rest of
+  // this function — the catalog rows never get deleted, so every run that hits a failed read leaves
+  // another course, skill, two exercises and two items behind, and nothing names them as a run's debris
+  // because they carry no account link either. That is recoverable but it accumulates silently, which is
+  // the failure mode this teardown exists to prevent, traded for the one it can prevent outright.
   //
-  // So the failure is carried as a flag that forces the keep-accounts branch below, and everything with
-  // no claim on an object (the catalog rows) is still removed, because leaving those costs nothing and
-  // removing them cannot strand a recording.
+  // So the read failure is carried as a flag that forces the keep-accounts branch, and everything with
+  // no claim on an object (the catalog rows) is still removed: keeping those would be free, but removing
+  // them cannot strand a recording, so there is no reason to leave them.
+  //
+  // `scripts/cleanup-media.ts` throws here, and is right to: it is a human-run tool whose output someone
+  // is watching, so stopping is the safe answer. A test teardown has no reader, which is why this one
+  // warns and carries on.
   //
   // Verified with the read forced to fail: both accounts and both asset rows survived with
   // `created_by` intact, and `pnpm test:e2e:cleanup:media` then reported `4 user(s)` and
@@ -583,7 +591,8 @@ test.afterAll(async () => {
   //
   // A third case resolves the same way for free rather than by a condition: if `beforeAll` never got far
   // enough to record an id, `ids.teacher` is empty, the filtered read comes back with an error, and
-  // `readFailed` is already true.
+  // `readFailed` is already true. That path is also the one where nothing was uploaded and no account
+  // exists, so the warning below reports it differently instead of naming two empty ids.
   //
   // `media_assets.created_by` is ON DELETE SET NULL, so deleting the auth user does not delete the
   // row — it deletes the only link between that row and a test account. An asset whose object could
@@ -610,12 +619,24 @@ test.afterAll(async () => {
     // one would leave an operator reading "an account was kept" and hunting for the wrong one. The
     // student owns no media, but it is `e2e-`-prefixed like every account this suite makes, so
     // `pnpm test:e2e:cleanup` removes it either way.
+    //
+    // An empty id interpolated as nothing — `(teacher , student )` — is the one case where this warning
+    // says less than the account state deserves: `beforeAll` died before recording `ids.teacher`, so the
+    // filtered read above errored and there is nothing to keep the accounts *for*. Say that instead of
+    // printing two blanks, because "no ids" and "these ids" need different responses from whoever reads
+    // this — the first means the fixture never came up, the second means an object could not be deleted.
+    const teacherIsKnown = ids.teacher !== "";
+
     console.warn(
-      `[media e2e] Kept both test accounts (teacher ${ids.teacher}, student ${ids.student}) and ` +
-        `${keptAssetIds.length} media asset row(s) whose objects could not be confirmed deleted` +
-        (readFailed ? ", and the read of this run's assets had failed" : "") +
-        ". Run pnpm test:e2e:cleanup:media to finish; running pnpm test:e2e:cleanup first would " +
-        "delete the accounts and orphan the recordings for good.",
+      teacherIsKnown
+        ? `[media e2e] Kept both test accounts (teacher ${ids.teacher}, student ${ids.student}) and ` +
+            `${keptAssetIds.length} media asset row(s) whose objects could not be confirmed deleted` +
+            (readFailed ? ", and the read of this run's assets had failed" : "") +
+            ". Run pnpm test:e2e:cleanup:media to finish; running pnpm test:e2e:cleanup first would " +
+            "delete the accounts and orphan the recordings for good."
+        : "[media e2e] No teacher account was recorded, so beforeAll did not finish provisioning the " +
+            "fixture. Nothing was uploaded and no account was created; the leftover rows are catalog " +
+            "debris and carry no object, so they are safe to ignore or delete by hand.",
     );
   }
 });

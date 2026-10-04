@@ -103,6 +103,15 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
   those rows then stay in R2 with no row naming them, which is the one shape of leftover this
   project cannot clean up again. Nothing enforces the order: a combined cleanup script, or a
   Playwright `globalTeardown` that calls media cleanup first, would make it the only way to run it.
+- **A failing media E2E run deliberately leaves `e2e-` accounts behind.** `tests/e2e/media.spec.ts`
+  keeps its throwaway teacher and student when it cannot confirm every object it created was deleted,
+  or when its read of its own asset rows fails. That is the correct trade — an account is removable by
+  the prefix sweep, an orphaned recording is not — but it means a repeatedly-failing suite accumulates
+  accounts quietly. `playwright.config.ts` sets `retries: 2`, and each retry re-runs `beforeAll`, so one
+  failing test can leave up to three sets of two accounts before anyone notices; `fullyParallel: true`
+  multiplies that by the worker count. The teardown warns on stdout when it keeps them, and
+  `pnpm test:e2e:cleanup` removes them by prefix, so nothing is at risk — but the count needs watching,
+  and the same `globalTeardown` idea above would close it properly.
 - **`pnpm test:integration` cannot see `.env.local`.** Vite does not put `.env.local` into
   `process.env`, so the RLS suite fails with "Invalid environment configuration:
   SUPABASE_SERVICE_ROLE_KEY" unless the variables are exported first. A `pretest:integration`
