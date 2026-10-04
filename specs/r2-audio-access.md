@@ -165,6 +165,15 @@ state should not require a schema change.
 Enforced twice: at signing time against the declared `sizeBytes`, and at finalize time
 against the length R2 actually reports.
 
+Rejected as nonsensical rather than merely oversized: negative, fractional and `NaN` sizes.
+A **zero-byte** file is *not* rejected — nothing in this phase requires it, so a zero-byte
+object can be registered `ready` and then fail at playback. Rejecting it belongs with content
+management, not with the transport pipeline.
+
+A content type is compared exactly. `"audio/mpeg; charset=binary"` is rejected rather than
+normalised, because the presigned signature is computed over the literal string the client
+sends and a lenient comparison would accept a value the signature cannot match.
+
 ## 7. Content-Type binding
 
 The AWS presigner signs only `host` by default, so a client could PUT arbitrary bytes under a
