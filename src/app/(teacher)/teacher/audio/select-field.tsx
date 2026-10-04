@@ -12,6 +12,12 @@ import { cn } from "cn";
  * render an element other than an `<input>`, and extracting the string into `components/ui/` is a
  * change to a file shared by every form in the application, which is not this task's to make.
  *
+ * So that nobody "fixes" this back into the shadcn registry version: `pnpm dlx shadcn add select` is
+ * the project's normal route for a missing component and was rejected deliberately, because it writes
+ * to `globals.css` and may touch `package.json`. Adopting it would pull two application-wide files
+ * into a task whose subject is one teacher page. When shadcn gains a select, delete this file in favour
+ * of it rather than reconciling the two -- the four call sites are then the only thing to change.
+ *
  * The class list is `Input`'s with the `file:` and `placeholder:` variant groups removed, and nothing
  * else. Both are inert on a `<select>` -- there is no `::placeholder` and no file button -- so
  * keeping them would be noise, while dropping `md:text-sm`, `dark:bg-input/30` or the

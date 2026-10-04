@@ -8,7 +8,12 @@ import { Label } from "@/components/ui/label";
 import { finalizeUpload, requestUploadUrl } from "@/lib/media/actions";
 import { MAX_UPLOAD_BYTES } from "@/lib/media/limits";
 import { ALLOWED_AUDIO_MIME_TYPES, isAllowedAudioMimeType } from "@/lib/media/mime";
-import type { CatalogExercise, CatalogSkill, UploadCatalog } from "@/lib/media/register";
+import type { UploadCatalog } from "@/lib/media/register";
+import {
+  exercisesInSkill,
+  firstUploadableSelection,
+  skillsInCourse,
+} from "@/lib/media/upload-selection";
 import { SelectField } from "./select-field";
 
 /**
@@ -239,7 +244,12 @@ export function UploadForm({ catalog }: { catalog: UploadCatalog }) {
             no explanation -- is a control that looks usable, submits, and comes back with a
             validation message; saying what is missing is the difference between a form and a dead
             end. `htmlFor` is dropped with the control it points at, since a label associated with a
-            paragraph announces nothing useful; the text itself carries the meaning. */}
+            paragraph announces nothing useful; the text itself carries the meaning.
+            
+            `data-testid="audio-exercise"` is on both branches, so the id is never missing -- but it is
+            on a `<p>` here rather than a `<select>`. A test calling `selectOption` on it fails in this
+            state, by design: there is nothing to select. Assert on the text instead, or drive a
+            catalog that has an exercise under the chosen skill, which is what the E2E fixtures do. */}
         <Label htmlFor={exercises.length === 0 ? undefined : "audio-exercise"}>Exercise</Label>
         {exercises.length === 0 ? (
           <p data-testid="audio-exercise" className="text-sm text-muted-foreground">
@@ -387,66 +397,6 @@ async function measureDurationMs(file: File): Promise<number | null> {
   } finally {
     URL.revokeObjectURL(url);
   }
-}
-
-/**
- * The two cascade filters, as module functions rather than inline expressions.
- *
- * They are referenced by `firstUploadableSelection` below, which runs during the first render as a
- * state initialiser, so they cannot be values computed after them -- and naming them is what keeps the
- * reset rule in one place rather than three slightly different copies of it.
- */
-function skillsInCourse(catalog: UploadCatalog, courseSlug: string): CatalogSkill[] {
-  return catalog.skills.filter((skill) => skill.courseSlugs.includes(courseSlug));
-}
-
-function exercisesInSkill(catalog: UploadCatalog, skillCode: string): CatalogExercise[] {
-  return catalog.exercises.filter((exercise) => exercise.skillCode === skillCode);
-}
-
-/** What the three dropdowns are set to, and all that one action call needs from them. */
-type UploadSelection = { courseSlug: string; skillCode: string; exerciseSlug: string };
-
-/**
- * The first course/skill/exercise triple that a submit could actually succeed from.
- *
- * "First" in the catalog's own order -- courses by slug, skills by code -- so the default a teacher
- * sees is the first thing in the database rather than something chosen for them. The walk stops at
- * the first skill that has at least one exercise, which is the entire reason this function exists:
- * taking `courses[0]` and `skills[0]` independently lands on a skill with no exercises whenever the
- * alphabetically-first skill happens to be empty, and the form then renders an exercise dropdown with
- * zero options and no explanation.
- *
- * When `courseSlug` is given the walk is confined to that course, which is how the cascade resets
- * after a teacher picks a course.
- */
-function firstUploadableSelection(catalog: UploadCatalog, courseSlug?: string): UploadSelection {
-  const courses =
-    courseSlug === undefined
-      ? catalog.courses
-      : catalog.courses.filter((course) => course.slug === courseSlug);
-
-  for (const course of courses) {
-    for (const skill of skillsInCourse(catalog, course.slug)) {
-      const exercises = exercisesInSkill(catalog, skill.code);
-      if (exercises.length > 0) {
-        return { courseSlug: course.slug, skillCode: skill.code, exerciseSlug: exercises[0].slug };
-      }
-    }
-  }
-
-  // Nothing reachable has an exercise. Fall back to the first course and its first skill so the two
-  // dropdowns agree with each other -- a skill dropdown that offers something makes the exercise
-  // dropdown's emptiness explainable rather than mysterious -- and leave the exercise empty, which the
-  // form renders as a sentence and a submit reports as "Choose an exercise".
-  const course = courses[0] ?? catalog.courses[0];
-  const skill = course ? skillsInCourse(catalog, course.slug)[0] : undefined;
-
-  return {
-    courseSlug: course?.slug ?? "",
-    skillCode: skill?.code ?? "",
-    exerciseSlug: "",
-  };
 }
 
 /**
