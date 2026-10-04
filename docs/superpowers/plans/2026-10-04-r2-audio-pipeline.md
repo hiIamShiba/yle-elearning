@@ -442,8 +442,10 @@ Rejection cases — each must throw `MediaValidationError`:
 
 Two cases deserve a note in the test comments, because a naive regex gets them wrong:
 
-- `"a..b"` **must be accepted**. Only a whole `..` segment is traversal, and `docs/content-spec.md`
-  has a real exercise slug containing dots. A `/[^/]*\.\.[^/]*/`-style rule would reject it.
+- `"a..b"` **must be accepted**. Only a whole `..` *segment* is traversal. The reason is
+  agreement with the database: `media_assets_object_key_safe` tests `(^|/)\.\.(/|$)`, so a
+  builder using a "contains `..`" rule would reject keys the CHECK accepts and accept ones it
+  rejects. A `/[^/]*\.\.[^/]*/`-style rule is wrong for the same reason.
 - `".hidden"` is rejected because a leading dot has no purpose in any of the three fields and
   invites `.`/`..` confusion, not because dots are otherwise forbidden.
 
