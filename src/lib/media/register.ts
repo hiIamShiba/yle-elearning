@@ -1,4 +1,4 @@
-import type { PostgrestSingleResponse } from "@supabase/supabase-js";
+import type { PostgrestResponse, PostgrestSingleResponse } from "@supabase/supabase-js";
 
 import { MediaValidationError } from "@/lib/media/errors";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
@@ -316,6 +316,157 @@ export async function attachAssetToItem(args: {
   }
 
   return segment.id;
+}
+
+/** One course a teacher can file audio under, identified by the slug the object key is built from. */
+export type CatalogCourse = { slug: string; name: string };
+
+/**
+ * One skill, carrying the courses it is taught in.
+ *
+ * `courseSlugs` rather than a single `courseSlug` because `course_skills` is many-to-many and the
+ * same skill genuinely appears in several courses. The join happens here so the Client Component
+ * that filters the dropdowns never needs the link table.
+ */
+export type CatalogSkill = { code: string; name: string; courseSlugs: string[] };
+
+/**
+ * One exercise, carrying its skill's `code` rather than its `skill_id`.
+ *
+ * The code is what `requestUploadUrl` takes and what the object key contains, so resolving it here
+ * means the browser only ever holds identifiers the action can act on directly.
+ *
+ * `isPublished` is carried rather than filtered on, so the teacher UI can label a draft. Drafts are
+ * included deliberately: audio is prepared before an exercise is published, and a page that hid
+ * them would make the only correct order impossible (spec §4.1).
+ */
+export type CatalogExercise = {
+  id: string;
+  slug: string;
+  title: string;
+  skillCode: string;
+  isPublished: boolean;
+};
+
+/** One exercise item, which is the thing audio is ultimately attached to. */
+export type CatalogItem = { id: string; exerciseId: string; position: number; prompt: string | null };
+
+/**
+ * Everything the teacher upload page needs to offer as a choice, in one read.
+ *
+ * Returned flat rather than as a nested tree because the three dropdowns cascade and each level is
+ * a different question: which course, which skill in it, which exercise in that. A nested structure
+ * would force the component to walk it on every keystroke of a selection change, and the client is
+ * where this data is used.
+ *
+ * Columns are named one by one, as everywhere in this module, and none of these reads is
+ * `object_key` or any other media column: this is catalog content for a teacher, not asset state.
+ */
+export type UploadCatalog = {
+  courses: CatalogCourse[];
+  skills: CatalogSkill[];
+  exercises: CatalogExercise[];
+  items: CatalogItem[];
+};
+
+/**
+ * Unwraps a list query, keeping "absent" and "broken" apart for the same reason `oneOrThrow` does.
+ *
+ * A failed list query is not an empty list: `error` is populated and `data` is `null`, so reading
+ * `data` alone would render an empty page and tell the teacher they have no exercises.
+ */
+function listOrThrow<T>(result: PostgrestResponse<T>): T[] {
+  if (result.error) throw result.error;
+  return result.data ?? [];
+}
+
+/**
+ * Reads the whole upload catalog: courses, skills, exercises and items.
+ *
+ * Five queries in parallel rather than one nested select, for a reason worth stating:
+ * `course_skills` and `exercises` are both many-to-one from the child's side, so a single `select`
+ * would have to nest four levels and then be flattened again in JavaScript, with the relationship
+ * names as string keys in an untyped result. Five flat selects join in code, where the compiler
+ * checks the columns and a schema change is a type error rather than an `undefined` at runtime.
+ *
+ * Service role, like every other read here: the caller is a teacher or admin that has already passed
+ * `requireRole`, and this is the page that has to show drafts. RLS would return the published subset
+ * and no drafts, which is precisely the content this page exists to manage.
+ *
+ * Not authorized here on purpose. Every other function in this module is reached through an action
+ * that authorizes first; this one is reached from a Server Component that does the same thing with
+ * `requireRole` before calling it. Adding a second role check here would mean the caller and the
+ * callee each holding the list of allowed roles, which is the thing that drifts.
+ */
+export async function readUploadCatalog(): Promise<UploadCatalog> {
+  const admin = await getSupabaseAdminClient();
+
+  const [courseRows, skillRows, linkRows, exerciseRows, itemRows] = await Promise.all([
+    // `id` is selected on both sides of the join because `course_skills` is keyed by it, while
+    // `slug` and `code` are the human-facing result the object key is built from. Selecting the join
+    // columns is what makes the maps below a single pass rather than a lookup per row.
+    admin.from("courses").select("id, slug, name").order("slug"),
+    admin.from("skills").select("id, code, name").order("code"),
+    admin.from("course_skills").select("course_id, skill_id"),
+    admin.from("exercises").select("id, slug, title, skill_id, is_published").order("slug"),
+    admin.from("exercise_items").select("id, exercise_id, position, prompt").order("position"),
+  ]);
+
+  const courses = listOrThrow(courseRows);
+  const skills = listOrThrow(skillRows);
+  const links = listOrThrow(linkRows);
+  const exercises = listOrThrow(exerciseRows);
+  const items = listOrThrow(itemRows);
+
+  // Both maps are built by one pass over each source table rather than by a lookup per exercise:
+  // `resolveUploadTarget` resolved the same triple one row at a time, and the difference matters
+  // only once there are hundreds of exercises -- but it is the difference between linear work and a
+  // scan per row, and the code is not longer for it.
+  const courseSlugById = new Map<string, string>();
+  for (const course of courses) {
+    courseSlugById.set(course.id, course.slug);
+  }
+
+  const codeBySkillId = new Map<string, string>();
+  const courseSlugsBySkillId = new Map<string, string[]>();
+  for (const skill of skills) {
+    codeBySkillId.set(skill.id, skill.code);
+    courseSlugsBySkillId.set(skill.id, []);
+  }
+  for (const link of links) {
+    // Both halves can be missing from the maps only if a row was deleted between two of the four
+    // queries above, which is why the checks are `continue` rather than a throw: the link is gone,
+    // so there is nothing to attach, and dropping it leaves the rest of the catalog intact.
+    const courseSlug = courseSlugById.get(link.course_id);
+    const skillSlugs = courseSlugsBySkillId.get(link.skill_id);
+    if (courseSlug === undefined || skillSlugs === undefined) continue;
+    skillSlugs.push(courseSlug);
+  }
+
+  return {
+    courses: courses.map((course) => ({ slug: course.slug, name: course.name })),
+    skills: skills.map((skill) => ({
+      code: skill.code,
+      name: skill.name,
+      courseSlugs: courseSlugsBySkillId.get(skill.id) ?? [],
+    })),
+    exercises: exercises.map((exercise) => ({
+      id: exercise.id,
+      slug: exercise.slug,
+      title: exercise.title,
+      // A skill deleted while its exercises survived is impossible under the foreign key, so the
+      // fallback names the anomaly rather than inventing a code the upload action would then reject
+      // with a much less specific message.
+      skillCode: codeBySkillId.get(exercise.skill_id) ?? "(unknown skill)",
+      isPublished: exercise.is_published,
+    })),
+    items: items.map((item) => ({
+      id: item.id,
+      exerciseId: item.exercise_id,
+      position: item.position,
+      prompt: item.prompt,
+    })),
+  };
 }
 
 /**

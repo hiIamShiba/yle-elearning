@@ -84,6 +84,34 @@ const STORAGE_MODULE = join(process.cwd(), "src", "lib", "media", "storage.ts");
 const REGISTER_MODULE = join(process.cwd(), "src", "lib", "media", "register.ts");
 
 /**
+ * The teacher's two audio client components, spelled out rather than picked out of the walk.
+ *
+ * The walk above already covers the `R2_` prefix for every client component in the tree, and
+ * `admin-boundary.test.ts` already covers the admin import, so neither of those is repeated here.
+ * What this file adds is the service-role *name* against these two components specifically, and the
+ * file names in the failure: a walk that finds three offenders says "one of these files", which is
+ * a slower thing to act on than being handed the path.
+ *
+ * A plain substring match rather than a call match, unlike `CONSOLE_CALL` below. A comment that
+ * names the variable to say why it must not be read is exactly the kind of comment worth writing,
+ * and this check has no way to tell it from the read -- so the convention in these two files is to
+ * refer to "the service role key" in prose and never to spell the variable. That is also what makes
+ * the assertion match what the brief asked for.
+ */
+const AUDIO_CLIENT_COMPONENTS = [
+  join(process.cwd(), "src", "app", "(teacher)", "teacher", "audio", "upload-form.tsx"),
+  join(process.cwd(), "src", "app", "(teacher)", "teacher", "audio", "attach-form.tsx"),
+] as const;
+
+/**
+ * The service-role env var name.
+ *
+ * Spelled in full because this file is not itself checked: the ban is on client components, and a
+ * test that could not name the thing it bans would be a worse test.
+ */
+const SERVICE_ROLE_ENV = "SUPABASE_SERVICE_ROLE_KEY";
+
+/**
  * A console call in any of its spellings.
  *
  * Matched as a call rather than as the bare word `console` because the point is what the module
@@ -214,5 +242,30 @@ describe("r2 boundary", () => {
     for (const r2Module of R2_MODULES) {
       expect(source.includes(r2Module), `register.ts must not import ${r2Module}`).toBe(false);
     }
+  });
+
+  it("no teacher audio client component names a credential", () => {
+    // The reason this is separate from the walk above, which already refuses the `R2_` prefix in any
+    // client component, is the other credential: the service role key. `admin-boundary.test.ts`
+    // refuses the *import* of the admin module but not the name itself, and the audio page is
+    // exactly where someone would reach for it — the page has to read drafts, drafts are invisible
+    // to `authenticated`, and "just read it with the admin key on the server" becomes "read it with
+    // the admin key" one refactor later. Naming the two files also means a violation is reported
+    // against the file that committed it instead of as an anonymous offender.
+    //
+    // Both files are read directly rather than through the walk, so moving one fails with `ENOENT`
+    // and says which file is missing. A walk that quietly stopped matching would report this as
+    // passing with the components unchecked, which is the failure mode the "finds client components"
+    // test exists to rule out for the walk.
+    const offenders: string[] = [];
+
+    for (const file of AUDIO_CLIENT_COMPONENTS) {
+      const source = readFileSync(file, "utf8");
+      for (const secret of [SERVICE_ROLE_ENV, R2_ENV_PREFIX]) {
+        if (source.includes(secret)) offenders.push(`${file.replace(process.cwd(), "")} (${secret})`);
+      }
+    }
+
+    expect(offenders).toEqual([]);
   });
 });
