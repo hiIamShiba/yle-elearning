@@ -81,6 +81,45 @@ export function assertUploadSizeWithinLimit(sizeBytes: number): void {
 }
 
 /**
+ * C0, DEL and C1: the ranges that break log records, terminals and C-based readers.
+ *
+ * Mapped to a `\uXXXX` escape rather than deleted, because deleting is how `audio/mp<LF>eg` would
+ * come back as `audio/mpeg` -- a message that fabricates an allowed type and sends the teacher
+ * looking in the wrong place.
+ */
+const CONTROL_CHARACTERS = /[\u0000-\u001F\u007F-\u009F]/g;
+
+/**
+ * How much of a rejected MIME type is quoted back.
+ *
+ * Fifty characters is comfortably more than the longest parameterised type a browser actually
+ * reports (`audio/mpeg; codecs="a b c"` is 27), so nothing a teacher plausibly sent gets cut, and
+ * short enough that a pasted paragraph cannot push the accepted-types list -- the part that
+ * actually fixes the upload -- out of view.
+ */
+const MIME_TYPE_ECHO_LIMIT = 50;
+
+/**
+ * The rejected type, escaped and bounded, for a message that reaches both a teacher and a log.
+ *
+ * The value is caller-supplied, so it is treated as text to quote rather than as a string to trust:
+ * every control character becomes an escape, and anything past the limit is cut with a visible
+ * mark so a truncated value is not read as the whole one. Quotes around it are kept by the caller,
+ * where they do the second half of that job -- a trailing space in the input is invisible
+ * otherwise.
+ */
+function echoOfMimeType(value: string): string {
+  const escaped = value.replace(
+    CONTROL_CHARACTERS,
+    (character) => `\\u${(character.codePointAt(0) ?? 0).toString(16).padStart(4, "0")}`,
+  );
+
+  return escaped.length > MIME_TYPE_ECHO_LIMIT
+    ? `${escaped.slice(0, MIME_TYPE_ECHO_LIMIT)}…`
+    : escaped;
+}
+
+/**
  * Rejects anything outside the allowlist, naming both the offending value and the accepted types.
  *
  * The comparison is exact, so a parameterised type such as `audio/mpeg; charset=binary` is
@@ -88,14 +127,17 @@ export function assertUploadSizeWithinLimit(sizeBytes: number): void {
  * string the presigner later has to match byte for byte, and the resulting failure surfaces to
  * the teacher as an opaque signature error instead of a clear "wrong file type".
  *
- * The value is echoed back because this is teacher-facing copy -- knowing which type the browser
- * actually reported is the first step in fixing the upload.
+ * The value is quoted back because this is teacher-facing copy -- knowing which type the browser
+ * actually reported is the first step in fixing an upload -- but only as far as `echoOfMimeType`
+ * makes safe: this message is also logged, and an unbounded caller-supplied string in a log line
+ * is a record-splitting and terminal-escape hazard, not a diagnostic.
  */
 export function assertAllowedAudioMimeType(value: string): void {
   if (isAllowedAudioMimeType(value)) return;
 
   throw new MediaValidationError(
-    `"${value}" is not an accepted audio type. Use one of: ${ALLOWED_AUDIO_MIME_TYPES.join(", ")}. ` +
+    `"${echoOfMimeType(value)}" is not an accepted audio type. ` +
+      `Use one of: ${ALLOWED_AUDIO_MIME_TYPES.join(", ")}. ` +
       `Parameters such as "; charset=" are not accepted.`,
   );
 }

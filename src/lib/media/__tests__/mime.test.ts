@@ -10,6 +10,16 @@ import {
   isAllowedAudioMimeType,
 } from "@/lib/media/mime";
 
+/** The message of the error `run` throws, or `""` if it throws nothing — which fails every caller. */
+function messageOf(run: () => unknown): string {
+  try {
+    run();
+    return "";
+  } catch (error) {
+    return error instanceof Error ? error.message : String(error);
+  }
+}
+
 describe("ALLOWED_AUDIO_MIME_TYPES", () => {
   it("allows exactly three mime types", () => {
     expect(ALLOWED_AUDIO_MIME_TYPES).toEqual(["audio/mpeg", "audio/mp3", "audio/wav"]);
@@ -52,6 +62,46 @@ describe("assertAllowedAudioMimeType", () => {
 
     expect(isAllowedAudioMimeType(parameterised)).toBe(false);
     expect(() => assertAllowedAudioMimeType(parameterised)).toThrow(MediaValidationError);
+  });
+
+  it("echoes the value bounded and free of control characters", () => {
+    // The value is echoed because "the browser reported audio/ogg" is the first step in fixing an
+    // upload, but it is caller-supplied text headed for a log line, so it is escaped and cut. A
+    // newline here would split one log record into two -- the same hazard the object-key messages
+    // refuse outright -- and a pasted paragraph would push the list of accepted types, which is
+    // the part a teacher actually needs, out of view.
+    const withNewline = messageOf(() => assertAllowedAudioMimeType("audio/mpeg;\ncharset=binary"));
+    const withNul = messageOf(() => assertAllowedAudioMimeType("audio/mpeg\u0000; charset=binary"));
+    const overLong = messageOf(() => assertAllowedAudioMimeType(`audio/${"x".repeat(500)}`));
+
+    for (const message of [withNewline, withNul, overLong]) {
+      expect(message).not.toContain("\n");
+      expect(message).not.toContain("\u0000");
+      expect(message.split("\n")).toHaveLength(1);
+
+      // The two static parts survive, so no future edit can quietly truncate the guidance away.
+      expect(message).toContain(ALLOWED_AUDIO_MIME_TYPES.join(", "));
+      expect(message).toContain('"; charset="');
+    }
+
+    // A control character is shown as a `\uXXXX` escape rather than dropped, so the teacher still
+    // sees that one was there and the message cannot be mistaken for a differently-spelled real
+    // type -- dropping `audio/mp<LF>eg` would print `audio/mpeg`, which is an allowed one.
+    expect(withNewline).toContain("\\u000a");
+    expect(withNul).toContain("\\u0000");
+
+    // Cut, with a visible mark that it was cut: a teacher must not read a truncated value as the
+    // whole one.
+    expect(overLong).toContain("…");
+    expect(overLong).not.toContain("x".repeat(100));
+    expect(overLong.length).toBeLessThan(200);
+
+    // Nothing a browser plausibly reports gets cut at all, which is the point of a limit chosen
+    // for MIME types rather than for arbitrary input.
+    const realistic = messageOf(() => assertAllowedAudioMimeType('audio/mpeg; codecs="a b c"'));
+
+    expect(realistic).not.toContain("…");
+    expect(realistic).toContain('audio/mpeg; codecs="a b c"');
   });
 });
 
