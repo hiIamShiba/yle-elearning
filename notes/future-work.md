@@ -77,6 +77,14 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
   1–8. `gen_random_uuid()` always passes, so nothing today is affected — but a Phase 03/04 seed
   script that writes a "nice-looking" id such as `00000000-0000-0000-0000-000000000001` will be
   rejected at the action boundary. Verified against Zod 4.6.5.
+- **Cleanup ordering: run `test:e2e:cleanup:media` before `test:e2e:cleanup`.**
+  `media_assets.created_by` is `on delete set null`, so deleting the auth users first nulls the
+  creator of every row an E2E run wrote. A row with no creator cannot be traced back to a test
+  account — it is indistinguishable from a real teacher's, and from a real teacher's deleted one —
+  so `scripts/cleanup-media.ts` cannot identify it and can only count and warn. The objects behind
+  those rows then stay in R2 with no row naming them, which is the one shape of leftover this
+  project cannot clean up again. Nothing enforces the order: a combined cleanup script, or a
+  Playwright `globalTeardown` that calls media cleanup first, would make it the only way to run it.
 - **`pnpm test:integration` cannot see `.env.local`.** Vite does not put `.env.local` into
   `process.env`, so the RLS suite fails with "Invalid environment configuration:
   SUPABASE_SERVICE_ROLE_KEY" unless the variables are exported first. A `pretest:integration`

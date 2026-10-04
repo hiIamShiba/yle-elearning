@@ -20,6 +20,17 @@
  * so once the auth user is gone its rows are indistinguishable from a real teacher's -- this
  * script then leaves them alone, deliberately, and the warning it prints is what that looks like.
  *
+ * **A run can also modify a row it does not own.** Deleting an asset cascades to
+ * `media_segments`, and `exercise_items.media_segment_id` is `on delete set null`, so any item that
+ * pointed at that audio has its link cleared -- including an item belonging to a real teacher, if
+ * a test ever attached a throwaway upload to seeded content. The schema enforces that, the count
+ * this script prints says nothing about it, and it is the one way a run that reports success is
+ * still visible from a real row.
+ *
+ * **`E2E_EMAIL_PREFIX` is the entire safety boundary, so it is validated before anything is
+ * deleted** -- see `resolveE2eEmailPrefix`, which exists because an empty one matches every
+ * account in the project.
+ *
  * This script builds its own Supabase and R2 clients instead of importing
  * `getSupabaseAdminClient()` and `deleteObject` from `src/`: Node does not resolve the `@/*`
  * alias, and a loader would mean a new dependency for one operator tool. `scripts/seed.ts` takes
@@ -34,7 +45,69 @@
 import { DeleteObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
-const PREFIX = process.env.E2E_EMAIL_PREFIX ?? "e2e-";
+/**
+ * The fewest characters a prefix may have and still be a deliberate choice.
+ *
+ * Four is the project's own default (`e2e-`) plus one, and the reasoning is that anything shorter
+ * is not a namespace an operator picked but a namespace that got truncated on its way into the
+ * environment -- `E2E_EMA`, `qa` for a longer one. Truncation is the same accident as an empty
+ * value: the operator believes they have narrowed the blast radius and have not.
+ */
+const MIN_PREFIX_LENGTH = 4;
+
+/**
+ * The prefix used when the environment says nothing at all.
+ *
+ * A named constant rather than an inline literal so the "was it set?" branch below reads as the
+ * decision it is: this value applies only to an absent variable, never to an invalid one.
+ */
+const DEFAULT_E2E_EMAIL_PREFIX = "e2e-";
+
+/**
+ * Resolves the prefix, or refuses to run.
+ *
+ * This guard is the whole safety argument of the script, and the dangerous case is specifically the
+ * **empty** string rather than a wrong one. `"anything".startsWith("")` is `true` for every address
+ * in the project, so `E2E_EMAIL_PREFIX=` -- an ordinary slip in an env file, and one that `??` does
+ * not catch because it is a set-but-empty value rather than an absent one -- would select every
+ * auth user, every `media_assets` row and every exercise. The objects would go from a private
+ * bucket where no client can read `object_key` back, `exercises` would cascade into
+ * `exercise_items`, `answer_keys` and `attempts`, not one delete would fail, and the script would
+ * print a large confident count and exit 0. There is no second line of defence downstream: no
+ * failure to trip the partial-cleanup check, and no rollback.
+ *
+ * So the empty case is caught here, before any client is constructed and before any delete is
+ * issued. Do not "simplify" the reads below: `??` passes the empty string straight through (the
+ * defect), and `|| "e2e-"` swallows it into the default (worse, because a typo then changes what
+ * the script searches for without saying so). Only an absent variable may pick the default.
+ *
+ * The two shape rules are one idea. A prefix is compared with `startsWith` against a whole address,
+ * so what makes it safe is ending on a separator: it forces the match to stop at a token boundary,
+ * which is why `e2e-` cannot catch `e2exam@example.com` and why an operator cannot accidentally
+ * reach a real account by typing `admin` without being made to finish the token. The length floor
+ * is the same accident one step removed -- a truncated namespace, which the separator rule alone
+ * would accept as `adm-`.
+ */
+function resolveE2eEmailPrefix(): string {
+  // Unset and set-to-nothing are different facts, so they are read differently. `??` conflates
+  // them the wrong way round: it treats an operator's deliberate `E2E_EMAIL_PREFIX=` as "no opinion"
+  // and quietly falls back to the default, so a typo changes what the script searches for without
+  // saying so. Only an absent variable may pick the default; a present one must be usable.
+  const configured = process.env.E2E_EMAIL_PREFIX;
+  const prefix = configured === undefined ? DEFAULT_E2E_EMAIL_PREFIX : configured.trim();
+
+  if (prefix.length < MIN_PREFIX_LENGTH || !/[-_.+]$/.test(prefix)) {
+    throw new Error(
+      "E2E_EMAIL_PREFIX is not safe to select test accounts with. It must be at least " +
+        `${MIN_PREFIX_LENGTH} characters and end with -, _, . or +, so it can only match the ` +
+        "start of a throwaway address and never an existing one. Refusing to clean up: a prefix " +
+        "that is empty or truncated matches every user in the project, and that would delete real " +
+        "audio and real exercises. Leave it unset to use the default (e2e-).",
+    );
+  }
+
+  return prefix;
+}
 
 /**
  * `auth.admin.listUsers` returns a page, and the first page is 50 rows unless asked otherwise.
@@ -115,11 +188,14 @@ function createR2Client(): S3Client {
 /**
  * Every auth user whose address carries the prefix.
  *
- * The prefix is the whole safety argument, so it is read from the environment rather than
- * hardcoded: a real account can never be caught by the default `e2e-`, and an operator who sets
- * `E2E_EMAIL_PREFIX` is naming the throwaway accounts on purpose.
+ * The prefix arrives as an argument rather than being read from the environment here, so that the
+ * value which decides what gets deleted is the one `resolveE2eEmailPrefix` validated on the way
+ * into `main` and there is no second, unvalidated read of the same variable further down.
  */
-async function listE2eUserIds(supabase: SupabaseClient): Promise<string[]> {
+async function listE2eUserIds(
+  supabase: SupabaseClient,
+  prefix: string,
+): Promise<string[]> {
   const ids: string[] = [];
   let page = 1;
 
@@ -131,7 +207,7 @@ async function listE2eUserIds(supabase: SupabaseClient): Promise<string[]> {
     if (error) throw error;
 
     for (const user of data.users) {
-      if (user.email?.startsWith(PREFIX)) ids.push(user.id);
+      if (user.email?.startsWith(prefix)) ids.push(user.id);
     }
 
     if (data.users.length < USER_PAGE_SIZE) return ids;
@@ -229,6 +305,11 @@ async function countOrphanedAssets(supabase: SupabaseClient): Promise<number> {
 }
 
 async function main() {
+  // First statement in the function, before any client exists and therefore before anything can be
+  // deleted. Everything below acts on the prefix's output, so this is the one place where a value
+  // that would select real content is refused.
+  const prefix = resolveE2eEmailPrefix();
+
   const supabase = createClient(
     required("NEXT_PUBLIC_SUPABASE_URL"),
     required("SUPABASE_SERVICE_ROLE_KEY"),
@@ -237,8 +318,8 @@ async function main() {
   const r2 = createR2Client();
   const bucket = required("R2_BUCKET_NAME");
 
-  const userIds = await listE2eUserIds(supabase);
-  console.log(`Looking for media created by "${PREFIX}*" users (${userIds.length} user(s)).`);
+  const userIds = await listE2eUserIds(supabase, prefix);
+  console.log(`Looking for media created by "${prefix}*" users (${userIds.length} user(s)).`);
 
   const totals = { objects: 0, mediaAssets: 0, mediaSegments: 0, exerciseItems: 0, exercises: 0 };
   let objectFailures = 0;
