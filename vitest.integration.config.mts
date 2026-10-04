@@ -14,6 +14,9 @@ export default defineConfig({
   },
   test: {
     environment: "node",
+    // `.env.local` is not loaded into `process.env` by Vitest, so the credentials the
+    // fixtures need are absent unless something reads the file. The setup file does.
+    setupFiles: ["src/lib/media/__tests__/setup-env.ts"],
     include: ["src/**/__tests__/**/*.integration.test.{ts,tsx}"],
     testTimeout: 30_000,
     hookTimeout: 30_000,
