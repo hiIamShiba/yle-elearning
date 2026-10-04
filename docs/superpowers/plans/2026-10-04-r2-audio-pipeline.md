@@ -437,7 +437,7 @@ Rejection cases — each must throw `MediaValidationError`:
 | `rejects a leading dot` | `".hidden"` |
 | `rejects empty and whitespace segments` | `""`, `" "`, `"a b"` |
 | `rejects control characters and newlines` | `"a\nb"`, `"a\tb"`, `"a\u0000b"` |
-| `rejects a url-encoded traversal` | `"%2e%2e"`, `"a%2Fb"` |
+| `rejects a percent sign in any segment` | `%` anywhere in any of the three fields. This exercises the pattern's character class; it does **not** cover the explicit `value.includes("%")` guard, which is unreachable while the pattern stays as it is |
 | `rejects an over-long segment` | `"a".repeat(65)` |
 
 Two cases deserve a note in the test comments, because a naive regex gets them wrong:
@@ -456,16 +456,19 @@ Expected: FAIL — module not found.
 
 - [ ] **Step 3: Implement**
 
-`isSafeKeySegment` returns true only for `/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/` **and** the value is
-not exactly `.` or `..`. The leading-alphanumeric requirement kills leading slashes, dots and
-control characters in one step; the character class kills everything else. Separately reject `%`
-so encoded traversal cannot survive.
+`isSafeKeySegment` returns true only for `/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/`. The
+leading-alphanumeric requirement kills leading slashes, dots and control characters in one step;
+the character class kills everything else.
 
-`buildMediaObjectKey` validates all three segments, derives the extension, appends
-`crypto.randomUUID()`, and returns the result cast to `MediaObjectKey`. The branded type is what
-stops an arbitrary string reaching `presignUploadUrl` in Task 4.
+`buildMediaObjectKey` validates all three segments, checks the mime type at runtime, derives the
+extension, appends `crypto.randomUUID()`, and returns the result cast to `MediaObjectKey`. The
+branded type is what stops an arbitrary string reaching `presignUploadUrl` in Task 4.
 
-Comment the "why" of the 64-character and `%` rules — they look arbitrary otherwise.
+Comment the "why" of the 64-character bound — it looks arbitrary otherwise. If you also keep an
+explicit `%` refusal, note that it is **unreachable** while the pattern stands (the class already
+excludes `%`) and is retained only as a labelled tripwire against a future loosening of the
+pattern, which is the likeliest future edit. Do not write a comment implying it filters today, and
+do not write a test that claims to cover it.
 
 - [ ] **Step 4: Run the test and confirm it passes**
 
