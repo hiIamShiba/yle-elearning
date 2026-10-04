@@ -75,6 +75,15 @@ const DELETE_TAKES_PLAIN_STRING: Exact<Parameters<typeof deleteObject>[0], strin
 const STORAGE_MODULE = join(process.cwd(), "src", "lib", "media", "storage.ts");
 
 /**
+ * The mirror half of the same boundary.
+ *
+ * Spelled as a path for the same reason as `STORAGE_MODULE`: a rename or a move must fail loudly
+ * with `ENOENT` rather than quietly turn this check into a read of some other file. That is also
+ * what keeps it from passing vacuously before `register.ts` exists.
+ */
+const REGISTER_MODULE = join(process.cwd(), "src", "lib", "media", "register.ts");
+
+/**
  * A console call in any of its spellings.
  *
  * Matched as a call rather than as the bare word `console` because the point is what the module
@@ -187,5 +196,23 @@ describe("r2 boundary", () => {
     // debugging a signature, so it is checked as text — the same trade the two R2_* tests above
     // make, and for the same reason: the failure is invisible until it is exploited.
     expect(CONSOLE_CALL.test(readFileSync(STORAGE_MODULE, "utf8"))).toBe(false);
+  });
+
+  it("keeps the database module free of R2", () => {
+    // The boundary is mutual, and only one half of it was enforced. `storage.ts` is the sole module
+    // that may touch the bucket; `register.ts` is the sole module that may touch the database. Both
+    // were prose until now, and prose rots silently — a `headObject` call added to
+    // `attachAssetToItem` to "just check the size" would compile, pass every other test here, and
+    // leave the R2 boundary unreadable in the import graph that used to be the proof.
+    //
+    // Checked as text, like the console check: an import edge is visible, but a boundary stated only
+    // in a comment above a function is not, and the comment is what a future edit reads first. The
+    // module names are matched with their `@/` alias so a comment naming `storage.ts` in prose is
+    // not mistaken for an import.
+    const source = readFileSync(REGISTER_MODULE, "utf8");
+
+    for (const r2Module of R2_MODULES) {
+      expect(source.includes(r2Module), `register.ts must not import ${r2Module}`).toBe(false);
+    }
   });
 });
