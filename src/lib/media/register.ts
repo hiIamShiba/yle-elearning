@@ -36,18 +36,22 @@ export type UploadTarget = {
 };
 
 /**
- * A media asset as the staff-facing paths need to see it.
+ * What `finalizeUpload` needs from an asset row, and nothing else.
+ *
+ * Two fields, which is a deliberate limit rather than a convenience. The key is what R2 is asked
+ * about, and the recorded MIME type is what that answer is compared against; `finalizeUpload` reads
+ * nothing else. A function reached through the service role should not fetch `upload_state`,
+ * `duration_ms` and `id` for a caller that will not look at them, because the next caller inherits
+ * whatever the first one happened to need. Asking for a column is a decision someone has to make
+ * on purpose; the alternative is a decision made once and never revisited.
  *
  * `mimeType` stays `string | null` rather than `AllowedAudioMimeType`: the column is nullable text
  * and rows can predate this pipeline. Narrowing it to the union here would be a cast that hides
  * exactly the case finalize has to handle, where the recorded type cannot match what R2 stored.
  */
 export type StaffAsset = {
-  id: string;
   objectKey: string;
   mimeType: string | null;
-  uploadState: string;
-  durationMs: number | null;
 };
 
 /**
@@ -347,7 +351,7 @@ export async function findVisibleAsset(
 }
 
 /**
- * Reads the whole row through the **service role**, for a caller that has already been authorized.
+ * Reads an asset's finalize columns through the **service role**.
  *
  * The rule this function exists under is one line: only ever call it for an id that
  * `findVisibleAsset` has already returned, or after `requireRole` has passed. The service role
@@ -356,7 +360,8 @@ export async function findVisibleAsset(
  * `createPlaybackUrl` is what makes "authorization happened before the key was read" true, and
  * collapsing the two steps would make it a comment.
  *
- * Used by the staff paths (`finalizeUpload`), which have already decided by role.
+ * Used by the staff path (`finalizeUpload`), which has already decided by role. `StaffAsset`
+ * explains why the select is two columns rather than the whole row.
  */
 export async function readAssetAsService(mediaAssetId: string): Promise<StaffAsset | null> {
   const admin = await getSupabaseAdminClient();
@@ -364,20 +369,14 @@ export async function readAssetAsService(mediaAssetId: string): Promise<StaffAss
   const row = oneOrThrow(
     await admin
       .from("media_assets")
-      .select("id, object_key, mime_type, upload_state, duration_ms")
+      .select("object_key, mime_type")
       .eq("id", mediaAssetId)
       .maybeSingle(),
   );
 
   if (!row) return null;
 
-  return {
-    id: row.id,
-    objectKey: row.object_key,
-    mimeType: row.mime_type,
-    uploadState: row.upload_state,
-    durationMs: row.duration_ms,
-  };
+  return { objectKey: row.object_key, mimeType: row.mime_type };
 }
 
 /**

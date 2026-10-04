@@ -472,6 +472,46 @@ describe("finalizeUpload", () => {
     expect(JSON.stringify(result)).not.toContain("r2.example");
     expect(JSON.stringify(result)).toContain(ASSET_ID);
   });
+
+  it("drops a duration it cannot use instead of failing the upload", async () => {
+    // `durationMs` is an untrusted hint, so a value that is not a whole, non-negative number of
+    // milliseconds is left out of the update entirely. `register.ts` spreads `duration_ms` only
+    // when the caller supplies one, which the pre-existing value proves: had the action written
+    // `null` instead of omitting the key, 4321 would be gone.
+    for (const durationMs of [Number.NaN, -1, 1.5]) {
+      adminTables.media_assets = [];
+      queryLog = [];
+      addAsset({ upload_state: "pending", duration_ms: 4321 });
+
+      expect(await finalizeUpload(ASSET_ID, durationMs)).toEqual({ ok: true });
+      expect(assetRow()).toMatchObject({ upload_state: "ready", size_bytes: 2048, duration_ms: 4321 });
+
+      // The service-role *read* is pinned to the two columns finalize actually uses; the second
+      // entry is `finalizeAsset`'s RETURNING clause, which the fake records the same way. Widening
+      // the read again is how a role that bypasses RLS ends up fetching a row nobody looked at, and
+      // no other assertion here would notice.
+      expect(
+        queryLog
+          .filter((query) => query.client === "admin" && query.table === "media_assets")
+          .map((query) => query.columns),
+      ).toEqual(["object_key, mime_type", "id"]);
+    }
+  });
+
+  it("finalize rejects a malformed asset id before querying for it", async () => {
+    addAsset({ upload_state: "pending", size_bytes: null });
+
+    const result = await finalizeUpload("not-a-uuid");
+
+    // The point of validating here rather than letting PostgREST answer: an unvalidated id comes
+    // back as a Postgres 22P02, which this action reports as an unreachable store, so a typo would
+    // be shown to a teacher as "please try again" against a store that is working fine.
+    expect(result.ok).toBe(false);
+    expect(result.ok === false && result.error).toMatch(/not a media asset id/i);
+    expect(queryLog.filter((query) => query.table === "media_assets")).toEqual([]);
+    expect(headObjectMock).not.toHaveBeenCalled();
+    expect(assetRow()).toMatchObject({ upload_state: "pending", size_bytes: null });
+  });
 });
 
 describe("attachMediaToItem", () => {
@@ -628,6 +668,22 @@ describe("createPlaybackUrl", () => {
     addAsset({}, { visibleToSession: true });
 
     await expect(createPlaybackUrl(ASSET_ID)).rejects.toThrow("NEXT_REDIRECT:/login");
+    expect(presignDownloadUrlMock).not.toHaveBeenCalled();
+  });
+
+  it("rejects a malformed asset id before either client is asked about it", async () => {
+    signInAsStudent();
+    addAsset({}, { visibleToSession: true });
+
+    const result = await createPlaybackUrl("../../media_assets");
+
+    // Validation rather than a query, so the answer is the specific "that is not an id" rather than
+    // either the generic denial (which would be indistinguishable from a draft, and misleading) or
+    // the retryable outage message a Postgres 22P02 would have produced. Telling a caller its own
+    // string is malformed discloses nothing: a value this branch rejects cannot name a real row.
+    expect(result.ok).toBe(false);
+    expect(result.ok === false && result.error).toMatch(/not a media asset id/i);
+    expect(queryLog).toEqual([]);
     expect(presignDownloadUrlMock).not.toHaveBeenCalled();
   });
 });

@@ -83,13 +83,46 @@ const requestUploadUrlSchema = z.object({
 });
 
 /**
- * Bounds are checked for shape only; every rule about them lives in `attachAssetToItem`, which is
- * the only place that can compare `endMs` against the recording's own duration. Zod's messages name
- * no asset, and the spec requires that a failure here names the id.
+ * The identifier every media path takes, checked as a UUID before it reaches a query.
+ *
+ * `AGENTS.md` §4 requires externally supplied input to be validated at the boundary, and the reason
+ * it earns its place here is not injection -- PostgREST parameterises every value it is given -- but
+ * the shape of the failure. A malformed id sent straight into `.eq("id", ...)` comes back as a
+ * Postgres `22P02 invalid input syntax for type uuid`, which reaches the caller as
+ * `MEDIA_TEMPORARILY_UNAVAILABLE`: a typo would be reported as the audio store being down, and the
+ * one message that is safe to show a student is exactly the one that misleads here. Validating at
+ * the boundary turns it into the specific message it actually is.
+ *
+ * The pattern is the one `gen_random_uuid()` produces, so every id this application has ever
+ * written satisfies it. Uppercase is accepted, because a UUID copied out of a database client or a
+ * log line is as likely to arrive in either case.
+ */
+const mediaAssetId = z.uuid("That is not a media asset id.");
+
+/** As `mediaAssetId`, for the other half of an attach. */
+const exerciseItemId = z.uuid("That is not an exercise item id.");
+
+/**
+ * `mediaAssetId` on its own: the whole input of `finalizeUpload` and `createPlaybackUrl`.
+ *
+ * `finalizeUpload`'s second parameter is deliberately absent. It is an untrusted hint that is
+ * omitted rather than validated when it is not a usable measurement, and Zod v4's `z.number()`
+ * rejects `NaN` and `Infinity` outright -- so putting it in this schema would turn "drop the
+ * duration, finish the upload" into "refuse the upload", which is the opposite of the intent.
+ */
+const mediaAssetIdInput = z.object({ mediaAssetId });
+
+/**
+ * Both ids, and the bounds in shape only.
+ *
+ * Every *rule* about the bounds lives in `attachAssetToItem`, which is the only place that can
+ * compare `endMs` against the recording's own duration and can therefore say which asset is at
+ * fault. Zod's own failures name the offending field rather than the asset, which is why the
+ * messages that carry an id all come from that module.
  */
 const attachSchema = z.object({
-  mediaAssetId: z.string().min(1),
-  exerciseItemId: z.string().min(1),
+  mediaAssetId,
+  exerciseItemId,
   startMs: z.number().optional(),
   endMs: z.number().optional(),
 });
@@ -204,6 +237,14 @@ export async function finalizeUpload(
   durationMs?: number,
 ): Promise<ActionResult> {
   await requireRole("teacher", "admin");
+
+  // Parsed even though the parameter is typed: the declared type is erased before the request
+  // reaches this function, so it describes the callers in the repository and nothing that arrives
+  // over the wire. The schema does not transform, so `mediaAssetId` below is the validated value.
+  const parsed = mediaAssetIdInput.safeParse({ mediaAssetId });
+  if (!parsed.success) {
+    return { ok: false, error: firstIssueMessage(parsed.error) };
+  }
 
   try {
     // Service role: the caller was authorized by role a line ago, and `findVisibleAsset` would be
@@ -337,6 +378,15 @@ export async function createPlaybackUrl(
   { ok: true; url: string; expiresAt: string; durationMs: number | null } | { ok: false; error: string }
 > {
   await requireAuth();
+
+  // Parsed even though the parameter is typed, for the reason given in `attachMediaToItem`. This
+  // particular message is one a caller can safely be shown: a malformed id cannot name an existing
+  // asset, so distinguishing it from "not available" opens no enumeration route -- guessing a
+  // valid UUID is the hard part, and that has to succeed before this branch is ever reached.
+  const parsed = mediaAssetIdInput.safeParse({ mediaAssetId });
+  if (!parsed.success) {
+    return { ok: false, error: firstIssueMessage(parsed.error) };
+  }
 
   try {
     const visible = await findVisibleAsset(mediaAssetId);
