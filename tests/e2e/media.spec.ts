@@ -54,6 +54,9 @@ import { getSupabaseAdminClient } from "@/lib/supabase/admin";
  * - Objects before rows, and a row only once its own object is confirmed gone. The opposite order
  *   creates an object no row points at, which nothing in this project can list, find or clean up
  *   again; a row whose delete failed still names its key and its creator, so the next run finds it.
+ * - Which is also why a failed object delete keeps the **auth account**, not just the row:
+ *   `created_by` is ON DELETE SET NULL, so deleting the teacher does not remove the row, it removes the
+ *   only thing that made the row findable.
  */
 
 const RUN = process.env.E2E_MEDIA === "1";
@@ -505,13 +508,15 @@ test.afterAll(async () => {
   // unreachable orphan: an object with no row naming it cannot be listed, found or cleaned up by
   // anything in this project, while a row that survives still records both its key and its creator, so
   // the next run — or `pnpm test:e2e:cleanup:media` — finds and removes it. An asset whose delete threw
-  // is therefore kept on purpose, and the warning above says which one it was.
+  // is therefore kept on purpose, and the two lists are what the rest of this function is decided by.
   const removedAssetIds: string[] = [];
+  const keptAssetIds: string[] = [];
   for (const asset of assets ?? []) {
     try {
       await deleteObject(asset.object_key);
       removedAssetIds.push(asset.id);
     } catch (error) {
+      keptAssetIds.push(asset.id);
       console.warn(
         `[media e2e] Could not delete the object for media asset ${asset.id}; its row is being ` +
           `kept so the next cleanup can find it: ` +
@@ -537,11 +542,33 @@ test.afterAll(async () => {
   // `course_skills` cascades from both parents, so deleting the course is enough for the link.
   await admin.from("courses").delete().eq("id", ids.course);
 
-  // Users last, for a reason the schema creates: `media_assets.created_by` is ON DELETE SET NULL, so
-  // deleting an auth user first would leave every row this run wrote indistinguishable from a real
-  // teacher's, and `pnpm test:e2e:cleanup:media` would no longer be able to find them.
-  for (const id of [ids.teacher, ids.student]) {
-    if (id) await admin.auth.admin.deleteUser(id);
+  // The teacher account is the exception, and only when an object survived above.
+  //
+  // `media_assets.created_by` is ON DELETE SET NULL, so deleting the auth user does not delete the
+  // row — it deletes the only link between that row and a test account. An asset whose object could
+  // not be deleted therefore becomes structurally unreachable the moment its creator goes: the row is
+  // still there naming the key, but nothing in this project can find it any more, and
+  // `pnpm test:e2e:cleanup:media` reports the row as "no creator" and leaves it alone. That is the
+  // same ordering hazard `notes/future-work.md` records between the two cleanup scripts, and it is the
+  // reason the creator outlives an undeleted object rather than the other way round.
+  //
+  // Verified rather than assumed. The first version of this file kept the row but still deleted the
+  // account, and running the suite with the first object delete forced to throw produced exactly the
+  // orphan this comment exists to prevent: `Warning: 1 media_assets row(s) have no creator and were
+  // left alone`. With the account kept, the same forced failure reports
+  // `Looking for media created by "e2e-*" users (2 user(s))` and
+  // `Removed 1 object(s), 1 media_assets row(s), 1 media_segments row(s)`.
+  if (keptAssetIds.length === 0) {
+    for (const id of [ids.teacher, ids.student]) {
+      if (id) await admin.auth.admin.deleteUser(id);
+    }
+  } else {
+    console.warn(
+      `[media e2e] Kept ${keptAssetIds.length} media asset row(s) and the teacher account ` +
+        `${ids.teacher}, because their objects could not be deleted. Run ` +
+        "pnpm test:e2e:cleanup:media to finish; running pnpm test:e2e:cleanup first would delete " +
+        "the account and orphan the recordings for good.",
+    );
   }
 });
 
