@@ -267,8 +267,10 @@ from the student policy by the `is_published` join rather than by a separate rul
 
 ## 9. Error handling
 
-A presigned URL is a bearer token, so it never appears in a log line or an error message.
-Errors name the `mediaAssetId`.
+A presigned URL is a bearer token, so it never appears in a log line or an error message. Errors
+identify the subject by `mediaAssetId` where that helps — but never in a student-facing message,
+because the student supplied that id and echoing it back leaks nothing while making otherwise
+identical failures differ per request.
 
 - **Student-facing failures collapse.** For a non-staff caller, "no such asset", "still
   uploading" and "belongs to an unpublished exercise" all return one generic *not available*
