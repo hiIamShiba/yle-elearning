@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 
 import { MediaValidationError } from "@/lib/media/errors";
-import type { AllowedAudioMimeType } from "@/lib/media/mime";
-import { buildMediaObjectKey, isSafeKeySegment } from "@/lib/media/object-key";
+import { isAllowedAudioMimeType, type AllowedAudioMimeType } from "@/lib/media/mime";
+import { buildMediaObjectKey, isSafeKeySegment, type MediaObjectKey } from "@/lib/media/object-key";
 
 /**
  * The key convention from `phases/phase-02-r2-audio.md`:
@@ -19,7 +19,20 @@ const valid = {
   mimeType: "audio/mpeg" as const,
 };
 
-const DOCUMENTED_KEY = /^courses\/b1-preliminary\/LISTENING\/listening-dictation-001\/audio\/[0-9a-f-]{36}\.mp3$/;
+/**
+ * A uuid4, spelled out rather than written as "36 hex-or-hyphen characters": that looser form is
+ * satisfied by a hand-rolled lowercase generator, while `crypto.randomUUID()` is specified to
+ * return a version 4 UUID and the convention says `{uuid}`. The version nibble and the variant
+ * nibble are therefore part of the contract rather than decoration.
+ *
+ * Unanchored, because it is spliced into whole-key patterns below where `^`/`$` belong to the key
+ * rather than to this fragment; every use anchors it itself.
+ */
+const UUID_V4 = "[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}";
+
+const DOCUMENTED_KEY = new RegExp(
+  `^courses/b1-preliminary/LISTENING/listening-dictation-001/audio/${UUID_V4}\\.mp3$`,
+);
 
 /** The three path segments this function interpolates, so a rejection can be tried in each. */
 const SEGMENT_FIELDS = ["courseSlug", "skillCode", "exerciseSlug"] as const;
@@ -36,8 +49,31 @@ type Exact<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
 
 type MediaObjectKeyInput = Parameters<typeof buildMediaObjectKey>[0];
 
+/**
+ * The input type's keys, checked against `INPUT_FIELDS` in both directions.
+ *
+ * The annotation is the assertion: `never` when `Exact` is `false` makes the assignment a
+ * compile error, so a field added to or removed from the input type fails `pnpm typecheck`. There
+ * is deliberately no `expect` on it — a runtime expectation here could only ever compare a literal
+ * `true` with `true`, and if the type changed the file would not compile and Vitest would never
+ * run it at all. Vitest cannot see a type; only the compiler can.
+ */
+const INPUT_KEYS: Exact<keyof MediaObjectKeyInput, (typeof INPUT_FIELDS)[number]> extends true
+  ? typeof INPUT_FIELDS
+  : never = INPUT_FIELDS;
+
 function withSegment(field: (typeof SEGMENT_FIELDS)[number], value: string): MediaObjectKeyInput {
   return { ...valid, [field]: value };
+}
+
+/** The message of the error `run` throws, or `""` if it throws nothing — which fails every caller. */
+function messageOf(run: () => unknown): string {
+  try {
+    run();
+    return "";
+  } catch (error) {
+    return error instanceof Error ? error.message : String(error);
+  }
 }
 
 describe("buildMediaObjectKey", () => {
@@ -75,7 +111,7 @@ describe("buildMediaObjectKey", () => {
         "courses/b1-preliminary/LISTENING/listening-dictation-001",
       );
       expect(fileName, `expected ${mimeType} to yield .${extension}`).toMatch(
-        new RegExp(`^[0-9a-f-]{36}\\.${extension}$`),
+        new RegExp(`^${UUID_V4}\\.${extension}$`),
       );
     }
   });
@@ -92,25 +128,18 @@ describe("buildMediaObjectKey", () => {
     expect(key).toMatch(DOCUMENTED_KEY);
 
     // The fixture stands for the client's input, so it carries no filename either. This is the
-    // half of the claim `pnpm test` can see; the type check below is the other half.
-    expect(Object.keys(valid)).toEqual([...INPUT_FIELDS]);
-
-    // The other half of the claim is about the parameter type, and only `pnpm typecheck` can
-    // check a type: an added or renamed field — a filename among them — resolves the conditional
-    // to `false`, which stops the initialiser compiling. The runtime assertion keeps the case in
-    // `pnpm test` as well, so it is not reported by the compiler alone.
-    const inputAdmitsNoFileName: Exact<keyof MediaObjectKeyInput, (typeof INPUT_FIELDS)[number]> = true;
-
-    expect(inputAdmitsNoFileName).toBe(true);
+    // half of the claim `pnpm test` can see; `INPUT_KEYS` above is the other half, and only
+    // `pnpm typecheck` enforces that one.
+    expect(Object.keys(valid)).toEqual(INPUT_KEYS);
   });
 
   it("rejects parent traversal in the course slug", () => {
     expect(isSafeKeySegment("..")).toBe(false);
     expect(() => buildMediaObjectKey(withSegment("courseSlug", ".."))).toThrow(MediaValidationError);
 
-    // The message names the field as well as the value: a teacher who mistyped one of three
-    // identifiers cannot tell which from the rejected text, and this is the only feedback they
-    // get before the upload fails.
+    // The message names the field: a teacher who mistyped one of three identifiers cannot tell
+    // which from the message otherwise, and this is the only feedback they get before the upload
+    // fails.
     expect(() => buildMediaObjectKey(withSegment("courseSlug", ".."))).toThrow(/courseSlug/);
   });
 
@@ -121,7 +150,7 @@ describe("buildMediaObjectKey", () => {
     // one a stricter-looking regex gets wrong.
     expect(isSafeKeySegment("a..b")).toBe(true);
     expect(buildMediaObjectKey(withSegment("exerciseSlug", "a..b"))).toMatch(
-      /\/a\.\.b\/audio\/[0-9a-f-]{36}\.mp3$/,
+      new RegExp(`/a\\.\\.b/audio/${UUID_V4}\\.mp3$`),
     );
 
     // A slash inside the value would split it into two segments, and the second one is `..`.
@@ -206,11 +235,13 @@ describe("buildMediaObjectKey", () => {
     }
   });
 
-  it("rejects a url-encoded traversal", () => {
-    // The presigner percent-encodes the key and R2 decodes it when it checks the signature, so a
-    // segment carrying `%2e%2e` or `%2f` is the shape an encoded traversal takes once it has
-    // passed through a URL. Refusing `%` removes the possibility rather than relying on the
-    // encoding being symmetric.
+  it("rejects a percent sign in any segment", () => {
+    // What this pins is the *pattern's* behaviour: a `%` is not in `[A-Za-z0-9._-]`, so it never
+    // survives, in any field. That is the whole reason `%2e%2e` and `a%2Fb` cannot reach a key —
+    // the presigner percent-encodes the key and R2 decodes it when it checks the signature, so an
+    // encoded traversal is the shape a traversal would take after a round trip through a URL.
+    // It does not cover the explicit `value.includes("%")` guard, which is unreachable while the
+    // pattern stays as it is; see `isSafeKeySegment` for why that guard is kept anyway.
     expect(isSafeKeySegment("%2e%2e")).toBe(false);
     expect(isSafeKeySegment("a%2Fb")).toBe(false);
 
@@ -238,5 +269,57 @@ describe("buildMediaObjectKey", () => {
         MediaValidationError,
       );
     }
+  });
+
+  it("rejects a mime type outside the allowlist", () => {
+    // The parameter is typed `AllowedAudioMimeType`, but a type is erased when the process
+    // starts. The cast below is the point, not a shortcut: it stands in for a value that arrived
+    // through an untyped request body or through a caller who believed it was already checked.
+    // Without the runtime guard, `EXTENSION_BY_MIME_TYPE["audio/ogg"]` is `undefined` and the
+    // template literal writes `{uuid}.undefined` into the key — which no clause of
+    // `media_assets_object_key_safe` objects to, so the row would exist and could never be served.
+    const disallowed = "audio/ogg" as AllowedAudioMimeType;
+
+    expect(isAllowedAudioMimeType(disallowed)).toBe(false);
+    expect(() => buildMediaObjectKey({ ...valid, mimeType: disallowed })).toThrow(
+      MediaValidationError,
+    );
+
+    // Pinned separately so this case cannot be satisfied by some other guard rejecting the
+    // input: it is the mime allowlist that has to be what stops it.
+    expect(() => buildMediaObjectKey({ ...valid, mimeType: disallowed })).toThrow(
+      /not an accepted audio type/,
+    );
+  });
+
+  it("never echoes the rejected value into the message", () => {
+    // The message reaches both a teacher and a log line, and the rejected value is arbitrary
+    // caller-supplied text. A newline in it would split one log record into two, a NUL has
+    // truncated C-based readers since forever, and a pasted paragraph would land in the log
+    // whole — the very input the 64-character bound exists to keep out of the key. The message
+    // already states the complete rule, so the value adds nothing a teacher can act on.
+    const noisy = ["..", "a\nFORGED LOG LINE", "a\u0000b", "b".repeat(500)];
+
+    for (const value of noisy) {
+      const message = messageOf(() => buildMediaObjectKey(withSegment("courseSlug", value)));
+
+      expect(message, `expected ${JSON.stringify(value)} to be rejected`).toContain("courseSlug");
+      expect(message, `expected no echo of ${JSON.stringify(value)}`).not.toContain(value);
+      expect(message).not.toContain("\n");
+      expect(message).not.toContain("\u0000");
+      expect(message.length).toBeLessThan(200);
+    }
+  });
+
+  it("brands the key so a plain string cannot stand in for it", () => {
+    // Task 4 presigns with `MediaObjectKey`, so the brand is the only thing between a key read
+    // from a request body and a signed URL for it. This assertion is type-only: Vitest cannot see
+    // a type, and `pnpm typecheck` is what enforces it — the `@ts-expect-error` fails the build if
+    // the assignment ever starts compiling. At runtime the brand is erased, which is what the
+    // expectation below records: it documents that the protection is compile-time only.
+    // @ts-expect-error -- a plain string is not a MediaObjectKey.
+    const keyFromARequestBody: MediaObjectKey = "courses/attacker/chosen/path.mp3";
+
+    expect(keyFromARequestBody).toBe("courses/attacker/chosen/path.mp3");
   });
 });

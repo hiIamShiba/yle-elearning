@@ -1,5 +1,9 @@
 import { MediaValidationError } from "@/lib/media/errors";
-import { extensionForMimeType, type AllowedAudioMimeType } from "@/lib/media/mime";
+import {
+  assertAllowedAudioMimeType,
+  extensionForMimeType,
+  type AllowedAudioMimeType,
+} from "@/lib/media/mime";
 
 /**
  * An R2 object key this application minted.
@@ -35,36 +39,48 @@ export type MediaObjectKey = string & { readonly __brand: "MediaObjectKey" };
 const SAFE_KEY_SEGMENT = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
 
 /**
- * The two segments that are traversal itself, rejected by name as well as by shape.
+ * The two segments that are traversal itself, named explicitly rather than left to the pattern.
  */
 const TRAVERSAL_SEGMENTS = new Set([".", ".."]);
 
 /**
  * `true` when `value` is safe to use as one `/`-separated segment of an object key.
  *
- * The pattern is the decision; the last two checks restate rules it already implies, since no
- * value the pattern accepts is `.`, `..` or contains `%`. They are written out anyway so that a
- * future loosening of the pattern has to confront traversal and percent-encoding deliberately
- * instead of inheriting them by accident. That matters most for `..`: the obvious "tighter"
- * alternative to this function is a rejection of any value containing `..`, and that version
- * breaks legitimate slugs while still missing `a/../b`.
+ * Only the pattern is load-bearing today: it rejects `.`, `..` and `%` on its own, because a
+ * leading character must be alphanumeric and the rest is drawn from `[A-Za-z0-9._-]`. The two
+ * checks after it are therefore unreachable tripwires rather than active filtering — they cannot
+ * change the answer for any input the pattern accepts.
+ *
+ * They stay because the likeliest future edit to this file is loosening the pattern to allow
+ * richer slugs, and a tripwire is what forces that edit to confront traversal and
+ * percent-encoding rather than inherit them silently. The naive alternative — rejecting any value
+ * containing `..` — is the reason the tripwire is worth writing down: that version breaks
+ * legitimate slugs and still lets `a/../b` through, so it is not a safer substitute for the
+ * pattern, it is only a different one.
  */
 export function isSafeKeySegment(value: string): boolean {
   return SAFE_KEY_SEGMENT.test(value) && !TRAVERSAL_SEGMENTS.has(value) && !value.includes("%");
 }
 
 /**
- * Names the offending field, because a teacher who mistyped a slug cannot tell which of the three
- * was the problem from the value alone, and this message is the only feedback they get before the
- * upload fails. The rules it lists are the rules `isSafeKeySegment` applies, so the copy and the
- * check cannot drift apart the way a second, separately written list would.
+ * Names the offending field and states the rule, without quoting the value.
+ *
+ * The field is the actionable part: a teacher who mistyped one of three identifiers cannot tell
+ * which one from the message otherwise. The value is left out because it is arbitrary
+ * caller-supplied text headed for a log line — a newline in it would split one record into two and
+ * a pasted paragraph would land there whole — while adding nothing a teacher can act on, since the
+ * message already gives the complete rule.
+ *
+ * The rules are spelled out in prose because nobody reading an upload error can read a regex, and
+ * that makes this a second copy of the pattern rather than a view of it: a change to
+ * `SAFE_KEY_SEGMENT` has to remember to change these words too.
  */
 function assertSafeKeySegment(field: "courseSlug" | "skillCode" | "exerciseSlug", value: string): void {
   if (isSafeKeySegment(value)) return;
 
   throw new MediaValidationError(
-    `"${value}" cannot be used as the ${field} in a media object key. Use letters, digits, dots, ` +
-      `underscores or dashes, starting with a letter or digit and at most 64 characters long.`,
+    `The ${field} is not usable in a media object key. Use letters, digits, dots, underscores ` +
+      `or dashes, starting with a letter or digit and at most 64 characters long.`,
   );
 }
 
@@ -77,8 +93,17 @@ function assertSafeKeySegment(field: "courseSlug" | "skillCode" | "exerciseSlug"
  * spec has it the other way round too — the client supplies metadata, and a key arriving from a
  * client is a bug.
  *
- * All three segments are validated before any part of the key is assembled, so an unsafe value
- * cannot produce a partial key that a later refactor might return.
+ * Every input is validated before any part of the key is assembled, so an unsafe value cannot
+ * produce a partial key that a later refactor might return.
+ *
+ * The MIME type is checked at runtime as well as by its type, and that check lives here rather
+ * than only in `mime.ts` because this is the function that mints the key. `extensionForMimeType`
+ * is total over `AllowedAudioMimeType`, not over every string a caller can hand it: at runtime
+ * `EXTENSION_BY_MIME_TYPE["audio/ogg"]` is `undefined`, and a template literal would write
+ * `{uuid}.undefined` into the key without complaint. Nothing in `media_assets_object_key_safe`
+ * objects to that, so the row would be created and could never be served. A type is erased when
+ * the process starts, so a value that arrived through an untyped request body, or through a cast
+ * by a caller who believed it was validated, has to be re-checked where it is used.
  *
  * The trailing segment is a fresh UUID rather than something derived from the identifiers,
  * because `media_assets.object_key` is UNIQUE and the asset row is created before the bytes are
@@ -101,6 +126,7 @@ export function buildMediaObjectKey(input: {
   assertSafeKeySegment("courseSlug", input.courseSlug);
   assertSafeKeySegment("skillCode", input.skillCode);
   assertSafeKeySegment("exerciseSlug", input.exerciseSlug);
+  assertAllowedAudioMimeType(input.mimeType);
 
   const { courseSlug, skillCode, exerciseSlug, mimeType } = input;
   const fileName = `${crypto.randomUUID()}.${extensionForMimeType(mimeType)}`;
