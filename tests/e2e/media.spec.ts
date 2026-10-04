@@ -10,21 +10,22 @@ import { getSupabaseAdminClient } from "@/lib/supabase/admin";
  * The audio pipeline, end to end, against the **real** R2 bucket.
  *
  * This is the only suite in the project that performs a genuine presigned `PUT` from a browser to
- * Cloudflare and then plays the object back. That is deliberate: a mock would pass while both of the
- * two risks that matter most here were broken, because neither is a bug in our code. They are a
- * browser refusing a request and a bucket refusing a signature. `specs/r2-audio-access.md` §12.1
- * probed the signature binding from a script, which can see an HTTP 403 but cannot see a CORS
- * refusal at all — only a browser can.
+ * Cloudflare and then plays the object back. One risk in this phase can only be verified here: a
+ * **CORS** misconfiguration. A signature mismatch produces an HTTP 403 that any script can see, and
+ * `specs/r2-audio-access.md` §12.1 already verified it from one. A CORS refusal is different in kind —
+ * it is made by the *browser*, before any request reaches the bucket, and the bucket's configuration
+ * cannot be read from the application either (`GetBucketCors` answers 403 with the current token), so
+ * the browser is the only place the property is observable at all.
  *
  * **The assertion that matters.** `a student can play audio attached to a published exercise` does not
  * assert that the `<audio>` element is visible. It polls `document.querySelector("audio")` until the
- * element reports a finite `duration` greater than zero *and* no media error, read from a single
- * evaluation, and that is the only assertion in the phase that proves bytes left R2, crossed the
- * network, and reached a decoder. An `<audio>` element renders perfectly happily when its source
- * cannot be fetched: it shows a play button, reports `duration === NaN`, and fires an `error` event
- * nobody is watching. So the failure this suite exists to catch — a URL the browser cannot fetch — is
- * *invisible* to a visibility assertion, and a suite that asserted visibility would go green on a
- * completely broken bucket.
+ * element reports a `duration` greater than zero *and* no media error, read from a single evaluation,
+ * and that is the only assertion in the phase that proves bytes left R2, crossed the network, and
+ * reached a decoder. An `<audio>` element renders perfectly happily when its source cannot be fetched:
+ * it shows a play button, reports `duration === NaN`, and fires an `error` event nobody is watching. So
+ * the failure this suite exists to catch — a URL the browser cannot fetch — is *invisible* to a
+ * visibility assertion, and a suite that asserted visibility would go green on a completely broken
+ * bucket.
  *
  * **What CORS does and does not prove here.** The GET that `<audio>` performs is deliberately *not*
  * made a CORS request: the element carries no `crossorigin` attribute (see the note in
@@ -54,9 +55,15 @@ import { getSupabaseAdminClient } from "@/lib/supabase/admin";
  * - Objects before rows, and a row only once its own object is confirmed gone. The opposite order
  *   creates an object no row points at, which nothing in this project can list, find or clean up
  *   again; a row whose delete failed still names its key and its creator, so the next run finds it.
- * - Which is also why a failed object delete keeps the **auth account**, not just the row:
+ * - Which is also why a failed object delete keeps the **auth accounts**, not just the row:
  *   `created_by` is ON DELETE SET NULL, so deleting the teacher does not remove the row, it removes the
- *   only thing that made the row findable.
+ *   only thing that made the row findable. A *failed read* keeps them for the same reason: it is
+ *   indistinguishable from "there is nothing to clean up" unless it is made to say otherwise, and
+ *   guessing "nothing" there is what strands a recording.
+ *
+ * A run can therefore end with rows and accounts left behind on purpose. That is the correct trade — an
+ * account is removable by `pnpm test:e2e:cleanup`, an orphaned recording is not — and it is why the
+ * `.env.example` ordering note is a rule and not advice.
  */
 
 const RUN = process.env.E2E_MEDIA === "1";
@@ -499,10 +506,39 @@ test.afterAll(async () => {
   //
   // `object_key` is unreadable by `authenticated` by design, so this read goes through the service
   // role, and DELETE in S3 is idempotent, so an asset whose object never arrived still deletes cleanly.
-  const { data: assets } = await admin
+  const { data: assets, error: readError } = await admin
     .from("media_assets")
     .select("id, object_key")
     .eq("created_by", ids.teacher);
+
+  // A failed read is treated as "there may be rows I could not see", never as "there is nothing to
+  // clean up" — and it deliberately does not `throw`, because throwing here skips the rest of this
+  // function including the account deletes, which is a *worse* outcome than the one throwing prevents.
+  // (`scripts/cleanup-media.ts` throws, and is right to: it is a human-run tool where stopping is the
+  // safe answer. A test teardown has no human reading it, so the safe answer is to keep everything.)
+  //
+  // The reasoning: every other branch below is decided by whether this read succeeded. If it silently
+  // returned `null` data, `assets ?? []` would iterate nothing, `keptAssetIds` would stay empty, and
+  // the account delete at the end would fire — stripping `created_by` from rows whose objects are still
+  // in the bucket and whose keys nothing had read. That is precisely the permanent orphan the
+  // keep-account branch exists to prevent, reached by a different route: a transient PostgREST 5xx
+  // instead of an R2 error. Both must be closed, or the second is a hole around the first.
+  //
+  // So the failure is carried as a flag that forces the keep-accounts branch below, and everything with
+  // no claim on an object (the catalog rows) is still removed, because leaving those costs nothing and
+  // removing them cannot strand a recording.
+  //
+  // Verified with the read forced to fail: both accounts and both asset rows survived with
+  // `created_by` intact, and `pnpm test:e2e:cleanup:media` then reported `4 user(s)` and
+  // `Removed 2 object(s), 2 media_assets row(s), 2 media_segments row(s)`.
+  const readFailed = readError !== null;
+  if (readFailed) {
+    console.warn(
+      `[media e2e] Could not read this run's media assets (${readError?.message}). Treating every ` +
+        "asset as undeleted and keeping both accounts, so a row whose object is still in the bucket " +
+        "stays reachable. Run pnpm test:e2e:cleanup:media to finish.",
+    );
+  }
 
   // Only the rows whose object is confirmed gone. The opposite order of reasoning is what makes an
   // unreachable orphan: an object with no row naming it cannot be listed, found or cleaned up by
@@ -542,7 +578,12 @@ test.afterAll(async () => {
   // `course_skills` cascades from both parents, so deleting the course is enough for the link.
   await admin.from("courses").delete().eq("id", ids.course);
 
-  // The teacher account is the exception, and only when an object survived above.
+  // Both accounts go only when every object this run created is confirmed gone, which takes two facts:
+  // the read succeeded, and nothing failed to delete. Either one false keeps them.
+  //
+  // A third case resolves the same way for free rather than by a condition: if `beforeAll` never got far
+  // enough to record an id, `ids.teacher` is empty, the filtered read comes back with an error, and
+  // `readFailed` is already true.
   //
   // `media_assets.created_by` is ON DELETE SET NULL, so deleting the auth user does not delete the
   // row — it deletes the only link between that row and a test account. An asset whose object could
@@ -558,16 +599,23 @@ test.afterAll(async () => {
   // left alone`. With the account kept, the same forced failure reports
   // `Looking for media created by "e2e-*" users (2 user(s))` and
   // `Removed 1 object(s), 1 media_assets row(s), 1 media_segments row(s)`.
-  if (keptAssetIds.length === 0) {
+  const accountsAreSafeToDelete = !readFailed && keptAssetIds.length === 0;
+
+  if (accountsAreSafeToDelete) {
     for (const id of [ids.teacher, ids.student]) {
       if (id) await admin.auth.admin.deleteUser(id);
     }
   } else {
+    // Both accounts, not just the teacher's: the condition guards a loop over the pair, and naming only
+    // one would leave an operator reading "an account was kept" and hunting for the wrong one. The
+    // student owns no media, but it is `e2e-`-prefixed like every account this suite makes, so
+    // `pnpm test:e2e:cleanup` removes it either way.
     console.warn(
-      `[media e2e] Kept ${keptAssetIds.length} media asset row(s) and the teacher account ` +
-        `${ids.teacher}, because their objects could not be deleted. Run ` +
-        "pnpm test:e2e:cleanup:media to finish; running pnpm test:e2e:cleanup first would delete " +
-        "the account and orphan the recordings for good.",
+      `[media e2e] Kept both test accounts (teacher ${ids.teacher}, student ${ids.student}) and ` +
+        `${keptAssetIds.length} media asset row(s) whose objects could not be confirmed deleted` +
+        (readFailed ? ", and the read of this run's assets had failed" : "") +
+        ". Run pnpm test:e2e:cleanup:media to finish; running pnpm test:e2e:cleanup first would " +
+        "delete the accounts and orphan the recordings for good.",
     );
   }
 });
@@ -656,26 +704,29 @@ test.describe("audio upload, attach and playback", () => {
     // than one: both have to come from the *same* evaluation, or the second is describing a moment the
     // first never observed. An earlier version polled `duration`, then separately polled `error` — which
     // could not fail, because it only ran once the duration had settled and a settled element has no
-    // error. The pair is matched as one object below so neither half can be true of a different reading
-    // than the other.
+    // error.
+    //
+    // The two checks are combined into one value rather than one boolean, so that the poll's own
+    // failure message still names the cause. A `duration > 0 && errorCode === null` matcher on
+    // `.toBe(true)` was correct and useless: it prints `Expected: true / Received: false` and nothing
+    // else, which tells a reader nothing about whether the bytes never arrived or arrived
+    // undecodable. Returning a number when the element is fine and a *string* when it is not means the
+    // reported value is `NaN` (no bytes — an expired signature, a missing object, a refused fetch) or
+    // `media error 4` (`MEDIA_ELEMENT_ERR_SRC_NOT_SUPPORTED`: bytes arrived and would not decode, which
+    // points at the file rather than at the bucket). Same evidence, no boolean, real diagnostic.
     //
     // `document.querySelector("audio")`, not the testid: the `player` testid could one day move to a
     // wrapper, and this has to keep reading the media element itself.
     //
-    // The message is the diagnostic, and it names both failures because they need different responses:
-    // a duration that never settles means no usable bytes arrived — an expired signature, a missing
-    // object, a refused fetch — while `MEDIA_ELEMENT_ERR_SRC_NOT_SUPPORTED` (code 4) means bytes
-    // arrived and would not decode, which points at the file rather than at the bucket.
+    // Only the duration is compared numerically. `Infinity` passes, which is deliberate and not an
+    // oversight — it is what a stream the browser cannot measure reports, it is not a failure for a
+    // presigned GET of a finite file, and `readMediaState` documents why it is left distinguishable.
     await expect
-      .poll(
-        async () => {
-          const state = await readMediaState(page);
-          // `NaN > 0` is false, so an unsettled element never satisfies this and the poll keeps going.
-          return state.duration > 0 && state.errorCode === null;
-        },
-        DURATION_POLL,
-      )
-      .toBe(true);
+      .poll(async () => {
+        const state = await readMediaState(page);
+        return state.errorCode === null ? state.duration : `media error ${state.errorCode}`;
+      }, DURATION_POLL)
+      .toBeGreaterThan(0);
   });
 
   test("a student cannot play audio attached to a draft exercise", async ({ page }) => {
