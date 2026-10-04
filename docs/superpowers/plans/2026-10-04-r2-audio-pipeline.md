@@ -135,12 +135,17 @@ In `vitest.integration.config.mts`, add a setup file and keep the existing confi
 unchanged. The loader must tolerate a missing file, because CI has no `.env.local`:
 
 ```ts
-import { defineConfig, loadEnv } from "vitest/config";
+import { defineConfig } from "vitest/config";
 ```
 
-Create `src/lib/media/__tests__/setup-env.ts` exporting a function that calls
-`loadEnv(".", process.cwd(), "")` and assigns the result onto `process.env`, skipping keys that
-are already defined so a real environment always wins. Register it as `test.setupFiles`.
+Create `src/lib/media/__tests__/setup-env.ts` exporting a function that loads `.env.local` via
+Node's built-in `process.loadEnvFile`, skipping keys already present on `process.env` so a real
+environment always wins, and wrapped in a try/catch for the missing-file case. Register it as
+`test.setupFiles`.
+
+Use `process.loadEnvFile`, not `loadEnv` from `vitest/config`: that export does not exist in
+Vitest 5.0.1, and reaching for it would mean adding `vite` as a direct dependency, which
+`AGENTS.md` section 5 forbids. `process.loadEnvFile` is Node 22 built-in and needs no dependency.
 
 - [ ] **Step 2: Verify the setup did not break the existing suite**
 
@@ -166,8 +171,8 @@ Tests:
 | `student cannot see a draft asset row` | same query for `draftAsset` returns 0 rows |
 | `student cannot read object_key` | `select object_key from media_assets` returns an error containing `permission denied` |
 | `student cannot see a pending asset` | a third asset with `upload_state = 'pending'` attached to the published exercise returns 0 rows |
-| `staff can read object_key` | teacher client reads `object_key` for the draft asset successfully |
-| `anon can read nothing` | anon client returns 0 rows for `media_assets` |
+| `staff read the same five columns as a student` | a teacher client successfully reads `id, mime_type` from `media_assets` — column grants are role-wide, so the existing `*_staff` policies still admit teachers but cannot widen their columns. Staff reach `object_key` through the service role, exactly as §8.1 states |
+| `anon is denied outright` | anon holds no `select` on `media_assets` at all, so the query errors with `permission denied` rather than returning 0 rows — "no rows" would imply a policy filtered them |
 
 The third test is the one that fails loudly before the column grants land, because
 `authenticated` already holds table-level `select` from Phase 01.
@@ -223,13 +228,26 @@ create policy media_segments_select_published
     )
   );
 
--- Staff keep full read access through the existing *_staff policies, which are
--- unaffected: a column grant limits columns for the whole role, so staff read the
--- secret-bearing column through the service role like everyone else.
+-- Staff keep full row access through the existing *_staff policies, which are unaffected.
+-- What changes is the grant, and a grant applies to a whole role: a teacher-signed-in client
+-- therefore reads the same columns as a student and reaches object_key through the service
+-- role, which is the same route playback takes.
 revoke select on table public.media_assets, public.media_segments from authenticated;
 
 grant select (id, mime_type, duration_ms, size_bytes, created_at)
   on table public.media_assets to authenticated;
+
+-- The media_segments revoke is not survivable on its own. A policy expression is evaluated
+-- with the caller's privileges, so without a grant the exists() above fails with
+-- `permission denied for table media_segments` on every student read rather than returning
+-- the published rows. Regrant exactly the two columns that subquery reads -- verified against
+-- local, not assumed.
+--
+-- A policy expression needs no column grant of its own: `upload_state` is referenced in the
+-- USING clause above and stays ungranted, so the policy can read a column no query may. That
+-- is what lets start_ms, end_ms, position and metadata remain unreadable while the chain
+-- still resolves.
+grant select (id, media_asset_id) on table public.media_segments to authenticated;
 ```
 
 Note what is deliberately **not** granted to `authenticated` on `media_assets`: `object_key`,

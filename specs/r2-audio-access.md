@@ -213,20 +213,38 @@ without one this policy matches **nothing** — a silent total denial that looks
 behaves as "no audio exists".
 
 **Column grants are part of this change, not an optional extra.** Row policies limit rows, not
-columns, and `authenticated` already holds table-level `select`. Without a grant change this
-policy would publish every R2 object key in the system to any signed-in student's browser:
+columns, and `authenticated` already holds table-level `select` on both media tables. Without a
+grant change this policy would publish every R2 object key in the system to any signed-in
+student's browser:
 
 ```sql
 revoke select on table public.media_assets, public.media_segments from authenticated;
+
 grant select (id, mime_type, duration_ms, size_bytes, created_at)
   on table public.media_assets to authenticated;
+
+grant select (id, media_asset_id) on table public.media_segments to authenticated;
 ```
+
+The `media_segments` regrant is not optional. A policy expression is evaluated with the caller's
+privileges, so revoking that table's `select` without regranting makes the `exists()` above fail
+with `permission denied for table media_segments` on every student read — an error rather than
+the intended empty result. Only the two columns the subquery reads are granted back.
+
+A policy expression needs no column grant of its own: `upload_state` is referenced by the `USING`
+clause while staying ungranted, so a policy can read a column no query is permitted to. That is
+what lets `start_ms`, `end_ms`, `position` and `metadata` remain unreadable by students while the
+chain still resolves.
 
 `object_key` is deliberately unreadable by `authenticated`. Only the service role can read it,
 because only the server needs it to presign. A consequence to remember when writing queries:
 PostgREST rejects `select *` on these tables, so app code must name columns explicitly.
 
-Staff read these rows through the admin client, so the narrower grant costs them nothing.
+**Grants are role-wide, not per-user.** A teacher-signed-in client reads the same five columns as
+a student; the existing `*_staff` policies still admit teachers, but they cannot widen a column
+grant. Staff therefore reach `object_key` through the service role, exactly as playback does.
+And because `anon` holds no `select` on these tables at all, an anonymous query is *denied*
+outright rather than returning zero rows.
 
 **RLS becomes load-bearing rather than decorative.** `createPlaybackUrl` authorizes by querying
 through the cookie-based server client and letting the policy decide; zero rows means denied,
