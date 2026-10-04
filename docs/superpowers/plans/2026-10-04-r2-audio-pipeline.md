@@ -521,11 +521,17 @@ git commit -m "feat(media): server-side object key builder"
 
 Without the first test, a broken glob makes the other two pass vacuously.
 
-- [ ] **Step 2: Run it and confirm the first test fails**
+- [ ] **Step 2: Get RED**
 
 Run: `pnpm test src/lib/media/__tests__/r2-boundary.test.ts`
-Expected: FAIL on `finds client components to check` — `src/lib/media/` does not exist yet, so
-the walk throws or finds nothing.
+Expected: FAIL — but not for the reason you might assume. The walk root is `src/`, and `src/`
+**already contains** client components, so `finds client components to check` passes immediately.
+The RED comes from the other assertions failing to resolve `@/lib/media/storage`, which does not
+exist yet.
+
+To prove the two real assertions are not vacuous, temporarily add a `"use client"` file that
+imports `@/lib/r2/client`, confirm both go red, then delete it. Do not skip this: a boundary test
+that cannot fail is worse than no boundary test.
 
 - [ ] **Step 3: Implement `storage.ts`**
 
