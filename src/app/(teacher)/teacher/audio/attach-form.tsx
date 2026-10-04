@@ -56,15 +56,31 @@ export function AttachForm({ catalog }: { catalog: UploadCatalog }) {
     return { ...item, label };
   });
 
+  /**
+   * Every failure path funnels through here, and the clearing is the point.
+   *
+   * The same fix `upload-form.tsx` carries, for the same reason. `attach-status` and `attach-error`
+   * are separate elements a later E2E asserts on independently, so a status left over from a
+   * previous successful attach renders both at once: the screen says a segment was attached while
+   * an error explains why the one just attempted was not. The reproduction is the obvious sequence
+   * — attach successfully, clear the asset id, submit again — and the three local checks below all
+   * return *before* the line that clears the status on the way to the action, so they were exactly
+   * the paths that left it behind.
+   */
+  function fail(message: string) {
+    setStatus(null);
+    setError(message);
+  }
+
   async function handleSubmit(formEvent: React.FormEvent<HTMLFormElement>) {
     formEvent.preventDefault();
 
     if (mediaAssetId.trim() === "") {
-      setError("Enter the media asset id from the upload above.");
+      fail("Enter the media asset id from the upload above.");
       return;
     }
     if (exerciseItemId === "") {
-      setError("Choose an exercise item.");
+      fail("Choose an exercise item.");
       return;
     }
 
@@ -76,7 +92,7 @@ export function AttachForm({ catalog }: { catalog: UploadCatalog }) {
     const parsedEnd = parseOptionalMs(endMs);
 
     if (parsedStart === Number.NaN || parsedEnd === Number.NaN) {
-      setError("The bounds must be whole numbers of milliseconds, or blank.");
+      fail("The bounds must be whole numbers of milliseconds, or blank.");
       return;
     }
 
@@ -93,7 +109,7 @@ export function AttachForm({ catalog }: { catalog: UploadCatalog }) {
       });
 
       if (!attached.ok) {
-        setError(attached.error);
+        fail(attached.error);
         return;
       }
 
@@ -101,7 +117,7 @@ export function AttachForm({ catalog }: { catalog: UploadCatalog }) {
     } catch {
       // Dropped rather than shown, for the reason `upload-form.tsx` gives: the underlying text is an
       // SDK or driver message that names hosts and tells the teacher nothing they can act on.
-      setError("The recording could not be attached. Please try again.");
+      fail("The recording could not be attached. Please try again.");
     } finally {
       setPending(false);
     }
