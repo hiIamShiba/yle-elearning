@@ -669,6 +669,17 @@ returns `null` for zero rows and lets RLS make the decision.
 only ever call it for an id already proven visible by `findVisibleAsset`, because the service role
 bypasses RLS.
 
+**`register.ts` must not import `storage.ts`.** The boundary is mutual: `storage.ts` is the only
+module that may touch R2, and `register.ts` the only one that may touch the database. The first half
+is enforced by `r2-boundary.test.ts`; this half is currently prose and can rot silently. This task
+creates the file, so add the assertion here.
+
+**`sizeBytes: 0` does not mean "empty file".** `ObjectHead.sizeBytes` is a non-nullable `number`, so
+an unknown length is reported as `0`. `storage.ts` reasons that `0` cannot overstate an object,
+which is true — but the risk runs the other way, and a caller testing `sizeBytes > 0` to detect a
+truncated upload would read "R2 did not say" as "empty". Never treat `0` as proof of an empty
+object.
+
 - [ ] **Step 4: Implement `actions.ts`**
 
 `"use server"` at the top. Every action takes `input: unknown` where it accepts structured input
