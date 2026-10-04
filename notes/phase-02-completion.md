@@ -6,8 +6,8 @@ criterion depends on a dashboard setting the repository cannot read, and the E2E
 thing that proves that setting — does not run in CI.
 
 Date: 2026-10-05
-Branch: `phase-02-r2-audio` (36 commits from `main` at `d4f5fb5`, including this note and the
-follow-up that made the E2E gate command work as written; not pushed)
+Branch: `phase-02-r2-audio` (37 commits from `main` at `d4f5fb5`, including this note and the two
+follow-ups that made the documented commands work as written; not pushed)
 Spec: `specs/r2-audio-access.md` (final; supersedes the draft of the same name)
 Plan: `docs/superpowers/plans/2026-10-04-r2-audio-pipeline.md`
 Supabase project: `hbnnihfhhrouwtuicvfs` (hosted) and the local Docker stack
@@ -72,7 +72,7 @@ Documentation:
 - `playwright.config.ts` — loads `.env.local` for the test process, so `E2E_MEDIA=1 pnpm test:e2e`
   works as written (§6.1)
 - `.gitignore` — `local-assets/*`
-- `package.json` — `@aws-sdk/client-s3`, `@aws-sdk/s3-request-presigner`, `@playwright/test`, `test:e2e:cleanup:media`
+- `package.json` — `@aws-sdk/client-s3`, `@aws-sdk/s3-request-presigner`, `@playwright/test`, `test:e2e:cleanup:media`; `node --env-file-if-exists=.env.local` added to `seed`, `test:e2e:cleanup` and `test:e2e:cleanup:media` (§6.1)
 - `scripts/cleanup-e2e-users.ts` — shares the prefix guard
 - `src/app/(teacher)/teacher/page.tsx`, `src/app/globals.css` — link to the new page; shadcn ejected CSS
 - `src/lib/auth/__tests__/rls.integration.test.ts` — one vacuous test removed, four added (see §4)
@@ -206,10 +206,42 @@ Running 21 tests using 10 workers
 ```
 
 `pnpm test:e2e:cleanup:media` then reported 0 users, 0 objects and 0 rows to remove, so the run's
-`afterAll` had already cleaned up after itself. Note that the two cleanup scripts read `process.env`
-directly and are run as bare `node scripts/…`, so they still need `.env.local` exported (or
-`node --env-file=.env.local`) — the same footgun, one layer out, and not fixed here because
-`package.json` and `scripts/` are outside this task's scope.
+`afterAll` had already cleaned up after itself.
+
+The same footgun existed one layer out, in all three operator scripts, and is now fixed too. Each
+reads `process.env` directly and each was invoked as bare `node scripts/…`, which does not read
+`.env.local`, so every one of them failed with a "Copy .env.example to .env.local" error even though
+the file was present and complete. The `package.json` scripts now pass
+`node --env-file-if-exists=.env.local`, which needs no new dependency and no duplicated loader in
+three files. This mattered more than a papercut: `test:e2e:cleanup:media` and `test:e2e:cleanup` are
+the backstop for a killed media run, and the media teardown deliberately leaves rows and accounts
+behind precisely so that a human can run this pair afterwards in the documented order. A backstop
+that cannot start is not a backstop.
+
+The conditional form of the flag is deliberate. `--env-file` **aborts** on a missing file — verified
+on this Node 22.23.3, `node --env-file=.env.local.does-not-exist -e …` dies with
+`.env.local.does-not-exist: not found` — while `--env-file-if-exists` prints
+`… not found. Continuing without it.` and runs. `.github/workflows/ci.yml` invokes neither script
+today (lint, typecheck, unit tests and build only), so nothing in CI regresses either way; the
+conditional form is chosen so the scripts degrade into their own clear "not set" error rather than a
+bare file-not-found, which keeps them usable on a machine where credentials are exported instead.
+
+All three were then verified with nothing exported, each reporting zero removed and exiting 0 — the
+media script twice, which is the idempotency check:
+
+```text
+$ pnpm test:e2e:cleanup:media
+Looking for media created by "e2e-*" users (0 user(s)).
+Removed 0 object(s), 0 media_assets row(s), 0 media_segments row(s), 0 exercise_items row(s), 0 exercise(s).
+
+$ pnpm test:e2e:cleanup
+Looking for users matching "e2e-*"
+Nothing to clean up.
+
+$ pnpm test:e2e:cleanup:media          # second run, idempotency
+Looking for media created by "e2e-*" users (0 user(s)).
+Removed 0 object(s), 0 media_assets row(s), 0 media_segments row(s), 0 exercise_items row(s), 0 exercise(s).
+```
 
 ### 6.2 Bucket and database state after the gate
 
@@ -376,9 +408,8 @@ Ordered by how much they should worry a future reader.
 
 8. **`pnpm test:e2e` could not see `.env.local`; now fixed** — §6.1. `playwright.config.ts` loads
    the file with `process.loadEnvFile` at config time, the same solution Task 1 applied to Vitest,
-   and the gate command works on a clean checkout with nothing exported. The remaining gap is the
-   two cleanup scripts, which read `process.env` directly and are invoked as bare `node`, so they
-   still need the values exported.
+   and the gate command works on a clean checkout with nothing exported. The same defect in the three
+   operator scripts is fixed too, via `node --env-file-if-exists=.env.local` in `package.json`.
 
 9. **Two safety properties are proven by hand, not by an assertion that fails if they are removed.**
    Neither would be caught by a deletion of the guard:

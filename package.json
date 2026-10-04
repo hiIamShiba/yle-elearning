@@ -12,9 +12,9 @@
     "test:watch": "vitest",
     "test:integration": "vitest run --config vitest.integration.config.mts",
     "test:e2e": "playwright test",
-    "test:e2e:cleanup": "node scripts/cleanup-e2e-users.ts",
-    "test:e2e:cleanup:media": "node scripts/cleanup-media.ts",
-    "seed": "node scripts/seed.ts"
+    "test:e2e:cleanup": "node --env-file-if-exists=.env.local scripts/cleanup-e2e-users.ts",
+    "test:e2e:cleanup:media": "node --env-file-if-exists=.env.local scripts/cleanup-media.ts",
+    "seed": "node --env-file-if-exists=.env.local scripts/seed.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1138.0",
