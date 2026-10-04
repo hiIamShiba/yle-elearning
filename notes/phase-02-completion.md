@@ -6,7 +6,8 @@ criterion depends on a dashboard setting the repository cannot read, and the E2E
 thing that proves that setting — does not run in CI.
 
 Date: 2026-10-05
-Branch: `phase-02-r2-audio` (35 commits from `main` at `d4f5fb5`, including this note; not pushed)
+Branch: `phase-02-r2-audio` (36 commits from `main` at `d4f5fb5`, including this note and the
+follow-up that made the E2E gate command work as written; not pushed)
 Spec: `specs/r2-audio-access.md` (final; supersedes the draft of the same name)
 Plan: `docs/superpowers/plans/2026-10-04-r2-audio-pipeline.md`
 Supabase project: `hbnnihfhhrouwtuicvfs` (hosted) and the local Docker stack
@@ -66,7 +67,10 @@ Documentation:
 - `README.md` — phase table
 - `notes/future-work.md` — three items added, none removed
 - `docs/data-model.md`, `docs/security.md` — media access and the bucket policy
-- `.env.example` — `E2E_MEDIA`, `E2E_EMAIL_PREFIX`, `E2E_SAMPLE_AUDIO`, the cleanup-ordering rule
+- `.env.example` — `E2E_MEDIA`, `E2E_EMAIL_PREFIX`, `E2E_SAMPLE_AUDIO`, the cleanup-ordering rule;
+  `R2_BUCKET_NAME` corrected to the bucket that exists (§6.4)
+- `playwright.config.ts` — loads `.env.local` for the test process, so `E2E_MEDIA=1 pnpm test:e2e`
+  works as written (§6.1)
 - `.gitignore` — `local-assets/*`
 - `package.json` — `@aws-sdk/client-s3`, `@aws-sdk/s3-request-presigner`, `@playwright/test`, `test:e2e:cleanup:media`
 - `scripts/cleanup-e2e-users.ts` — shares the prefix guard
@@ -133,8 +137,8 @@ default `node` is v24, so the PATH prepend is load-bearing.
 ```text
 pnpm lint · pnpm typecheck · pnpm test · pnpm build
 RUN_INTEGRATION=1 pnpm test:integration
-E2E_MEDIA=1 pnpm test:e2e                        # FAILED — see below
-E2E_MEDIA=1 node "<temp>/run-with-env.mjs" test:e2e
+E2E_MEDIA=1 pnpm test:e2e                        # clean checkout, no exported variables — see §6.1
+pnpm test:e2e:cleanup:media
 grep -rn "R2_SECRET_ACCESS_KEY\|R2_ACCESS_KEY_ID" .next/static/
 ```
 
@@ -162,9 +166,9 @@ E2E, 21 collected: **2 smoke passed + 5 media passed, 14 skipped.** The 14 skips
 not re-run. They are named as skipped, not counted as green. Every skip printed its reason
 (`Set E2E_AUTH=1 to run auth tests against a live project`).
 
-### 6.1 The E2E gate command in the brief does not work as written
+### 6.1 The E2E gate command needed a fix to work as written, and now does
 
-`E2E_MEDIA=1 pnpm test:e2e` **fails**, and the error is misleading:
+`E2E_MEDIA=1 pnpm test:e2e` originally **failed** on a clean checkout, with a misleading error:
 
 ```text
 Error: Invalid environment configuration: SUPABASE_SERVICE_ROLE_KEY. Add it to .env.local.
@@ -173,13 +177,39 @@ Error: Invalid environment configuration: SUPABASE_SERVICE_ROLE_KEY. Add it to .
 ```
 
 `tests/e2e/media.spec.ts` imports `getSupabaseAdminClient` and `deleteObject` into the **Playwright
-test process**, and Playwright does not put `.env.local` into `process.env`. The Next dev server it
-starts does read it, which is why the browser half works and the test process does not.
+test process**, and Node does not put `.env.local` into `process.env`. The Next dev server Playwright
+starts *does* read it, which is why the browser half worked and the test process did not.
 
 This is the same footgun `notes/future-work.md` records for `pnpm test:integration`, which Task 1
-fixed for Vitest with `process.loadEnvFile`. Playwright never got the equivalent fix. Re-running with
-the environment exported produced the 7 passed above. Nothing leaked from the failed run: bucket 0
-objects, `media_assets` 0, `e2e-` users 0 immediately afterwards.
+fixed for Vitest with `process.loadEnvFile`. Playwright never got the equivalent fix, so the gate
+command documented in `.env.example` did not work as written. `playwright.config.ts` now loads
+`.env.local` at config time — before any test file is imported — using Node's own
+`process.loadEnvFile`, the same function and the same shape as
+`src/lib/media/__tests__/setup-env.ts`: a missing file is tolerated (CI has none, and the media
+suite is gated off there) and already-set variables win, because `loadEnvFile` does not override
+them. No dependency was added.
+
+With nothing exported:
+
+```text
+$ E2E_MEDIA=1 pnpm test:e2e
+Running 21 tests using 10 workers
+  ok 15 tests\e2e\smoke.spec.ts:9:5 › about page is reachable and describes the platform (355ms)
+  ok 16 tests\e2e\smoke.spec.ts:3:5 › home page redirects to the login page (368ms)
+  ok 18 tests\e2e\media.spec.ts:777:7 › the upload guard › an oversize file is rejected (3.3s)
+  ok 17 tests\e2e\media.spec.ts:658:7 › a teacher uploads audio and attaches it to an item (11.6s)
+  ok 19 tests\e2e\media.spec.ts:714:7 › a student can play audio attached to a published exercise (2.4s)
+  ok 20 tests\e2e\media.spec.ts:753:7 › a student cannot play audio attached to a draft exercise (1.5s)
+  ok 21 tests\e2e\media.spec.ts:763:7 › a student cannot reach the upload page (1.7s)
+  14 skipped
+  7 passed (24.2s)
+```
+
+`pnpm test:e2e:cleanup:media` then reported 0 users, 0 objects and 0 rows to remove, so the run's
+`afterAll` had already cleaned up after itself. Note that the two cleanup scripts read `process.env`
+directly and are run as bare `node scripts/…`, so they still need `.env.local` exported (or
+`node --env-file=.env.local`) — the same footgun, one layer out, and not fixed here because
+`package.json` and `scripts/` are outside this task's scope.
 
 ### 6.2 Bucket and database state after the gate
 
@@ -193,8 +223,9 @@ enrollments 0 · attempts 0 · attempt_answers 0 · answer_keys 0
 ```
 
 The bucket is at its seeded baseline of **zero objects** and the database at **1 course, 6 skills,
-1 user**. The E2E suite's `afterAll` removed every object it created and every row that named one.
-`GetBucketCors` still answers `AccessDenied`, exactly as recorded in the ledger's environment facts.
+6 course_skills, 1 user**. The E2E suite's `afterAll` removed every object it created and every row
+that named one. `GetBucketCors` still answers `AccessDenied`, exactly as recorded in the ledger's
+environment facts.
 
 ### 6.3 Secret check
 
@@ -222,16 +253,40 @@ No R2 credential name, no `sb_secret_` value and no `R2_` token of any kind appe
 bundle. `.env.local` is ignored by `.gitignore:31` and untracked; `.env.example` carries
 placeholders only.
 
-### 6.4 New finding: `.env.example` names a bucket that does not exist
+### 6.4 `.env.example` named a bucket that does not exist; fixed and validated against the schema
 
 ```text
-.env.example:13   R2_BUCKET_NAME=english-elearning-audio
+.env.example:13   R2_BUCKET_NAME=english-elearning-audio   (before)
+.env.example:13   R2_BUCKET_NAME=yle-elearning-audio      (after)
 .env.local        R2_BUCKET_NAME=yle-elearning-audio
 ```
 
-An operator who copies `.env.example` gets a bucket name the project has never used, and every R2
-call fails with `NoSuchBucket`. This is a Phase 00 leftover that no task on this branch caught. Left
-uncorrected because this task is documentation-only; recorded in `notes/future-work.md`.
+An operator who copied `.env.example` got a bucket name the project has never used, and every R2 call
+failed with `NoSuchBucket` — with a green build and no other symptom, which is exactly the failure
+the file exists to prevent. A Phase 00 leftover that no task on this branch caught, because the real
+`.env.local` always overrode it. Corrected here.
+
+Because a wrong value for a whole phase suggested the file had never been checked against its
+schema, every other entry was validated programmatically rather than by eye: the key names in
+`src/lib/env.ts`'s `publicEnvSchema` and `serverEnvSchema` were diffed against the keys
+`.env.example` assigns, in both directions, and the example's placeholder values were fed through
+equivalent Zod schemas.
+
+```text
+serverEnvSchema keys not in .env.example: []
+publicEnvSchema keys not in .env.example: []
+.env.example keys not in either schema: []
+public example parses: true
+server example parses: true
+```
+
+All seven mandatory variables are present, correctly cased, and all seven example values satisfy
+their schema — including `NEXT_PUBLIC_SUPABASE_URL=https://placeholder.supabase.co`, which passes
+`z.string().url()`. Nothing else in the file disagreed with `src/lib/env.ts`; no other variable was
+wrong, missing, or misclassified as optional. The optional variables `.env.example` documents
+(`SEED_*`, `RUN_INTEGRATION`, `E2E_*`) are read directly from `process.env` by scripts and specs
+rather than through `env.ts`, so the schemas say nothing about them; their names were checked
+against the call sites and agree.
 
 ## 7. Controller rulings taken during the phase
 
@@ -319,8 +374,11 @@ Ordered by how much they should worry a future reader.
    says nothing about audio at all. The 7 passing tests are locally verified only. Phase 06 owns the
    E2E job.
 
-8. **`pnpm test:e2e` cannot see `.env.local`** — §6.1. The brief's own gate command fails on a clean
-   checkout, and the fix (Task 1's `process.loadEnvFile` setup file) was never applied to Playwright.
+8. **`pnpm test:e2e` could not see `.env.local`; now fixed** — §6.1. `playwright.config.ts` loads
+   the file with `process.loadEnvFile` at config time, the same solution Task 1 applied to Vitest,
+   and the gate command works on a clean checkout with nothing exported. The remaining gap is the
+   two cleanup scripts, which read `process.env` directly and are invoked as bare `node`, so they
+   still need the values exported.
 
 9. **Two safety properties are proven by hand, not by an assertion that fails if they are removed.**
    Neither would be caught by a deletion of the guard:
@@ -413,9 +471,10 @@ was followed.
 
 ## 10. Follow-up
 
-1. Fix `.env.example:13` to `R2_BUCKET_NAME=yle-elearning-audio`. One character of truth, and it is
-   currently a trap for the next operator.
-2. Make `pnpm test:e2e` load `.env.local`, the way Task 1 made `pnpm test:integration` do it.
+1. ~~Fix `.env.example:13` to `R2_BUCKET_NAME=yle-elearning-audio`.~~ **Done** — §6.4, with every
+   other entry in the file validated against `src/lib/env.ts`.
+2. ~~Make `pnpm test:e2e` load `.env.local`, the way Task 1 made `pnpm test:integration` do it.~~
+   **Done** — §6.1.
 3. Add the Playwright E2E job to CI (Phase 06). Until then CI cannot see any of this phase.
 4. Add `"eol-last": "error"` to `eslint.config.mjs`, and a `.gitattributes` with `* text=auto
    eol=lf` — `core.autocrlf=true` is set locally and there is no `.gitattributes`.

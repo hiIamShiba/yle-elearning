@@ -124,18 +124,21 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
   step or Vitest `envDir`/`setupFiles` would remove the footgun. **Partly fixed during Phase 02**
   by `src/lib/media/__tests__/setup-env.ts`, which calls Node's `process.loadEnvFile`; the RLS
   suite no longer needs the variables exported.
-- **`pnpm test:e2e` still cannot see `.env.local`.** Playwright gets no equivalent fix, so
-  `E2E_MEDIA=1 pnpm test:e2e` **fails on a clean checkout** with the same misleading
-  "Invalid environment configuration: SUPABASE_SERVICE_ROLE_KEY" — `tests/e2e/media.spec.ts`
-  imports `getSupabaseAdminClient` and `deleteObject` into the test process, and the Next dev
-  server it starts reads `.env.local` while the test process does not. Found while running the
-  Phase 02 completion gate. The `loadEnvFile` call belongs in a Playwright `globalSetup` (or
-  `webServer.env`), so the gate command in the phase plan works as written.
-- **`.env.example` names a bucket that does not exist.** `R2_BUCKET_NAME=english-elearning-audio`,
-  left over from Phase 00; the real bucket is `yle-elearning-audio`. An operator who copies the
-  example gets `NoSuchBucket` on every R2 call and a Phase 02 green build, because nothing reads
-  the bucket name at build time. Found during the Phase 02 completion gate; not fixed, because
-  that task was documentation-only.
+- **`pnpm test:integration` and `pnpm test:e2e` cannot see `.env.local`.** Vite and Playwright both
+  leave `.env.local` out of `process.env`, so `RUN_INTEGRATION=1 pnpm test:integration` and
+  `E2E_MEDIA=1 pnpm test:e2e` failed on a clean checkout with the same misleading
+  "Invalid environment configuration: SUPABASE_SERVICE_ROLE_KEY" — the key is in the file and simply
+  never reached the process. Found while running the Phase 02 completion gate. **Fixed during
+  Phase 02** by `src/lib/media/__tests__/setup-env.ts` (Vitest `setupFiles`) and
+  `playwright.config.ts` (loaded at config time), both calling Node's `process.loadEnvFile`, which
+  leaves already-set variables alone and tolerates the missing file CI has.
+- **The cleanup scripts still cannot see `.env.local`.** `pnpm test:e2e:cleanup:media` and
+  `pnpm test:e2e:cleanup` run as bare `node scripts/…`, and `scripts/cleanup-media.ts`,
+  `scripts/cleanup-e2e-users.ts` and `scripts/seed.ts` all read `process.env` directly, so the same
+  "Copy .env.example to .env.local" error still appears even though the file is present. Not fixed
+  in Phase 02, because `package.json` and `scripts/` were out of scope. `node --env-file=.env.local
+  scripts/cleanup-media.ts` works today; the durable fix is either `--env-file` in the `package.json`
+  scripts or the same `loadEnvFile` guard the test configs now use.
 - **Two cleanup safety properties are hand-verified only.** The `E2E_EMAIL_PREFIX` guard in
   `scripts/cleanup-media.ts` and `scripts/cleanup-e2e-users.ts` was exercised by hand with nine
   bad values, and the playback route's staff-draft branch (a teacher presigning a *draft*
