@@ -42,6 +42,24 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
   teacher can currently write any object key through PostgREST directly. The
   application's own flow never lets a client choose a key, so this is a latent gap
   rather than a live hole, but it belongs with Phase 04's content-ownership rules.
+- **A bound `content-type` is not a verified one.** Signing `content-type` into the
+  presigned PUT (spec §7) stops a *mismatch*: R2 recomputes the signature over the
+  request it received and returns 403 when the header is not the one that was signed,
+  which spec §12.1 probed against the live bucket. It does not stop a *lie*, because
+  the header is still client-supplied. Anyone holding a presigned URL can PUT a text
+  file, an image or an arbitrary blob announced as `audio/mpeg`, `finalizeUpload` will
+  record it as `ready` — the HEAD's content type matches what was signed — and the
+  failure surfaces much later as a broken player for the student rather than as a
+  refused upload for the teacher. This is a deliberate deferral, not an oversight.
+  The two real fixes are magic-byte sniffing at `finalizeUpload` (compare the first few
+  KB of the stored object against the declared type) and an R2 event notification
+  feeding a validation job. Neither is free today: sniffing pulls object bytes through
+  the server on every upload, and Phase 02's whole design is that the bytes never
+  travel through Next.js (spec §1); the notification route needs a queue and a
+  reaper, which is the same deferred reaper as abandoned `pending` rows. What holds
+  the line for now is the MIME allowlist, the branded object key and the signature
+  binding — a defence-in-depth stack, not content validation. Revisit with transcoding,
+  or the moment anyone other than a teacher can reach an upload form.
 
 ## Local development
 
