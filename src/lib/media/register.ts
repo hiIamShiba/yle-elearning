@@ -5,7 +5,12 @@ import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 
 /**
- * The only module in the application that talks to PostgreSQL.
+ * The only module in the application that touches the media tables.
+ *
+ * Not the only one that touches PostgreSQL -- `src/lib/auth/` reads and writes `profiles`
+ * through the cookie-scoped client, and legitimately so. The narrower claim is the one worth
+ * making, because it is the one that stays true as the application grows: every read and every
+ * write against `media_assets` and `media_segments` happens in this file.
  *
  * `storage.ts` is the mirror image: the only module that talks to R2. The split is the point, not
  * tidiness. "Authorization happened before this key was signed" is checkable by reading two short
@@ -19,6 +24,11 @@ import { getSupabaseServerClient } from "@/lib/supabase/server";
  * - Every query names its columns. `authenticated` holds only a column-scoped grant on the media
  *   tables (spec §8.1), so PostgREST answers `select *` with an error rather than a row. Naming
  *   them also keeps a query from silently asking for `object_key` through a grant meant to hide it.
+ * - Every write goes through the service role, and that is now enforced by the database rather than
+ *   only by this module's discipline: `authenticated` holds no INSERT, UPDATE or DELETE on either
+ *   media table (migration `20261004221034`), so there is no cookie-scoped path to a write for a
+ *   future edit to reach for. `findVisibleAsset` is the sole reason the cookie client is imported
+ *   here at all.
  * - The two clients are chosen per question, and the choice is the authorization model. Reads that
  *   a policy must decide use the cookie-scoped client, so zero rows *is* the denial. Reads that
  *   follow an already-made decision -- a role check, or a row RLS has just admitted -- use the

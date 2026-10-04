@@ -4,8 +4,9 @@ import { getServerEnv } from "@/lib/env";
 
 /**
  * Server-only R2 (S3-compatible) client.
- * Prepared in Phase 00; not wired to any route until Phase 02.
- * Credentials must never reach the browser bundle.
+ * Prepared in Phase 00 and wired up in Phase 02, where `src/lib/media/storage.ts` became its only
+ * caller. Credentials must never reach the browser bundle; `r2-boundary.test.ts` is what keeps
+ * that true.
  */
 export function getR2Client(): S3Client {
   const env = getServerEnv();

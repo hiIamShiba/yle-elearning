@@ -250,10 +250,17 @@ because only the server needs it to presign. A consequence to remember when writ
 PostgREST rejects `select *` on these tables, so app code must name columns explicitly.
 
 **Grants are role-wide, not per-user.** A teacher-signed-in client reads the same five columns as
-a student; the existing `*_staff` policies still admit teachers, but they cannot widen a column
+a student; the `*_select_staff` policies still admit teachers, but they cannot widen a column
 grant. Staff therefore reach `object_key` through the service role, exactly as playback does.
 And because `anon` holds no `select` on these tables at all, an anonymous query is *denied*
 outright rather than returning zero rows.
+
+**`authenticated` is read-only on both media tables.** Phase 01 granted table-level
+`insert, update, delete` here, and its `*_write_staff` policies are `for all`, so before
+§11.3 that included `DELETE`: a signed-in teacher could delete an asset row straight through
+PostgREST, and the cascade (`media_segments` on delete cascade, `exercise_items.media_segment_id`
+on delete set null) would remove the last reference to an R2 object. Nothing in this repository
+lists the bucket, so that object becomes unrecoverable. Revoked in §11.3.
 
 **RLS becomes load-bearing rather than decorative.** `createPlaybackUrl` authorizes by querying
 through the cookie-based server client and letting the policy decide; zero rows means denied,
@@ -329,7 +336,24 @@ A second migration adds the §8.1 policies and the column grants, and grants
 `media_segments` its student read policy. It changes grants, so it is applied to local and
 hosted in the same way as 11.1.
 
-Both migrations must be verified as the `anon` and `authenticated` roles. `service_role`
+### 11.3 Write grants revoked from `authenticated`
+
+A third migration revokes `insert, update, delete` on both media tables from `authenticated` and
+drops the now-inert `*_write_staff` policies. It is a grant change, so it is applied to local and
+hosted in the same way as 11.1.
+
+The policies are dropped rather than left behind on purpose: they are `for all`, so leaving them
+means any later migration that re-grants *one* write command silently restores all three. A
+policy with no grant denies nothing but keeps the trap armed; the cost of dropping is that a
+future phase wanting cookie-scoped staff writes writes its own policies, which it should do
+anyway since they can be per-command rather than `for all`.
+
+The resulting denial is asserted as an **absent error**, never as zero affected rows. Row
+policies filter; they do not deny. A test that asserted "no rows changed" would pass against a
+policy-only fix in which the write was still accepted and silently discarded, so the grant is
+what the test checks.
+
+All three migrations must be verified as the `anon` and `authenticated` roles. `service_role`
 bypasses RLS, so a test written against it passes whether or not the policies are correct.
 
 ## 12. Tests
@@ -337,7 +361,7 @@ bypasses RLS, so a test written against it passes whether or not the policies ar
 | Layer | Proves | Location |
 |---|---|---|
 | Unit | key builder rejects traversal/injection and maps MIME → extension; size cap; state names | `src/lib/media/__tests__/` |
-| Integration | student cannot read `media_assets`; staff can; the `upload_state` constraint rejects unknown states; attach bounds rejected; **the chain-scoped policy matches a published asset and denies a draft one**; **a student cannot read `object_key` at all** | `*.integration.test.ts` |
+| Integration | student cannot read `media_assets`; staff can; the `upload_state` constraint rejects unknown states; attach bounds rejected; **the chain-scoped policy matches a published asset and denies a draft one**; **a student cannot read `object_key` at all**; **`authenticated` cannot insert, update or delete either media table** | `*.integration.test.ts` |
 | E2E (browser) | teacher uploads a real file via presigned PUT → attaches → student plays it (`duration > 0`, not element visibility); student cannot obtain a draft's URL; oversize rejected in the UI | `tests/e2e/` |
 | Static | no client component imports the R2 client or references an `R2_` variable | alongside the existing `admin-boundary.test.ts` |
 
@@ -370,7 +394,7 @@ bypasses RLS and would pass regardless of the policies.
 ### 12.1 Pre-verified by probe
 
 The R2 round trip was probed against the live bucket before implementation, and the results
-are recorded here so they are not re-litigated later. Ten checks, all passing:
+are recorded here so they are not re-litigated later. Seven checks, all passing:
 
 | Check | Result |
 |---|---|

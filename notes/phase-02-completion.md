@@ -487,8 +487,11 @@ was followed.
   rest of the app; there is no cross-origin API consumer and the file bytes never pass through
   Next.js.
 - **"media asset/segment CRUD support as needed" is not CRUD.** Only the inserts and the RLS-scoped
-  read the phase needs exist. Update and delete of an asset are absent; `scripts/cleanup-media.ts`
-  deletes through the service role and is an operator tool, not a feature.
+  read the phase needs exist. Update and delete of an asset are absent from the *application* — no
+  action performs either — and, since migration `20261004221034`, absent from the *database* as
+  well: `authenticated` holds no `INSERT`, `UPDATE` or `DELETE` on either media table, so a
+  teacher session cannot reach one through PostgREST either. `scripts/cleanup-media.ts` deletes
+  through the service role and is an operator tool, not a feature.
 - **"CORS configuration documentation" is documentation and nothing more.** The phase document asks
   for it because no automated path existed. It still does not (§8.1).
 - **The key convention is `courses/{courseSlug}/{skillCode}/{exerciseSlug}/audio/{uuid}.{ext}`** —

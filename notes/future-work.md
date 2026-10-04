@@ -38,10 +38,20 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
   attempts. Nothing reads them as playable, so they are inert for now, but they
   accumulate. A cleanup needs both a reaper and probably a partial index on
   `upload_state`.
-- **Teacher ownership of `object_key`.** `media_assets_write_staff` is `for all`, so a
-  teacher can currently write any object key through PostgREST directly. The
-  application's own flow never lets a client choose a key, so this is a latent gap
-  rather than a live hole, but it belongs with Phase 04's content-ownership rules.
+- **Re-attaching an item orphans the previous segment.** `attachAssetToItem` inserts a new
+  `media_segments` row and overwrites `exercise_items.media_segment_id` without touching the
+  segment the item pointed at before. The previous asset therefore stays `ready` with nothing
+  referencing it. Spec §4.3 prescribes exactly this sequence, so it is a design decision rather
+  than a slip, and there is no security consequence: a student reaches an asset only through an
+  item's segment, and an unreferenced segment matches no `exists()`, so the orphan is invisible
+  to every read policy. The cost is operational — the orphaned asset and its segment look
+  identical to test debris to `scripts/cleanup-media.ts`, which selects by `created_by` and never
+  by bucket listing, so it would be deleted by an operator's cleanup run whenever its creator
+  matches the prefix in force at the time. The real fix is to update or delete the superseded
+  segment inside the same transaction as the item update, and to decide whether replacing a
+  recording should be reversible at all; the interim mitigation is a reaper that finds
+  `ready` assets no segment references, in the same pass as the abandoned-`pending` reaper
+  above.
 - **A zero-byte upload is not rejected.** `assertUploadSizeWithinLimit(0)` passes, so an empty
   object can be registered `ready` and then fail at playback. Phase 02's brief enumerated negative,
   fractional and `NaN` sizes and was silent on zero, and rejecting it belongs with content
@@ -154,6 +164,18 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
   Supabase Auth and the Zod schema, no composition rules, no rotation. Composition rules were
   considered and rejected on the NIST SP 800-63B grounds recorded there. Confirmed the admin
   API enforces the minimum, so provisioning would break if the policy is ever tightened.
+- **`authenticated` holds no write privilege on the media tables** (migration
+  `20261004221034_media_authenticated_write_revoked`). Phase 01's `grant select, insert,
+  update, delete … to authenticated` survived the §11.2 column-grant change, which narrowed
+  `select` only, and the Phase 01 `media_assets_write_staff` / `media_segments_write_staff`
+  policies are `for all`, so `DELETE` was reachable by any signed-in teacher straight through
+  PostgREST. Phase 01 recorded this as latent; it stopped being latent the moment the first
+  `media_assets` row existed, because a delete cascades to the segment, nulls the item link and
+  strands an R2 object that nothing here can list its way back to. Confirmed by mutation against
+  local before fixing: the new integration tests failed on all three write assertions, and the
+  database was left holding two forged `ready` rows whose keys the server had never minted. Both
+  the grants and the policies are now gone; the policies were dropped rather than left inert
+  because `for all` would silently restore all three commands on the next partial re-grant.
 - MCP `apply_migration` corrupts migration versions — use `supabase db push` instead.
 - Local/hosted parity verified: same 12 tables, same RLS flags, identical `anon` grants,
   19/19 RLS tests green on both.

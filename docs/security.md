@@ -86,9 +86,35 @@ playable. A client's claim that an upload succeeded is never trusted — step 5 
 
 Do not accept arbitrary object keys from the client. The key is built server-side from
 validated database identifiers, and the `media_assets` row is created by the server at
-signing time. A `CHECK` on `object_key` additionally refuses empty, absolute, traversing,
-and over-long keys, so a key that somehow reached the database another way still cannot
-describe a location outside its intended prefix.
+signing time.
+
+A `CHECK` on `object_key` refuses a key that is empty, begins with `/`, ends with `/`,
+contains `//` or a backslash, contains a `..` segment, or is longer than 512 characters.
+Those rules constrain a key's *shape*, not its *location*: the constraint does not test the
+`courses/` prefix, so `anywhere/whatever.mp3` satisfies it. What holds the prefix is who may
+write the column, not what the constraint checks — see the grant model below.
+
+### Media table privileges
+
+`authenticated` is read-only on both media tables:
+
+| Table | `authenticated` may |
+|---|---|
+| `media_assets` | `SELECT` on `id, mime_type, duration_ms, size_bytes, created_at` only |
+| `media_segments` | `SELECT` on `id, media_asset_id` only |
+
+There is no `INSERT`, `UPDATE` or `DELETE` grant on either table for `authenticated` or
+`anon`, and no write policy either. Every write — creating the `pending` row, finalising it,
+inserting a segment — is a service-role write from server code that has already made an
+authorization decision. A signed-in teacher therefore cannot create a `ready` asset, retarget
+an existing row's `object_key`, or delete a recording by calling PostgREST directly with their
+own session, which matters because a delete cascades to the segment and nulls the item link:
+the last reference to an R2 object is gone, and object storage cannot be listed by an
+application that only ever selects rows.
+
+Policy alone would not have been enough to say this. Row policies filter, they do not deny, and
+a `for all` policy on a granted table leaves `DELETE` reachable; the grant is what denies, so
+the tests assert the absence of an error rather than an absence of rows.
 
 ## Input validation
 
