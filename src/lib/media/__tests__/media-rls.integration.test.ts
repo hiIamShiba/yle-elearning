@@ -33,14 +33,18 @@ const ids = {
   skill: "",
   publishedExercise: "",
   draftExercise: "",
+  revokedExercise: "",
   publishedItem: "",
   pendingItem: "",
   draftItem: "",
+  revokedItem: "",
   publishedAsset: "",
   pendingAsset: "",
   draftAsset: "",
+  revokedAsset: "",
   publishedSegment: "",
   draftSegment: "",
+  revokedSegment: "",
 };
 
 async function createUser(email: string, password: string): Promise<string> {
@@ -217,6 +221,39 @@ beforeAll(async () => {
   });
   ids.draftAsset = draftAsset.assetId;
   ids.draftSegment = draftAsset.segmentId;
+
+  // A third exercise, for the test that *changes* publication rather than comparing two rows
+  // against one policy. Its own fixture is the point: unpublishing is a write, so a test that
+  // borrowed `ids.publishedExercise` would leave every later assertion in this file depending on
+  // whether it ran before or after that write. Vitest runs a file's tests in order, which makes
+  // such a dependency invisible until someone reorders them.
+  const { data: revoked } = await admin
+    .from("exercises")
+    .insert({
+      skill_id: ids.skill,
+      slug: `media-rls-revoked-${stamp}`,
+      title: "Revocable",
+      exercise_type: "dictation",
+      is_published: true,
+    })
+    .select("id")
+    .single();
+  ids.revokedExercise = revoked!.id;
+
+  const { data: revokedItem } = await admin
+    .from("exercise_items")
+    .insert({ exercise_id: ids.revokedExercise, position: 1, content: { text: "revoked" } })
+    .select("id")
+    .single();
+  ids.revokedItem = revokedItem!.id;
+
+  const revokedAsset = await attachAsset({
+    label: "revoked",
+    uploadState: "ready",
+    itemId: ids.revokedItem,
+  });
+  ids.revokedAsset = revokedAsset.assetId;
+  ids.revokedSegment = revokedAsset.segmentId;
 }, 60_000);
 
 afterAll(async () => {
@@ -231,9 +268,10 @@ afterAll(async () => {
   // link is ON DELETE SET NULL, so neither root blocks the other.
   if (ids.publishedExercise) await admin.from("exercises").delete().eq("id", ids.publishedExercise);
   if (ids.draftExercise) await admin.from("exercises").delete().eq("id", ids.draftExercise);
+  if (ids.revokedExercise) await admin.from("exercises").delete().eq("id", ids.revokedExercise);
   if (ids.skill) await admin.from("skills").delete().eq("id", ids.skill);
 
-  for (const id of [ids.publishedAsset, ids.pendingAsset, ids.draftAsset]) {
+  for (const id of [ids.publishedAsset, ids.pendingAsset, ids.draftAsset, ids.revokedAsset]) {
     if (id) await admin.from("media_assets").delete().eq("id", id);
   }
 }, 60_000);
@@ -330,6 +368,81 @@ describe.skipIf(!RUN)("RLS: student media read", () => {
 
     expect(draft.error).toBeNull();
     expect(draft.data).toHaveLength(0);
+  });
+
+  // The one assertion in this file that cannot be reached by comparing two rows, and the reason
+  // the playback design in spec section 4.4 is sound rather than merely tidy.
+  //
+  // Every test above reads once. This one changes the policy's *input* between two reads by the
+  // same session, so it proves the decision is taken per request: a student who already saw the
+  // row stops seeing it the moment the exercise is withdrawn, with no re-login, no session copy
+  // and nothing cached anywhere in this application. That is exactly what
+  // `createPlaybackUrl` relies on -- it re-runs `findVisibleAsset` on every call and treats zero
+  // rows as the denial, so a decision cached in a session or in a Server Component's memory would
+  // silently outlive an unpublish and keep serving a draft's audio.
+  it("revokes the view when the exercise is unpublished, and restores it on republish", async () => {
+    const student = await signInAs(`media-rls-s-${stamp}@example.com`, PASSWORD);
+
+    const published = await student
+      .from("media_assets")
+      .select("id, duration_ms")
+      .eq("id", ids.revokedAsset);
+
+    expect(published.error).toBeNull();
+    expect(published.data).toHaveLength(1);
+
+    // Written through the service role. A teacher unpublishing through the application's own
+    // tooling runs as `authenticated` under `exercises_write_staff`, which RLS makes invisible
+    // here for the same reason it is invisible to a student: the test is about the read policy,
+    // and letting the write policy's grant decide whether it runs would couple two things that
+    // can be verified separately.
+    const { error: unpublishError } = await admin
+      .from("exercises")
+      .update({ is_published: false })
+      .eq("id", ids.revokedExercise);
+    expect(unpublishError).toBeNull();
+
+    const withdrawn = await student
+      .from("media_assets")
+      .select("id, duration_ms")
+      .eq("id", ids.revokedAsset);
+
+    // No error: the row is filtered out, not refused. An error here would mean the grant changed
+    // rather than the policy, and `findVisibleAsset` would report it as an outage -- the failure
+    // mode spec section 9 separates from a denial so a working recording is not reported missing.
+    expect(withdrawn.error).toBeNull();
+    expect(withdrawn.data).toHaveLength(0);
+
+    // The segment goes with it, which is the whole chain rather than one link of it: `media_segments`
+    // has its own policy, and an unpublish that left the asset-to-segment map readable would hand a
+    // student the id of a draft's recording even though the asset itself is denied.
+    const withdrawnSegment = await student
+      .from("media_segments")
+      .select("id, media_asset_id")
+      .eq("id", ids.revokedSegment);
+
+    expect(withdrawnSegment.error).toBeNull();
+    expect(withdrawnSegment.data).toHaveLength(0);
+
+    // Republished, which leaves the fixture as `beforeAll` found it and -- the reason this is here
+    // rather than stopping at the denial -- shows the same session sees the row again. One
+    // direction is enough to catch a cached decision; both together say the answer is re-made per
+    // request rather than remembered, and they catch the subtler bug where a first read latched
+    // the outcome for the life of the client.
+    const { error: republishError } = await admin
+      .from("exercises")
+      .update({ is_published: true })
+      .eq("id", ids.revokedExercise);
+    expect(republishError).toBeNull();
+
+    const republished = await student
+      .from("media_assets")
+      .select("id, duration_ms")
+      .eq("id", ids.revokedAsset);
+
+    expect(republished.error).toBeNull();
+    expect(republished.data).toHaveLength(1);
+    expect(republished.data![0].id).toBe(ids.revokedAsset);
   });
 });
 
