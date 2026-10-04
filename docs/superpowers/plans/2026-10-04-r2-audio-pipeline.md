@@ -614,7 +614,14 @@ git commit -m "feat(media): presigned URL and object head access"
   export async function findVisibleAsset(mediaAssetId: string):
     Promise<{ id: string; durationMs: number | null } | null>;   // cookie client, RLS decides
   export async function readObjectKeyAsService(mediaAssetId: string): Promise<string | null>;
+  export async function readAssetAsService(mediaAssetId: string):
+    Promise<{ mimeType: string | null; uploadState: string } | null>;   // needed by finalizeUpload
   ```
+
+`readAssetAsService` is a seventh function beyond the six the operations imply. `finalizeUpload` must
+compare the object's real content type against the type the row recorded, and the cookie-scoped
+client cannot read `mime_type` for a `pending` row, so the row has to be re-read as the service role
+before the comparison. Without it the content-type check has nothing to compare against.
 
 - [ ] **Step 1: Write the failing tests**
 
@@ -696,14 +703,26 @@ Order in `requestUploadUrl` is fixed and load-bearing:
 `createPlaybackUrl` is `requireAuth` → `findVisibleAsset` → (if null, return the single generic
 message) → `readObjectKeyAsService` → `presignDownloadUrl`.
 
-Define the generic student-facing message as one exported constant in `actions.ts` so the
-identical-string test has something concrete to assert against, and so a future edit cannot
-accidentally fork it.
+Define the two generic messages as exported constants in **`errors.ts`, not `actions.ts`**. A
+`"use server"` module may only export async functions — SWC rejects anything else with *"Only async
+functions are allowed to be exported in a `use server` file"* — so a constant exported from
+`actions.ts` breaks the build. `errors.ts` also being where `MediaValidationError` lives keeps all
+user-facing copy in one file.
+
+`createPlaybackUrl` returns the generic message on every failure, for staff as well as students.
+That is deliberate and does not weaken spec §9's "teacher-facing failures stay specific": staff
+reach a draft or pending asset successfully, because `findVisibleAsset` is RLS-scoped and the
+`*_staff` policies admit both, so staff only see the generic string when the row genuinely is not
+visible to anyone. The teacher-facing specificity lives in the upload and attach paths, where
+`MediaValidationError` names the actual problem.
 
 - [ ] **Step 5: Run the tests and confirm they pass**
 
 Run: `pnpm test src/lib/media/__tests__/actions.test.ts`
-Expected: PASS, 16 tests.
+Expected: PASS. The table above has 17 rows, several of which carry more than one case, so judge by
+"every named behaviour is asserted" rather than by a count. Then confirm the negative assertions
+cannot pass vacuously — a test that observes only an error, and not the absence of the side effect,
+will pass for the wrong reason.
 
 - [ ] **Step 6: Confirm the new column grants did not break queries**
 
