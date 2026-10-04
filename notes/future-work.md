@@ -42,6 +42,12 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
   teacher can currently write any object key through PostgREST directly. The
   application's own flow never lets a client choose a key, so this is a latent gap
   rather than a live hole, but it belongs with Phase 04's content-ownership rules.
+- **A zero-byte upload is not rejected.** `assertUploadSizeWithinLimit(0)` passes, so an empty
+  object can be registered `ready` and then fail at playback. Phase 02's brief enumerated negative,
+  fractional and `NaN` sizes and was silent on zero, and rejecting it belongs with content
+  management rather than with the transport pipeline. Related: `ObjectHead.sizeBytes` is a
+  non-nullable `number`, so "R2 did not say" is reported as `0` — `finalizeUpload` must not treat
+  that as proof of an empty object.
 - **A bound `content-type` is not a verified one.** Signing `content-type` into the
   presigned PUT (spec §7) stops a *mismatch*: R2 recomputes the signature over the
   request it received and returns 403 when the header is not the one that was signed,
@@ -115,7 +121,27 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
 - **`pnpm test:integration` cannot see `.env.local`.** Vite does not put `.env.local` into
   `process.env`, so the RLS suite fails with "Invalid environment configuration:
   SUPABASE_SERVICE_ROLE_KEY" unless the variables are exported first. A `pretest:integration`
-  step or Vitest `envDir`/`setupFiles` would remove the footgun.
+  step or Vitest `envDir`/`setupFiles` would remove the footgun. **Partly fixed during Phase 02**
+  by `src/lib/media/__tests__/setup-env.ts`, which calls Node's `process.loadEnvFile`; the RLS
+  suite no longer needs the variables exported.
+- **`pnpm test:e2e` still cannot see `.env.local`.** Playwright gets no equivalent fix, so
+  `E2E_MEDIA=1 pnpm test:e2e` **fails on a clean checkout** with the same misleading
+  "Invalid environment configuration: SUPABASE_SERVICE_ROLE_KEY" — `tests/e2e/media.spec.ts`
+  imports `getSupabaseAdminClient` and `deleteObject` into the test process, and the Next dev
+  server it starts reads `.env.local` while the test process does not. Found while running the
+  Phase 02 completion gate. The `loadEnvFile` call belongs in a Playwright `globalSetup` (or
+  `webServer.env`), so the gate command in the phase plan works as written.
+- **`.env.example` names a bucket that does not exist.** `R2_BUCKET_NAME=english-elearning-audio`,
+  left over from Phase 00; the real bucket is `yle-elearning-audio`. An operator who copies the
+  example gets `NoSuchBucket` on every R2 call and a Phase 02 green build, because nothing reads
+  the bucket name at build time. Found during the Phase 02 completion gate; not fixed, because
+  that task was documentation-only.
+- **Two cleanup safety properties are hand-verified only.** The `E2E_EMAIL_PREFIX` guard in
+  `scripts/cleanup-media.ts` and `scripts/cleanup-e2e-users.ts` was exercised by hand with nine
+  bad values, and the playback route's staff-draft branch (a teacher presigning a *draft*
+  asset's audio, which the E2E never does) was checked once over HTTP. No test fails if either is
+  removed, and the prefix rule is duplicated across the two scripts with nothing keeping them in
+  step. A static check beside `src/lib/media/__tests__/r2-boundary.test.ts` would pin both.
 - **Local Node is 24, CI is 22.** No version manager is installed (`nvm`/`fnm`/`volta`
   all absent). Verification used a portable Node 22.23.3 extracted outside the repo, so the
   Node 22 gate is reproducible without touching the system install.
