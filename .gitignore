@@ -31,6 +31,12 @@ yarn-error.log*
 .env.*
 !.env.example
 
+# local test assets — real audio lives here and must never be committed (no audio in Git).
+# Ignore the contents, not the directory, so the tracked files below can exist in a clone.
+local-assets/*
+!local-assets/.gitkeep
+!local-assets/README.md
+
 # typescript
 *.tsbuildinfo
 tsconfig.tsbuildinfo

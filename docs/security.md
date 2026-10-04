@@ -75,11 +75,20 @@ Teacher upload:
 
 1. authenticated teacher/admin requests upload URL;
 2. server validates MIME type and object path;
-3. server generates a short-lived presigned PUT URL;
+3. server generates a short-lived presigned PUT URL and records the asset as `pending`;
 4. browser uploads directly to R2;
-5. server/database stores metadata only after successful upload.
+5. server confirms the object with HEAD and marks the row `ready`.
 
-Do not accept arbitrary object keys from the client.
+The row is written in step 3, not step 5, so that no client-supplied key is ever an input to
+a write path: the key is minted once and the client refers to the row by id. `pending` means
+"key minted, object may not exist yet", so a half-finished upload is never treated as
+playable. A client's claim that an upload succeeded is never trusted — step 5 asks R2.
+
+Do not accept arbitrary object keys from the client. The key is built server-side from
+validated database identifiers, and the `media_assets` row is created by the server at
+signing time. A `CHECK` on `object_key` additionally refuses empty, absolute, traversing,
+and over-long keys, so a key that somehow reached the database another way still cannot
+describe a location outside its intended prefix.
 
 ## Input validation
 

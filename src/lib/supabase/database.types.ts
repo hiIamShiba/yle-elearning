@@ -388,9 +388,10 @@ export type Database = {
           id: string
           metadata: Json | null
           mime_type: string | null
-          object_key: string | null
+          object_key: string
           provider: string
           size_bytes: number | null
+          upload_state: string
         }
         Insert: {
           created_at?: string
@@ -399,9 +400,10 @@ export type Database = {
           id?: string
           metadata?: Json | null
           mime_type?: string | null
-          object_key?: string | null
+          object_key: string
           provider?: string
           size_bytes?: number | null
+          upload_state?: string
         }
         Update: {
           created_at?: string
@@ -410,9 +412,10 @@ export type Database = {
           id?: string
           metadata?: Json | null
           mime_type?: string | null
-          object_key?: string | null
+          object_key?: string
           provider?: string
           size_bytes?: number | null
+          upload_state?: string
         }
         Relationships: [
           {

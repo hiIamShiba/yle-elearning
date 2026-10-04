@@ -15,10 +15,33 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
 
 ## Phase 02 prerequisites
 
-- **Cloudflare R2**: create account + private bucket + CORS before Phase 02; fill `R2_*`
-  server env vars. `getServerEnv()` throws until all four exist.
-- **Sample dictation audio**: decide source (user-provided vs generated) before Phase 03
-  seeding.
+- **Cloudflare R2**: account, private bucket and credentials are in place — bucket
+  `yle-elearning-audio` verified reachable (HeadBucket 200), presigning verified, empty.
+  **Still outstanding: bucket CORS.** `GetBucketCors` returns 403 with the current R2
+  token, so CORS cannot be read or set from the app and must be configured in the
+  Cloudflare dashboard (Phase 02 needs `GET`/`PUT`/`HEAD` from the web origin, with
+  `Content-Type` in `AllowedHeaders` because the upload signature binds it).
+- **Sample dictation audio**: the owner is preparing a real MP3. Until it lands, tests
+  synthesise a short WAV, which exercises the same code path but not the MP3 byte path.
+
+## Phase 02 design decisions deferred
+
+- **`exercises.course_id`.** Phase 02 deliberately did not add it: the object key is
+  validated as course + (course, skill) link + exercise by (skill, slug), which needs no
+  new column. The cost is that an exercise cannot be traced to a course, so playback
+  cannot be enrollment-gated. Phase 04 owns the fix; the unique key
+  `(skill_id, slug)` likely becomes `(course_id, slug)`.
+- **Enrollment-gated playback.** Deferred for the same reason. Until then a published
+  exercise's audio is playable by any signed-in user, which matches the existing RLS
+  posture (published `exercises`/`exercise_items` are already readable by `anon`).
+- **Reaping abandoned uploads.** `upload_state = 'pending'` rows are orphaned sign
+  attempts. Nothing reads them as playable, so they are inert for now, but they
+  accumulate. A cleanup needs both a reaper and probably a partial index on
+  `upload_state`.
+- **Teacher ownership of `object_key`.** `media_assets_write_staff` is `for all`, so a
+  teacher can currently write any object key through PostgREST directly. The
+  application's own flow never lets a client choose a key, so this is a latent gap
+  rather than a live hole, but it belongs with Phase 04's content-ownership rules.
 
 ## Local development
 
@@ -33,6 +56,10 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
 
 ## Later phases
 
+- **Sample MP3 provenance**: `local-assets/audio/Part 1-Test1-PET Test.mp3` is PET practice
+  material. It is a local, never-committed test fixture, which is fine, but it must not be
+  seeded into course content without `permissionStatus` metadata recorded per
+  `docs/content-spec.md` (README product constraint). Phase 03 seeding depends on this.
 - **Playwright in CI**: add an E2E job in Phase 06 (browser install + build + start + test).
   CI currently runs lint → typecheck → unit → build only, so the E2E and integration suites
   are locally verified only.
@@ -45,6 +72,13 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
 - **Proxy session-refresh cost**: `src/proxy.ts` adds roughly 220ms per matched request for
   the `auth.getUser()` round trip. Revisit in Phase 06 if it shows up in real use; Supabase's
   strict-JWT mode replaces the network call with a local signature check.
+- **`pnpm test:integration` cannot see `.env.local`.** Vite does not put `.env.local` into
+  `process.env`, so the RLS suite fails with "Invalid environment configuration:
+  SUPABASE_SERVICE_ROLE_KEY" unless the variables are exported first. A `pretest:integration`
+  step or Vitest `envDir`/`setupFiles` would remove the footgun.
+- **Local Node is 24, CI is 22.** No version manager is installed (`nvm`/`fnm`/`volta`
+  all absent). Verification used a portable Node 22.23.3 extracted outside the repo, so the
+  Node 22 gate is reproducible without touching the system install.
 
 ## Resolved
 
@@ -63,3 +97,15 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
 - MCP `apply_migration` corrupts migration versions — use `supabase db push` instead.
 - Local/hosted parity verified: same 12 tables, same RLS flags, identical `anon` grants,
   19/19 RLS tests green on both.
+- **`media_assets` upload state migrated** (`20261004140644_media_upload_state`):
+  `object_key` is now `NOT NULL`, `upload_state text NOT NULL DEFAULT 'pending' CHECK
+  (upload_state IN ('pending','ready'))`, plus `media_assets_object_key_safe` rejecting
+  empty/absolute/trailing-slash/double-slash/backslash/`..`/over-512-char keys. Applied to
+  local and hosted with `supabase db push`. Constraints are wrapped in `DO` blocks because
+  Postgres has no `ADD CONSTRAINT IF NOT EXISTS`. RLS policies and grants deliberately
+  unchanged — verified identical on both projects, and a traversal key is refused on hosted.
+- **Phase 02 scope settled**: object key validated as course + (course, skill) + exercise by
+  (skill, slug) with no `exercises.course_id`; the sign endpoint creates the `media_assets`
+  row so a client key is never an input to a write path; playback is gated on published
+  exercise + signed-in user. Limits: 10 MiB, 5-minute GET and PUT TTL, MIME allowlist
+  `audio/mpeg` / `audio/mp3` / `audio/wav`.

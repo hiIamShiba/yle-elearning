@@ -102,14 +102,21 @@ Do not query answer keys from a student-facing request.
 ```text
 id UUID PK
 provider TEXT NOT NULL DEFAULT 'r2'
-object_key TEXT UNIQUE
+object_key TEXT NOT NULL UNIQUE
 mime_type TEXT
+upload_state TEXT NOT NULL DEFAULT 'pending' CHECK (upload_state IN ('pending', 'ready'))
 duration_ms INTEGER NULL
 size_bytes BIGINT NULL
 metadata JSONB
 created_by UUID FK -> profiles.id
 created_at TIMESTAMPTZ
 ```
+
+The row is created when the upload is signed, before the bytes exist, so `upload_state`
+separates "key minted, object may not be there yet" from "confirmed present". `object_key`
+is `NOT NULL` because the server always mints the key it stores; a client never supplies
+one. `size_bytes` stays nullable for the same reason `upload_state` exists — the real size
+is only known once the object can be HEADed.
 
 ### media_segments
 
