@@ -114,3 +114,12 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
   row so a client key is never an input to a write path; playback is gated on published
   exercise + signed-in user. Limits: 10 MiB, 5-minute GET and PUT TTL, MIME allowlist
   `audio/mpeg` / `audio/mp3` / `audio/wav`.
+- **Trailing newline is unenforced.** A one-off sweep (task 7, commit `c56fc10`) added the missing
+  EOF newline to 13 tracked text files under `src/` and `supabase/migrations/`, but nothing prevents
+  recurrence: `eslint.config.mjs` has no `eol-last` rule and there is no Prettier config, so a file
+  without a trailing newline passes `pnpm lint` silently. Add `"eol-last": "error"` to the ESLint
+  config, or a `.prettierrc` with `endOfLine: "lf"`, to make it permanent.
+- **Line endings are not pinned in the repo.** `core.autocrlf=true` is set locally and there is no
+  `.gitattributes`, so Git warns `LF will be replaced by CRLF the next time Git touches it` on every
+  LF-only file and a Windows clone can churn whole files on checkout. A `.gitattributes` with
+  `* text=auto eol=lf` would settle it. Flagged during the same sweep.
