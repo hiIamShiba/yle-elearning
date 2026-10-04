@@ -150,7 +150,7 @@ Vitest 5.0.1, and reaching for it would mean adding `vite` as a direct dependenc
 - [ ] **Step 2: Verify the setup did not break the existing suite**
 
 Run: `pnpm test` then `RUN_INTEGRATION=1 pnpm test:integration`
-Expected: 29 unit tests pass; 19 integration tests pass **without** the loader script. If
+Expected: 29 unit tests pass; the integration suite passes **without** the loader script. If
 integration still reports the missing-key error, the setup file is not registered.
 
 - [ ] **Step 3: Write the failing integration test**
@@ -171,8 +171,9 @@ Tests:
 | `student cannot see a draft asset row` | same query for `draftAsset` returns 0 rows |
 | `student cannot read object_key` | `select object_key from media_assets` returns an error containing `permission denied` |
 | `student cannot see a pending asset` | a third asset with `upload_state = 'pending'` attached to the published exercise returns 0 rows |
-| `staff read the same five columns as a student` | a teacher client successfully reads `id, mime_type` from `media_assets` — column grants are role-wide, so the existing `*_staff` policies still admit teachers but cannot widen their columns. Staff reach `object_key` through the service role, exactly as §8.1 states |
-| `anon is denied outright` | anon holds no `select` on `media_assets` at all, so the query errors with `permission denied` rather than returning 0 rows — "no rows" would imply a policy filtered them |
+| `staff read a draft asset, but not its object key` | a teacher client reads the granted columns for the draft asset successfully, **and** `select("object_key")` returns a non-null error — a column grant is role-wide, so the existing `*_staff` policies still admit teachers but cannot widen their columns. Staff reach `object_key` through the service role, exactly as §8.1 states |
+| `anon can read nothing` | anon holds no `select` on `media_assets` at all, so the query errors with `permission denied` rather than returning 0 rows — "no rows" would imply a policy filtered them |
+| `a student reads a published segment, but not a draft one` | direct queries on `media_segments` for the granted columns `(id, media_asset_id)`, asserting `media_asset_id` for the published segment and 0 rows for the draft one. Without this, nothing would catch RLS being disabled on that table |
 
 The third test is the one that fails loudly before the column grants land, because
 `authenticated` already holds table-level `select` from Phase 01.
@@ -180,8 +181,8 @@ The third test is the one that fails loudly before the column grants land, becau
 - [ ] **Step 4: Run it and confirm it fails for the right reason**
 
 Run: `RUN_INTEGRATION=1 pnpm test:integration`
-Expected: FAIL on `student cannot read object_key` and on `student sees a published asset row`
-(no policy yet). The other four pass.
+Expected: FAIL on the `object_key` denial test and on the published-asset-seen test (no policy
+yet). Every other case passes.
 
 - [ ] **Step 5: Write the migration**
 
@@ -263,7 +264,11 @@ Expected: local applies the migration; `db push` reports
 - [ ] **Step 7: Re-run the integration suite**
 
 Run: `RUN_INTEGRATION=1 pnpm test:integration`
-Expected: all six new tests pass, and the existing 19 RLS tests still pass.
+Expected: all new media tests pass, and every pre-existing RLS test in
+`src/lib/auth/__tests__/rls.integration.test.ts` still passes. Do not assert an absolute test
+count here: an earlier "cannot read media assets" case in the auth suite was removed by Task 1
+because it asserted a policy outcome that suite does not control, so the total legitimately fell
+while coverage rose. Judge by "no pre-existing test was lost", not by a number.
 
 - [ ] **Step 8: Prove the chain works as a student, not just as the service role**
 
