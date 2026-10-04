@@ -338,12 +338,31 @@ bypasses RLS, so a test written against it passes whether or not the policies ar
 |---|---|---|
 | Unit | key builder rejects traversal/injection and maps MIME → extension; size cap; state names | `src/lib/media/__tests__/` |
 | Integration | student cannot read `media_assets`; staff can; the `upload_state` constraint rejects unknown states; attach bounds rejected; **the chain-scoped policy matches a published asset and denies a draft one**; **a student cannot read `object_key` at all** | `*.integration.test.ts` |
-| E2E (browser) | teacher uploads a real file via presigned PUT → attaches → student plays it; student cannot obtain a draft's URL; oversize rejected in the UI | `tests/e2e/` |
+| E2E (browser) | teacher uploads a real file via presigned PUT → attaches → student plays it (`duration > 0`, not element visibility); student cannot obtain a draft's URL; oversize rejected in the UI | `tests/e2e/` |
 | Static | no client component imports the R2 client or references an `R2_` variable | alongside the existing `admin-boundary.test.ts` |
 
-The E2E suite runs against the **real** R2 bucket. A mock cannot catch the two risks that
-matter most here — a CORS misconfiguration and signature binding — because both fail in the
-browser, not in our code. Cleanup removes created objects, rows and users.
+The E2E suite runs against the **real** R2 bucket, and the reason is narrower than "a mock
+would miss two risks". A mock *can* cover signature binding, because §12.1 already did it from a
+plain script — an HTTP 403 needs no browser. What a script cannot do is observe a **CORS** failure,
+because that refusal is made by the browser before any request reaches the bucket, and CORS is
+unreadable from here (`GetBucketCors` is 403 with the current token). So the two halves are covered
+by two different mechanisms, and only the browser can supply the second:
+
+| Risk | Verified by |
+|---|---|
+| Signature binding (§7) | the §12.1 probe, from a script — a mismatched `Content-Type` is refused with 403 |
+| CORS configuration (§10) | the E2E suite, in a browser — `Content-Type` is not a CORS-safelisted header, so the presigned `PUT` is preceded by a preflight the bucket must allow |
+
+Note what the playback `GET` does **not** contribute. The `<audio>` element carries no
+`crossorigin` attribute (see the note in `src/app/(protected)/media/play/[mediaAssetId]/page.tsx`),
+so it fetches in no-CORS mode and playback works regardless of the bucket's CORS configuration.
+`duration > 0` proves the bytes flowed and reached a decoder; it does not prove CORS. A bucket with
+no CORS rule at all would still play, which is the deliberate consequence of not making playback
+depend on an unreadable setting.
+
+Cleanup removes created objects, rows and users. Object deletion is selected by `created_by` and
+never by key prefix, and a row is deleted only after its own object is confirmed gone — see
+`scripts/cleanup-media.ts`, which is the tool an operator runs for a killed run.
 
 Verification runs as the `authenticated` and `anon` roles, never `service_role`, which
 bypasses RLS and would pass regardless of the policies.
@@ -364,9 +383,11 @@ are recorded here so they are not re-litigated later. Ten checks, all passing:
 | probe object removed afterwards | bucket returned to 0 objects |
 
 The 403 on a mismatched content type is the load-bearing result: it is what makes spec §7 a
-verified property of R2 rather than an assumption about SDK behaviour. CORS remains
-unverifiable from here (`GetBucketCors` is 403 with the current token) and is confirmed by the
-E2E suite instead.
+verified property of R2 rather than an assumption about SDK behaviour. Note that this probe needs no
+browser — a script issuing the PUT sees the 403 directly — which is why §12 does not claim the
+browser for signature binding. CORS is the opposite case and stays unverifiable from here
+(`GetBucketCors` is 403 with the current token); it is confirmed by the E2E suite instead, through
+the upload's preflight rather than through playback.
 
 ### 12.2 Test audio
 

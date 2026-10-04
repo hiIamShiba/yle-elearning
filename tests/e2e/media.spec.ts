@@ -17,13 +17,14 @@ import { getSupabaseAdminClient } from "@/lib/supabase/admin";
  * refusal at all — only a browser can.
  *
  * **The assertion that matters.** `a student can play audio attached to a published exercise` does not
- * assert that the `<audio>` element is visible. It polls `document.querySelector("audio").duration`
- * until it is greater than zero, and that is the only assertion in the phase that proves bytes left
- * R2, crossed the network, and reached a decoder. An `<audio>` element renders perfectly happily when
- * its source cannot be fetched: it shows a play button, reports `duration === NaN`, and fires an
- * `error` event nobody is watching. So the failure this suite exists to catch — a URL the browser
- * cannot fetch — is *invisible* to a visibility assertion, and a suite that asserted visibility
- * would go green on a completely broken bucket.
+ * assert that the `<audio>` element is visible. It polls `document.querySelector("audio")` until the
+ * element reports a finite `duration` greater than zero *and* no media error, read from a single
+ * evaluation, and that is the only assertion in the phase that proves bytes left R2, crossed the
+ * network, and reached a decoder. An `<audio>` element renders perfectly happily when its source
+ * cannot be fetched: it shows a play button, reports `duration === NaN`, and fires an `error` event
+ * nobody is watching. So the failure this suite exists to catch — a URL the browser cannot fetch — is
+ * *invisible* to a visibility assertion, and a suite that asserted visibility would go green on a
+ * completely broken bucket.
  *
  * **What CORS does and does not prove here.** The GET that `<audio>` performs is deliberately *not*
  * made a CORS request: the element carries no `crossorigin` attribute (see the note in
@@ -41,11 +42,18 @@ import { getSupabaseAdminClient } from "@/lib/supabase/admin";
  * possibly reach a real bucket. The tests provision throwaway auth accounts, insert catalog rows,
  * and PUT real objects into the real bucket; they are not safe to run anywhere by accident.
  *
- * **Cleanup is in the file, not on an operator.** `afterAll` removes every object it created before
- * it removes any row that names one, and `pnpm test:e2e:cleanup:media` is the backstop for a run
- * that was killed. Objects before rows is the load-bearing ordering: a row is deleted only once its
- * object is gone, because an object with no row naming it is unreachable forever, while a row whose
- * object delete failed still names both its key and its creator and the next run finds it.
+ * **Cleanup is in the file, not on an operator.** `afterAll` removes every object *it* created before
+ * it removes any row that names one, and `pnpm test:e2e:cleanup:media` is the backstop for a run that
+ * was killed. Two properties are load-bearing, and both are the ones `scripts/cleanup-media.ts` argues
+ * for at length:
+ *
+ * - Selection is by `created_by`, never unfiltered. An unfiltered read would return every asset in the
+ *   project, and deleting each one's object destroys real recordings irreversibly — and because the
+ *   row delete would be filtered by the same column, it would leave a real teacher's `ready` row
+ *   pointing at a key that no longer resolves.
+ * - Objects before rows, and a row only once its own object is confirmed gone. The opposite order
+ *   creates an object no row points at, which nothing in this project can list, find or clean up
+ *   again; a row whose delete failed still names its key and its creator, so the next run finds it.
  */
 
 const RUN = process.env.E2E_MEDIA === "1";
@@ -53,13 +61,17 @@ const RUN = process.env.E2E_MEDIA === "1";
 /**
  * Every address this file creates starts with this prefix.
  *
- * The same value `pnpm test:e2e:cleanup` and `pnpm test:e2e:cleanup:media` select on. It is read
- * here rather than hard-coded so a project can narrow it, and both cleanup scripts now **refuse** a
- * prefix that is empty or shorter than four characters — `"anything".startsWith("")` is true for
- * every account in the project, so an `E2E_EMAIL_PREFIX=` in an env file would otherwise select every
- * user, every `media_assets` row and every exercise, and delete real audio from a private bucket
- * where no client can read `object_key` back. Do not "helpfully" pass an empty one here: the suites
- * would provision addresses nothing can then find to clean up.
+ * The same value `pnpm test:e2e:cleanup` and `pnpm test:e2e:cleanup:media` select on, and the same
+ * two rules both cleanup scripts enforce before deleting anything: at least four characters, and ending
+ * on `-`, `_`, `.` or `+`. The empty case is the dangerous one — `"anything".startsWith("")` is true
+ * for every account in the project, so `E2E_EMAIL_PREFIX=` in an env file would otherwise select every
+ * user, every `media_assets` row and every exercise, and delete real audio from a private bucket where
+ * no client can read `object_key` back. The trailing-separator rule is what stops a mistyped prefix
+ * reaching a real account at all: `e2e-` cannot match `e2exam@example.com`, and `admin` cannot reach
+ * `admin@example.com` without being made to finish the token.
+ *
+ * Do not "helpfully" pass an empty one here: the suites would provision addresses nothing can then find
+ * to clean up.
  */
 const EMAIL_PREFIX = process.env.E2E_EMAIL_PREFIX ?? "e2e-";
 
@@ -67,6 +79,21 @@ const PASSWORD = "e2e-password-1";
 
 /** The audio file used when `E2E_SAMPLE_AUDIO` is unset. Gitignored; see `local-assets/README.md`. */
 const DEFAULT_SAMPLE_AUDIO = "local-assets/audio/sample.mp3";
+
+/**
+ * Thirty seconds for any assertion that waits on a Server Action.
+ *
+ * Every one of them crosses three boundaries: the browser, a dev server that compiles the route on
+ * first request, a Supabase round trip and an R2 signature. The five-second default is enough once
+ * all of that is warm and not enough the first time, and the failure that produces is the worst kind
+ * — a timeout on an assertion about a feature that works. Passed explicitly per assertion rather than
+ * raised globally in `playwright.config.ts`, because the auth suite has no reason to wait this long
+ * for anything.
+ *
+ * Declared before the helpers that close over it, since a `const` used by a function defined above it
+ * reads as a use-before-declaration even though the call always happens long after module evaluation.
+ */
+const SERVER_ROUND_TRIP = { timeout: 30_000 };
 
 type Role = "student" | "teacher" | "admin";
 
@@ -150,13 +177,19 @@ async function provision(label: string, role: Role = "student") {
   return { id: data.user.id, email };
 }
 
-/** The real sign-in flow through the real form, exactly as `auth.spec.ts` does it. */
+/**
+ * The real sign-in flow through the real form, exactly as `auth.spec.ts` does it.
+ *
+ * The URL assertion carries the same explicit timeout as the other Server Action waits, because it is
+ * the same wait: `signIn` is a Server Action, and this suite already learned that a five-second
+ * web-first default is not enough for one on a cold dev server.
+ */
 async function signIn(page: Page, email: string, password = PASSWORD) {
   await page.goto("/login");
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Password").fill(password);
   await page.getByRole("button", { name: "Sign in" }).click();
-  await expect(page).toHaveURL(/\/dashboard$/);
+  await expect(page).toHaveURL(/\/dashboard$/, SERVER_ROUND_TRIP);
 }
 
 /**
@@ -299,17 +332,27 @@ async function attachToItem(page: Page, mediaAssetId: string, exerciseItemId: st
 }
 
 /**
- * The player's own reading of how long the recording is, straight from the media element.
+ * What the media element currently says about itself: how long it is, and what went wrong if anything
+ * did.
  *
- * Returned raw on purpose, including the two values that mean "not playable": `NaN` before metadata
+ * **Both readings come from one evaluation, deliberately.** An earlier version polled `duration` and
+ * then, as a second assertion, polled `error` — which can never fail, because it only ran once
+ * `duration > 0` had already settled, and a settled element has no error. That is worse than a
+ * redundant assertion: the comment beside it promised a distinct diagnostic for "the bytes arrived but
+ * would not decode", and the code could not deliver one. Read together, the pair is one consistent
+ * snapshot, and either half can still be the thing that fails.
+ *
+ * `duration` is returned raw, including the two values that mean "not playable": `NaN` before metadata
  * has loaded (and forever, if the fetch failed) and `Infinity` for a stream whose length the browser
  * cannot determine. Normalising either to a placeholder would hide the difference between "has not
  * loaded yet" and "will never load", which is precisely the difference a poll has to keep making.
  */
-function readDuration(page: Page): Promise<number> {
+function readMediaState(page: Page): Promise<{ duration: number; errorCode: number | null }> {
   return page.evaluate(() => {
     const audio = document.querySelector("audio");
-    return audio === null ? Number.NaN : audio.duration;
+    if (audio === null) return { duration: Number.NaN, errorCode: null };
+
+    return { duration: audio.duration, errorCode: audio.error?.code ?? null };
   });
 }
 
@@ -320,18 +363,6 @@ function readDuration(page: Page): Promise<number> {
  * going until the number means something.
  */
 const DURATION_POLL = { timeout: 20_000, intervals: [250, 500, 1_000] };
-
-/**
- * Thirty seconds for any assertion that waits on a Server Action.
- *
- * Every one of them crosses three boundaries: the browser, a dev server that compiles the route on
- * first request, a Supabase round trip and an R2 signature. The five-second default is enough once
- * all of that is warm and not enough the first time, and the failure that produces is the worst kind
- * — a timeout on an assertion about a feature that works. Passed explicitly per assertion rather
- * than raised globally in `playwright.config.ts`, because the auth suite has no reason to wait this
- * long for anything.
- */
-const SERVER_ROUND_TRIP = { timeout: 30_000 };
 
 test.beforeAll(async () => {
   if (!RUN) return;
@@ -454,25 +485,53 @@ test.afterAll(async () => {
 
   const admin = getSupabaseAdminClient();
 
-  // Every object first, and each row only after its own object is gone — see the header. `object_key`
-  // is unreadable by `authenticated` by design, so this read has to be through the service role, and
-  // DELETE in S3 is idempotent, so an asset whose object never arrived still deletes cleanly.
-  const { data: assets } = await admin.from("media_assets").select("id, object_key");
+  // Objects first, and only *this run's* objects: `.eq("created_by", …)` is load-bearing rather than
+  // tidier. An unfiltered select would return every asset in the project, and calling `deleteObject` on
+  // each one destroys a real teacher's recordings — bytes gone from a private bucket where no client
+  // can read `object_key` back, which is the one irreversible outcome this project has. The row delete
+  // below is filtered by the same column, so an unfiltered object sweep would leave the worst possible
+  // state behind: a real teacher's `ready` row pointing at a key that no longer resolves, i.e. a broken
+  // player in production, created by the suite whose job is catching broken players.
+  // `scripts/cleanup-media.ts` is the tool that says this at length; this file does the same thing.
+  //
+  // `object_key` is unreadable by `authenticated` by design, so this read goes through the service
+  // role, and DELETE in S3 is idempotent, so an asset whose object never arrived still deletes cleanly.
+  const { data: assets } = await admin
+    .from("media_assets")
+    .select("id, object_key")
+    .eq("created_by", ids.teacher);
+
+  // Only the rows whose object is confirmed gone. The opposite order of reasoning is what makes an
+  // unreachable orphan: an object with no row naming it cannot be listed, found or cleaned up by
+  // anything in this project, while a row that survives still records both its key and its creator, so
+  // the next run — or `pnpm test:e2e:cleanup:media` — finds and removes it. An asset whose delete threw
+  // is therefore kept on purpose, and the warning above says which one it was.
+  const removedAssetIds: string[] = [];
   for (const asset of assets ?? []) {
     try {
       await deleteObject(asset.object_key);
+      removedAssetIds.push(asset.id);
     } catch (error) {
       console.warn(
-        `[media e2e] Could not delete object for media asset ${asset.id}: ` +
+        `[media e2e] Could not delete the object for media asset ${asset.id}; its row is being ` +
+          `kept so the next cleanup can find it: ` +
           (error instanceof Error ? error.message : String(error)),
       );
     }
   }
 
   // Assets before exercises: `media_segments` cascade from the asset, and
-  // `exercise_items.media_segment_id` is ON DELETE SET NULL, so neither root blocks the other.
-  // `exercises.skill_id` is ON DELETE RESTRICT, which is why the skill is last of the three.
-  await admin.from("media_assets").delete().eq("created_by", ids.teacher);
+  // `exercise_items.media_segment_id` is ON DELETE SET NULL, so neither root blocks the other. Only the
+  // assets whose object is confirmed gone, for the reason given above the loop.
+  if (removedAssetIds.length > 0) {
+    await admin.from("media_assets").delete().in("id", removedAssetIds);
+  }
+
+  // The courses, skills and exercises go regardless. They are fixture debris with no claim on any
+  // object — the audio the run actually uploaded is named by the `media_assets` rows, not by these —
+  // and `exercises.skill_id` is ON DELETE RESTRICT, so they cannot be left behind without also leaving
+  // the skill. An asset kept above survives its exercise's deletion: nothing here references the
+  // exercise, and its segment cascade clears the item's `media_segment_id` rather than blocking it.
   await admin.from("exercises").delete().eq("skill_id", ids.skill);
   await admin.from("skills").delete().eq("id", ids.skill);
   // `course_skills` cascades from both parents, so deleting the course is enough for the link.
@@ -519,13 +578,15 @@ test.describe("audio upload, attach and playback", () => {
 
     publishedAssetId = await uploadSample(page);
 
-    // The upload form's own summary line proves the browser measured the file and that the server
-    // accepted the result. Not asserted on its own, but it is what makes the attach below possible:
-    // `attachAssetToItem` needs a known duration to default `endMs` to, and refuses without one.
+    // The upload form's own summary line, which is what makes the attach below possible:
+    // `attachAssetToItem` needs a known duration to default `endMs` to, and refuses without one. The
+    // `uploadSample` helper has already asserted the exact sentence this is a weaker restatement of, so
+    // this line is deliberately *not* followed by a second `not.toBe("")` on the returned id: a helper
+    // that returns an unmatched id is a helper that throws, so such an assertion can never fail and
+    // only adds a line that looks like coverage.
     await expect(page.getByTestId("audio-status")).toContainText("recorded", SERVER_ROUND_TRIP);
 
-    const publishedSegmentId = await attachToItem(page, publishedAssetId, ids.publishedItem);
-    expect(publishedSegmentId).not.toBe("");
+    await attachToItem(page, publishedAssetId, ids.publishedItem);
 
     // Reloaded between the two recordings, for a reason that is easy to get wrong: `attach-status`
     // survives a second submit, so without the reload the next `toContainText` would match the
@@ -544,9 +605,13 @@ test.describe("audio upload, attach and playback", () => {
     // the option is one this fixture created.
     await page.getByTestId("audio-exercise").selectOption(draftExerciseSlug);
     draftAssetId = await uploadSample(page);
-    const draftSegmentId = await attachToItem(page, draftAssetId, ids.draftItem);
-    expect(draftSegmentId).not.toBe("");
+    await attachToItem(page, draftAssetId, ids.draftItem);
 
+    // The one assertion here that can fail on its own, and the reason the draft-denial test below is
+    // worth having: two uploads means two assets. If they were ever the same id, the draft test would be
+    // asserting against an asset that the published item also points at — visible through that item,
+    // so the denial would pass for the wrong reason, or fail for a reason that has nothing to do with
+    // publication.
     expect(draftAssetId).not.toBe(publishedAssetId);
   });
 
@@ -560,19 +625,30 @@ test.describe("audio upload, attach and playback", () => {
 
     await expect(page.getByTestId("player")).toBeVisible({ timeout: SERVER_ROUND_TRIP.timeout });
 
-    // The assertion the suite exists for. `document.querySelector("audio")`, not the testid: the
-    // `player` testid could one day move to a wrapper, and this has to keep reading the media
-    // element itself. `NaN` — which is what `duration` reports both before metadata loads and after a
-    // failed fetch — is not greater than zero, so the poll waits for the number to become real.
-    await expect.poll(() => readDuration(page), DURATION_POLL).toBeGreaterThan(0);
-
-    // And the element did not merely survive the fetch with an error parked on it. `duration > 0`
-    // implies this, and it is asserted anyway because the failure messages are completely different:
-    // a duration that never settles says "no bytes", and `MEDIA_ELEMENT_ERR_SRC_NOT_SUPPORTED` says
-    // "bytes arrived and could not be decoded", which points at the file rather than at the bucket.
+    // The assertion the suite exists for, and the reason `readMediaState` returns two readings rather
+    // than one: both have to come from the *same* evaluation, or the second is describing a moment the
+    // first never observed. An earlier version polled `duration`, then separately polled `error` — which
+    // could not fail, because it only ran once the duration had settled and a settled element has no
+    // error. The pair is matched as one object below so neither half can be true of a different reading
+    // than the other.
+    //
+    // `document.querySelector("audio")`, not the testid: the `player` testid could one day move to a
+    // wrapper, and this has to keep reading the media element itself.
+    //
+    // The message is the diagnostic, and it names both failures because they need different responses:
+    // a duration that never settles means no usable bytes arrived — an expired signature, a missing
+    // object, a refused fetch — while `MEDIA_ELEMENT_ERR_SRC_NOT_SUPPORTED` (code 4) means bytes
+    // arrived and would not decode, which points at the file rather than at the bucket.
     await expect
-      .poll(() => page.evaluate(() => document.querySelector("audio")?.error?.code ?? null))
-      .toBeNull();
+      .poll(
+        async () => {
+          const state = await readMediaState(page);
+          // `NaN > 0` is false, so an unsettled element never satisfies this and the poll keeps going.
+          return state.duration > 0 && state.errorCode === null;
+        },
+        DURATION_POLL,
+      )
+      .toBe(true);
   });
 
   test("a student cannot play audio attached to a draft exercise", async ({ page }) => {
@@ -623,13 +699,23 @@ test.describe("the upload guard", () => {
       timeout: SERVER_ROUND_TRIP.timeout,
     });
 
-    // **What this proves, precisely.** The client-side size check in `upload-form.tsx` runs *before*
-    // `requestUploadUrl`, so this test never reaches the server: it covers the guard a teacher meets
-    // in a browser, and nothing in `actions.ts`. The signing-time oversize branch — where
-    // `assertUploadSizeWithinLimit` refuses the declared `sizeBytes` — is unreachable through this
-    // form by construction, and is covered by `src/lib/media/__tests__/actions.test.ts` instead. The
-    // finalize-time check against the length R2 reports is likewise unreachable here, because no
-    // object is ever PUT. Asserting the server branch here would require weakening the client's.
+    // **What this proves, and what it cannot.** It proves the brief's claim: an oversize file is
+    // rejected, and the teacher is told the limit rather than left guessing (spec §9).
+    //
+    // It cannot prove *which* check did it. The client guard in `upload-form.tsx` runs before
+    // `requestUploadUrl`, so on today's code nothing reaches the server — but the server's own refusal
+    // from `assertUploadSizeWithinLimit` reads "Audio files must be 10 MB or smaller (10485760 bytes)",
+    // which contains the same "10 MB" this test looks for. Deleting the client guard would leave this
+    // test green, by way of the server. So it is a test about the observable behaviour, not about the
+    // layer that produces it, and it is not evidence about `actions.ts`.
+    //
+    // The signing-time and finalize-time branches are covered by
+    // `src/lib/media/__tests__/actions.test.ts` instead — the latter is unreachable through this form
+    // by construction, because no object is ever PUT.
+    //
+    // And the status must be absent, because the two elements are asserted independently: a stale
+    // `audio-status` beside a fresh `audio-error` would tell a teacher a recording was made while the
+    // same screen explained why the one they just attempted was not.
     await expect(page.getByTestId("audio-status")).toHaveCount(0);
   });
 });
