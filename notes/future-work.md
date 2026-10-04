@@ -72,6 +72,11 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
 - **Proxy session-refresh cost**: `src/proxy.ts` adds roughly 220ms per matched request for
   the `auth.getUser()` round trip. Revisit in Phase 06 if it shows up in real use; Supabase's
   strict-JWT mode replaces the network call with a local signature check.
+- **Hand-written UUIDs will fail `z.uuid()`.** Every media action validates `mediaAssetId` with
+  `z.uuid()`, which rejects unhyphenated ids **and** hyphenated ids whose version nibble is outside
+  1–8. `gen_random_uuid()` always passes, so nothing today is affected — but a Phase 03/04 seed
+  script that writes a "nice-looking" id such as `00000000-0000-0000-0000-000000000001` will be
+  rejected at the action boundary. Verified against Zod 4.6.5.
 - **`pnpm test:integration` cannot see `.env.local`.** Vite does not put `.env.local` into
   `process.env`, so the RLS suite fails with "Invalid environment configuration:
   SUPABASE_SERVICE_ROLE_KEY" unless the variables are exported first. A `pretest:integration`

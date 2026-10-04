@@ -615,13 +615,17 @@ git commit -m "feat(media): presigned URL and object head access"
     Promise<{ id: string; durationMs: number | null } | null>;   // cookie client, RLS decides
   export async function readObjectKeyAsService(mediaAssetId: string): Promise<string | null>;
   export async function readAssetAsService(mediaAssetId: string):
-    Promise<{ mimeType: string | null; uploadState: string } | null>;   // needed by finalizeUpload
+    Promise<{ objectKey: string; mimeType: string | null } | null>;   // needed by finalizeUpload
   ```
 
 `readAssetAsService` is a seventh function beyond the six the operations imply. `finalizeUpload` must
 compare the object's real content type against the type the row recorded, and the cookie-scoped
 client cannot read `mime_type` for a `pending` row, so the row has to be re-read as the service role
 before the comparison. Without it the content-type check has nothing to compare against.
+
+Its return type carries **only** the two fields a caller uses. A function whose own doc comment
+explains how dangerous the service role is should not fetch columns nothing consumes through the
+role that bypasses RLS: asking for a column should be a decision someone makes on purpose.
 
 - [ ] **Step 1: Write the failing tests**
 

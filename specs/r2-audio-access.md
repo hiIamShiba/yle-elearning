@@ -274,7 +274,9 @@ identical failures differ per request.
 
 - **Student-facing failures collapse.** For a non-staff caller, "no such asset", "still
   uploading" and "belongs to an unpublished exercise" all return one generic *not available*
-  response. Otherwise asset ids can be probed to enumerate draft exercises.
+  response. Otherwise asset ids can be probed to enumerate draft exercises. A malformed id is
+  rejected earlier still, by schema validation, with its own message: a value that fails validation
+  cannot name a real row, so the split discloses nothing about what exists.
 - **Teacher-facing failures stay specific.** A rejected MIME type or oversize file returns a
   precise, actionable reason — that teacher needs to know the file was 14 MB.
 - **R2 unreachable is a 503, not a 500**, so the UI can say "try again".
