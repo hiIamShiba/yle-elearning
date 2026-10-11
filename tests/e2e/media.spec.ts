@@ -632,8 +632,8 @@ test.afterAll(async () => {
         ? `[media e2e] Kept both test accounts (teacher ${ids.teacher}, student ${ids.student}) and ` +
             `${keptAssetIds.length} media asset row(s) whose objects could not be confirmed deleted` +
             (readFailed ? ", and the read of this run's assets had failed" : "") +
-            ". Run pnpm test:e2e:cleanup:media to finish; running pnpm test:e2e:cleanup first would " +
-            "delete the accounts and orphan the recordings for good."
+            ". Run pnpm test:e2e:cleanup:all to finish; it cleans media before accounts, which is " +
+            "the only order that cannot orphan a recording."
         : "[media e2e] No teacher account was recorded, so beforeAll did not finish provisioning the " +
             "fixture. Nothing was uploaded and no account was created; the leftover rows are catalog " +
             "debris and carry no object, so they are safe to ignore or delete by hand.",

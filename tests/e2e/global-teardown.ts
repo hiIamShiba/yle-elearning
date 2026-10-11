@@ -5,9 +5,9 @@ import { join } from "node:path";
  * Runs `scripts/cleanup-e2e-all.ts` after every E2E run, so the two cleanup scripts cannot be run in
  * the wrong order and an interrupted run cleans itself up.
  *
- * `media_assets.created_by` is `ON DELETE SET NULL`, so `pnpm test:e2e:cleanup` deletes the auth
- * users without deleting the media rows they created -- it deletes the only link that made those
- * rows findable. After that, `scripts/cleanup-media.ts` can only count them and warn, and the
+ * `media_assets.created_by` is `ON DELETE SET NULL`, so deleting an auth user does not delete the
+ * media rows it created -- it deletes the only link that made those rows findable. After that,
+ * `scripts/cleanup-media.ts` can only count them and warn, and the
  * objects behind them sit in a private bucket with no row naming them. That leftover cannot be
  * cleaned up again by anything in this project, and both cleanup scripts already refuse to guess.
  *
