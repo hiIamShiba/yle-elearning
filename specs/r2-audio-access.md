@@ -132,7 +132,10 @@ Returns `{ url, expiresAt, durationMs }`.
 
 The two-step shape is deliberate. RLS makes the authorization decision, and the admin client —
 which bypasses it — is used only for the secret-bearing column of a row already proven visible.
-Staff reach draft audio through the `*_staff` policies, which are unchanged.
+Staff reach draft audio through the `*_select_staff` read policies, which are unchanged. The
+`for all` write policies were dropped along with the `authenticated` write grants, so a staff
+session cannot reach `object_key` or delete a row through PostgREST — every write goes through the
+service role after a server-side role check.
 
 A draft exercise's audio is genuinely unreachable for a student, because the policy's join
 requires `is_published`.

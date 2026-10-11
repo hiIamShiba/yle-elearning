@@ -53,7 +53,7 @@ Tests:
 | `src/lib/media/__tests__/upload-selection.test.ts` | 13 |
 | `src/lib/media/__tests__/mime.test.ts` | 10 |
 | `src/lib/media/__tests__/r2-boundary.test.ts` | 7 |
-| `src/lib/media/__tests__/media-rls.integration.test.ts` | 8 (live database) |
+| `src/lib/media/__tests__/media-rls.integration.test.ts` | 16 (live database) |
 | `tests/e2e/media.spec.ts` | 5 (`E2E_MEDIA=1`-gated) |
 
 Documentation:
@@ -82,7 +82,7 @@ Documentation:
 
 ## 3. Migrations added
 
-Three, applied to local and hosted with `supabase db push`, never through MCP (Phase 01 established
+Four, applied to local and hosted with `supabase db push`, never through MCP (Phase 01 established
 that `apply_migration` corrupts version prefixes).
 
 1. **`20261004140644_media_upload_state.sql`.** `object_key` → `NOT NULL`; `upload_state text NOT NULL
@@ -107,7 +107,17 @@ that `apply_migration` corrupts version prefixes).
    database comment is what the Supabase dashboard shows. Migrated comments are append-only, so this
    file is the correction.
 
-Both migrations verified as `anon` and `authenticated`. Nothing is asserted through `service_role`,
+4. **`20261004221034_media_authenticated_write_revoked.sql`.** Added by the final whole-branch review.
+   `revoke insert, update, delete on media_assets, media_segments from authenticated`, and the two
+   `*_write_staff` policies dropped. Phase 01 granted table-level writes and gated them with
+   `for all` policies, which cover `DELETE` — so a signed-in teacher could `delete()` an asset
+   through PostgREST with no application code involved, cascading the segment away and stranding
+   the R2 object irreversibly. The policies were dropped rather than left because a surviving
+   `for all` policy turns any future partial re-grant back into a silent `DELETE` grant; the read
+   policies (`*_select_staff`) are untouched, and nothing in the application writes media through a
+   cookie-scoped client, so no path had to be rerouted.
+
+All four verified as `anon` and `authenticated`. Nothing is asserted through `service_role`,
 which bypasses RLS and would pass regardless of whether the policies are correct.
 
 ## 4. Acceptance criteria
@@ -151,7 +161,7 @@ Verification reads only: `ListObjectsV2`, `GetBucketCors`, PostgREST counts, `au
 | lint | `pnpm lint` | clean, no output |
 | typecheck | `pnpm typecheck` | clean (`next typegen` + `tsc --noEmit`) |
 | Unit | `pnpm test` | **103 passed, 9 files, 0 failed, 0 skipped** |
-| Integration (hosted DB) | `RUN_INTEGRATION=1 pnpm test:integration` | **26 passed, 2 files, 0 skipped** |
+| Integration (hosted DB) | `RUN_INTEGRATION=1 pnpm test:integration` | **34 passed, 2 files, 0 skipped** |
 | E2E | `E2E_MEDIA=1 … test:e2e` | **7 passed, 14 skipped** |
 | Build | `pnpm build` | clean; 11 routes, including `ƒ /teacher/audio` and `ƒ /media/play/[mediaAssetId]` |
 
@@ -159,7 +169,7 @@ Unit, per file: `actions` 27 · `object-key` 17 · `upload-selection` 13 · `aut
 `schemas` 11 · `mime` 10 · `r2-boundary` 7 · `admin-boundary` 3 · `env` 2. Phase 01 closed at 29
 unit tests, so **74 of the 103 are new to this phase**, across five new files.
 
-Integration, per file: `rls.integration` 18 + `media-rls.integration` 8 = **26**.
+Integration, per file: `rls.integration` 18 + `media-rls.integration` 16 = **34**.
 
 E2E, 21 collected: **2 smoke passed + 5 media passed, 14 skipped.** The 14 skips are
 `tests/e2e/auth.spec.ts`, gated on `E2E_AUTH=1`, which is deliberately off here — Phase 01's suite,
