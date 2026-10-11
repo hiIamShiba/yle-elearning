@@ -79,6 +79,14 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
   binding — a defence-in-depth stack, not content validation. Revisit with transcoding,
   or the moment anyone other than a teacher can reach an upload form.
 
+- **The local Vector container was crash-looping on an IPv6 routing fault.** Supabase's local log
+  aggregator connects to the Docker daemon to capture container logs; on this host it resolved the
+  daemon gateway to an IPv6 address and got `Network unreachable`, so it shut down and its restart
+  policy looped it indefinitely. `supabase stop && supabase start` does **not** fix it — that was my
+  first guess and it was wrong. `[analytics] enabled = false` in `supabase/config.toml` removes the
+  container entirely; all other local services start normally and nothing in the project reads those
+  logs. Flip it back if your Docker has IPv6 connectivity and you want `supabase logs`.
+
 ## Local development
 
 - `supabase start` requires Docker Desktop. The stack replays every migration from scratch,
