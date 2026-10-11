@@ -39,7 +39,7 @@ export function UploadForm({ catalog }: { catalog: UploadCatalog }) {
   // exercise for this recording." Choosing the first triple that is actually complete means the form
   // is always in a state a submit can succeed from.
   const [selection, setSelection] = useState(() => firstUploadableSelection(catalog));
-  const { courseSlug, skillCode, exerciseSlug } = selection;
+  const { courseSlug, skillCode, exerciseSlug, exerciseType } = selection;
 
   const [status, setStatus] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -64,15 +64,46 @@ export function UploadForm({ catalog }: { catalog: UploadCatalog }) {
   }
 
   function chooseSkill(nextSkillCode: string) {
+    const exercisesInNextSkill = exercisesInSkill(catalog, nextSkillCode);
     setSelection({
       courseSlug,
       skillCode: nextSkillCode,
-      exerciseSlug: exercisesInSkill(catalog, nextSkillCode)[0]?.slug ?? "",
+      exerciseSlug: exercisesInNextSkill[0]?.slug ?? "",
+      exerciseType: exercisesInNextSkill[0]?.exerciseType ?? "",
     });
   }
 
-  function chooseExercise(nextExerciseSlug: string) {
-    setSelection({ ...selection, exerciseSlug: nextExerciseSlug });
+  /**
+   * Takes the option's *index* rather than its value, because the value no longer identifies the
+   * exercise.
+   *
+   * `exercises` is unique on (skill_id, slug, exercise_type) since Phase 03 Task 1's migration, so
+   * two exercises under one skill can share a slug and the option list can hold two options with
+   * the same value. Selecting the first would be indistinguishable from selecting the second, and
+   * `requestUploadUrl` resolves an exercise from the slug *and* the type. The index maps onto
+   * `exercises` -- the same array the options are rendered from, in the same render -- so the index
+   * the browser reports is the index of the exercise the teacher actually chose.
+   *
+   * The value stays the slug rather than becoming `type:slug`: `tests/e2e/media.spec.ts` selects by
+   * slug, and a slug that reaches a `<select>` has already been proven safe to put in an object key.
+   *
+   * The one residual case that shared value leaves, named so it is not discovered later: if a
+   * course or skill change resets the exercise to the first option whose slug is the one already
+   * selected, React sees no change in `value` and leaves the browser on whichever duplicate the
+   * teacher had picked, so the highlighted option and this state can differ. The submit then files
+   * audio against the exercise this state names -- still one of the chosen skill's exercises, and
+   * not necessarily the highlighted row. Closing it completely needs a value that carries the type,
+   * which is a change to how the E2E addresses this control.
+   */
+  function chooseExercise(nextExerciseIndex: number) {
+    const exercise = exercises[nextExerciseIndex];
+    if (!exercise) return;
+
+    setSelection({
+      ...selection,
+      exerciseSlug: exercise.slug,
+      exerciseType: exercise.exerciseType,
+    });
   }
 
   /**
@@ -140,6 +171,7 @@ export function UploadForm({ catalog }: { catalog: UploadCatalog }) {
         courseSlug,
         skillCode,
         exerciseSlug,
+        exerciseType,
         mimeType,
         sizeBytes: file.size,
       });
@@ -261,13 +293,27 @@ export function UploadForm({ catalog }: { catalog: UploadCatalog }) {
             id="audio-exercise"
             data-testid="audio-exercise"
             value={exerciseSlug}
-            onChange={(event) => chooseExercise(event.target.value)}
+            onChange={(event) => chooseExercise(event.target.selectedIndex)}
           >
-            {exercises.map((exercise) => (
-              <option key={exercise.slug} value={exercise.slug}>
-                {exercise.isPublished ? exercise.title : `${exercise.title} (draft)`}
-              </option>
-            ))}
+            {exercises.map((exercise) => {
+              // `id` rather than `slug` for the key: two exercises under one skill can now share
+              // a slug, and a duplicated key is how React silently drops one of the two options.
+              //
+              // The label names the type, which is the other half of the same fact. A dropdown
+              // identifying two exercises by a slug they share would render two identical rows,
+              // and the teacher would have to guess which one the recording was filed under.
+              const label = `${exercise.title} (${exercise.exerciseType})`;
+
+              return (
+                // The value stays the slug, so selecting by slug keeps working and so the value
+                // is one `buildMediaObjectKey` has already proven safe inside a path. The chosen
+                // exercise is identified by index rather than by this value -- see
+                // `chooseExercise`.
+                <option key={exercise.id} value={exercise.slug}>
+                  {exercise.isPublished ? label : `${label} (draft)`}
+                </option>
+              );
+            })}
           </SelectField>
         )}
       </div>

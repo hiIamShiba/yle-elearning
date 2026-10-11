@@ -28,11 +28,15 @@ import {
  * `exercises` are keyed by skill code rather than nested under a skill, because that is the shape the
  * real catalog has -- `UploadCatalog` carries them as one flat list and the skill code is what links
  * them. Building the flat shape directly keeps these tests honest about that.
+ *
+ * `exerciseType` defaults to `dictation` rather than being required everywhere: the seeded project's
+ * only exercise type is Dictation, and a test that is not about the type should not have to restate
+ * it. The two tests that are about it pass their own.
  */
 function catalogOf(input: {
   courses?: { slug: string; name?: string }[];
   skills?: { code: string; courseSlugs: string[]; name?: string }[];
-  exercises?: { skillCode: string; slug: string; id?: string; title?: string }[];
+  exercises?: { skillCode: string; slug: string; id?: string; title?: string; exerciseType?: string }[];
   items?: UploadCatalog["items"];
 }): UploadCatalog {
   return {
@@ -49,6 +53,7 @@ function catalogOf(input: {
       id: exercise.id ?? `id-${exercise.skillCode}-${exercise.slug}`,
       slug: exercise.slug,
       title: exercise.title ?? exercise.slug,
+      exerciseType: exercise.exerciseType ?? "dictation",
       skillCode: exercise.skillCode,
       isPublished: true,
     })),
@@ -88,6 +93,7 @@ describe("firstUploadableSelection", () => {
       courseSlug: "b1-preliminary",
       skillCode: "LISTENING",
       exerciseSlug: "listening-dictation-001",
+      exerciseType: "dictation",
     });
   });
 
@@ -110,6 +116,7 @@ describe("firstUploadableSelection", () => {
       courseSlug: "c-has-content",
       skillCode: "C2",
       exerciseSlug: "the-one",
+      exerciseType: "dictation",
     });
   });
 
@@ -127,6 +134,28 @@ describe("firstUploadableSelection", () => {
     });
 
     expect(firstUploadableSelection(catalog).exerciseSlug).toBe("aaa-first");
+  });
+
+  it("carries the type of the exercise it selects, because a slug is no longer unique in a skill", () => {
+    // `exercises` is unique on (skill_id, slug, exercise_type) since Phase 03 Task 1's migration,
+    // so one slug can name two exercises inside one skill. The selection has to carry both halves:
+    // `requestUploadUrl` resolves the row from them together, and a selection whose type was
+    // independent of its slug would file audio against whichever exercise sorted first.
+    const catalog = catalogOf({
+      courses: [{ slug: "b1-preliminary" }],
+      skills: [{ code: "LISTENING", courseSlugs: ["b1-preliminary"] }],
+      exercises: [
+        { skillCode: "LISTENING", slug: "shared-slug", exerciseType: "cloze" },
+        { skillCode: "LISTENING", slug: "shared-slug", exerciseType: "dictation" },
+      ],
+    });
+
+    expect(firstUploadableSelection(catalog)).toEqual({
+      courseSlug: "b1-preliminary",
+      skillCode: "LISTENING",
+      exerciseSlug: "shared-slug",
+      exerciseType: "cloze",
+    });
   });
 
   it("considers only the requested course", () => {
@@ -148,6 +177,7 @@ describe("firstUploadableSelection", () => {
       courseSlug: "b-requested",
       skillCode: "ONLY-B",
       exerciseSlug: "in-b",
+      exerciseType: "dictation",
     });
   });
 
@@ -169,6 +199,7 @@ describe("firstUploadableSelection", () => {
       courseSlug: "b-requested",
       skillCode: "SHARED",
       exerciseSlug: "shared-1",
+      exerciseType: "dictation",
     });
   });
 
@@ -190,6 +221,7 @@ describe("firstUploadableSelection", () => {
       courseSlug: "b-requested",
       skillCode: "ONLY-B",
       exerciseSlug: "",
+      exerciseType: "",
     });
   });
 
@@ -201,6 +233,7 @@ describe("firstUploadableSelection", () => {
       courseSlug: "b1-preliminary",
       skillCode: "GRAMMAR",
       exerciseSlug: "",
+      exerciseType: "",
     });
   });
 
@@ -213,6 +246,7 @@ describe("firstUploadableSelection", () => {
       courseSlug: "",
       skillCode: "",
       exerciseSlug: "",
+      exerciseType: "",
     });
   });
 
@@ -224,11 +258,12 @@ describe("firstUploadableSelection", () => {
       courseSlug: "",
       skillCode: "",
       exerciseSlug: "",
+      exerciseType: "",
     });
 
     expect(
       firstUploadableSelection(catalogOf({ courses: [{ slug: "lonely" }] })),
-    ).toEqual({ courseSlug: "lonely", skillCode: "", exerciseSlug: "" });
+    ).toEqual({ courseSlug: "lonely", skillCode: "", exerciseSlug: "", exerciseType: "" });
   });
 
   it("is stable, so a useState initialiser does not flip between renders", () => {

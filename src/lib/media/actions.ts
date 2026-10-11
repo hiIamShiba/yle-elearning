@@ -78,6 +78,7 @@ const requestUploadUrlSchema = z.object({
   courseSlug: z.string().min(1, "Choose a course for this recording."),
   skillCode: z.string().min(1, "Choose a skill for this recording."),
   exerciseSlug: z.string().min(1, "Choose an exercise for this recording."),
+  exerciseType: z.string().min(1, "Choose an exercise type for this recording."),
   mimeType: z.string(),
   sizeBytes: z.number(),
 });
@@ -156,12 +157,12 @@ function forAsset(message: string, mediaAssetId: string): string {
 /**
  * Asks for a PUT that writes one object, on behalf of a teacher or admin.
  *
- * The sequence is fixed and load-bearing. `resolveUploadTarget` checks that the three slugs name a
- * real course, a skill linked to it and an exercise in that skill; the MIME and size assertions
- * check what the caller declared; `buildMediaObjectKey` mints the only key that may ever be
- * presigned; and only then is the row written. Everything that can reject the request happens
- * before `createPendingAsset`, so a teacher who uploads the wrong file type is not left with an
- * orphaned pending row to clean up.
+ * The sequence is fixed and load-bearing. `resolveUploadTarget` checks that the three slugs and the
+ * exercise type name a real course, a skill linked to it and an exercise in that skill; the MIME
+ * and size assertions check what the caller declared; `buildMediaObjectKey` mints the only key that
+ * may ever be presigned; and only then is the row written. Everything that can reject the request
+ * happens before `createPendingAsset`, so a teacher who uploads the wrong file type is not left
+ * with an orphaned pending row to clean up.
  *
  * The row is created before the PUT, not after. That is the trade spec §5 makes: a failed or
  * expired upload is retried against the same asset id, and a `pending` row nobody finishes is
@@ -179,7 +180,7 @@ export async function requestUploadUrl(input: unknown): Promise<UploadUrlResult>
     return { ok: false, error: firstIssueMessage(parsed.error) };
   }
 
-  const { courseSlug, skillCode, exerciseSlug, sizeBytes } = parsed.data;
+  const { courseSlug, skillCode, exerciseSlug, exerciseType, sizeBytes } = parsed.data;
 
   try {
     // Resolved and discarded, and the discard is the point rather than an oversight: what
@@ -187,7 +188,12 @@ export async function requestUploadUrl(input: unknown): Promise<UploadUrlResult>
     // it and an exercise in that skill, and `media_assets` records no relationship to any of them.
     // The ids come back for a caller that has to record one; the key is built from the slugs,
     // which `buildMediaObjectKey` has already proven safe to put in a path.
-    await resolveUploadTarget({ courseSlug, skillCode, exerciseSlug });
+    //
+    // The exercise is identified by slug *and* type, because the unique key on `exercises` is
+    // (skill_id, slug, exercise_type) and a slug alone can now name two of them. `maybeSingle()`
+    // refuses two rows rather than picking one, so omitting the type would turn a second exercise
+    // under a skill into a reported outage instead of the request it is.
+    await resolveUploadTarget({ courseSlug, skillCode, exerciseSlug, exerciseType });
 
     const mimeType = requireAllowedAudioMimeType(parsed.data.mimeType);
     assertUploadSizeWithinLimit(sizeBytes);
