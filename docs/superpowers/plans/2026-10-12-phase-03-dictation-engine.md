@@ -31,7 +31,9 @@ The five conditions most likely to bite a real person, which no task's happy pat
 2. **The presigned URL expires mid-playback.** TTL is 300s and a real student takes longer. Without the 30-second margin the audio stops mid-sentence and reports a failure that did not happen. → Task 8.
 3. **The student leaves an item blank**, or pastes only whitespace. `attempt_answers.response` is `NOT NULL`, so "no answer" must be representable as `""`, and it must grade 0 rather than vanish from the mean. → Task 4 and Task 7.
 4. **A transcript word also appears in the exercise's own instructions or prompt**, so the payload-leak assertion fails on correct code. The seed sentences must be lexically disjoint from all UI copy. → Task 12.
-5. **The contributor is on macOS or Linux** and cannot run `scripts/make-dictation-audio.ps1`. The E2E then has no audio and fails in a way that looks like a product bug. → Task 5.
+5. **The contributor is on macOS or Linux**, where `System.Speech` does not exist at all. The E2E then has no audio and fails in a way that looks like a product bug. Already known rather than discovered: the probe on this machine found the type unresolvable until `Add-Type` ran, and `pwsh` is not installed here either, so Task 5 pins `powershell.exe` explicitly. → Task 5.
+
+6. **The WAV header is read at the wrong offset.** Block-align sits at 32, bits-per-sample at 34, byte-rate at 28, and reading one for another yields a duration off by a factor of eight — the probe produced 45,868 ms for a 5.7-second clip. Every `endMs` is derived from this number. → Task 5, via `wavDurationMs` and its unit test.
 
 ---
 
@@ -59,6 +61,9 @@ scripts/make-dictation-audio.ps1                        Windows-only generator
 scripts/seed-content.ts                                 idempotent, service role
 scripts/__tests__/seed-content.test.ts
 tests/e2e/dictation.spec.ts                             gated on E2E_DICTATION=1
+
+local-assets/audio/dictation-001.wav                    derived, gitignored
+local-assets/audio/dictation-001.timing.json            derived, gitignored
 ```
 
 **Modified**
@@ -380,6 +385,17 @@ git commit -m "feat(dictation): LCS word alignment and scoring"
 
 The heaviest task, and the one that decides whether the E2E can run at all.
 
+**Both risky halves were probed on this machine before this plan was written**, and one of them failed:
+
+| Risk | Result |
+|---|---|
+| `System.Speech.Synthesis.SpeechSynthesizer` resolvable? | **No** — `Unable to find type`. It loads only after `Add-Type -AssemblyName System.Speech`. Step 5 pins that line. |
+| An English voice installed? | Yes: Microsoft David Desktop, Microsoft Zira Desktop. Offline, deterministic. |
+| WAV round trip? | Yes — one sentence produced a valid 252,892-byte file. |
+| Direct PUT/HEAD/DELETE to R2 from a Node script? | Yes, all four succeeded against `yle-elearning-audio`. The probe object was deleted. |
+
+**Segment timings are measured, never authored.** The content file carries transcripts only; the generator emits a timing file from the bytes it just produced; the seed script independently re-derives the duration and refuses to seed if the two disagree. See step 5 for why the third check exists.
+
 **Files:**
 - Create: `content/b1-preliminary/listening-dictation-001.json`
 - Create: `scripts/make-dictation-audio.ps1`
@@ -388,7 +404,7 @@ The heaviest task, and the one that decides whether the E2E can run at all.
 
 **Interfaces:**
 - Consumes: Task 1's columns and `exercises_skill_slug_type_key`; Phase 02's `media_assets_object_key_safe` constraint.
-- Produces: a published exercise `b1-preliminary / LISTENING / dictation / listening-dictation-001` with N items, each with an `answer_keys` row and a `media_segments` row, all reproducible by re-running `pnpm seed:content`.
+- Produces: `wavDurationMs(buffer: Buffer): number` and `assertSegmentsWithinAudio(timings, durationMs)` exported from `scripts/seed-content.ts`; `local-assets/audio/dictation-001.timing.json` written by the generator; a published exercise `b1-preliminary / LISTENING / dictation / listening-dictation-001` with N items, each with an `answer_keys` row and a `media_segments` row, all reproducible by re-running `pnpm seed:content`.
 
 - [ ] **Step 1: Write the content file**
 
@@ -409,12 +425,14 @@ Shape per `docs/content-spec.md`, with these values fixed:
     "objectKey": "courses/b1-preliminary/LISTENING/listening-dictation-001/audio/6f1c9a30-5b2e-4d18-9a47-3e8c1b7d2042.wav"
   },
   "items": [
-    { "position": 1, "startMs": 0,    "endMs": 7000,  "transcript": "..." },
-    { "position": 2, "startMs": 7000, "endMs": 15000, "transcript": "..." },
-    { "position": 3, "startMs": 15000,"endMs": 24000, "transcript": "..." }
+    { "position": 1, "transcript": "..." },
+    { "position": 2, "transcript": "..." },
+    { "position": 3, "transcript": "..." }
   ]
 }
 ```
+
+**No `startMs` or `endMs`.** The draft spec showed them in the content file; they are now produced by the generator and live in `local-assets/audio/dictation-001.timing.json`. Authoring them here is what the probe proved to be the trap — see step 5.
 
 **The three transcripts must share no vocabulary with any UI string in the app** — no word from them may appear in `instructions`, in a button label, or in any copy a test asserts on. Task 12's leak assertion greps the rendered HTML for every transcript word, and a collision between, say, "museum" and a heading produces a failure that looks like a security bug and is not. Choose distinctive proper nouns and check them against `src/app/**` before committing.
 
@@ -424,15 +442,24 @@ Shape per `docs/content-spec.md`, with these values fixed:
 
 - [ ] **Step 2: Write the failing test**
 
-`scripts/__tests__/seed-content.test.ts` imports the script's pure helpers as siblings (`../seed-content`, per the `scripts/**/__tests__` glob), which requires the script to export its Zod schema and its row-shaping functions and to run `main()` only when invoked directly.
+`scripts/__tests__/seed-content.test.ts` imports the script's pure helpers as siblings (`../seed-content`, per the `scripts/**/__tests__` glob), which requires the script to export its Zod schema, `wavDurationMs`, `assertSegmentsWithinAudio` and its row-shaping functions, and to run `main()` only when invoked directly.
 
 ```ts
 it("rejects a content file whose permissionStatus is missing", ...)
 it("rejects a transcript that is not a non-empty string", ...)
-it("rejects segments whose endMs is not after startMs", ...)
 it("maps an item to answer_keys.answer as { transcript }", ...)
 it("builds a DictationScoringConfig with ignoreCase and ignorePunctuation true", ...)
 it("refuses a content file whose objectKey does not start with the course prefix", ...)
+
+it("derives a duration from byteRate rather than from block align", ...)
+  // fixture: 44100 Hz mono 16-bit, 44100 bytes of audio -> 1000 ms.
+  // The probe read block-align at offset 32 instead of bits-per-sample at 34 and returned
+  // 45,868 ms for a 5.7 s clip, so this pins the arithmetic that actually decides the value.
+
+it("refuses segments whose endMs exceeds the recording duration", ...)
+  // assertSegmentsWithinAudio([{ endMs: 9000 }], 8000) throws, naming both numbers
+it("refuses segments that are not in ascending, non-overlapping order", ...)
+it("accepts segments that exactly reach the recording duration", ...)
 ```
 
 - [ ] **Step 3: Run to verify it fails**
@@ -442,37 +469,73 @@ Expected: FAIL — the script does not exist.
 
 - [ ] **Step 4: Implement `scripts/seed-content.ts`**
 
-Zod-parse the JSON, then in order: resolve course/skill (upsert by natural key); upsert the exercise on `(skill_id, slug, exercise_type)` writing `source_provider`, `source_url`, `permission_status` from `source`, and `is_published` from `publish`; upsert each item on `(exercise_id, position)`; upsert each `answer_keys` row on `exercise_item_id`; ensure the audio exists.
+Zod-parse the JSON, load `local-assets/audio/dictation-001.timing.json`, then in order: resolve course/skill (upsert by natural key); upsert the exercise on `(skill_id, slug, exercise_type)` writing `source_provider`, `source_url`, `permission_status` from `source`, and `is_published` from `publish`; upsert each item on `(exercise_id, position)`; upsert each `answer_keys` row on `exercise_item_id`; ensure the audio exists.
 
-For the audio: `HeadObject` on `objectKey` first. If it is absent, `PutObjectCommand` the file from `local-assets/audio/dictation-001.wav`, then `HeadObject` again to read the true `ContentLength` and content type. Upsert the `media_assets` row on `object_key` with `size_bytes` from R2 and `duration_ms` from the WAV header, then upsert a `media_segments` row per item and point `exercise_items.media_segment_id` at it.
+For the audio: `HeadObject` on `objectKey` first. If it is absent, `PutObjectCommand` the file from `local-assets/audio/dictation-001.wav`, then `HeadObject` again to read the true `ContentLength` and content type. Upsert the `media_assets` row on `object_key` with `size_bytes` from R2 and `duration_ms` from `wavDurationMs`, then upsert a `media_segments` row per timing entry and point `exercise_items.media_segment_id` at it.
+
+`duration_ms` is written from the **local file's** header, never from R2's `ContentLength` — R2 reports bytes, not milliseconds, and Phase 02 already recorded that "R2 did not say" is indistinguishable from `0`.
 
 Idempotence is the requirement: running `pnpm seed:content` twice must leave byte-identical rows. Use `upsert` on natural keys throughout, and never generate a fresh `object_key`.
 
 Build the Supabase and S3 clients inline with `createClient` and `S3Client`, following the header of `scripts/cleanup-media.ts` — Node cannot resolve the `@/*` alias, so nothing from `src/` may be imported here. That constraint is why `objectKey` comes from the content file rather than from `buildMediaObjectKey`.
 
+If the WAV or the timing file is missing, print which one and the command that produces it, and exit non-zero. A half-seeded exercise with no audio makes the loader throw `notFound()`, which reads as "no such exercise" and sends whoever hits it looking in the wrong place.
+
 - [ ] **Step 5: Write the audio generator**
 
-`scripts/make-dictation-audio.ps1` reads the content JSON, concatenates the transcripts into one string, and writes `local-assets/audio/dictation-001.wav` via `System.Speech.Synthesis.SpeechSynthesizer`:
+`scripts/make-dictation-audio.ps1` reads the content JSON, speaks the item transcripts into **one** WAV at `local-assets/audio/dictation-001.wav`, and writes `local-assets/audio/dictation-001.timing.json`.
+
+Three lines are load-bearing and each corresponds to a failure the probe actually hit:
 
 ```powershell
+Add-Type -AssemblyName System.Speech   # 1. without this the type does not resolve at all
 $synth = [System.Speech.Synthesis.SpeechSynthesizer]::new()
-$synth.Rate = -1                       # slower than default; dictation must be followable
-$synth.SetOutputToWaveFile($outPath)   # without this, Speak() plays to the audio device
+$synth.Rate = -1                       # 2. slower than default; dictation must be followable
+$synth.SetOutputToWaveFile($outPath)   # 3. without this, Speak() plays to the audio device
 try { $synth.Speak($speech) } finally { $synth.Dispose() }
 ```
 
-`speech` is the item transcripts joined with a pause, and the item `startMs`/`endMs` in the content file must be set to match what this produces. **Measure the generated file and correct `endMs` to the real duration** rather than guessing — the segment bounds are checked against `media_assets.duration_ms` by `attachAssetToItem`, and a bound past the end of the recording is refused.
+1. Without `Add-Type`, `[System.Speech.Synthesis.SpeechSynthesizer]::new()` throws `Unable to find type` — which reads as a missing OS feature rather than a missing line.
+2. `Rate = -1` is the slowest useful setting; dictation the learner cannot follow is not a dictation exercise.
+3. `SetOutputToWaveFile` is what redirects output from the speakers to the file.
 
-The script's header must state that it is Windows-only and why, and that the content JSON — not this script — is the source of truth. Add a note that the whole exercise's speech is one WAV carved into segments, so no per-item files exist.
+To derive the timings, **speak each item to its own temporary WAV, measure it, then concatenate**. The durations come from the generated bytes, never from a guess:
 
-- [ ] **Step 6: Register the script**
+```powershell
+$dur = [math]::Round(($bytes.Length - 44) / $byteRate * 1000)
+```
 
-Add `"seed:content": "node --env-file-if-exists=.env.local scripts/seed-content.ts"` to `package.json`, matching the existing three scripts' flag. The `--env-file-if-exists` form is load-bearing, not stylistic: bare `node` does not read `.env.local`, and Phase 02's completion note records three operator scripts failing with a misleading "not set" error before this was fixed.
+**`byteRate` is at header offset 28.** Not block-align (32), not bits-per-sample (34) — reading block-align as if it were bits-per-sample is the specific mistake the probe made, and it produced a duration 8× too large. `Step 5`'s unit test pins the arithmetic.
+
+Concatenating WAV bodies requires the outputs to share a sample rate, bit depth and channel count; `SpeechSynthesizer` uses one format for the whole run, so they do. Write the final file's RIFF sizes after concatenation rather than trusting a per-item length.
+
+The header of the `.ps1` must record three things a future reader cannot infer: it is **Windows-only**; it must run under **`powershell.exe` (Windows PowerShell 5.1), not `pwsh`** — `pwsh` is not installed on this machine and `System.Speech` is not in PowerShell 7's base runtime without a NuGet package, so a PS7 user gets a second, different failure; and the **content JSON is the source of truth**, not this script.
+
+The script also states that the whole exercise's speech is one WAV carved into segments, so no per-item files exist.
+
+- [ ] **Step 6: Register the scripts**
+
+Add to `package.json`:
+
+```json
+"audio:dictation": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/make-dictation-audio.ps1",
+"seed:content": "node --env-file-if-exists=.env.local scripts/seed-content.ts"
+```
+
+`powershell.exe` is named explicitly, not `powershell`, so a contributor on PowerShell 7 gets the documented Windows-only error rather than a type-resolution error. The `--env-file-if-exists` form on the Node script is load-bearing, not stylistic: bare `node` does not read `.env.local`, and Phase 02's completion note records three operator scripts failing with a misleading "not set" error before this was fixed.
 
 - [ ] **Step 7: Generate, seed, and verify**
 
-Run: `powershell -ExecutionPolicy Bypass -File scripts/make-dictation-audio.ps1`, then `pnpm seed:content`, then re-run `pnpm seed:content` and confirm the second run reports no inserts.
-Expected: `content` script prints the exercise id and N items; the second run is a no-op.
+Run: `pnpm audio:dictation`, then `pnpm seed:content`, then re-run `pnpm seed:content` and confirm the second run reports no inserts.
+Expected: the first seed prints the exercise id and N items; the second is a no-op. If the timing file and the WAV disagree, the seed **fails** and names both numbers — that is the check working, not a bug.
+
+Confirm the generated timings are sane before seeding:
+
+```bash
+cat local-assets/audio/dictation-001.timing.json
+```
+
+Expected: three entries, ascending, `startMs` of each equal to the previous `endMs`, and the last `endMs` at or just under the WAV's duration. A last `endMs` far below the duration means the concatenation wrote less audio than was spoken.
 
 Verify against the database:
 
@@ -494,7 +557,7 @@ Expected: `owned`, `true`, `3`, `3`, `3`.
 - [ ] **Step 8: Run the tests**
 
 Run: `pnpm test`
-Expected: PASS, count above the Task 4 figure + 6.
+Expected: PASS, count above the Task 4 figure + 10.
 
 - [ ] **Step 9: Commit**
 
@@ -966,3 +1029,5 @@ Run the gate with Node 22 prepended to `PATH` at least once before declaring the
 Apply migrations with `supabase db push` only. If a migration is applied through MCP, delete and re-create it with the CLI rather than trying to repair the version prefix.
 
 If Task 8's manual verification fails to play audio, check the URL renewal path before anything else: it is the one assumption in the spec (§4.2) that has never been exercised, because Phase 02's only caller of `createPlaybackUrl` is a Server Component and this is the first call from a Client Component.
+
+Task 5's two environmental risks were probed on this machine before the plan was written — TTS and the direct-to-R2 write. Both work, but only with the specifics pinned in Task 5. If a future contributor reports that seeding fails, check those two lines before debugging the seed logic: `Add-Type -AssemblyName System.Speech` is absent from almost every copy-paste of this pattern found online, and its absence reports as a missing operating-system feature rather than a missing line.
