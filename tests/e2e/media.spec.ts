@@ -766,6 +766,34 @@ test.describe("audio upload, attach and playback", () => {
 
     await expect(page).toHaveURL(/\/forbidden$/);
   });
+
+  // Regression: "Back to home" used to be a Link composed through Base UI's Button. That
+  // renders an <a> while `useButton` still believes it owns a native <button>, so it emits
+  // `type="button"` -- not a valid attribute on <a> -- and logs a Base UI warning. Setting
+  // `nativeButton={false}` silences the warning but stamps `role="button"` on a link, which
+  // hides link semantics from a screen reader and breaks open-in-new-tab.
+  //
+  // Both wrong markups are rejected here, so this pins the *semantics* rather than one
+  // particular fix: a navigation control must be a plain anchor carrying the button styling.
+  test("the forbidden page's home control is a plain link", async ({ page }) => {
+    await signIn(page, studentEmail);
+    await page.goto("/forbidden");
+
+    const home = page.getByRole("link", { name: "Back to home" });
+
+    // Announced as a link, not as a button.
+    await expect(home).toHaveRole("link");
+    await expect(home).not.toHaveAttribute("role", "button");
+
+    // No native-button props leaked onto the anchor. `type` is not a valid attribute on <a>
+    // at all, and `tabindex` is redundant on a link that already has an href.
+    await expect(home).not.toHaveAttribute("type", /.+/);
+    await expect(home).not.toHaveAttribute("tabindex", /.+/);
+
+    // Still styled as a button, or the fix would have been to drop the styling instead.
+    await expect(home).toHaveAttribute("href", "/");
+    await expect(home).toHaveClass(/group\/button/);
+  });
 });
 
 test.describe("the upload guard", () => {
