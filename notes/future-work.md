@@ -5,9 +5,6 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
 
 ## Security
 
-- **Rotate the service role key.** The `sb_secret_…` value was shared in a chat transcript
-  during Phase 01 setup. Regenerate in Project Settings → API and update `.env.local`. It
-  bypasses RLS entirely, so this is the one credential worth rotating.
 - **Leaked-password screening is Pro-gated.** The toggle in Supabase Auth → Email refuses to
   save on the Free plan, so it is not active. It stays off deliberately rather than appearing
   enabled while enforcing nothing. Revisit if the project moves to Pro. The rest of the
@@ -21,10 +18,6 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
   token, so CORS cannot be read or set from the app and must be configured in the
   Cloudflare dashboard (Phase 02 needs `GET`/`PUT`/`HEAD` from the web origin, with
   `Content-Type` in `AllowedHeaders` because the upload signature binds it).
-- **Sample dictation audio is in place**: `local-assets/audio/sample.mp3` (3.0 MB, MPEG layer III,
-  56 kbps mono, ~7.4 min). The E2E suite uploads it for real, so the MP3 byte path is now covered —
-  verified passing. Before this file landed, the suite synthesised a short WAV, which exercised the
-  same code path but not the MP3 bytes.
 
 ## Phase 02 design decisions deferred
 
@@ -79,15 +72,16 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
   binding — a defence-in-depth stack, not content validation. Revisit with transcoding,
   or the moment anyone other than a teacher can reach an upload form.
 
-- **The local Vector container was crash-looping on an IPv6 routing fault.** Supabase's local log
-  aggregator connects to the Docker daemon to capture container logs; on this host it resolved the
-  daemon gateway to an IPv6 address and got `Network unreachable`, so it shut down and its restart
-  policy looped it indefinitely. `supabase stop && supabase start` does **not** fix it — that was my
-  first guess and it was wrong. `[analytics] enabled = false` in `supabase/config.toml` removes the
-  container entirely; all other local services start normally and nothing in the project reads those
-  logs. Flip it back if your Docker has IPv6 connectivity and you want `supabase logs`.
-
 ## Local development
+
+- **The local Vector container was crash-looping on an IPv6 routing fault, and is now disabled.**
+  Supabase's local log aggregator connects to the Docker daemon to capture container logs; on this
+  host it resolved the daemon gateway to an IPv6 address and got `Network unreachable`, so it shut
+  itself down and its restart policy looped it indefinitely. `supabase stop && supabase start` does
+  **not** fix it — that was the first guess and it was wrong. `[analytics] enabled = false` in
+  `supabase/config.toml` stops the container being created at all; every other local service starts
+  normally and nothing in the project reads those logs. Flip it back if your Docker has IPv6
+  connectivity to the host and you want `supabase logs`.
 
 - `supabase start` requires Docker Desktop. The stack replays every migration from scratch,
   so it doubles as a check that migrations are portable — a migration that only works
@@ -121,27 +115,38 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
   1–8. `gen_random_uuid()` always passes, so nothing today is affected — but a Phase 03/04 seed
   script that writes a "nice-looking" id such as `00000000-0000-0000-0000-000000000001` will be
   rejected at the action boundary. Verified against Zod 4.6.5.
-- **Every command that reads `.env.local` needed its own loader; four of them did not have one.**
-  Vite, Playwright and bare `node` all leave `.env.local` out of `process.env`, so
-  `RUN_INTEGRATION=1 pnpm test:integration`, `E2E_MEDIA=1 pnpm test:e2e`, `pnpm seed`,
-  `pnpm test:e2e:cleanup` and `pnpm test:e2e:cleanup:media` all failed on a clean checkout with the
-  same misleading "Invalid environment configuration: SUPABASE_SERVICE_ROLE_KEY" or "Copy .env.example
-  to .env.local" — the key was in the file and simply never reached the process. Found while running
-  the Phase 02 completion gate. **Fixed during Phase 02**: `src/lib/media/__tests__/setup-env.ts`
-  (Vitest `setupFiles`) and `playwright.config.ts` (loaded at config time) call Node's
-  `process.loadEnvFile`, which leaves already-set variables alone and tolerates the missing file CI
-  has; the three operator scripts are reached through `node --env-file-if-exists=.env.local` in
-  `package.json`. No dependency was added. The general lesson worth keeping: a new script that reads
-  `process.env` inherits this bug unless its entry point is one of those two forms.
-- **Two cleanup safety properties are hand-verified only.** The `E2E_EMAIL_PREFIX` guard in
-  `scripts/cleanup-media.ts` and `scripts/cleanup-e2e-users.ts` was exercised by hand with nine
-  bad values, and the playback route's staff-draft branch (a teacher presigning a *draft*
-  asset's audio, which the E2E never does) was checked once over HTTP. No test fails if either is
-  removed, and the prefix rule is duplicated across the two scripts with nothing keeping them in
-  step. A static check beside `src/lib/media/__tests__/r2-boundary.test.ts` would pin both.
+- **The `E2E_EMAIL_PREFIX` guard is still hand-verified only.** The ordering of the cleanup
+  scripts is now pinned by tests, but the prefix rule inside `scripts/cleanup-media.ts` and
+  `scripts/cleanup-e2e-users.ts` is not: it was exercised by hand with nine bad values and no
+  test fails if either guard is deleted. The rule is also duplicated across the two scripts with
+  nothing keeping them in step. This is the one input that decides whether a cleanup deletes
+  throwaway test accounts or every account in the project, so it deserves the same treatment the
+  ordering got.
+- **The playback route's staff-draft branch has no test.** A teacher presigning a *draft* asset's
+  audio works, and was checked once over HTTP during Phase 02, but the E2E only covers the
+  student-denied direction. The row-visibility half is integration-tested, so what is missing is
+  that the route reaches it: a refactor that denied staff the same way it denies students would
+  pass every current test.
 - **Local Node is 24, CI is 22.** No version manager is installed (`nvm`/`fnm`/`volta`
   all absent). Verification used a portable Node 22.23.3 extracted outside the repo, so the
   Node 22 gate is reproducible without touching the system install.
+- **Manual-test fixtures are still in the hosted database.** Two exercises
+  (`manual-test-published`, `manual-test-draft`, each with one item) and three accounts
+  (`teacher-dev@`, `admin-dev@`, `student-dev@example.com`, password `dev-only-password`) were
+  provisioned for manual testing after Phase 02. `scripts/cleanup-media.ts` will not remove them —
+  it selects by `created_by` against the `e2e-` email prefix, and these belong to real accounts.
+  Remove them before Phase 03 or they will read as authored course content; Phase 03 also needs
+  to decide what the real B1 course content is.
+- **The E2E suite asserts nothing about the browser console.** Both defects found during Phase 02
+  manual testing — a hydration mismatch and a Base UI warning on `/forbidden` — fired as console
+  errors *while every test passed*, because nothing captures console output. A page-load console
+  assertion would have caught both. Worth adding before Phase 03, whose pages are the ones a
+  reviewer will actually open.
+- **`pnpm test:e2e:cleanup` no longer matches its name.** It delegates to the combined runner, so
+  it now deletes media as well as accounts. That is deliberate — it preserves muscle memory while
+  removing the orphaning behaviour — but a reader could reasonably expect accounts only. Deleting
+  the entry outright would cost a comment rewrite in `tests/e2e/media.spec.ts` and the Phase 02
+  completion note.
 
 ## Resolved
 
@@ -157,6 +162,9 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
   Supabase Auth and the Zod schema, no composition rules, no rotation. Composition rules were
   considered and rejected on the NIST SP 800-63B grounds recorded there. Confirmed the admin
   API enforces the minimum, so provisioning would break if the policy is ever tightened.
+- **Service role key rotated.** The `sb_secret_…` value shared in a chat transcript during Phase 01
+  setup has been replaced in Project Settings → API, and `.env.local` carries the new key. Verified:
+  the admin client authenticates, and the full Phase 02 gate passes against the rotated key.
 - **`authenticated` holds no write privilege on the media tables** (migration
   `20261004221034_media_authenticated_write_revoked`). Phase 01's `grant select, insert,
   update, delete … to authenticated` survived the §11.2 column-grant change, which narrowed
@@ -235,3 +243,16 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
   `git add --renormalize`, by a forced re-checkout of `AGENTS.md` flipping CRLF→LF with a clean
   `git status` afterwards, and by `src/app/favicon.ico` surviving the same forced re-checkout
   byte-identical (`binary` is doing its job).
+- **Every command that reads `.env.local` now has a loader.** Vite, Playwright and bare `node` all
+  leave the file out of `process.env`, so five commands failed on a clean checkout with a misleading
+  "Invalid environment configuration: SUPABASE_SERVICE_ROLE_KEY" — the key was in the file and never
+  reached the process. `src/lib/media/__tests__/setup-env.ts` (Vitest `setupFiles`) and
+  `playwright.config.ts` now call Node's `process.loadEnvFile`, which leaves already-set variables
+  alone and tolerates the missing file CI has; the operator scripts are reached through
+  `node --env-file-if-exists=.env.local` in `package.json`. No dependency was added. **The lesson
+  worth keeping:** a new script that reads `process.env` inherits this bug unless its entry point is
+  one of those two forms.
+- **Sample dictation audio is in place**: `local-assets/audio/sample.mp3` (3.0 MB, MPEG layer III,
+  56 kbps mono, ~7.4 min), gitignored and overridable with `E2E_SAMPLE_AUDIO`. The E2E suite uploads
+  it for real, so the MP3 byte path is covered — verified passing. Its provenance is still open; see
+  **Sample MP3 provenance** under Later phases.
