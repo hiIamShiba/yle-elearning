@@ -113,23 +113,6 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
   1–8. `gen_random_uuid()` always passes, so nothing today is affected — but a Phase 03/04 seed
   script that writes a "nice-looking" id such as `00000000-0000-0000-0000-000000000001` will be
   rejected at the action boundary. Verified against Zod 4.6.5.
-- **Cleanup ordering: run `test:e2e:cleanup:media` before `test:e2e:cleanup`.**
-  `media_assets.created_by` is `on delete set null`, so deleting the auth users first nulls the
-  creator of every row an E2E run wrote. A row with no creator cannot be traced back to a test
-  account — it is indistinguishable from a real teacher's, and from a real teacher's deleted one —
-  so `scripts/cleanup-media.ts` cannot identify it and can only count and warn. The objects behind
-  those rows then stay in R2 with no row naming them, which is the one shape of leftover this
-  project cannot clean up again. Nothing enforces the order: a combined cleanup script, or a
-  Playwright `globalTeardown` that calls media cleanup first, would make it the only way to run it.
-- **A failing media E2E run deliberately leaves `e2e-` accounts behind.** `tests/e2e/media.spec.ts`
-  keeps its throwaway teacher and student when it cannot confirm every object it created was deleted,
-  or when its read of its own asset rows fails. That is the correct trade — an account is removable by
-  the prefix sweep, an orphaned recording is not — but it means a repeatedly-failing suite accumulates
-  accounts quietly. `playwright.config.ts` sets `retries: 2`, and each retry re-runs `beforeAll`, so one
-  failing test can leave up to three sets of two accounts before anyone notices; `fullyParallel: true`
-  multiplies that by the worker count. The teardown warns on stdout when it keeps them, and
-  `pnpm test:e2e:cleanup` removes them by prefix, so nothing is at risk — but the count needs watching,
-  and the same `globalTeardown` idea above would close it properly.
 - **Every command that reads `.env.local` needed its own loader; four of them did not have one.**
   Vite, Playwright and bare `node` all leave `.env.local` out of `process.env`, so
   `RUN_INTEGRATION=1 pnpm test:integration`, `E2E_MEDIA=1 pnpm test:e2e`, `pnpm seed`,
@@ -193,12 +176,34 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
   row so a client key is never an input to a write path; playback is gated on published
   exercise + signed-in user. Limits: 10 MiB, 5-minute GET and PUT TTL, MIME allowlist
   `audio/mpeg` / `audio/mp3` / `audio/wav`.
-- **Trailing newline is unenforced.** A one-off sweep (task 7, commit `c56fc10`) added the missing
-  EOF newline to 13 tracked text files under `src/` and `supabase/migrations/`, but nothing prevents
-  recurrence: `eslint.config.mjs` has no `eol-last` rule and there is no Prettier config, so a file
-  without a trailing newline passes `pnpm lint` silently. Add `"eol-last": "error"` to the ESLint
-  config, or a `.prettierrc` with `endOfLine: "lf"`, to make it permanent.
-- **Line endings are not pinned in the repo.** `core.autocrlf=true` is set locally and there is no
-  `.gitattributes`, so Git warns `LF will be replaced by CRLF the next time Git touches it` on every
-  LF-only file and a Windows clone can churn whole files on checkout. A `.gitattributes` with
-  `* text=auto eol=lf` would settle it. Flagged during the same sweep.
+- **Cleanup ordering is enforced, not documented.** `media_assets.created_by` is
+  `on delete set null`, so `pnpm test:e2e:cleanup` used to null the creator of every row an
+  E2E run wrote, after which `scripts/cleanup-media.ts` could only count them and warn and the
+  objects behind them stayed in a private bucket with no row naming them. The order was prose in
+  two script headers and `.env.example`, which a person has to read at the moment they can get
+  it wrong. Now: `scripts/cleanup-e2e-all.ts` runs media then accounts and **stops before the
+  account sweep if the media sweep did not complete**, `pnpm test:e2e:cleanup:all` runs that, and
+  a Playwright `globalTeardown` runs it at the end of every `pnpm test:e2e` — so an interrupted
+  run heals on the next one, whatever gates that next run sets. The teardown never fails the
+  Playwright run: it caught its own failures and reported them. Verified by forcing
+  `tests/e2e/media.spec.ts`'s object delete to throw, which made the suite keep 2 rows and 2
+  accounts by design; the teardown then reported `Removed 2 object(s), 2 media_assets row(s),
+  2 media_segments row(s)` and only afterwards `Deleting 2 user(s)`.
+- **The failing media run no longer accumulates accounts silently.** It still keeps them, and
+  that is still the correct trade, but the `globalTeardown` above now sweeps them on the way
+  out of the same run, so the `retries: 2` × `fullyParallel` multiplication described above is
+  bounded by one run instead of by somebody noticing.
+- **Trailing newline is enforced.** `"eol-last": "error"` is in `eslint.config.mjs`, so the
+  recurrence the Phase 02 sweep (task 7, commit `c56fc10`) fixed by hand can no longer pass
+  `pnpm lint`. Verified by stripping the newline from `src/lib/media/mime.ts` — lint fails with
+  `Newline required at end of file but not found` — and by the rule firing on two new files the
+  editor silently truncated while this was being written. `notes/phase-02-completion.md` needed
+  the same one-byte fix first. The rule cannot reach `src/app/favicon.ico`: ESLint only reads
+  the JavaScript and TypeScript the configs name, so the icon is never opened and must never be
+  given an exemption.
+- **Line endings are pinned.** `.gitattributes` carries `* text=auto eol=lf` plus explicit
+  `binary` marks, so the `LF will be replaced by CRLF` warnings stop and a Windows clone checks
+  out LF. Committed blobs were already LF, so this renormalised nothing — confirmed by
+  `git add --renormalize`, by a forced re-checkout of `AGENTS.md` flipping CRLF→LF with a clean
+  `git status` afterwards, and by `src/app/favicon.ico` surviving the same forced re-checkout
+  byte-identical (`binary` is doing its job).
