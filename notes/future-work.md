@@ -139,9 +139,23 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
   to decide what the real B1 course content is.
 - **The E2E suite asserts nothing about the browser console.** Both defects found during Phase 02
   manual testing — a hydration mismatch and a Base UI warning on `/forbidden` — fired as console
-  errors *while every test passed*, because nothing captures console output. A page-load console
-  assertion would have caught both. Worth adding before Phase 03, whose pages are the ones a
-  reviewer will actually open.
+  errors *while every test passed*, because nothing captures console output. The
+  `a student cannot reach the upload page` test visits that exact route and only checked the URL.
+  **Deferred to Phase 03 deliberately**, so the allowlist is written once against real console noise
+  rather than twice.
+
+  What to build: a helper attached to each test's `page` that collects `console` messages of type
+  `error` and `pageerror` (uncaught exceptions), asserting the list is empty at test end — wired into
+  the media and smoke suites. Assert on `pageerror` unconditionally, and on console `error` behind a
+  short explicit allowlist of messages known to be benign. A blanket "zero console errors" rule will
+  eventually fail on a dev-mode Next.js notice or a failed favicon request, and the tempting response
+  is then to widen the allowlist until it catches nothing — worse than not having it. Failures must
+  print the actual message, not a count.
+
+  Note that the agent-facing browser tools can read a page's console interactively, which makes them
+  a useful *second opinion* on the finished assertion — catching the case where it passes because the
+  filter is too wide. They cannot be part of the suite: nothing in `tests/e2e/` can invoke them, so
+  they would not run in CI or protect a future change.
 - **`pnpm test:e2e:cleanup` no longer matches its name.** It delegates to the combined runner, so
   it now deletes media as well as accounts. That is deliberate — it preserves muscle memory while
   removing the orphaning behaviour — but a reader could reasonably expect accounts only. Deleting
