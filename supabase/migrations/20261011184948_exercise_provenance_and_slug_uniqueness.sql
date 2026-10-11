@@ -9,6 +9,12 @@
 -- this list grows when Phase 04 starts enforcing it). The CHECK is wrapped in a DO block because
 -- Postgres has no ADD CONSTRAINT IF NOT EXISTS.
 --
+-- `conrelid` is not optional in that guard. Postgres constraint names are unique per table, not
+-- globally, so a same-named constraint on any other table would make this lookup match and the
+-- CHECK would be silently skipped while the migration still reported success. This is the one
+-- CHECK standing between permission_status and free text once Phase 04 enforces it, so skipping
+-- it is the worst available failure. Same form as 20261004140644_media_upload_state.sql.
+--
 -- uniqueness: exercises_skill_slug_key allowed exactly one exercise per skill, so a second
 -- Dictation could not exist under LISTENING. Exercise type is what distinguishes them, so the
 -- unique key becomes (skill_id, slug, exercise_type). Dropping rather than keeping the old
@@ -25,7 +31,9 @@ alter table public.exercises
 do $$
 begin
   if not exists (
-    select 1 from pg_constraint where conname = 'exercises_permission_status_check'
+    select 1 from pg_constraint
+    where conname = 'exercises_permission_status_check'
+      and conrelid = 'public.exercises'::regclass
   ) then
     alter table public.exercises
       add constraint exercises_permission_status_check

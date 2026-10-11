@@ -68,8 +68,20 @@ is_published BOOLEAN
 created_by UUID FK -> profiles.id
 created_at TIMESTAMPTZ
 updated_at TIMESTAMPTZ
-UNIQUE (skill_id, slug)
+source_provider TEXT NOT NULL DEFAULT 'original'
+source_url TEXT NULL
+permission_status TEXT NOT NULL DEFAULT 'unknown'
+  CHECK (permission_status IN
+    ('owned', 'licensed', 'permission-granted', 'reference-only', 'unknown'))
+UNIQUE (skill_id, slug, exercise_type)
 ```
+
+`permission_status` defaults to `unknown`, not `owned`: a default that asserts rights were cleared
+produces a row claiming a legal conclusion nobody reached. Existing rows backfilled to `unknown`,
+which is correct — they carry no recorded provenance. Phase 04 enforces this column.
+
+The unique key includes `exercise_type` because `UNIQUE (skill_id, slug)` allowed exactly one
+exercise per skill, which made a second Dictation under LISTENING impossible to author.
 
 ### exercise_items
 

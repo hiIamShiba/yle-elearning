@@ -31,7 +31,7 @@ let skillId: string;
 /** Ids created by the suite, deleted in `afterAll` in reverse creation order. */
 const createdExerciseIds: string[] = [];
 
-/** One skill for the whole file; the tests that need a second skill create their own. */
+/** One skill for the whole file; it is the only fixture every test shares. */
 async function createSkill(code: string): Promise<string> {
   const { data, error } = await admin
     .from("skills")
@@ -182,9 +182,12 @@ describe.skipIf(!RUN)("exercises uniqueness", () => {
       exerciseType: "dictation",
     });
 
-    // Widening the unique key must not have weakened it. This one passes before the migration
-    // too -- the old narrower constraint already refused the duplicate -- so it is a regression
-    // guard rather than a driver, and the test above is what proves the migration landed.
+    // Widening the unique key must not have weakened it. This test went RED before the
+    // migration, so it is a driver rather than a regression guard, but not for the reason an
+    // earlier draft of this comment claimed. Two things make it fail pre-migration, and both
+    // are about this specific test: `insertExercise` selects `permission_status` (line 72), so
+    // the insert itself fails; and the assertion below names `exercises_skill_slug_type_key`,
+    // which the old constraint could never produce in an error message.
     expect(second.data).toBeNull();
     expect((second.error as { message?: string } | null)?.message).toContain(
       "exercises_skill_slug_type_key",
