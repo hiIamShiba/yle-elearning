@@ -189,18 +189,38 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
   `tests/e2e/media.spec.ts`'s object delete to throw, which made the suite keep 2 rows and 2
   accounts by design; the teardown then reported `Removed 2 object(s), 2 media_assets row(s),
   2 media_segments row(s)` and only afterwards `Deleting 2 user(s)`.
+
+  Enforced at every entry point too, not only the new ones. A review caught that `pnpm test:e2e:cleanup`
+  had survived as a standalone script running `cleanup-e2e-users.ts` with no media step — which is
+  the orphan as a single command, and contradicted the claim that the order is enforced rather than
+  documented. It now **delegates to the runner**, and `scripts/cleanup-e2e-users.ts` has no entry
+  point of its own: `pnpm test:e2e:cleanup`, `pnpm test:e2e:cleanup:all` and the `globalTeardown`
+  are all one runner, and reaching the account script alone means running `node` on the file
+  directly, which the header says not to do. `pnpm test:e2e:cleanup:media` is kept as a standalone
+  entry because it deletes media and never an account, so it cannot orphan anything; it is the safe
+  half, not a hole in the rule. `.env.example` and both script headers now describe the enforced
+  order instead of teaching a sequence. `scripts/__tests__/cleanup-e2e-all.test.ts` pins the order,
+  the stop-on-failure behaviour and the entry-point paths, and runs under `pnpm test` via the
+  `scripts/**/__tests__` glob added to `vitest.config.mts` (AGENTS.md §7).
 - **The failing media run no longer accumulates accounts silently.** It still keeps them, and
   that is still the correct trade, but the `globalTeardown` above now sweeps them on the way
   out of the same run, so the `retries: 2` × `fullyParallel` multiplication described above is
   bounded by one run instead of by somebody noticing.
-- **Trailing newline is enforced.** `"eol-last": "error"` is in `eslint.config.mjs`, so the
-  recurrence the Phase 02 sweep (task 7, commit `c56fc10`) fixed by hand can no longer pass
-  `pnpm lint`. Verified by stripping the newline from `src/lib/media/mime.ts` — lint fails with
-  `Newline required at end of file but not found` — and by the rule firing on two new files the
-  editor silently truncated while this was being written. `notes/phase-02-completion.md` needed
-  the same one-byte fix first. The rule cannot reach `src/app/favicon.ico`: ESLint only reads
-  the JavaScript and TypeScript the configs name, so the icon is never opened and must never be
-  given an exemption.
+- **Trailing newline is enforced, for JS/TS.** `"eol-last": "error"` is in `eslint.config.mjs`, so
+  the recurrence the Phase 02 sweep (task 7, commit `c56fc10`) fixed by hand can no longer pass
+  `pnpm lint` **in JavaScript and TypeScript**. Verified by stripping the newline from
+  `src/lib/media/mime.ts` — lint fails with `Newline required at end of file but not found` — and by
+  the rule firing on two new files the editor silently truncated while this was being written.
+  `notes/phase-02-completion.md` needed the same one-byte fix first.
+
+  The coverage is narrower than "the repository", and the earlier wording of this entry claimed
+  otherwise. ESLint only opens the file types the config names, so it cannot reach `.md`, `.css` or
+  `.svg` at all: the five `public/*.svg` files still have no trailing newline, and nothing will
+  fail if they acquire one differently. That is a non-issue — they are text, `.gitattributes`
+  correctly leaves them text, and nothing serving them cares — but it does mean the enforcement is
+  per-file-type rather than repo-wide, and a claim of the latter would be the kind of thing that
+  stops being true silently. `src/app/favicon.ico` is the other file the rule does not reach, and
+  for the opposite reason: it is binary, so it must never be given an exemption or a newline.
 - **Line endings are pinned.** `.gitattributes` carries `* text=auto eol=lf` plus explicit
   `binary` marks, so the `LF will be replaced by CRLF` warnings stop and a Windows clone checks
   out LF. Committed blobs were already LF, so this renormalised nothing — confirmed by

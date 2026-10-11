@@ -52,8 +52,13 @@ import { join } from "node:path";
  * A named constant rather than two calls one after the other so that the order is a single readable
  * fact -- and so the banner below can be generated from it instead of being another place the order
  * is written down and could disagree with the code.
+ *
+ * Exported for `scripts/__tests__/cleanup-e2e-all.test.ts`, which asserts the order and the
+ * stop-on-failure behaviour below rather than trusting a comment to keep them true. It is not part
+ * of any interface: nothing imports this file, it is an entry point, and the only consumer of the
+ * export is the test that already has to know the internal shape to test it.
  */
-const STEPS = [
+export const STEPS = [
   {
     script: "cleanup-media.ts",
     // Printed immediately before this step runs, which is what makes the ordering observable in a
@@ -123,15 +128,26 @@ function main(): void {
     console.log(`[e2e cleanup] Step ${index + 1}/${STEPS.length}: ${step.banner}`);
 
     if (!runStep(step.script)) {
-      // Only reachable on the first step in practice: the second step has nothing left to protect
-      // once the media step has completed. The wording names the ordering rule rather than the
-      // mechanics, because "stopped" without that leaves an operator unsure whether the accounts
-      // they can see still in the project are debris or someone else's.
+      const isLastStep = index === STEPS.length - 1;
+
+      // Two messages, because the two failures mean opposite things and only one of them is urgent.
+      // A media failure leaves rows whose objects may still be in the bucket, and the only thing
+      // standing between that and a permanent orphan is not running the account sweep -- so the
+      // message has to say that, or an operator sees "skipped" and infers the debris is handled. An
+      // account failure is the opposite: the media sweep above it already completed, so every
+      // recording is gone and what is left is accounts that the next run removes. Telling that
+      // operator that `created_by` was at risk would be alarming them about a hazard that has already
+      // been closed by the very step that ran before this one.
       console.error(
-        `[e2e cleanup] ${step.script} did not complete, so the remaining steps are skipped. ` +
-          "Deleting a throwaway account now would strip created_by from any row whose object is " +
-          "still in R2, and nothing could find those objects afterwards. Fix the problem above and " +
-          "re-run pnpm test:e2e:cleanup:all.",
+        isLastStep
+          ? `[e2e cleanup] ${step.script} did not complete, so some throwaway accounts are still in ` +
+              "the project. No recording was orphaned: the media sweep above finished first, which " +
+              "is the only ordering that could have caused one. Fix the problem above and re-run " +
+              "pnpm test:e2e:cleanup:all."
+          : `[e2e cleanup] ${step.script} did not complete, so the remaining steps are skipped. ` +
+              "Deleting a throwaway account now would strip created_by from any row whose object is " +
+              "still in R2, and nothing could find those objects afterwards. Fix the problem above " +
+              "and re-run pnpm test:e2e:cleanup:all.",
       );
       process.exitCode = 1;
       return;

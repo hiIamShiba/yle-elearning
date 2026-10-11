@@ -1,10 +1,17 @@
 /**
  * Deletes auth users created by the E2E suite.
  *
- *   pnpm test:e2e:cleanup
+ *   pnpm test:e2e:cleanup:all
  *
  * The auth tests create throwaway accounts on every run. Without this they accumulate
  * in the project indefinitely. Deleting the auth user cascades to its profile row.
+ *
+ * **Not an entry point, and that is the point.** `media_assets.created_by` is `on delete set null`,
+ * so deleting an account does not delete the media rows it created -- it deletes the only thing
+ * that made them findable. This script is therefore only ever run by `scripts/cleanup-e2e-all.ts`,
+ * after that script has swept the media, and nothing in this repository offers a way to run it on
+ * its own: `pnpm test:e2e:cleanup` and `pnpm test:e2e:cleanup:all` are the same runner. Run it
+ * directly only to debug this file; the orphan it can cause is not recoverable.
  *
  * Only addresses matching E2E_EMAIL_PREFIX (default `e2e-`) are removed. That prefix is the
  * whole safety argument, so it is validated before anything is deleted -- see

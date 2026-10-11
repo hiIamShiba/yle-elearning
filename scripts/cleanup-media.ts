@@ -1,7 +1,7 @@
 /**
  * Removes what an E2E run leaves behind in R2 and in the database.
  *
- *   pnpm test:e2e:cleanup:media
+ *   pnpm test:e2e:cleanup:all
  *
  * The audio suite provisions throwaway accounts, PUTs real objects into the real bucket and
  * writes `media_assets`, `media_segments`, `exercise_items` and `exercises` rows for them. Without
@@ -16,9 +16,18 @@
  * catches the case a prefix sweep was the only way to catch: a test that uploaded an object and
  * never finalized it leaves a `pending` row, and that row still records who minted the key.
  *
- * **Run this before `pnpm test:e2e:cleanup`.** `media_assets.created_by` is `on delete set null`,
- * so once the auth user is gone its rows are indistinguishable from a real teacher's -- this
- * script then leaves them alone, deliberately, and the warning it prints is what that looks like.
+ * **Run `pnpm test:e2e:cleanup:all` rather than this script directly.** `media_assets.created_by` is
+ * `on delete set null`, so once the auth user is gone its rows are indistinguishable from a real
+ * teacher's -- this script then leaves them alone, deliberately, and the warning it prints is what
+ * that looks like. The reason this file is not the entry point is that nothing else in the
+ * repository can delete an account: that lives in `scripts/cleanup-e2e-users.ts`, and running this
+ * one first is the only way to reach the orphan. `scripts/cleanup-e2e-all.ts` runs both in the safe
+ * order and stops if this one does not finish, which is the state that leaves rows behind, so
+ * nobody has to remember the order.
+ *
+ * `pnpm test:e2e:cleanup:media` still runs this file on its own, and is safe to do: it deletes media
+ * and never an account, so it cannot strand a recording. Use it to sweep media alone; use the
+ * runner for everything.
  *
  * **A run can also modify a row it does not own.** Deleting an asset cascades to
  * `media_segments`, and `exercise_items.media_segment_id` is `on delete set null`, so any item that
@@ -291,8 +300,8 @@ async function deleteMatchingIds(
  * Counted, never touched. `created_by` is `on delete set null`, so this number is exactly the
  * amount of audio this script structurally cannot reach: the rows belong to users who no longer
  * exist, and nothing in the schema records what those users' addresses were. Reporting it is the
- * whole point -- otherwise `pnpm test:e2e:cleanup` running first looks like a successful cleanup
- * and quietly orphans a recording.
+ * whole point -- it is the only signal that a recording has been orphaned by something that
+ * deleted its creator first, and silence would leave that looking like a clean sweep.
  */
 async function countOrphanedAssets(supabase: SupabaseClient): Promise<number> {
   const { count, error } = await supabase
@@ -387,8 +396,11 @@ async function main() {
   if (orphaned > 0) {
     console.warn(
       `Warning: ${orphaned} media_assets row(s) have no creator and were left alone. ` +
-        "Run this script before pnpm test:e2e:cleanup: deleting an auth user nulls created_by, " +
-        "and a row with no creator cannot be traced back to a test account.",
+        "The objects behind them are unreachable by anything in this project: there is no account " +
+        "left to trace them to, and this script will not delete a row it cannot attribute. " +
+        "pnpm test:e2e:cleanup:all runs media before accounts precisely so this cannot happen " +
+        "going forward, so these rows predate that ordering or came from an account deleted by " +
+        "hand. Each one has to be checked against real content and removed individually.",
     );
   }
 
