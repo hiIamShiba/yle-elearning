@@ -32,6 +32,20 @@ export default async function TeacherPage() {
           <p className="text-sm text-muted-foreground">
             Signed in as <span data-testid="role">{profile.role}</span>.
           </p>
+          {/* The one entry point to the rest of the teacher area. A shipped page reachable only by
+              typing its URL is a page nobody finds, and Phase 04 will replace this list rather than
+              add to it, so a single link is what this route owes the audio page. */}
+          <nav aria-label="Teacher area" className="mt-4 space-y-1 text-sm">
+            <p>
+              <Link href="/teacher/audio" className="underline">
+                Audio
+              </Link>{" "}
+              <span className="text-muted-foreground">
+                — upload a recording and attach it to an exercise item
+              </span>
+            </p>
+          </nav>
+
           <p className="mt-4 text-sm">
             <Link href="/dashboard" className="underline">
               Back to dashboard

@@ -6,6 +6,12 @@
  * Idempotent: safe to re-run. Reference data is upserted on its natural key; test
  * accounts are created only when absent.
  *
+ * An existing account is left completely alone -- including its password. Changing
+ * SEED_TEST_PASSWORD therefore does NOT re-key accounts created by an earlier run, so
+ * they keep whatever password they were made with. If a seeded account stops working,
+ * that is the first thing to check; reset it with the admin API rather than assuming the
+ * env var is authoritative.
+ *
  * Credentials come from the environment, never from this file. A committed password
  * would be a real secret even for a dev project.
  *

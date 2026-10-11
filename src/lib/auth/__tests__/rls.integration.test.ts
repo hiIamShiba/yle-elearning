@@ -276,11 +276,11 @@ describe.skipIf(!RUN)("RLS: authenticated student", () => {
     expect(error).not.toBeNull();
   });
 
-  it("cannot read media assets", async () => {
-    const student = await signInAs(`rls-a-${stamp}@example.com`, PASSWORD);
-    const { data } = await student.from("media_assets").select("id");
-    expect(data).toHaveLength(0);
-  });
+  // There is deliberately no "cannot read media assets" assertion here. This suite creates no
+  // media fixtures, so a student select would return zero rows whatever the policy said, and
+  // Phase 02 gave students a real read on ready assets attached to published exercises -- the
+  // negation of which is a policy contract this suite has no fixture to test. That contract
+  // lives in src/lib/media/__tests__/media-rls.integration.test.ts.
 });
 
 describe.skipIf(!RUN)("RLS: teacher", () => {

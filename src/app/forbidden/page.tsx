@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -23,9 +23,19 @@ export default function ForbiddenPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <Button variant="outline" className="w-full" render={<Link href="/" />}>
+          {/* A navigation control should be an anchor, not a button. Composing `Link`
+              through Base UI's `Button` renders an <a> while `useButton` still believes
+              it owns a native <button>: it warns, and emits `type="button"` -- not a valid
+              attribute on <a> -- onto the anchor. Setting `nativeButton={false}` silences
+              the warning but stamps `role="button"` on a link, which hides link semantics
+              from a screen reader and breaks open-in-new-tab. Styling the Link with the
+              button's variants produces a plain anchor with none of that. */}
+          <Link
+            href="/"
+            className={buttonVariants({ variant: "outline", className: "w-full" })}
+          >
             Back to home
-          </Button>
+          </Link>
         </CardContent>
       </Card>
     </div>

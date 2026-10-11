@@ -15,10 +15,69 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
 
 ## Phase 02 prerequisites
 
-- **Cloudflare R2**: create account + private bucket + CORS before Phase 02; fill `R2_*`
-  server env vars. `getServerEnv()` throws until all four exist.
-- **Sample dictation audio**: decide source (user-provided vs generated) before Phase 03
-  seeding.
+- **Cloudflare R2**: account, private bucket and credentials are in place — bucket
+  `yle-elearning-audio` verified reachable (HeadBucket 200), presigning verified, empty.
+  **Still outstanding: bucket CORS.** `GetBucketCors` returns 403 with the current R2
+  token, so CORS cannot be read or set from the app and must be configured in the
+  Cloudflare dashboard (Phase 02 needs `GET`/`PUT`/`HEAD` from the web origin, with
+  `Content-Type` in `AllowedHeaders` because the upload signature binds it).
+- **Sample dictation audio is in place**: `local-assets/audio/sample.mp3` (3.0 MB, MPEG layer III,
+  56 kbps mono, ~7.4 min). The E2E suite uploads it for real, so the MP3 byte path is now covered —
+  verified passing. Before this file landed, the suite synthesised a short WAV, which exercised the
+  same code path but not the MP3 bytes.
+
+## Phase 02 design decisions deferred
+
+- **`exercises.course_id`.** Phase 02 deliberately did not add it: the object key is
+  validated as course + (course, skill) link + exercise by (skill, slug), which needs no
+  new column. The cost is that an exercise cannot be traced to a course, so playback
+  cannot be enrollment-gated. Phase 04 owns the fix; the unique key
+  `(skill_id, slug)` likely becomes `(course_id, slug)`.
+- **Enrollment-gated playback.** Deferred for the same reason. Until then a published
+  exercise's audio is playable by any signed-in user, which matches the existing RLS
+  posture (published `exercises`/`exercise_items` are already readable by `anon`).
+- **Reaping abandoned uploads.** `upload_state = 'pending'` rows are orphaned sign
+  attempts. Nothing reads them as playable, so they are inert for now, but they
+  accumulate. A cleanup needs both a reaper and probably a partial index on
+  `upload_state`.
+- **Re-attaching an item orphans the previous segment.** `attachAssetToItem` inserts a new
+  `media_segments` row and overwrites `exercise_items.media_segment_id` without touching the
+  segment the item pointed at before. The previous asset therefore stays `ready` with nothing
+  referencing it. Spec §4.3 prescribes exactly this sequence, so it is a design decision rather
+  than a slip, and there is no security consequence: a student reaches an asset only through an
+  item's segment, and an unreferenced segment matches no `exists()`, so the orphan is invisible
+  to every read policy. The cost is operational — the orphaned asset and its segment look
+  identical to test debris to `scripts/cleanup-media.ts`, which selects by `created_by` and never
+  by bucket listing, so it would be deleted by an operator's cleanup run whenever its creator
+  matches the prefix in force at the time. The real fix is to update or delete the superseded
+  segment inside the same transaction as the item update, and to decide whether replacing a
+  recording should be reversible at all; the interim mitigation is a reaper that finds
+  `ready` assets no segment references, in the same pass as the abandoned-`pending` reaper
+  above.
+- **A zero-byte upload is not rejected.** `assertUploadSizeWithinLimit(0)` passes, so an empty
+  object can be registered `ready` and then fail at playback. Phase 02's brief enumerated negative,
+  fractional and `NaN` sizes and was silent on zero, and rejecting it belongs with content
+  management rather than with the transport pipeline. Related: `ObjectHead.sizeBytes` is a
+  non-nullable `number`, so "R2 did not say" is reported as `0` — `finalizeUpload` must not treat
+  that as proof of an empty object.
+- **A bound `content-type` is not a verified one.** Signing `content-type` into the
+  presigned PUT (spec §7) stops a *mismatch*: R2 recomputes the signature over the
+  request it received and returns 403 when the header is not the one that was signed,
+  which spec §12.1 probed against the live bucket. It does not stop a *lie*, because
+  the header is still client-supplied. Anyone holding a presigned URL can PUT a text
+  file, an image or an arbitrary blob announced as `audio/mpeg`, `finalizeUpload` will
+  record it as `ready` — the HEAD's content type matches what was signed — and the
+  failure surfaces much later as a broken player for the student rather than as a
+  refused upload for the teacher. This is a deliberate deferral, not an oversight.
+  The two real fixes are magic-byte sniffing at `finalizeUpload` (compare the first few
+  KB of the stored object against the declared type) and an R2 event notification
+  feeding a validation job. Neither is free today: sniffing pulls object bytes through
+  the server on every upload, and Phase 02's whole design is that the bytes never
+  travel through Next.js (spec §1); the notification route needs a queue and a
+  reaper, which is the same deferred reaper as abandoned `pending` rows. What holds
+  the line for now is the MIME allowlist, the branded object key and the signature
+  binding — a defence-in-depth stack, not content validation. Revisit with transcoding,
+  or the moment anyone other than a teacher can reach an upload form.
 
 ## Local development
 
@@ -33,6 +92,10 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
 
 ## Later phases
 
+- **Sample MP3 provenance**: `local-assets/audio/Part 1-Test1-PET Test.mp3` is PET practice
+  material. It is a local, never-committed test fixture, which is fine, but it must not be
+  seeded into course content without `permissionStatus` metadata recorded per
+  `docs/content-spec.md` (README product constraint). Phase 03 seeding depends on this.
 - **Playwright in CI**: add an E2E job in Phase 06 (browser install + build + start + test).
   CI currently runs lint → typecheck → unit → build only, so the E2E and integration suites
   are locally verified only.
@@ -45,6 +108,49 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
 - **Proxy session-refresh cost**: `src/proxy.ts` adds roughly 220ms per matched request for
   the `auth.getUser()` round trip. Revisit in Phase 06 if it shows up in real use; Supabase's
   strict-JWT mode replaces the network call with a local signature check.
+- **Hand-written UUIDs will fail `z.uuid()`.** Every media action validates `mediaAssetId` with
+  `z.uuid()`, which rejects unhyphenated ids **and** hyphenated ids whose version nibble is outside
+  1–8. `gen_random_uuid()` always passes, so nothing today is affected — but a Phase 03/04 seed
+  script that writes a "nice-looking" id such as `00000000-0000-0000-0000-000000000001` will be
+  rejected at the action boundary. Verified against Zod 4.6.5.
+- **Cleanup ordering: run `test:e2e:cleanup:media` before `test:e2e:cleanup`.**
+  `media_assets.created_by` is `on delete set null`, so deleting the auth users first nulls the
+  creator of every row an E2E run wrote. A row with no creator cannot be traced back to a test
+  account — it is indistinguishable from a real teacher's, and from a real teacher's deleted one —
+  so `scripts/cleanup-media.ts` cannot identify it and can only count and warn. The objects behind
+  those rows then stay in R2 with no row naming them, which is the one shape of leftover this
+  project cannot clean up again. Nothing enforces the order: a combined cleanup script, or a
+  Playwright `globalTeardown` that calls media cleanup first, would make it the only way to run it.
+- **A failing media E2E run deliberately leaves `e2e-` accounts behind.** `tests/e2e/media.spec.ts`
+  keeps its throwaway teacher and student when it cannot confirm every object it created was deleted,
+  or when its read of its own asset rows fails. That is the correct trade — an account is removable by
+  the prefix sweep, an orphaned recording is not — but it means a repeatedly-failing suite accumulates
+  accounts quietly. `playwright.config.ts` sets `retries: 2`, and each retry re-runs `beforeAll`, so one
+  failing test can leave up to three sets of two accounts before anyone notices; `fullyParallel: true`
+  multiplies that by the worker count. The teardown warns on stdout when it keeps them, and
+  `pnpm test:e2e:cleanup` removes them by prefix, so nothing is at risk — but the count needs watching,
+  and the same `globalTeardown` idea above would close it properly.
+- **Every command that reads `.env.local` needed its own loader; four of them did not have one.**
+  Vite, Playwright and bare `node` all leave `.env.local` out of `process.env`, so
+  `RUN_INTEGRATION=1 pnpm test:integration`, `E2E_MEDIA=1 pnpm test:e2e`, `pnpm seed`,
+  `pnpm test:e2e:cleanup` and `pnpm test:e2e:cleanup:media` all failed on a clean checkout with the
+  same misleading "Invalid environment configuration: SUPABASE_SERVICE_ROLE_KEY" or "Copy .env.example
+  to .env.local" — the key was in the file and simply never reached the process. Found while running
+  the Phase 02 completion gate. **Fixed during Phase 02**: `src/lib/media/__tests__/setup-env.ts`
+  (Vitest `setupFiles`) and `playwright.config.ts` (loaded at config time) call Node's
+  `process.loadEnvFile`, which leaves already-set variables alone and tolerates the missing file CI
+  has; the three operator scripts are reached through `node --env-file-if-exists=.env.local` in
+  `package.json`. No dependency was added. The general lesson worth keeping: a new script that reads
+  `process.env` inherits this bug unless its entry point is one of those two forms.
+- **Two cleanup safety properties are hand-verified only.** The `E2E_EMAIL_PREFIX` guard in
+  `scripts/cleanup-media.ts` and `scripts/cleanup-e2e-users.ts` was exercised by hand with nine
+  bad values, and the playback route's staff-draft branch (a teacher presigning a *draft*
+  asset's audio, which the E2E never does) was checked once over HTTP. No test fails if either is
+  removed, and the prefix rule is duplicated across the two scripts with nothing keeping them in
+  step. A static check beside `src/lib/media/__tests__/r2-boundary.test.ts` would pin both.
+- **Local Node is 24, CI is 22.** No version manager is installed (`nvm`/`fnm`/`volta`
+  all absent). Verification used a portable Node 22.23.3 extracted outside the repo, so the
+  Node 22 gate is reproducible without touching the system install.
 
 ## Resolved
 
@@ -60,6 +166,39 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
   Supabase Auth and the Zod schema, no composition rules, no rotation. Composition rules were
   considered and rejected on the NIST SP 800-63B grounds recorded there. Confirmed the admin
   API enforces the minimum, so provisioning would break if the policy is ever tightened.
+- **`authenticated` holds no write privilege on the media tables** (migration
+  `20261004221034_media_authenticated_write_revoked`). Phase 01's `grant select, insert,
+  update, delete … to authenticated` survived the §11.2 column-grant change, which narrowed
+  `select` only, and the Phase 01 `media_assets_write_staff` / `media_segments_write_staff`
+  policies are `for all`, so `DELETE` was reachable by any signed-in teacher straight through
+  PostgREST. Phase 01 recorded this as latent; it stopped being latent the moment the first
+  `media_assets` row existed, because a delete cascades to the segment, nulls the item link and
+  strands an R2 object that nothing here can list its way back to. Confirmed by mutation against
+  local before fixing: the new integration tests failed on all three write assertions, and the
+  database was left holding two forged `ready` rows whose keys the server had never minted. Both
+  the grants and the policies are now gone; the policies were dropped rather than left inert
+  because `for all` would silently restore all three commands on the next partial re-grant.
 - MCP `apply_migration` corrupts migration versions — use `supabase db push` instead.
 - Local/hosted parity verified: same 12 tables, same RLS flags, identical `anon` grants,
   19/19 RLS tests green on both.
+- **`media_assets` upload state migrated** (`20261004140644_media_upload_state`):
+  `object_key` is now `NOT NULL`, `upload_state text NOT NULL DEFAULT 'pending' CHECK
+  (upload_state IN ('pending','ready'))`, plus `media_assets_object_key_safe` rejecting
+  empty/absolute/trailing-slash/double-slash/backslash/`..`/over-512-char keys. Applied to
+  local and hosted with `supabase db push`. Constraints are wrapped in `DO` blocks because
+  Postgres has no `ADD CONSTRAINT IF NOT EXISTS`. RLS policies and grants deliberately
+  unchanged — verified identical on both projects, and a traversal key is refused on hosted.
+- **Phase 02 scope settled**: object key validated as course + (course, skill) + exercise by
+  (skill, slug) with no `exercises.course_id`; the sign endpoint creates the `media_assets`
+  row so a client key is never an input to a write path; playback is gated on published
+  exercise + signed-in user. Limits: 10 MiB, 5-minute GET and PUT TTL, MIME allowlist
+  `audio/mpeg` / `audio/mp3` / `audio/wav`.
+- **Trailing newline is unenforced.** A one-off sweep (task 7, commit `c56fc10`) added the missing
+  EOF newline to 13 tracked text files under `src/` and `supabase/migrations/`, but nothing prevents
+  recurrence: `eslint.config.mjs` has no `eol-last` rule and there is no Prettier config, so a file
+  without a trailing newline passes `pnpm lint` silently. Add `"eol-last": "error"` to the ESLint
+  config, or a `.prettierrc` with `endOfLine: "lf"`, to make it permanent.
+- **Line endings are not pinned in the repo.** `core.autocrlf=true` is set locally and there is no
+  `.gitattributes`, so Git warns `LF will be replaced by CRLF the next time Git touches it` on every
+  LF-only file and a Windows clone can churn whole files on checkout. A `.gitattributes` with
+  `* text=auto eol=lf` would settle it. Flagged during the same sweep.
