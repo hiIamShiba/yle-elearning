@@ -21,8 +21,10 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
   token, so CORS cannot be read or set from the app and must be configured in the
   Cloudflare dashboard (Phase 02 needs `GET`/`PUT`/`HEAD` from the web origin, with
   `Content-Type` in `AllowedHeaders` because the upload signature binds it).
-- **Sample dictation audio**: the owner is preparing a real MP3. Until it lands, tests
-  synthesise a short WAV, which exercises the same code path but not the MP3 byte path.
+- **Sample dictation audio is in place**: `local-assets/audio/sample.mp3` (3.0 MB, MPEG layer III,
+  56 kbps mono, ~7.4 min). The E2E suite uploads it for real, so the MP3 byte path is now covered —
+  verified passing. Before this file landed, the suite synthesised a short WAV, which exercised the
+  same code path but not the MP3 bytes.
 
 ## Phase 02 design decisions deferred
 

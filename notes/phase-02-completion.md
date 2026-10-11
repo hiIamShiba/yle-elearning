@@ -436,10 +436,11 @@ Ordered by how much they should worry a future reader.
    A static check beside `r2-boundary.test.ts` is the obvious guard for both. Out of scope for a
    documentation task.
 
-10. **The default E2E run does not exercise the MP3 byte path.** `local-assets/audio/sample.mp3` does
-    not exist, so the suite synthesises a short WAV and says so on stdout rather than going green
-    quietly. The real 3.0 MB PET MP3 was verified separately (5 passed, `duration_ms` 625 398), but
-    only when `E2E_SAMPLE_AUDIO` is pointed at it.
+10. **The MP3 byte path is now covered — limitation closed after this report was written.**
+    `local-assets/audio/sample.mp3` (the 3.0 MB PET MP3, previously only reachable via
+    `E2E_SAMPLE_AUDIO`) was moved to the path the suite reads by default. The default E2E run now
+    uploads the real MP3 rather than a synthesised WAV: 8 passed, no synthesised-fallback notice on
+    stdout, bucket back to 0 objects afterwards. Verified, not assumed.
 
 11. **Deferred minors that were never fixed.** Each was raised by a review, judged cosmetic, and
     batched or dropped: `PLAYBACK_URL_TTL_SECONDS` and `UPLOAD_URL_TTL_SECONDS` have no test (300 → 3600
