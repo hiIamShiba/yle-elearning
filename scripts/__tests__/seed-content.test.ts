@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
 import { wavDurationMs, assertSegmentsWithinAudio, segmentId, contentSchema, answerRow, changed } from "../seed-content";
 
 function wav() {
@@ -10,6 +12,12 @@ function wav() {
   b.write("data", 48); b.writeUInt32LE(44100, 52); return b;
 }
 describe("seed validation", () => {
+  it("keeps transcript words distinct from app source and instructions", () => {
+    const files = (dir:string):string[] => readdirSync(dir,{withFileTypes:true}).flatMap(e => e.isDirectory() ? files(join(dir,e.name)) : /\.(tsx?|css)$/.test(e.name) ? [join(dir,e.name)] : []);
+    const content = JSON.parse(readFileSync("content/b1-preliminary/listening-dictation-001.json","utf8"));
+    const ui = content.instructions + " " + files("src/app").map(file => readFileSync(file,"utf8")).join(" ");
+    for (const item of content.items) for (const word of item.transcript.match(/[A-Za-z]+/g) ?? []) expect(ui).not.toMatch(new RegExp(`\\b${word}\\b`,"i"));
+  });
   it("uses RIFF chunks and byte rate for duration", () => expect(wavDurationMs(wav())).toBe(500));
   it("rejects truncated WAV", () => expect(() => wavDurationMs(wav().subarray(0, 100))).toThrow());
   it("rejects invalid RIFF headers", () => { const b = wav(); b.write("NOPE", 0); expect(() => wavDurationMs(b)).toThrow(); });

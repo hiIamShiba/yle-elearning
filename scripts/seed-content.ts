@@ -58,60 +58,148 @@ function canonical(value:unknown):string {
   return `{${Object.entries(value).sort(([a],[b]) => a.localeCompare(b)).map(([k,v]) => `${JSON.stringify(k)}:${canonical(v)}`).join(",")}}`;
 }
 export function changed(existing:Record<string,unknown> | null, desired:Record<string,unknown>) { return !existing || Object.entries(desired).some(([k,v]) => canonical(existing[k]) !== canonical(v)); }
-async function ensure(db:SupabaseClient, table:string, keys:Record<string,unknown>, values:Record<string,unknown>):Promise<Record<string,unknown>> {
-  let query = db.from(table).select("*");
-  for (const [k,v] of Object.entries(keys)) query = query.eq(k,v);
-  const {data: existing, error} = await query.maybeSingle(); if (error) throw error;
-  const row = {...keys, ...values};
-  if (!changed(existing, row)) return existing;
-  if (protectPublished) throw new Error(`Published exercise would change (${table}); unpublish it explicitly before editing`);
-  const {data, error: writeError} = await db.from(table).upsert(row, {onConflict:Object.keys(keys).join(",")}).select().single();
-  if (writeError) throw writeError;
-  writes++; return data;
+export type Row = Record<string, unknown>;
+export interface SeedStore {
+  find(table:string, keys:Row):Promise<Row|null>;
+  list(table:string, keys:Row):Promise<Row[]>;
+  upsert(table:string, keys:Row, values:Row):Promise<Row>;
+  remove(table:string, keys:Row):Promise<void>;
+  head(key:string):Promise<{sha256?:string; size?:number; mimeType?:string}|null>;
+  put(key:string, wav:Buffer, mimeType:string, sha256:string):Promise<void>;
 }
-let writes = 0;
-let protectPublished = false;
+function validated(input:{content:unknown; timings:unknown; wav:Buffer}) {
+  const content = contentSchema.parse(input.content), timings = timingSchema.parse(input.timings), duration = wavDurationMs(input.wav);
+  assertSegmentsWithinAudio(timings, duration);
+  if (timings.length !== content.items.length || timings.some((t,i) => t.position !== content.items[i].position || t.transcriptSha256 !== createHash("sha256").update(content.items[i].transcript).digest("hex") || t.startMs !== (i ? timings[i-1].endMs : 0)) || Math.abs(timings.at(-1)!.endMs - duration) > 1) throw new Error(`Timing entries or transcripts do not match WAV duration ${duration}ms; run pnpm audio:dictation`);
+  return {content,timings,duration,hash:createHash("sha256").update(input.wav).digest("hex")};
+}
+/** Operates only on the one tracked exercise and its deterministic segment IDs. */
+export async function seedWorkflow(store:SeedStore, input:{content:unknown; timings:unknown; wav:Buffer}) {
+  const {content:c,timings,duration,hash} = validated(input);
+  const key = c.audio.objectKey;
+  // Exercise settings can be student-readable; never put the private object key there.
+  const ownerMarker = createHash("sha256").update(key).digest("hex");
+  const [course,skill,asset,head] = await Promise.all([
+    store.find("courses",{slug:c.courseSlug}), store.find("skills",{code:c.skillCode}),
+    store.find("media_assets",{object_key:key}), store.head(key),
+  ]);
+  const exerciseKey = skill ? {skill_id:skill.id,slug:c.slug,exercise_type:c.exerciseType} : null;
+  const exercise = exerciseKey ? await store.find("exercises",exerciseKey) : null;
+  const oldItems = exercise ? await store.list("exercise_items",{exercise_id:exercise.id}) : [];
+  const settings = exercise?.settings && typeof exercise.settings === "object" && !Array.isArray(exercise.settings) ? exercise.settings as Row : {};
+  // Older Task 5 seeds have no marker; deterministic segment links to this asset
+  // establish ownership without claiming arbitrary exercises with the same slug.
+  const legacySegments = await Promise.all(oldItems.map(item => store.find("media_segments",{id:segmentId(key,Number(item.position))})));
+  const legacyOwned = !!asset && oldItems.length > 0 && oldItems.every((item,i) => item.media_segment_id === segmentId(key, Number(item.position)) && legacySegments[i]?.media_asset_id === asset.id);
+  const owned = !!exercise && (settings.seed_content_id === ownerMarker || legacyOwned);
+  if (exercise && !owned) throw new Error("Existing exercise is not demonstrably seed-owned; refusing to modify it");
+  if (!owned && (head || asset)) throw new Error("Existing object or asset is not demonstrably seed-owned; refusing to overwrite it");
+  const stale = oldItems.filter(item => !c.items.some(next => next.position === item.position));
+  for (const item of stale) {
+    if ((await store.list("attempt_answers",{exercise_item_id:item.id})).length) throw new Error(`Cannot remove item position ${item.position}: attempt answers reference it`);
+  }
+  const exValues = {title:c.title,instructions:c.instructions,source_provider:c.source.provider,source_url:c.source.sourceUrl,permission_status:c.source.permissionStatus,settings:{...settings,seed_content_id:ownerMarker}};
+  const assetValues = {provider:"r2",mime_type:c.audio.mimeType,upload_state:"ready",size_bytes:input.wav.length,duration_ms:duration};
+  const audioChanged = !head || head.sha256 !== hash || head.size !== input.wav.length || head.mimeType !== c.audio.mimeType;
+  if (audioChanged && asset) {
+    for (const segment of await store.list("media_segments",{media_asset_id:asset.id})) {
+      const uses = await store.list("exercise_items",{media_segment_id:segment.id});
+      if (uses.some(item => item.exercise_id !== exercise?.id)) throw new Error("Cannot replace audio: another exercise references this asset");
+    }
+  }
+  let dirty = audioChanged || changed(course,{slug:c.courseSlug,name:"B1 Preliminary",level:"B1"}) || changed(skill,{code:c.skillCode,name:"Listening"}) || changed(asset,assetValues) || changed(exercise,{...exValues,is_published:c.publish}) || stale.length > 0;
+  if (course && skill && !await store.find("course_skills",{course_id:course.id,skill_id:skill.id})) dirty = true;
+  const records = await Promise.all(c.items.map(async (item,i) => {
+    const segment = await store.find("media_segments",{id:segmentId(key,item.position)});
+    if (segment && segment.media_asset_id !== asset?.id) throw new Error(`Segment position ${item.position} belongs to another asset`);
+    const row = oldItems.find(r => r.position === item.position) ?? null;
+    const answer = row ? await store.find("answer_keys",{exercise_item_id:row.id}) : null;
+    const segmentValues = {media_asset_id:asset?.id,position:item.position,start_ms:timings[i].startMs,end_ms:timings[i].endMs};
+    if (changed(segment,segmentValues) || changed(row,{content:{},media_segment_id:segment?.id}) || changed(answer,answerRow(item.transcript))) dirty = true;
+    return {item,segment,row,answer,segmentValues};
+  }));
+  if (!dirty) return {exerciseId:exercise?.id,changes:0};
+  let writes = 0;
+  async function ensure(table:string, keys:Row, values:Row) {
+    const old = await store.find(table,keys);
+    if (!changed(old,{...keys,...values})) return old!;
+    writes++; return store.upsert(table,keys,values);
+  }
+  // No destructive change occurs until publication has been revoked. Any later
+  // failure deliberately leaves the exercise unpublished for operator repair.
+  if (exercise?.is_published) await ensure("exercises",exerciseKey!,{is_published:false});
+  const newCourse = await ensure("courses",{slug:c.courseSlug},{name:"B1 Preliminary",level:"B1"});
+  const newSkill = await ensure("skills",{code:c.skillCode},{name:"Listening"});
+  await ensure("course_skills",{course_id:newCourse.id,skill_id:newSkill.id},{});
+  const newKey = {skill_id:newSkill.id,slug:c.slug,exercise_type:c.exerciseType};
+  const newExercise = await ensure("exercises",newKey,{...exValues,is_published:false});
+  if (audioChanged) {
+    await store.put(key,input.wav,c.audio.mimeType,hash); writes++;
+    const verified = await store.head(key);
+    if (!verified || verified.sha256 !== hash || verified.size !== input.wav.length || verified.mimeType !== c.audio.mimeType) throw new Error("Uploaded audio verification failed");
+  }
+  const newAsset = await ensure("media_assets",{object_key:key},assetValues);
+  for (const item of stale) {
+    // Recheck after unpublishing; the FK cascades attempt_answers on deletion.
+    if ((await store.list("attempt_answers",{exercise_item_id:item.id})).length) throw new Error(`Cannot remove item position ${item.position}: attempt answers reference it`);
+    await store.remove("exercise_items",{id:item.id}); writes++;
+    const id = segmentId(key,Number(item.position));
+    const segment = await store.find("media_segments",{id});
+    if (item.media_segment_id === id && segment?.media_asset_id === newAsset.id && !(await store.list("exercise_items",{media_segment_id:id})).length) { await store.remove("media_segments",{id}); writes++; }
+  }
+  for (const {item,segmentValues} of records) {
+    const segment = await ensure("media_segments",{id:segmentId(key,item.position)},{...segmentValues,media_asset_id:newAsset.id});
+    const row = await ensure("exercise_items",{exercise_id:newExercise.id,position:item.position},{content:{},media_segment_id:segment.id});
+    await ensure("answer_keys",{exercise_item_id:row.id},answerRow(item.transcript));
+  }
+  if (c.publish) await ensure("exercises",newKey,{is_published:true});
+  return {exerciseId:newExercise.id,changes:writes};
+}
+export function makeStore(db:SupabaseClient, r2:S3Client, bucket:string):SeedStore {
+  return {
+    async find(table,keys) {
+      let q = db.from(table).select("*"); for (const [k,v] of Object.entries(keys)) q = q.eq(k,v);
+      const {data,error} = await q.maybeSingle(); if (error) throw error; return data;
+    },
+    async list(table,keys) {
+      let q = db.from(table).select("*"); for (const [k,v] of Object.entries(keys)) q = q.eq(k,v);
+      const {data,error} = await q; if (error) throw error; return data ?? [];
+    },
+    async upsert(table,keys,values) {
+      const existing = await this.find(table,keys);
+      if (existing) {
+        let q = db.from(table).update(values); for (const [k,v] of Object.entries(keys)) q = q.eq(k,v);
+        const {data,error} = await q.select().single(); if (error) throw error; return data;
+      }
+      const {data,error} = await db.from(table).insert({...keys,...values}).select().single(); if (error) throw error; return data;
+    },
+    async remove(table,keys) {
+      // PostgREST cannot combine the attempt-answer check and DELETE in a
+      // transaction. Its FK cascades, so a concurrent answer between those
+      // requests would otherwise destroy history. Fail closed until a database
+      // operation can lock the item, check references and delete atomically.
+      if (table === "exercise_items") throw new Error(`Cannot safely remove item ${keys.id}: atomic history-preserving deletion is unavailable`);
+      let q = db.from(table).delete(); for (const [k,v] of Object.entries(keys)) q = q.eq(k,v);
+      const {error} = await q; if (error) throw error;
+    },
+    async head(key) {
+      try { const h = await r2.send(new HeadObjectCommand({Bucket:bucket,Key:key})); return {sha256:h.Metadata?.sha256,size:h.ContentLength,mimeType:h.ContentType}; }
+      catch(e) { if (e && typeof e === "object" && "$metadata" in e && (e.$metadata as {httpStatusCode?:number}).httpStatusCode === 404) return null; throw e; }
+    },
+    async put(key,wav,mimeType,sha256) { await r2.send(new PutObjectCommand({Bucket:bucket,Key:key,Body:wav,ContentType:mimeType,Metadata:{sha256}})); },
+  };
+}
 async function main() {
-  const content = contentSchema.parse(JSON.parse(await readFile("content/b1-preliminary/listening-dictation-001.json", "utf8")));
+  const content = JSON.parse(await readFile("content/b1-preliminary/listening-dictation-001.json", "utf8"));
   let wav:Buffer, timingText:string;
   try { wav = await readFile("local-assets/audio/dictation-001.wav"); } catch { throw new Error("Missing local-assets/audio/dictation-001.wav; run pnpm audio:dictation"); }
   try { timingText = await readFile("local-assets/audio/dictation-001.timing.json", "utf8"); } catch { throw new Error("Missing local-assets/audio/dictation-001.timing.json; run pnpm audio:dictation"); }
-  const timings = timingSchema.parse(JSON.parse(timingText.replace(/^\uFEFF/, ""))), duration = wavDurationMs(wav);
-  assertSegmentsWithinAudio(timings, duration);
-  if (timings.length !== content.items.length || timings.some((t,i) => t.position !== content.items[i].position || t.transcriptSha256 !== createHash("sha256").update(content.items[i].transcript).digest("hex") || t.startMs !== (i ? timings[i-1].endMs : 0)) || Math.abs(timings.at(-1)!.endMs - duration) > 1) throw new Error(`Timing entries or transcripts do not match WAV duration ${duration}ms; run pnpm audio:dictation`);
+  const input = {content,wav,timings:JSON.parse(timingText.replace(/^\uFEFF/, ""))};
+  validated(input); // All local inputs before any remote access or mutation.
   const pub = getPublicEnv(), env = getServerEnv();
   const db = createClient(pub.NEXT_PUBLIC_SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY, {auth:{persistSession:false, autoRefreshToken:false}});
   const r2 = new S3Client({region:"auto", endpoint:`https://${env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com`, credentials:{accessKeyId:env.R2_ACCESS_KEY_ID, secretAccessKey:env.R2_SECRET_ACCESS_KEY}});
-  const hash = createHash("sha256").update(wav).digest("hex");
-  let head;
-  try { head = await r2.send(new HeadObjectCommand({Bucket:env.R2_BUCKET_NAME, Key:content.audio.objectKey})); } catch (e) { if (!(e && typeof e === "object" && "$metadata" in e && (e.$metadata as {httpStatusCode?:number}).httpStatusCode === 404)) throw e; }
-  if (head && (head.Metadata?.sha256 !== hash || head.ContentLength !== wav.length || head.ContentType !== content.audio.mimeType)) throw new Error("Existing R2 object differs from local audio or lacks SHA-256 metadata; reconcile it explicitly before seeding");
-  // Do not replace a live recording before the database is safely taken out of publication.
-  const course = await ensure(db,"courses",{slug:content.courseSlug},{name:"B1 Preliminary",level:"B1"});
-  const skill = await ensure(db,"skills",{code:content.skillCode},{name:"Listening"});
-  await ensure(db,"course_skills",{course_id:course.id,skill_id:skill.id},{});
-  const exerciseKey = {skill_id:skill.id, slug:content.slug, exercise_type:content.exerciseType};
-  const {data: current, error: currentError} = await db.from("exercises").select("*").match(exerciseKey).maybeSingle(); if (currentError) throw currentError;
-  protectPublished = current?.is_published === true;
-  if (current) {
-    const {data: rows, error} = await db.from("exercise_items").select("position").eq("exercise_id", current.id);
-    if (error) throw error;
-    if (rows.some(row => !content.items.some(item => item.position === row.position))) throw new Error("Exercise has extra items; reconcile explicitly before seeding");
-  }
-  // 
-  if (!head) { await r2.send(new PutObjectCommand({Bucket:env.R2_BUCKET_NAME, Key:content.audio.objectKey, Body:wav, ContentType:content.audio.mimeType, Metadata:{sha256:hash}})); head = await r2.send(new HeadObjectCommand({Bucket:env.R2_BUCKET_NAME, Key:content.audio.objectKey})); writes++; }
-  if (head.ContentLength !== wav.length || head.Metadata?.sha256 !== hash || head.ContentType !== content.audio.mimeType) throw new Error("Uploaded audio verification failed");
-  const exValues = {title:content.title,instructions:content.instructions,source_provider:content.source.provider,source_url:content.source.sourceUrl,permission_status:content.source.permissionStatus};
-  const asset = await ensure(db,"media_assets",{object_key:content.audio.objectKey},{provider:"r2",mime_type:head.ContentType,upload_state:"ready",size_bytes:head.ContentLength,duration_ms:duration});
-  const exercise = await ensure(db,"exercises",exerciseKey,{...exValues,is_published:current?.is_published ?? false});
-  for (const item of content.items) {
-    const t = timings[item.position-1];
-    const segment = await ensure(db,"media_segments",{id:segmentId(content.audio.objectKey,item.position)},{media_asset_id:asset.id,position:item.position,start_ms:t.startMs,end_ms:t.endMs});
-    const row = await ensure(db,"exercise_items",{exercise_id:exercise.id,position:item.position},{content:{},media_segment_id:segment.id});
-    await ensure(db,"answer_keys",{exercise_item_id:row.id},answerRow(item.transcript));
-  }
-  if (protectPublished && !content.publish) throw new Error("Unpublish the exercise explicitly before changing publish status");
-  await ensure(db,"exercises",exerciseKey,{...exValues,is_published:content.publish});
-  console.log(`Exercise ${exercise.id}: ${content.items.length} items; ${writes} changes.`);
+  const result = await seedWorkflow(makeStore(db,r2,env.R2_BUCKET_NAME),input);
+  console.log(`Exercise ${result.exerciseId}: ${content.items.length} items; ${result.changes} changes.`);
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main().catch((error:unknown) => { console.error(error && typeof error === "object" && "message" in error ? String(error.message) : String(error)); process.exitCode = 1; });

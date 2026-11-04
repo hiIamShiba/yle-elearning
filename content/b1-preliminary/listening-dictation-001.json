@@ -9,8 +9,8 @@
   "publish": true,
   "audio": { "mimeType": "audio/wav", "objectKey": "courses/b1-preliminary/LISTENING/listening-dictation-001/audio/6f1c9a30-5b2e-4d18-9a47-3e8c1b7d2042.wav" },
   "items": [
-    { "position": 1, "transcript": "The lantern glowed beside the quiet river." },
-    { "position": 2, "transcript": "Our neighbour planted beans behind the cottage." },
-    { "position": 3, "transcript": "Tomorrow we can borrow a bicycle for the journey." }
+    { "position": 1, "transcript": "Jasper collects purple shells." },
+    { "position": 2, "transcript": "Mabel paints quiet villages." },
+    { "position": 3, "transcript": "Curious neighbours gather plums." }
   ]
 }

@@ -3,7 +3,7 @@
 # segments; the temporary per-item files are removed and never shipped.
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Speech
-$content = Get-Content -Raw 'content/b1-preliminary/listening-dictation-001.json' | ConvertFrom-Json
+$content = Get-Content -Raw -Encoding UTF8 'content/b1-preliminary/listening-dictation-001.json' | ConvertFrom-Json
 $dir = Join-Path (Get-Location) 'local-assets/audio'
 New-Item -ItemType Directory -Force $dir | Out-Null
 $outPath = Join-Path $dir 'dictation-001.wav'
@@ -11,9 +11,10 @@ $timingPath = Join-Path $dir 'dictation-001.timing.json'
 $segments = @(); $parts = @(); $format = $null; $totalBytes = 0; $tempFiles = @()
 try {
   foreach ($item in $content.items) {
+    $transcript = $item.transcript.Trim()
     $temp = [System.IO.Path]::GetTempFileName(); $tempFiles += $temp
     $synth = [System.Speech.Synthesis.SpeechSynthesizer]::new()
-    try { $synth.Rate = -1; $synth.SetOutputToWaveFile($temp); $synth.Speak($item.transcript) } finally { $synth.Dispose() }
+    try { $synth.Rate = -1; $synth.SetOutputToWaveFile($temp); $synth.Speak($transcript) } finally { $synth.Dispose() }
     $bytes = [System.IO.File]::ReadAllBytes($temp)
     if ([Text.Encoding]::ASCII.GetString($bytes,0,4) -ne 'RIFF' -or [Text.Encoding]::ASCII.GetString($bytes,8,4) -ne 'WAVE') { throw 'Invalid WAV' }
     $offset = 12; $part = $null; $fmt = $null
@@ -30,7 +31,7 @@ try {
     $startMs = [math]::Round($totalBytes / $rate * 1000)
     $totalBytes += $part.Length; $endMs = [math]::Round($totalBytes / $rate * 1000)
     $sha = [System.Security.Cryptography.SHA256]::Create()
-    try { $digest = -join ($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($item.transcript)) | ForEach-Object { $_.ToString('x2') }) } finally { $sha.Dispose() }
+    try { $digest = -join ($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($transcript)) | ForEach-Object { $_.ToString('x2') }) } finally { $sha.Dispose() }
     $segments += @{ position = $item.position; startMs = $startMs; endMs = $endMs; transcriptSha256 = $digest }
     $parts += ,$part
   }
