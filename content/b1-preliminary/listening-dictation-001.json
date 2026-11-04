@@ -1,0 +1,16 @@
+{
+  "courseSlug": "b1-preliminary",
+  "skillCode": "LISTENING",
+  "exerciseType": "dictation",
+  "slug": "listening-dictation-001",
+  "title": "Listening Dictation 001",
+  "instructions": "Listen and type what you hear.",
+  "source": { "provider": "original", "sourceUrl": null, "permissionStatus": "owned" },
+  "publish": true,
+  "audio": { "mimeType": "audio/wav", "objectKey": "courses/b1-preliminary/LISTENING/listening-dictation-001/audio/6f1c9a30-5b2e-4d18-9a47-3e8c1b7d2042.wav" },
+  "items": [
+    { "position": 1, "transcript": "The lantern glowed beside the quiet river." },
+    { "position": 2, "transcript": "Our neighbour planted beans behind the cottage." },
+    { "position": 3, "transcript": "Tomorrow we can borrow a bicycle for the journey." }
+  ]
+}
