@@ -63,7 +63,6 @@ export interface SeedStore {
   find(table:string, keys:Row):Promise<Row|null>;
   list(table:string, keys:Row):Promise<Row[]>;
   upsert(table:string, keys:Row, values:Row):Promise<Row>;
-  remove(table:string, keys:Row):Promise<void>;
   head(key:string):Promise<{sha256?:string; size?:number; mimeType?:string}|null>;
   put(key:string, wav:Buffer, mimeType:string, sha256:string):Promise<void>;
 }
@@ -98,6 +97,7 @@ export async function seedWorkflow(store:SeedStore, input:{content:unknown; timi
   for (const item of stale) {
     if ((await store.list("attempt_answers",{exercise_item_id:item.id})).length) throw new Error(`Cannot remove item position ${item.position}: attempt answers reference it`);
   }
+  if (stale.length) throw new Error(`Cannot remove item position ${stale.map(item => item.position).join(", ")}: atomic history-preserving deletion is unavailable`);
   const exValues = {title:c.title,instructions:c.instructions,source_provider:c.source.provider,source_url:c.source.sourceUrl,permission_status:c.source.permissionStatus,settings:{...settings,seed_content_id:ownerMarker}};
   const assetValues = {provider:"r2",mime_type:c.audio.mimeType,upload_state:"ready",size_bytes:input.wav.length,duration_ms:duration};
   const audioChanged = !head || head.sha256 !== hash || head.size !== input.wav.length || head.mimeType !== c.audio.mimeType;
@@ -107,7 +107,7 @@ export async function seedWorkflow(store:SeedStore, input:{content:unknown; timi
       if (uses.some(item => item.exercise_id !== exercise?.id)) throw new Error("Cannot replace audio: another exercise references this asset");
     }
   }
-  let dirty = audioChanged || changed(course,{slug:c.courseSlug,name:"B1 Preliminary",level:"B1"}) || changed(skill,{code:c.skillCode,name:"Listening"}) || changed(asset,assetValues) || changed(exercise,{...exValues,is_published:c.publish}) || stale.length > 0;
+  let dirty = audioChanged || changed(course,{slug:c.courseSlug,name:"B1 Preliminary",level:"B1"}) || changed(skill,{code:c.skillCode,name:"Listening"}) || changed(asset,assetValues) || changed(exercise,{...exValues,is_published:c.publish});
   if (course && skill && !await store.find("course_skills",{course_id:course.id,skill_id:skill.id})) dirty = true;
   const records = await Promise.all(c.items.map(async (item,i) => {
     const segment = await store.find("media_segments",{id:segmentId(key,item.position)});
@@ -115,6 +115,10 @@ export async function seedWorkflow(store:SeedStore, input:{content:unknown; timi
     const row = oldItems.find(r => r.position === item.position) ?? null;
     const answer = row ? await store.find("answer_keys",{exercise_item_id:row.id}) : null;
     const segmentValues = {media_asset_id:asset?.id,position:item.position,start_ms:timings[i].startMs,end_ms:timings[i].endMs};
+    if (segment && changed(segment,segmentValues)) {
+      const uses = await store.list("exercise_items",{media_segment_id:segment.id});
+      if (uses.some(use => use.exercise_id !== exercise?.id)) throw new Error(`Cannot change segment position ${item.position}: another exercise references it`);
+    }
     if (changed(segment,segmentValues) || changed(row,{content:{},media_segment_id:segment?.id}) || changed(answer,answerRow(item.transcript))) dirty = true;
     return {item,segment,row,answer,segmentValues};
   }));
@@ -139,14 +143,6 @@ export async function seedWorkflow(store:SeedStore, input:{content:unknown; timi
     if (!verified || verified.sha256 !== hash || verified.size !== input.wav.length || verified.mimeType !== c.audio.mimeType) throw new Error("Uploaded audio verification failed");
   }
   const newAsset = await ensure("media_assets",{object_key:key},assetValues);
-  for (const item of stale) {
-    // Recheck after unpublishing; the FK cascades attempt_answers on deletion.
-    if ((await store.list("attempt_answers",{exercise_item_id:item.id})).length) throw new Error(`Cannot remove item position ${item.position}: attempt answers reference it`);
-    await store.remove("exercise_items",{id:item.id}); writes++;
-    const id = segmentId(key,Number(item.position));
-    const segment = await store.find("media_segments",{id});
-    if (item.media_segment_id === id && segment?.media_asset_id === newAsset.id && !(await store.list("exercise_items",{media_segment_id:id})).length) { await store.remove("media_segments",{id}); writes++; }
-  }
   for (const {item,segmentValues} of records) {
     const segment = await ensure("media_segments",{id:segmentId(key,item.position)},{...segmentValues,media_asset_id:newAsset.id});
     const row = await ensure("exercise_items",{exercise_id:newExercise.id,position:item.position},{content:{},media_segment_id:segment.id});
@@ -172,15 +168,6 @@ export function makeStore(db:SupabaseClient, r2:S3Client, bucket:string):SeedSto
         const {data,error} = await q.select().single(); if (error) throw error; return data;
       }
       const {data,error} = await db.from(table).insert({...keys,...values}).select().single(); if (error) throw error; return data;
-    },
-    async remove(table,keys) {
-      // PostgREST cannot combine the attempt-answer check and DELETE in a
-      // transaction. Its FK cascades, so a concurrent answer between those
-      // requests would otherwise destroy history. Fail closed until a database
-      // operation can lock the item, check references and delete atomically.
-      if (table === "exercise_items") throw new Error(`Cannot safely remove item ${keys.id}: atomic history-preserving deletion is unavailable`);
-      let q = db.from(table).delete(); for (const [k,v] of Object.entries(keys)) q = q.eq(k,v);
-      const {error} = await q; if (error) throw error;
     },
     async head(key) {
       try { const h = await r2.send(new HeadObjectCommand({Bucket:bucket,Key:key})); return {sha256:h.Metadata?.sha256,size:h.ContentLength,mimeType:h.ContentType}; }
