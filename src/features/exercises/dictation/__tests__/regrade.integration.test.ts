@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
+import { createHash } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { submitDictation } from "@/features/exercises/dictation/actions";
@@ -7,6 +8,7 @@ import { gradeDictation } from "@/features/exercises/dictation/scoring";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 import type { Database } from "@/lib/supabase/database.types";
+import { seedWorkflow, type SeedStore } from "@/../scripts/seed-content";
 
 // Only the Next request cookie boundary is replaced; SSR clients and auth remain real.
 const cookies = vi.hoisted(() => new Map<string, string>());
@@ -101,6 +103,68 @@ function orderedGrades(input: PersistedRow[]) {
 }
 
 describe.skipIf(!run)("persisted dictation regrading", () => {
+  it("refuses reseeding grading changes after a real submitted answer without writes", async () => {
+    const courseSlug = `regrade-seed-${stamp}`;
+    const skillCode = `SEED${stamp.replace(/-/g, "").replace(/[0-9a-f]/g, c => String.fromCharCode(65 + parseInt(c, 16))).toUpperCase()}`;
+    const objectKey = `courses/${courseSlug}/${skillCode}/exercise/audio/6f1c9a30-5b2e-4d18-9a47-3e8c1b7d2042.wav`;
+    const content = { courseSlug, skillCode, exerciseType: "dictation", slug: "exercise", title: "Seed regression", instructions: "Listen", source: { provider: "test", sourceUrl: null, permissionStatus: "owned" }, publish: true, audio: { mimeType: "audio/wav", objectKey }, items: [{ position: 1, transcript: "one two" }] };
+    const wav = Buffer.alloc(2044); wav.write("RIFF"); wav.writeUInt32LE(2036, 4); wav.write("WAVEfmt ", 8); wav.writeUInt32LE(16, 16); wav.writeUInt16LE(1, 20); wav.writeUInt16LE(1, 22); wav.writeUInt32LE(1000, 24); wav.writeUInt32LE(2000, 28); wav.writeUInt16LE(2, 32); wav.writeUInt16LE(16, 34); wav.write("data", 36); wav.writeUInt32LE(2000, 40);
+    const timings = [{ position: 1, startMs: 0, endMs: 1000, transcriptSha256: createHash("sha256").update("one two").digest("hex") }];
+    const db: SupabaseClient = admin;
+    let object: { sha256: string; size: number; mimeType: string } | null = null;
+    const writes: string[] = [];
+    const store: SeedStore = {
+      async find(table, keys) { let q = db.from(table).select("*"); for (const [k, v] of Object.entries(keys)) q = q.eq(k, v); const result = await q.maybeSingle(); if (result.error) throw result.error; return result.data; },
+      async list(table, keys) { let q = db.from(table).select("*"); for (const [k, v] of Object.entries(keys)) q = q.eq(k, v); const result = await q; if (result.error) throw result.error; return result.data ?? []; },
+      async upsert(table, keys, values) { writes.push(table); const old = await this.find(table, keys); if (old) { let q = db.from(table).update(values); for (const [k, v] of Object.entries(keys)) q = q.eq(k, v); const result = await q.select().single(); if (result.error) throw result.error; return result.data; } const result = await db.from(table).insert({ ...keys, ...values }).select().single(); if (result.error) throw result.error; return result.data; },
+      async head() { return object; },
+      async put(_key, bytes, mimeType, sha256) { writes.push("object"); object = { sha256, size: bytes.length, mimeType }; },
+    };
+    let seedExerciseId = "", seedAttemptId = "";
+    try {
+      const seeded = await seedWorkflow(store, { content, wav, timings });
+      seedExerciseId = String(seeded.exerciseId);
+      const item = await store.find("exercise_items", { exercise_id: seedExerciseId, position: 1 });
+      if (!item) throw new Error("Missing seeded item");
+      const submitted = await submitDictation({ exerciseId: seedExerciseId, answers: [{ exerciseItemId: String(item.id), response: "one" }] });
+      if (!submitted.ok) throw new Error(submitted.error);
+      seedAttemptId = submitted.attemptId;
+      const beforeKey = await store.find("answer_keys", { exercise_item_id: item.id });
+      const beforeAnswers = await store.list("attempt_answers", { attempt_id: seedAttemptId });
+      expect(beforeAnswers).toHaveLength(1);
+      expect(beforeAnswers[0].score).toBe(0.5);
+      writes.length = 0;
+      await seedWorkflow(store, { content, wav, timings });
+      expect(writes).toEqual([]);
+      content.items[0].transcript = "one three";
+      timings[0].transcriptSha256 = createHash("sha256").update("one three").digest("hex");
+      wav[100] = 1;
+      await expect(seedWorkflow(store, { content, wav, timings })).rejects.toThrow(/attempt answers/i);
+      expect(writes).toEqual([]);
+      expect(await store.find("answer_keys", { exercise_item_id: item.id })).toEqual(beforeKey);
+      expect(await store.list("attempt_answers", { attempt_id: seedAttemptId })).toEqual(beforeAnswers);
+      content.items[0].transcript = "one two";
+      timings[0].transcriptSha256 = createHash("sha256").update("one two").digest("hex");
+      const changedConfig = { ...config, ignoreCase: false };
+      const updated = await admin.from("answer_keys").update({ scoring_config: changedConfig }).eq("exercise_item_id", String(item.id));
+      if (updated.error) throw updated.error;
+      const configKey = await store.find("answer_keys", { exercise_item_id: item.id });
+      await expect(seedWorkflow(store, { content, wav, timings })).rejects.toThrow(/attempt answers/i);
+      expect(writes).toEqual([]);
+      expect(await store.find("answer_keys", { exercise_item_id: item.id })).toEqual(configKey);
+      expect(await store.list("attempt_answers", { attempt_id: seedAttemptId })).toEqual(beforeAnswers);
+    } finally {
+      const errors: unknown[] = [];
+      if (seedExerciseId) { const r = await admin.from("attempts").delete().eq("exercise_id", seedExerciseId); if (r.error) errors.push(r.error); }
+      if (seedExerciseId) { const r = await admin.from("exercises").delete().eq("id", seedExerciseId); if (r.error) errors.push(r.error); }
+      { const r = await db.from("media_assets").delete().eq("object_key", objectKey); if (r.error) errors.push(r.error); }
+      const course = await store.find("courses", { slug: courseSlug }).catch((error: unknown) => { errors.push(error); return null; });
+      const skill = await store.find("skills", { code: skillCode }).catch((error: unknown) => { errors.push(error); return null; });
+      if (course) { const r = await db.from("courses").delete().eq("id", course.id); if (r.error) errors.push(r.error); }
+      if (skill) { const r = await db.from("skills").delete().eq("id", skill.id); if (r.error) errors.push(r.error); }
+      if (errors.length) throw new AggregateError(errors, "Seed regression cleanup failed");
+    }
+  });
   it("reproduces every saved score and the exact position-ordered mean", () => {
     const ordered = [...rows].sort((a, b) => a.position - b.position);
     expect(ordered.map(row => row.response)).toEqual(fixtures.map(fixture => fixture.response));

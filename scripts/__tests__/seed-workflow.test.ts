@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { seedWorkflow, type SeedStore, type Row } from "../seed-content";
+import { gradeDictation } from "@/features/exercises/dictation/scoring";
 
 const key = "courses/b1-preliminary/LISTENING/listening-dictation-001/audio/6f1c9a30-5b2e-4d18-9a47-3e8c1b7d2042.wav";
 function fixture() {
@@ -23,6 +24,37 @@ class MemoryStore implements SeedStore {
 }
 
 describe("seed operator workflow", () => {
+  it("preserves historical grading keys before any write, while permitting unchanged and unused items", async () => {
+    const s = new MemoryStore(), f = fixture();
+    await seedWorkflow(s, f);
+    const item = s.tables.exercise_items[0];
+    const keyRow = (await s.find("answer_keys", { exercise_item_id: item.id }))!;
+    const config = { mode: "word_accuracy", ignoreCase: true, ignorePunctuation: true } as const;
+    const grade = gradeDictation({ expected: f.content.items[0].transcript, response: "jasper collects", config });
+    s.tables.attempt_answers = [{ exercise_item_id: item.id, response: { text: "jasper collects" }, score: grade.score }];
+    s.events = [];
+    await seedWorkflow(s, f);
+    expect(s.events).toEqual([]);
+    f.content.items[0].transcript = "Different transcript.";
+    f.timings[0].transcriptSha256 = createHash("sha256").update(f.content.items[0].transcript).digest("hex");
+    f.wav[100] = 1;
+    const before = structuredClone({ tables: s.tables, object: s.object });
+    await expect(seedWorkflow(s, f)).rejects.toThrow(/attempt answers/i);
+    expect(s.events).toEqual([]);
+    expect({ tables: s.tables, object: s.object }).toEqual(before);
+    f.content.items[0].transcript = "Jasper collects shells.";
+    f.timings[0].transcriptSha256 = createHash("sha256").update(f.content.items[0].transcript).digest("hex");
+    keyRow.scoring_config = { ...config, ignoreCase: false };
+    const configBefore = structuredClone({ tables: s.tables, object: s.object });
+    await expect(seedWorkflow(s, f)).rejects.toThrow(/attempt answers/i);
+    expect(s.events).toEqual([]);
+    expect({ tables: s.tables, object: s.object }).toEqual(configBefore);
+    keyRow.scoring_config = config;
+    f.content.items[1].transcript = "Mabel paints flowers.";
+    f.timings[1].transcriptSha256 = createHash("sha256").update(f.content.items[1].transcript).digest("hex");
+    await seedWorkflow(s, f);
+    expect((await s.find("answer_keys", { exercise_item_id: s.tables.exercise_items[1].id }))?.answer).toEqual({ transcript: "Mabel paints flowers." });
+  });
   it("initially publishes only after all dependent writes", async () => { const s=new MemoryStore(); await seedWorkflow(s,fixture()); expect(s.events.at(-1)).toBe("exercises:true"); expect(s.tables.exercise_items).toHaveLength(2); expect(s.tables.answer_keys).toHaveLength(2); });
   it("repeating the same seed changes no row or object", async () => { const s=new MemoryStore(), f=fixture(); await seedWorkflow(s,f); s.events=[]; await seedWorkflow(s,f); expect(s.events).toEqual([]); });
   it("unpublishes before replacing audio and publishing edited content", async () => { const s=new MemoryStore(), f=fixture(); await seedWorkflow(s,f); s.events=[]; f.content.title="New title"; f.content.items[0].transcript="Jasper collects stones."; f.timings[0].transcriptSha256=createHash("sha256").update(f.content.items[0].transcript).digest("hex"); f.wav[100]=1; await seedWorkflow(s,f); expect(s.events[0]).toBe("exercises:false"); expect(s.events).toContain("object:put"); expect(s.events.at(-1)).toBe("exercises:true"); expect((await s.find("answer_keys",{exercise_item_id:s.tables.exercise_items[0].id}))?.answer).toEqual({transcript:"Jasper collects stones."}); });

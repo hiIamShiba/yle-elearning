@@ -119,6 +119,7 @@ const ids = {
   skill: "",
   publishedExercise: "",
   draftExercise: "",
+  sameSlugExercise: "",
   publishedItem: "",
   draftItem: "",
   teacher: "",
@@ -131,9 +132,6 @@ let studentEmail = "";
 /** Written by the upload test, read by the two playback tests. A UUID, parsed out of `audio-status`. */
 let publishedAssetId = "";
 let draftAssetId = "";
-
-/** The draft exercise's slug, needed because the upload form must be told which exercise to file under. */
-let draftExerciseSlug = "";
 
 /**
  * This run's course slug and skill code, which the upload form is pointed at explicitly.
@@ -461,18 +459,26 @@ test.beforeAll(async () => {
         exercise_type: "dictation",
         is_published: false,
       },
+      {
+        skill_id: ids.skill,
+        slug: `e2e-media-a-published-${stamp}`,
+        title: "E2E media fixture (other type)",
+        exercise_type: "other",
+        is_published: false,
+      },
     ])
-    .select("id, slug, is_published");
+    .select("id, slug, is_published, exercise_type");
   if (exerciseError) throw exerciseError;
 
   // Matched back by `is_published` rather than by position in the returned array, so which row is
   // which is a fact about the data rather than about the order two objects were written in.
   const published = exercises.find((row) => row.is_published);
-  const draft = exercises.find((row) => !row.is_published);
-  if (!published?.slug || !draft?.slug) throw new Error("The fixture exercises were not created.");
+  const draft = exercises.find((row) => !row.is_published && row.exercise_type === "dictation");
+  const sameSlug = exercises.find((row) => row.exercise_type === "other");
+  if (!published?.slug || !draft?.slug || !sameSlug) throw new Error("The fixture exercises were not created.");
   ids.publishedExercise = published.id;
   ids.draftExercise = draft.id;
-  draftExerciseSlug = draft.slug;
+  ids.sameSlugExercise = sameSlug.id;
 
   const { data: items, error: itemError } = await admin
     .from("exercise_items")
@@ -671,6 +677,7 @@ test.describe("audio upload, attach and playback", () => {
     // each holding its own catalog rows, the default can resolve to the other worker's, whose teardown
     // then removes it.
     await pointAtFixture(page);
+    await page.getByTestId("audio-exercise").selectOption(ids.publishedExercise);
 
     publishedAssetId = await uploadSample(page);
 
@@ -699,7 +706,7 @@ test.describe("audio upload, attach and playback", () => {
     // This is the one `selectOption` on `audio-exercise` in the file, and it is safe because the
     // cascade was just re-pointed at a skill that owns exercises, so the control is a `<select>` and
     // the option is one this fixture created.
-    await page.getByTestId("audio-exercise").selectOption(draftExerciseSlug);
+    await page.getByTestId("audio-exercise").selectOption(ids.draftExercise);
     draftAssetId = await uploadSample(page);
     await attachToItem(page, draftAssetId, ids.draftItem);
 
@@ -709,6 +716,20 @@ test.describe("audio upload, attach and playback", () => {
     // so the denial would pass for the wrong reason, or fail for a reason that has nothing to do with
     // publication.
     expect(draftAssetId).not.toBe(publishedAssetId);
+  });
+
+  test("same-slug exercises remain accurately selected after a cascade reset", async ({ page }) => {
+    await signIn(page, teacherEmail);
+    await page.goto("/teacher/audio");
+    await pointAtFixture(page);
+    const select = page.getByTestId("audio-exercise");
+    const first = await select.locator("option").first().getAttribute("value");
+    expect([ids.publishedExercise, ids.sameSlugExercise]).toContain(first);
+    const second = first === ids.publishedExercise ? ids.sameSlugExercise : ids.publishedExercise;
+    await select.selectOption(second);
+    await expect(select).toHaveValue(second);
+    await page.getByTestId("audio-skill").selectOption(fixtureSkillCode);
+    await expect(select).toHaveValue(first!);
   });
 
   test("a student can play audio attached to a published exercise", async ({ page }) => {

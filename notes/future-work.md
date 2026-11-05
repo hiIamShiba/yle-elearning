@@ -80,13 +80,11 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
   `notes/phase-03-completion.md`; local mocks and skipped tests are not live verification.
 - **Seed item removal is refused.** Obsolete positions require a history-preserving atomic workflow;
   concurrent seed operators are not serialized across R2 and Postgres.
-- **Upload exercise selection:** duplicate slug option values can desynchronize the highlighted
-  option from state after a cascade reset; slug-only catalog ordering is nondeterministic on ties.
-  Resolve before same-slug authoring; wrong type error wording, raw type labels and the fake
+- **Upload exercise selection:** slug-only catalog ordering is nondeterministic on ties;
+  wrong type error wording, raw type labels and the fake
   PostgREST error code are smaller follow-ups.
 - **Test improvements:** add mixed normalization and repeated-token/residual-gap cases; strengthen
-  boundary directory-index traversal; add a foreign answer fixture and more resilient integration
-  cleanup; assert provenance default; avoid unnecessary schema-test casts. Live player cases remain
+  assert provenance default; avoid unnecessary schema-test casts. Live player cases remain
   unverified. The unmount test uses internal `window.next.router`, present in the installed Next
   browser build including production but version-sensitive; Flight response rewriting and bounded
   timing observations are also sensitive.

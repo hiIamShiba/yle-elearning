@@ -57,9 +57,11 @@ beforeAll(async () => {
 
 afterAll(async () => {
   if (!run || !admin) return;
-  if (userId) await admin.auth.admin.deleteUser(userId);
-  if (exerciseId) await admin.from("exercises").delete().eq("id", exerciseId);
-  if (skillId) await admin.from("skills").delete().eq("id", skillId);
+  const errors: unknown[] = [];
+  if (userId) { const result = await admin.auth.admin.deleteUser(userId); if (result.error) errors.push(result.error); }
+  if (exerciseId) { const result = await admin.from("exercises").delete().eq("id", exerciseId); if (result.error) errors.push(result.error); }
+  if (skillId) { const result = await admin.from("skills").delete().eq("id", skillId); if (result.error) errors.push(result.error); }
+  if (errors.length) throw new AggregateError(errors, "Fixture cleanup failed");
 }, 60_000);
 
 describe.skipIf(!run)("student answer write RLS", () => {

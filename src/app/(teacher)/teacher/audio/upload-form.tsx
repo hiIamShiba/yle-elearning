@@ -73,30 +73,9 @@ export function UploadForm({ catalog }: { catalog: UploadCatalog }) {
     });
   }
 
-  /**
-   * Takes the option's *index* rather than its value, because the value no longer identifies the
-   * exercise.
-   *
-   * `exercises` is unique on (skill_id, slug, exercise_type) since Phase 03 Task 1's migration, so
-   * two exercises under one skill can share a slug and the option list can hold two options with
-   * the same value. Selecting the first would be indistinguishable from selecting the second, and
-   * `requestUploadUrl` resolves an exercise from the slug *and* the type. The index maps onto
-   * `exercises` -- the same array the options are rendered from, in the same render -- so the index
-   * the browser reports is the index of the exercise the teacher actually chose.
-   *
-   * The value stays the slug rather than becoming `type:slug`: `tests/e2e/media.spec.ts` selects by
-   * slug, and a slug that reaches a `<select>` has already been proven safe to put in an object key.
-   *
-   * The one residual case that shared value leaves, named so it is not discovered later: if a
-   * course or skill change resets the exercise to the first option whose slug is the one already
-   * selected, React sees no change in `value` and leaves the browser on whichever duplicate the
-   * teacher had picked, so the highlighted option and this state can differ. The submit then files
-   * audio against the exercise this state names -- still one of the chosen skill's exercises, and
-   * not necessarily the highlighted row. Closing it completely needs a value that carries the type,
-   * which is a change to how the E2E addresses this control.
-   */
-  function chooseExercise(nextExerciseIndex: number) {
-    const exercise = exercises[nextExerciseIndex];
+  /** IDs distinguish same-slug exercises and keep the controlled value in sync on cascade resets. */
+  function chooseExercise(nextExerciseId: string) {
+    const exercise = exercises.find((candidate) => candidate.id === nextExerciseId);
     if (!exercise) return;
 
     setSelection({
@@ -292,8 +271,8 @@ export function UploadForm({ catalog }: { catalog: UploadCatalog }) {
           <SelectField
             id="audio-exercise"
             data-testid="audio-exercise"
-            value={exerciseSlug}
-            onChange={(event) => chooseExercise(event.target.selectedIndex)}
+            value={exercises.find((exercise) => exercise.slug === exerciseSlug && exercise.exerciseType === exerciseType)?.id ?? ""}
+            onChange={(event) => chooseExercise(event.target.value)}
           >
             {exercises.map((exercise) => {
               // `id` rather than `slug` for the key: two exercises under one skill can now share
@@ -305,11 +284,7 @@ export function UploadForm({ catalog }: { catalog: UploadCatalog }) {
               const label = `${exercise.title} (${exercise.exerciseType})`;
 
               return (
-                // The value stays the slug, so selecting by slug keeps working and so the value
-                // is one `buildMediaObjectKey` has already proven safe inside a path. The chosen
-                // exercise is identified by index rather than by this value -- see
-                // `chooseExercise`.
-                <option key={exercise.id} value={exercise.slug}>
+                <option key={exercise.id} value={exercise.id}>
                   {exercise.isPublished ? label : `${label} (draft)`}
                 </option>
               );

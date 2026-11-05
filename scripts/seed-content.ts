@@ -114,6 +114,9 @@ export async function seedWorkflow(store:SeedStore, input:{content:unknown; timi
     if (segment && segment.media_asset_id !== asset?.id) throw new Error(`Segment position ${item.position} belongs to another asset`);
     const row = oldItems.find(r => r.position === item.position) ?? null;
     const answer = row ? await store.find("answer_keys",{exercise_item_id:row.id}) : null;
+    if (row && changed(answer,answerRow(item.transcript)) && (await store.list("attempt_answers",{exercise_item_id:row.id})).length) {
+      throw new Error(`Cannot change grading key for item position ${item.position}: attempt answers reference it`);
+    }
     const segmentValues = {media_asset_id:asset?.id,position:item.position,start_ms:timings[i].startMs,end_ms:timings[i].endMs};
     if (segment && changed(segment,segmentValues)) {
       const uses = await store.list("exercise_items",{media_segment_id:segment.id});

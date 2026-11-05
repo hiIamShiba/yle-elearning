@@ -126,6 +126,13 @@ describe("boundary graph semantics", () => {
       "helper/index.ts": `export const x = 1;`,
     })).toEqual([]);
   });
+  it("follows a directory index re-export to scoring", () => {
+    expect(fixture({
+      "entry.tsx": `"use client"; import { x } from "./helper";`,
+      "helper/index.ts": `export { x } from "../features/exercises/dictation/scoring";`,
+      "features/exercises/dictation/scoring.ts": `export const x = 1;`,
+    }).map((finding) => finding.kind)).toEqual(["scoring"]);
+  });
   it.each([
     ["scoring.js", "scoring.ts"],
     ["scoring.jsx", "scoring.tsx"],

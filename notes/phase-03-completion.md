@@ -5,6 +5,23 @@ persisted regrade and live RLS acceptance have not been verified. Earlier probes
 `ENOTFOUND` and Docker Desktop's Linux engine unavailable. This gate reports fetch failures, not an
 independent DNS diagnosis. No hosted schema change, reset or provisioning was attempted.
 
+## Final review fixwave — 2026-11-05
+
+Seed preflight now refuses answer/transcript or scoring configuration changes when an item has
+historical answers, before any unpublish, database write or object write. Same keys remain a no-op
+and items without history remain editable. This is an operator-side preflight, not a transaction or
+concurrency lock; concurrent submission or seeding remains a limitation. The upload selector now
+uses exercise IDs, and the foreign-answer RLS, cleanup and directory-index fixtures were strengthened.
+No migration or dependency was added. The new persisted regrade and same-slug browser regressions
+are authored but remain unverified against live services.
+
+Fresh Node 22.23.3 / pnpm 12.6.0 gate: lint, typecheck and build passed; unit tests passed
+17 files / 238 tests; focused seed and boundary tests passed 2 files / 30 tests. Ungated E2E
+passed 2 and skipped 30; its global teardown reported a media cleanup fetch failure and stopped
+before account cleanup. Integration discovery passed with all 58 tests skipped. No enabled live
+suite was retried against the previously blocked environment. Phase 03 remains incomplete and the
+pending migration and cleanup instructions below remain in force.
+
 ## Files changed in Phase 03
 
 Compared with Phase 02 base `e9b93f2` through implementation `c8628b9` (A = added, M = modified):
@@ -107,8 +124,9 @@ are intentional limitations, not positional scoring or precision rounding. Playe
 stop, unmount and overlap E2E cases were authored but not exercised. The unmount test uses internal
 `window.next.router` in the installed Next browser build, including production, and is
 version-sensitive; Flight response simulation and bounded observations are also unverified.
-Duplicate slug upload options may diverge from selection state on reset, and tie order is unstable;
-other minor test gaps are retained in `notes/future-work.md`.
+Upload option identity now uses the exercise ID, including for same-slug types; the live browser
+regression remains unverified. Catalog tie order is unstable; other minor test gaps are retained in
+`notes/future-work.md`.
 
 ## Deviations from design §7 and phase scope
 
