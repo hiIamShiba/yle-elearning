@@ -80,8 +80,9 @@ UNIQUE (skill_id, slug, exercise_type)
 produces a row claiming a legal conclusion nobody reached. Existing rows backfilled to `unknown`,
 which is correct — they carry no recorded provenance. Phase 04 enforces this column.
 
-The unique key includes `exercise_type` because `UNIQUE (skill_id, slug)` allowed exactly one
-exercise per skill, which made a second Dictation under LISTENING impossible to author.
+The former `UNIQUE (skill_id, slug)` allowed multiple exercises per skill with distinct slugs,
+but not the same slug for different exercise types. Including `exercise_type` allows that pair
+while still forbidding a duplicate `(skill_id, slug, exercise_type)`.
 
 ### exercise_items
 

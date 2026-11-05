@@ -47,7 +47,7 @@ Do not start implementation from a phase document alone.
 | 0 | Project foundation | Runnable Next.js/Supabase/R2-ready repository | Complete |
 | 1 | Auth + database | Secure user/session/role/data layer | Complete |
 | 2 | R2 audio | Secure audio upload/access pipeline | Complete |
-| 3 | Dictation engine | Complete end-to-end Dictation exercise | Next |
+| 3 | Dictation engine | Implemented; live verification blocked | [Status and remaining gate](notes/phase-03-completion.md) |
 | 4 | Content management | Teacher/admin content workflow | Planned |
 | 5 | Student learning/progress | Dashboard, attempts, progress | Planned |
 | 6 | Quality + deployment | Production-ready small-scale deployment | Planned |

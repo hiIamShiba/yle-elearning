@@ -22,10 +22,10 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
 ## Phase 02 design decisions deferred
 
 - **`exercises.course_id`.** Phase 02 deliberately did not add it: the object key is
-  validated as course + (course, skill) link + exercise by (skill, slug), which needs no
+  validated as course + (course, skill) link + exercise by (skill, slug, type), which needs no
   new column. The cost is that an exercise cannot be traced to a course, so playback
   cannot be enrollment-gated. Phase 04 owns the fix; the unique key
-  `(skill_id, slug)` likely becomes `(course_id, slug)`.
+  `(skill_id, slug, exercise_type)` may need a course-aware replacement.
 - **Enrollment-gated playback.** Deferred for the same reason. Until then a published
   exercise's audio is playable by any signed-in user, which matches the existing RLS
   posture (published `exercises`/`exercise_items` are already readable by `anon`).
@@ -71,6 +71,39 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
   the line for now is the MIME allowlist, the branded object key and the signature
   binding — a defence-in-depth stack, not content validation. Revisit with transcoding,
   or the moment anyone other than a teacher can reach an upload form.
+
+## Phase 03 verification and follow-ups
+
+- **Live acceptance is blocked.** Apply the pending graded-answer RLS migration only in an
+  authorized reachable environment, verify RLS and full integration, run the seed twice and check
+  the actual exercise/R2 playback, and run the enabled dictation E2E and cleanup. See
+  `notes/phase-03-completion.md`; local mocks and skipped tests are not live verification.
+- **Seed item removal is refused.** Obsolete positions require a history-preserving atomic workflow;
+  concurrent seed operators are not serialized across R2 and Postgres.
+- **Upload exercise selection:** duplicate slug option values can desynchronize the highlighted
+  option from state after a cascade reset; slug-only catalog ordering is nondeterministic on ties.
+  Resolve before same-slug authoring; wrong type error wording, raw type labels and the fake
+  PostgREST error code are smaller follow-ups.
+- **Test improvements:** add mixed normalization and repeated-token/residual-gap cases; strengthen
+  boundary directory-index traversal; add a foreign answer fixture and more resilient integration
+  cleanup; assert provenance default; avoid unnecessary schema-test casts. Live player cases remain
+  unverified. The unmount test uses internal `window.next.router`, present in the installed Next
+  browser build including production but version-sensitive; Flight response rewriting and bounded
+  timing observations are also sensitive.
+- **Full precision LCS:** extras do not lower the score or `isCorrect` if all expected words match;
+  decide whether a future product policy should penalize them.
+
+## Phase 05 prerequisites
+
+- **Abandoned-attempt TTL:** attempts are created on submit, so navigating away beforehand leaves
+  nothing. A crash between insert and update can leave residue. Define a TTL only once attempts are
+  displayed, when abandonment can be distinguished from an old attempt worth retaining.
+- **Exercise discovery:** no discovery route exists; students currently need a direct URL.
+
+## Phase 06 prerequisite
+
+- **Audio generation is Windows-only:** `scripts/make-dictation-audio.ps1` uses System.Speech;
+  no documented macOS/Linux alternative exists.
 
 ## Local development
 
