@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
+import { getPublicEnv } from "@/lib/env";
 import type { Database } from "@/lib/supabase/database.types";
 
 const run = process.env.RUN_INTEGRATION === "1";
@@ -24,7 +25,8 @@ beforeAll(async () => {
   const user = await admin.auth.admin.createUser({ email, password, email_confirm: true });
   if (user.error || !user.data.user) throw user.error ?? new Error("No fixture user");
   userId = user.data.user.id;
-  student = createClient<Database>(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!, { auth: { persistSession: false, autoRefreshToken: false } });
+  const env = getPublicEnv();
+  student = createClient<Database>(env.NEXT_PUBLIC_SUPABASE_URL, env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
   const login = await student.auth.signInWithPassword({ email, password });
   if (login.error) throw login.error;
   const skill = await admin.from("skills").insert({ code: `ANSWER-${stamp}`, name: "Answer RLS fixture" }).select("id").single();
