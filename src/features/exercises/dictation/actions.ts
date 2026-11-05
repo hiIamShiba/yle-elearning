@@ -54,7 +54,8 @@ export async function submitDictation(input: unknown): Promise<SubmitDictationRe
       const raw = responses.get(item.id) ?? "";
       const expectedWords = normalizeForScoring(answer.data.transcript, config.data);
       const responseWords = normalizeForScoring(raw, config.data);
-      if (!expectedWords.length || (expectedWords.length + 1) * (responseWords.length + 1) > MAX_LCS_CELLS) return failure("Exercise unavailable. Please notify your teacher.");
+      if (!expectedWords.length || expectedWords.length + 1 > MAX_LCS_CELLS) return failure("Exercise unavailable. Please notify your teacher.");
+      if ((expectedWords.length + 1) * (responseWords.length + 1) > MAX_LCS_CELLS) return failure("Please provide a shorter response.");
       const grade = gradeDictation({ expected: answer.data.transcript, response: raw, config: config.data });
       gradedItems.push({ exerciseItemId: item.id, canonicalTranscript: answer.data.transcript, ...grade });
     }
