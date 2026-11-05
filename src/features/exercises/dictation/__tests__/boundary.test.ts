@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 
 import ts from "typescript";
@@ -34,12 +34,23 @@ function runtimeImport(node: ts.ImportDeclaration): boolean {
   return clause.namedBindings.elements.some((element) => !element.isTypeOnly);
 }
 
-function modulePath(from: string, specifier: string, exists: (path: string) => boolean): string | undefined {
+function modulePath(from: string, specifier: string, isFile: (path: string) => boolean): string | undefined {
   const base = specifier.startsWith("@/") ? join(src, specifier.slice(2))
     : specifier.startsWith(".") ? resolve(dirname(from), specifier) : undefined;
   if (!base) return undefined;
-  return [base, ...[".ts", ".tsx", ".js", ".jsx", ".mts", ".cts"].map((ext) => base + ext),
-    ...["index.ts", "index.tsx", "index.js", "index.jsx"].map((name) => join(base, name))].find(exists);
+  const substitutions: Record<string, string[]> = {
+    ".js": [".ts", ".tsx", ".js", ".jsx"],
+    ".jsx": [".tsx", ".jsx"],
+    ".mjs": [".mts", ".mjs"],
+    ".cjs": [".cts", ".cjs"],
+  };
+  const extension = Object.keys(substitutions).find((ext) => base.endsWith(ext));
+  if (extension) {
+    const stem = base.slice(0, -extension.length);
+    return substitutions[extension].map((ext) => stem + ext).find(isFile);
+  }
+  return [base, ...[".ts", ".tsx", ".js", ".jsx", ".mts", ".cts", ".mjs", ".cjs"].map((ext) => base + ext),
+    ...["index.ts", "index.tsx", "index.js", "index.jsx", "index.mts", "index.cts", "index.mjs", "index.cjs"].map((name) => join(base, name))].find(isFile);
 }
 
 type Finding = { file: string; kind: "answer_keys" | "scoring" | "admin" | "storage" };
@@ -48,7 +59,7 @@ type Finding = { file: string; kind: "answer_keys" | "scoring" | "admin" | "stor
 // imports/exports/require/import(), including ordinary helpers, but cannot resolve computed paths,
 // aliases of browser storage, third-party internals, or values passed to other persistence APIs.
 // A module-level "use server" is a Next action reference boundary, not client-bundled code.
-function inspect(entries: string[], read: (path: string) => string, exists: (path: string) => boolean): Finding[] {
+function inspect(entries: string[], read: (path: string) => string, isFile: (path: string) => boolean): Finding[] {
   const findings: Finding[] = [];
   const visited = new Set<string>();
   function visit(file: string, entry = false) {
@@ -60,7 +71,7 @@ function inspect(entries: string[], read: (path: string) => string, exists: (pat
     if (/\/dictation\/(scoring|normalization)(\.[cm]?[jt]sx?|\/index\.[cm]?[jt]sx?)$/.test(normalized)) findings.push({ file, kind: "scoring" });
     if (/\/lib\/supabase\/admin(\.[cm]?[jt]sx?|\/index\.[cm]?[jt]sx?)$/.test(normalized)) findings.push({ file, kind: "admin" });
     function edge(specifier: string) {
-      const target = modulePath(file, specifier, exists);
+      const target = modulePath(file, specifier, isFile);
       if (target) visit(target);
     }
     function scan(node: ts.Node) {
@@ -87,7 +98,8 @@ function inspect(entries: string[], read: (path: string) => string, exists: (pat
 
 const files = walk(join(src, "features"));
 const clients = files.filter((file) => directive(parse(file, readFileSync(file, "utf8")), "use client"));
-const findings = inspect(clients, (file) => readFileSync(file, "utf8"), existsSync);
+const isFileOnDisk = (file: string) => statSync(file, { throwIfNoEntry: false })?.isFile() ?? false;
+const findings = inspect(clients, (file) => readFileSync(file, "utf8"), isFileOnDisk);
 
 describe("dictation client boundary", () => {
   it("finds client modules", () => expect(clients.length).toBeGreaterThan(0));
@@ -101,8 +113,38 @@ describe("dictation client boundary", () => {
 describe("boundary graph semantics", () => {
   function fixture(sources: Record<string, string>) {
     const mapped = new Map(Object.entries(sources).map(([name, text]) => [join(src, name), text]));
-    return inspect([join(src, "entry.tsx")], (file) => mapped.get(file)!, (file) => mapped.has(file));
+    return inspect([join(src, "entry.tsx")], (file) => {
+      const content = mapped.get(file);
+      if (content === undefined) throw new Error(`Not a file: ${file}`);
+      return content;
+    }, (file) => mapped.has(file));
   }
+  it("follows a safe directory index without reading the directory", () => {
+    expect(isFileOnDisk(join(src, "features", "exercises", "dictation"))).toBe(false);
+    expect(fixture({
+      "entry.tsx": `"use client"; import { x } from "./helper";`,
+      "helper/index.ts": `export const x = 1;`,
+    })).toEqual([]);
+  });
+  it.each([
+    ["scoring.js", "scoring.ts"],
+    ["scoring.jsx", "scoring.tsx"],
+    ["scoring.mjs", "scoring.mts"],
+    ["scoring.cjs", "scoring.cts"],
+  ])("follows %s to %s", (specifier, file) => {
+    expect(fixture({
+      "entry.tsx": `"use client"; import "./features/exercises/dictation/${specifier}";`,
+      [`features/exercises/dictation/${file}`]: `export const x = 1;`,
+    }).map((f) => f.kind)).toEqual(["scoring"]);
+  });
+  it("follows literal dynamic imports and require, but not type-only re-exports", () => {
+    expect(fixture({
+      "entry.tsx": `"use client"; import("./features/exercises/dictation/scoring"); require("./lib/supabase/admin"); export type { T } from "./features/exercises/dictation/normalization";`,
+      "features/exercises/dictation/scoring.ts": `export const x = 1;`,
+      "lib/supabase/admin.ts": `export const x = 1;`,
+      "features/exercises/dictation/normalization.ts": `export type T = string;`,
+    }).map((f) => f.kind)).toEqual(["scoring", "admin"]);
+  });
   it("allows type-only imports, safe helpers and comments", () => {
     expect(fixture({
       "entry.tsx": `"use client"; import type { T } from "./features/exercises/dictation/scoring"; import { type U } from "./lib/supabase/admin"; import { x } from "./helper"; // answer_keys localStorage`,
