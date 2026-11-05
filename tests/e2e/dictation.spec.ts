@@ -144,6 +144,7 @@ test.describe("dictation against live services", () => {
     await expect.poll(() => audio.evaluate((a: HTMLAudioElement, start) => a.paused && Math.abs(a.currentTime - start) < 0.15, firstSegment.start), { timeout: 10_000 }).toBe(true);
     const observed = await audio.evaluate((a: HTMLAudioElement) => (a as HTMLAudioElement & { observedTimes: number[] }).observedTimes);
     expect(Math.max(...observed)).toBeGreaterThanOrEqual(firstSegment.end - 0.4);
+    expect(Math.max(...observed)).toBeLessThanOrEqual(firstSegment.end + 0.4);
     for (let i = 0; i < 2; i++) await page.getByLabel(`Your answer for item ${i + 1}`).fill(answers[i]);
     await page.getByRole("button", { name: "Submit answers" }).click();
     await expect(page.getByRole("status")).toContainText("Overall score: 75%", { timeout: 30_000 });
@@ -199,9 +200,11 @@ test.describe("dictation against live services", () => {
       else await route.continue();
     });
     try {
-      await openExercise(page);
-      await expect.poll(() => held, { timeout: 30_000 }).toBeGreaterThan(0);
+      const response = await page.goto(`/learn/exercises/${ids.exercise}`, { waitUntil: "domcontentloaded" });
+      expect(response?.status()).toBe(200);
       const audio = page.locator("audio").first();
+      await expect(audio).toBeAttached({ timeout: 30_000 });
+      await expect.poll(() => held, { timeout: 30_000 }).toBeGreaterThan(0);
       await audio.evaluate((a: HTMLAudioElement) => { Object.assign(a, { playEvents: 0 }); a.addEventListener("play", () => { (a as HTMLAudioElement & { playEvents: number }).playEvents++; }); });
       await page.getByRole("button", { name: "Play", exact: true }).first().click();
       await page.getByRole("button", { name: "Stop", exact: true }).first().click();
@@ -263,31 +266,86 @@ test.describe("dictation against live services", () => {
     await interceptActions(page, async route => { held = true; await gate.wait; await route.continue().catch(() => {}); });
     try {
       const audio = page.locator("audio").first();
-      await audio.evaluate((a: HTMLAudioElement) => { Object.assign(a, { playEvents: 0 }); a.addEventListener("play", () => { (a as HTMLAudioElement & { playEvents: number }).playEvents++; }); });
+      await audio.evaluate((a: HTMLAudioElement) => {
+        const realPlay = a.play.bind(a);
+        const tracked = a as HTMLAudioElement & { playCalls: number };
+        tracked.playCalls = 0;
+        a.play = () => { tracked.playCalls++; return realPlay(); };
+      });
       await page.getByRole("button", { name: "Play", exact: true }).first().click();
       await expect.poll(() => held, { timeout: 30_000 }).toBe(true);
       await page.getByRole("button", { name: "Stop", exact: true }).first().click();
       const response = page.waitForResponse(r => r.request().method() === "POST" && !!r.request().headers()["next-action"]);
       gate.release(); await (await response).finished();
-      await expect(page.getByRole("button", { name: "Play", exact: true }).first()).toBeEnabled();
-      expect(await audio.evaluate((a: HTMLAudioElement) => ({ paused: a.paused, plays: (a as HTMLAudioElement & { playEvents: number }).playEvents }))).toEqual({ paused: true, plays: 0 });
+      // Let the Flight response be processed and keep observing beyond one frame.
+      await page.evaluate(async () => { await new Promise(resolve => setTimeout(resolve, 600)); await new Promise(requestAnimationFrame); });
+      expect(await audio.evaluate((a: HTMLAudioElement) => ({ paused: a.paused, calls: (a as HTMLAudioElement & { playCalls: number }).playCalls }))).toEqual({ paused: true, calls: 0 });
     } finally { gate.release(); }
   });
 
-  test("unmount cancels pending renewal and never starts detached audio", async ({ page }) => {
+  test("Stop cancels while the real audio play promise is pending", async ({ page }) => {
+    test.setTimeout(90_000);
+    await login(page); await openExercise(page);
+    const audio = page.locator("audio").first();
+    await audio.evaluate((a: HTMLAudioElement) => {
+      const tracked = a as HTMLAudioElement & { playCalls: number; nativeSettled: boolean; releasePlay: () => void };
+      tracked.playCalls = 0;
+      tracked.nativeSettled = false;
+      const realPlay = a.play.bind(a);
+      let release!: () => void;
+      const held = new Promise<void>(resolve => { release = resolve; });
+      tracked.releasePlay = release;
+      // The browser really starts the element; only delivery of play()'s fulfillment is delayed.
+      a.play = async () => { tracked.playCalls++; await realPlay(); tracked.nativeSettled = true; await held; };
+    });
+    try {
+      await page.getByRole("button", { name: "Play", exact: true }).first().click();
+      await expect.poll(() => audio.evaluate((a: HTMLAudioElement) => (a as HTMLAudioElement & { nativeSettled: boolean }).nativeSettled), { timeout: 30_000 }).toBe(true);
+      expect(await audio.evaluate((a: HTMLAudioElement) => a.paused)).toBe(false);
+      await page.getByRole("button", { name: "Stop", exact: true }).first().click();
+      await audio.evaluate((a: HTMLAudioElement) => (a as HTMLAudioElement & { releasePlay: () => void }).releasePlay());
+      await page.evaluate(async () => { await new Promise(resolve => setTimeout(resolve, 600)); await new Promise(requestAnimationFrame); });
+      await expect(page.getByRole("button", { name: "Play", exact: true }).first()).toBeEnabled();
+      await expect(page.getByRole("button", { name: "Replay", exact: true })).toHaveCount(0);
+      expect(await audio.evaluate((a: HTMLAudioElement) => ({ paused: a.paused, calls: (a as HTMLAudioElement & { playCalls: number }).playCalls }))).toEqual({ paused: true, calls: 1 });
+    } finally {
+      await audio.evaluate((a: HTMLAudioElement) => (a as HTMLAudioElement & { releasePlay: () => void }).releasePlay());
+    }
+  });
+
+  test("client navigation unmounts a player waiting for renewal without late play", async ({ page }) => {
     test.setTimeout(90_000);
     await login(page); await openExercise(page); await expireClientUrl(page);
-    const gate = barrier(); let held = false; let plays = 0;
-    await page.exposeFunction("recordDictationPlay", () => { plays++; });
-    await page.locator("audio").first().evaluate((a: HTMLAudioElement) => a.addEventListener("play", () => { void (window as unknown as Window & { recordDictationPlay: () => Promise<void> }).recordDictationPlay(); }));
+    const gate = barrier(); let held = false;
+    await page.locator("audio").first().evaluate((a: HTMLAudioElement) => {
+      const tracked = a as HTMLAudioElement & { playCalls: number };
+      tracked.playCalls = 0;
+      const realPlay = a.play.bind(a);
+      a.play = () => { tracked.playCalls++; return realPlay(); };
+      Object.assign(window, { detachedDictationAudio: tracked });
+    });
     await interceptActions(page, async route => { held = true; await gate.wait; await route.continue().catch(() => {}); });
     try {
       await page.getByRole("button", { name: "Play", exact: true }).first().click();
       await expect.poll(() => held, { timeout: 30_000 }).toBe(true);
-      await page.goto("/dashboard");
-      gate.release();
-      await expect(page).toHaveURL(/\/dashboard$/);
-      expect(plays).toBe(0);
+      // Next exposes its real App Router for debugging in the configured dev server.
+      // The retained audio reference also proves this is the same document, not a reload.
+      await page.evaluate(() => {
+        const next = (window as unknown as { next?: { router?: { push: (url: string) => void } } }).next;
+        if (!next?.router) throw new Error("Next dev App Router unavailable for client navigation");
+        next.router.push("/dashboard");
+      });
+      await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible({ timeout: 30_000 });
+      await expect(page.locator("audio")).toHaveCount(0);
+      const response = page.waitForResponse(r => r.request().method() === "POST" && !!r.request().headers()["next-action"]);
+      gate.release(); await (await response).finished();
+      const state = await page.evaluate(async () => {
+        await new Promise(resolve => setTimeout(resolve, 600));
+        await new Promise(requestAnimationFrame);
+        const a = (window as unknown as { detachedDictationAudio: HTMLAudioElement & { playCalls: number } }).detachedDictationAudio;
+        return { connected: a.isConnected, paused: a.paused, calls: a.playCalls };
+      });
+      expect(state).toEqual({ connected: false, paused: true, calls: 0 });
     } finally { gate.release(); }
   });
 
