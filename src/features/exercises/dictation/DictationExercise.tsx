@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useRef, useState, useTransition } from "react";
 
 import { Button } from "@/components/ui/button";
 import { submitDictation } from "@/features/exercises/dictation/actions";
@@ -8,6 +8,7 @@ import { DictationItem } from "@/features/exercises/dictation/DictationItem";
 import type { DictationExercisePayload, SubmitDictationResult } from "@/features/exercises/dictation/types";
 
 export function DictationExercise({ payload }: { payload: DictationExercisePayload }) {
+  const activePlayerRef = useRef<{ cancel: () => void } | null>(null);
   const [responses, setResponses] = useState<Record<string, string>>({});
   const [result, setResult] = useState<Extract<SubmitDictationResult, { ok: true }> | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -34,7 +35,7 @@ export function DictationExercise({ payload }: { payload: DictationExercisePaylo
           {payload.instructions && <p className="text-muted-foreground">{payload.instructions}</p>}
         </header>
         {result && <p role="status" className="font-medium">Overall score: {Math.round(result.score / result.maxScore * 100)}%</p>}
-        {payload.items.map(item => <DictationItem key={item.id} item={item} response={responses[item.id] ?? ""}
+        {payload.items.map(item => <DictationItem key={item.id} item={item} activePlayerRef={activePlayerRef} response={responses[item.id] ?? ""}
           onChange={value => setResponses(previous => ({ ...previous, [item.id]: value }))}
           result={result?.items.find(graded => graded.exerciseItemId === item.id)} pending={pending} />)}
         {error && <p role="alert" className="text-sm text-destructive">{error}</p>}

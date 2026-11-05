@@ -1,3 +1,5 @@
+import type { RefObject } from "react";
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { DictationPlayer } from "@/features/exercises/dictation/DictationPlayer";
 import { DiffView } from "@/features/exercises/dictation/DiffView";
@@ -6,7 +8,8 @@ import type { DictationExercisePayload, SubmitDictationResult } from "@/features
 type Item = DictationExercisePayload["items"][number];
 type Result = Extract<SubmitDictationResult, { ok: true }>["items"][number];
 
-export function DictationItem({ item, response, onChange, result, pending }: {
+export function DictationItem({ item, response, onChange, result, pending, activePlayerRef }: {
+  activePlayerRef: RefObject<{ cancel: () => void } | null>;
   item: Item; response: string; onChange: (value: string) => void; result?: Result; pending: boolean;
 }) {
   const inputId = `response-${item.id}`;
@@ -17,7 +20,7 @@ export function DictationItem({ item, response, onChange, result, pending }: {
         {item.prompt && <p className="text-sm text-muted-foreground">{item.prompt}</p>}
       </CardHeader>
       <CardContent className="space-y-4">
-        <DictationPlayer item={item} />
+        <DictationPlayer item={item} activePlayerRef={activePlayerRef} />
         {result ? (
           <div className="space-y-3">
             <p>Score: {Math.round(result.score * 100)}%</p>
