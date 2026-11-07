@@ -179,7 +179,11 @@ test.describe("dictation against live services", () => {
     await openExercise(page);
     const audio = page.locator("audio").first();
     const alert = dictationItem(page, 1).getByRole("alert");
+    // Confirm the aborted request really failed this player, not the other item.
+    await expect.poll(() => audio.evaluate((a: HTMLAudioElement) => a.error?.code ?? null)).toBe(4);
     await expect(alert).toContainText("Could not load", { timeout: 30_000 });
+    await expect(alert).toBeVisible();
+    expect(firstSegment.start).toBeGreaterThan(0);
     await page.getByRole("button", { name: "Play", exact: true }).first().click();
     await expect.poll(() => audio.evaluate((a: HTMLAudioElement, start) => !a.paused && a.currentTime >= start, firstSegment.start), { timeout: 30_000 }).toBe(true);
     await expect(alert).toHaveCount(0);

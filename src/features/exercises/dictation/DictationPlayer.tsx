@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 
 import { Button } from "@/components/ui/button";
 import type { DictationExercisePayload } from "@/features/exercises/dictation/types";
@@ -42,6 +42,20 @@ export function DictationPlayer({ item, activePlayerRef }: {
   const [playing, setPlaying] = useState(false);
   const [played, setPlayed] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const handleLoadError = useCallback((audio: HTMLAudioElement) => {
+    if (!audio.error) return;
+    needsReload.current = true;
+    operation.current?.cancel();
+    setError("Could not load the recording. Please try again.");
+  }, []);
+
+  const attachAudio = useCallback((audio: HTMLAudioElement | null) => {
+    audioRef.current = audio;
+    // SSR audio can fail before hydration attaches onError. Reconcile the native
+    // state on attachment as well as handling future errors; do not reload here.
+    if (audio) handleLoadError(audio);
+  }, [handleLoadError]);
 
   useEffect(() => {
     mounted.current = true;
@@ -103,13 +117,8 @@ export function DictationPlayer({ item, activePlayerRef }: {
 
   return (
     <div className="space-y-2">
-      <audio ref={audioRef} preload="metadata" src={item.audioUrl}
-        onError={(event) => {
-          if (!event.currentTarget.error) return;
-          needsReload.current = true;
-          operation.current?.cancel();
-          setError("Could not load the recording. Please try again.");
-        }}
+      <audio ref={attachAudio} preload="metadata" src={item.audioUrl}
+        onError={(event) => handleLoadError(event.currentTarget)}
         onEnded={(event) => {
           operation.current?.cancel();
           event.currentTarget.currentTime = item.startMs / 1000;
