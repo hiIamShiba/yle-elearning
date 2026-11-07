@@ -29,6 +29,12 @@ async function openExercise(page: Page) {
   const response = await page.goto(`/learn/exercises/${ids.exercise}`);
   expect(response?.status()).toBe(200);
 }
+function dictationItem(page: Page, position: number) {
+  // Scope alerts to the item, not Next's page-wide route announcer (also role=alert).
+  return page.locator('[data-slot="card"]').filter({
+    has: page.getByRole("heading", { name: `Item ${position}`, exact: true }),
+  });
+}
 function barrier() {
   let release!: () => void;
   const wait = new Promise<void>(resolve => { release = resolve; });
@@ -172,10 +178,11 @@ test.describe("dictation against live services", () => {
     });
     await openExercise(page);
     const audio = page.locator("audio").first();
-    await expect(page.getByRole("alert").first()).toContainText("Could not load", { timeout: 30_000 });
+    const alert = dictationItem(page, 1).getByRole("alert");
+    await expect(alert).toContainText("Could not load", { timeout: 30_000 });
     await page.getByRole("button", { name: "Play", exact: true }).first().click();
     await expect.poll(() => audio.evaluate((a: HTMLAudioElement, start) => !a.paused && a.currentTime >= start, firstSegment.start), { timeout: 30_000 }).toBe(true);
-    await expect(page.getByRole("alert")).toHaveCount(0);
+    await expect(alert).toHaveCount(0);
   });
 
   test("switching items stops the first player and Stop pauses the second", async ({ page }) => {
@@ -230,8 +237,9 @@ test.describe("dictation against live services", () => {
     try {
       await page.getByRole("button", { name: "Play", exact: true }).last().click();
       await expect.poll(() => requests, { timeout: 30_000 }).toBe(2);
-      await expect(page.getByRole("alert")).toContainText(/not available|temporarily unavailable/i, { timeout: 30_000 });
-      await expect(page.getByRole("alert")).toBeVisible();
+      const alert = dictationItem(page, 2).getByRole("alert");
+      await expect(alert).toContainText(/not available|temporarily unavailable/i, { timeout: 30_000 });
+      await expect(alert).toBeVisible();
     } finally {
       const { error: restoreError } = await admin.from("media_assets").update({ upload_state: "ready" }).eq("id", ids.asset);
       if (restoreError) throw restoreError;
@@ -253,9 +261,10 @@ test.describe("dictation against live services", () => {
     });
     await page.getByRole("button", { name: "Play", exact: true }).first().click();
     await expect.poll(() => intercepted, { timeout: 30_000 }).toBe(true);
-    await expect(page.getByRole("alert")).toHaveText("Controlled signing failure", { timeout: 30_000 });
+    const alert = dictationItem(page, 1).getByRole("alert");
+    await expect(alert).toHaveText("Controlled signing failure", { timeout: 30_000 });
     await expect(page.getByRole("button", { name: "Play", exact: true }).first()).toBeEnabled();
-    await expect(page.getByRole("alert")).toHaveText("Controlled signing failure");
+    await expect(alert).toHaveText("Controlled signing failure");
     expect(await page.locator("audio").first().evaluate((a: HTMLAudioElement) => a.paused)).toBe(true);
   });
 
