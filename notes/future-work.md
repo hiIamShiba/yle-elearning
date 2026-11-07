@@ -13,7 +13,7 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
 ## Phase 02 prerequisites
 
 - **Cloudflare R2**: account, private bucket and credentials are in place — bucket
-  `yle-elearning-audio` verified reachable (HeadBucket 200), presigning verified, empty.
+  `yle-elearning-audio` verified reachable (HeadBucket 200), presigning verified; the bucket has since been seeded.
   **Still outstanding: bucket CORS.** `GetBucketCors` returns 403 with the current R2
   token, so CORS cannot be read or set from the app and must be configured in the
   Cloudflare dashboard (Phase 02 needs `GET`/`PUT`/`HEAD` from the web origin, with
@@ -22,10 +22,10 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
 ## Phase 02 design decisions deferred
 
 - **`exercises.course_id`.** Phase 02 deliberately did not add it: the object key is
-  validated as course + (course, skill) link + exercise by (skill, slug), which needs no
+  validated as course + (course, skill) link + exercise by (skill, slug, type), which needs no
   new column. The cost is that an exercise cannot be traced to a course, so playback
   cannot be enrollment-gated. Phase 04 owns the fix; the unique key
-  `(skill_id, slug)` likely becomes `(course_id, slug)`.
+  `(skill_id, slug, exercise_type)` may need a course-aware replacement.
 - **Enrollment-gated playback.** Deferred for the same reason. Until then a published
   exercise's audio is playable by any signed-in user, which matches the existing RLS
   posture (published `exercises`/`exercise_items` are already readable by `anon`).
@@ -71,6 +71,43 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
   the line for now is the MIME allowlist, the branded object key and the signature
   binding — a defence-in-depth stack, not content validation. Revisit with transcoding,
   or the moment anyone other than a teacher can reach an upload form.
+
+## Phase 03 verification and follow-ups
+
+- **Local migration remains pending:** `20261105015422` was applied and tested on the intended
+  hosted target; apply and verify it separately when local development resumes.
+- **Regrade fixture cleanup:** improve cleanup when fixture seeding fails partway through; this is
+  a nonblocking test reliability follow-up, not an atomicity guarantee.
+- **Cleanup diagnostics:** a creator-less tracked original/owned seed asset triggers a misleading
+  unreachable-object warning despite its live references. Preserve it and improve the warning; do
+  not infer that all creator-less rows are test debris. Node's `MODULE_TYPELESS_PACKAGE_JSON`
+  warnings also remain; investigate narrowly rather than changing package semantics broadly.
+- **Optional seeded-teacher E2E:** `role gate` / `admits the seeded teacher account` needs both
+  `E2E_TEACHER_EMAIL` and `E2E_TEACHER_PASSWORD`; provisioned student and teacher role tests ran.
+- **Seed item removal is refused.** Obsolete positions require a history-preserving atomic workflow;
+  concurrent seed operators are not serialized across R2 and Postgres.
+- **Upload exercise selection:** slug-only catalog ordering is nondeterministic on ties;
+  wrong type error wording, raw type labels and the fake
+  PostgREST error code are smaller follow-ups.
+- **Test improvements:** add mixed normalization and repeated-token/residual-gap cases; strengthen
+  assert provenance default; avoid unnecessary schema-test casts. Live player cases passed, but
+  the unmount test uses internal `window.next.router`, present in the installed Next
+  browser build including production but version-sensitive; Flight response rewriting and bounded
+  timing observations are also sensitive.
+- **Full precision LCS:** extras do not lower the score or `isCorrect` if all expected words match;
+  decide whether a future product policy should penalize them.
+
+## Phase 05 prerequisites
+
+- **Abandoned-attempt TTL:** attempts are created on submit, so navigating away beforehand leaves
+  nothing. A crash between insert and update can leave residue. Define a TTL only once attempts are
+  displayed, when abandonment can be distinguished from an old attempt worth retaining.
+- **Exercise discovery:** no discovery route exists; students currently need a direct URL.
+
+## Phase 06 prerequisite
+
+- **Audio generation is Windows-only:** `scripts/make-dictation-audio.ps1` uses System.Speech;
+  no documented macOS/Linux alternative exists.
 
 ## Local development
 
@@ -163,6 +200,11 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
   completion note.
 
 ## Resolved
+
+- **Phase 03 hosted live acceptance:** the graded-answer migration was applied to the intended
+  hosted target; 58 integration tests, the seed and no-op rerun, real playback/submission, all nine
+  dictation E2E cases, and safe cleanup completed. See `notes/phase-03-completion.md` for the
+  optional seeded-teacher skip, local migration status and precise cleanup bounds.
 
 - Supabase project created and linked; `.env.local` populated.
 - `auto_expose_new_tables = false` set in `supabase/config.toml` to match the hosted

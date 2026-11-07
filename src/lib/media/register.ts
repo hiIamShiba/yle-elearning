@@ -92,11 +92,20 @@ function oneOrThrow<T>(result: PostgrestSingleResponse<T>): T | null {
  * `course_skills` is the middle lookup because `exercises` has no `course_id`: the only thing
  * proving that a skill belongs to the named course is the link table. Without it a valid skill
  * from another course would mint a key under this one's path.
+ *
+ * `exercise_type` is part of the exercise lookup because the unique key on `exercises` is
+ * (skill_id, slug, exercise_type) -- two exercises under one skill may now legitimately share a
+ * slug, which the narrower key they replaced did not allow. Leaving the predicate out would not
+ * make the lookup ambiguous so much as broken: `maybeSingle()` refuses two rows rather than
+ * picking one, so a second exercise under a skill turned every upload into a store error. The
+ * key is unaffected -- it is built from the slugs, which `buildMediaObjectKey` has already proven
+ * safe to put in a path -- so what the type buys here is a single row, not a different path.
  */
 export async function resolveUploadTarget(input: {
   courseSlug: string;
   skillCode: string;
   exerciseSlug: string;
+  exerciseType: string;
 }): Promise<UploadTarget> {
   const admin = await getSupabaseAdminClient();
 
@@ -132,6 +141,7 @@ export async function resolveUploadTarget(input: {
       .select("id")
       .eq("skill_id", skill.id)
       .eq("slug", input.exerciseSlug)
+      .eq("exercise_type", input.exerciseType)
       .maybeSingle(),
   );
   if (!exercise) {
@@ -346,6 +356,12 @@ export type CatalogSkill = { code: string; name: string; courseSlugs: string[] }
  * The code is what `requestUploadUrl` takes and what the object key contains, so resolving it here
  * means the browser only ever holds identifiers the action can act on directly.
  *
+ * `exerciseType` is carried for exactly the same reason: the teacher page has to name an exercise
+ * by its slug and its type together, because the unique key on `exercises` is
+ * (skill_id, slug, exercise_type) and two exercises in one skill may share a slug. A page that
+ * offered only the slug would render two indistinguishable rows, and the action it posts to would
+ * refuse both until one of them was removed.
+ *
  * `isPublished` is carried rather than filtered on, so the teacher UI can label a draft. Drafts are
  * included deliberately: audio is prepared before an exercise is published, and a page that hid
  * them would make the only correct order impossible (spec §4.1).
@@ -354,6 +370,7 @@ export type CatalogExercise = {
   id: string;
   slug: string;
   title: string;
+  exerciseType: string;
   skillCode: string;
   isPublished: boolean;
 };
@@ -418,7 +435,10 @@ export async function readUploadCatalog(): Promise<UploadCatalog> {
     admin.from("courses").select("id, slug, name").order("slug"),
     admin.from("skills").select("id, code, name").order("code"),
     admin.from("course_skills").select("course_id, skill_id"),
-    admin.from("exercises").select("id, slug, title, skill_id, is_published").order("slug"),
+    admin
+      .from("exercises")
+      .select("id, slug, title, skill_id, exercise_type, is_published")
+      .order("slug"),
     admin.from("exercise_items").select("id, exercise_id, position, prompt").order("position"),
   ]);
 
@@ -464,6 +484,10 @@ export async function readUploadCatalog(): Promise<UploadCatalog> {
       id: exercise.id,
       slug: exercise.slug,
       title: exercise.title,
+      // Part of the exercise's identity on the teacher page, not decoration: two exercises under
+      // one skill can share a slug, and a dropdown that named them by slug alone could not tell
+      // them apart.
+      exerciseType: exercise.exercise_type,
       // A skill deleted while its exercises survived is impossible under the foreign key, so the
       // fallback names the anomaly rather than inventing a code the upload action would then reject
       // with a much less specific message.

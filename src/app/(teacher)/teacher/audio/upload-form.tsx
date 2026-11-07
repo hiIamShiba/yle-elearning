@@ -39,7 +39,7 @@ export function UploadForm({ catalog }: { catalog: UploadCatalog }) {
   // exercise for this recording." Choosing the first triple that is actually complete means the form
   // is always in a state a submit can succeed from.
   const [selection, setSelection] = useState(() => firstUploadableSelection(catalog));
-  const { courseSlug, skillCode, exerciseSlug } = selection;
+  const { courseSlug, skillCode, exerciseSlug, exerciseType } = selection;
 
   const [status, setStatus] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -64,15 +64,25 @@ export function UploadForm({ catalog }: { catalog: UploadCatalog }) {
   }
 
   function chooseSkill(nextSkillCode: string) {
+    const exercisesInNextSkill = exercisesInSkill(catalog, nextSkillCode);
     setSelection({
       courseSlug,
       skillCode: nextSkillCode,
-      exerciseSlug: exercisesInSkill(catalog, nextSkillCode)[0]?.slug ?? "",
+      exerciseSlug: exercisesInNextSkill[0]?.slug ?? "",
+      exerciseType: exercisesInNextSkill[0]?.exerciseType ?? "",
     });
   }
 
-  function chooseExercise(nextExerciseSlug: string) {
-    setSelection({ ...selection, exerciseSlug: nextExerciseSlug });
+  /** IDs distinguish same-slug exercises and keep the controlled value in sync on cascade resets. */
+  function chooseExercise(nextExerciseId: string) {
+    const exercise = exercises.find((candidate) => candidate.id === nextExerciseId);
+    if (!exercise) return;
+
+    setSelection({
+      ...selection,
+      exerciseSlug: exercise.slug,
+      exerciseType: exercise.exerciseType,
+    });
   }
 
   /**
@@ -140,6 +150,7 @@ export function UploadForm({ catalog }: { catalog: UploadCatalog }) {
         courseSlug,
         skillCode,
         exerciseSlug,
+        exerciseType,
         mimeType,
         sizeBytes: file.size,
       });
@@ -260,14 +271,24 @@ export function UploadForm({ catalog }: { catalog: UploadCatalog }) {
           <SelectField
             id="audio-exercise"
             data-testid="audio-exercise"
-            value={exerciseSlug}
+            value={exercises.find((exercise) => exercise.slug === exerciseSlug && exercise.exerciseType === exerciseType)?.id ?? ""}
             onChange={(event) => chooseExercise(event.target.value)}
           >
-            {exercises.map((exercise) => (
-              <option key={exercise.slug} value={exercise.slug}>
-                {exercise.isPublished ? exercise.title : `${exercise.title} (draft)`}
-              </option>
-            ))}
+            {exercises.map((exercise) => {
+              // `id` rather than `slug` for the key: two exercises under one skill can now share
+              // a slug, and a duplicated key is how React silently drops one of the two options.
+              //
+              // The label names the type, which is the other half of the same fact. A dropdown
+              // identifying two exercises by a slug they share would render two identical rows,
+              // and the teacher would have to guess which one the recording was filed under.
+              const label = `${exercise.title} (${exercise.exerciseType})`;
+
+              return (
+                <option key={exercise.id} value={exercise.id}>
+                  {exercise.isPublished ? label : `${label} (draft)`}
+                </option>
+              );
+            })}
           </SelectField>
         )}
       </div>

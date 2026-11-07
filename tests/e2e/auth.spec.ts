@@ -213,12 +213,12 @@ test.describe("role gate", () => {
     await expect(page.getByTestId("role")).toHaveText("teacher");
   });
 
-  test.skip(
-    !teacherEmail || !teacherPassword,
-    "Set E2E_TEACHER_EMAIL and E2E_TEACHER_PASSWORD to check the seeded account",
-  );
-
   test("admits the seeded teacher account", async ({ page }) => {
+    test.skip(
+      !teacherEmail || !teacherPassword,
+      "Set E2E_TEACHER_EMAIL and E2E_TEACHER_PASSWORD to check the seeded account",
+    );
+
     await signIn(page, teacherEmail!, teacherPassword!);
     await expect(page).toHaveURL(/\/dashboard$/);
 

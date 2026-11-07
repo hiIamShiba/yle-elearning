@@ -15,7 +15,9 @@
     "test:e2e:cleanup": "pnpm test:e2e:cleanup:all",
     "test:e2e:cleanup:media": "node --env-file-if-exists=.env.local scripts/cleanup-media.ts",
     "test:e2e:cleanup:all": "node --env-file-if-exists=.env.local scripts/cleanup-e2e-all.ts",
-    "seed": "node --env-file-if-exists=.env.local scripts/seed.ts"
+    "seed": "node --env-file-if-exists=.env.local scripts/seed.ts",
+    "audio:dictation": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/make-dictation-audio.ps1",
+    "seed:content": "node --env-file-if-exists=.env.local scripts/seed-content.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1138.0",

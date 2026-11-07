@@ -28,6 +28,7 @@ const STUDENT_ID = "22222222-2222-4222-8222-222222222222";
 const COURSE_ID = "33333333-3333-4333-8333-333333333333";
 const SKILL_ID = "44444444-4444-4444-8444-444444444444";
 const EXERCISE_ID = "55555555-5555-4555-8555-555555555555";
+const CLOZE_EXERCISE_ID = "88888888-8888-4888-8888-888888888888";
 const ITEM_ID = "66666666-6666-4666-8666-666666666666";
 const ASSET_ID = "77777777-7777-4777-8777-777777777777";
 
@@ -164,7 +165,22 @@ function fakeQuery(read: () => Tables, table: string, client: string) {
           };
     },
     maybeSingle() {
-      return { data: execute()[0] ?? null, error: null };
+      // PostgREST's own answer when the filters leave more than one row, reproduced rather
+      // than answered with `execute()[0]`. The narrower version is what made this task's bug
+      // unfalsifiable: `exercises` used to be unique on `(skill_id, slug)`, so exactly one row
+      // could match and dropping the type predicate cost nothing. Now that the key is
+      // `(skill_id, slug, exercise_type)`, two exercises under one skill may share a slug, and
+      // a fake that quietly returned the first would answer `{ ok: true }` for a request whose
+      // real counterpart is a coercion error -- the failure this suite has to catch.
+      const data = execute();
+      if (data.length > 1) {
+        return {
+          data: null,
+          error: { message: `expected at most one row, got ${data.length}`, code: "" },
+        };
+      }
+
+      return { data: data[0] ?? null, error: null };
     },
   };
 
@@ -199,7 +215,15 @@ function baseAdminTables(): Tables {
     courses: [{ id: COURSE_ID, slug: COURSE_SLUG }],
     skills: [{ id: SKILL_ID, code: SKILL_CODE }],
     course_skills: [{ course_id: COURSE_ID, skill_id: SKILL_ID }],
-    exercises: [{ id: EXERCISE_ID, skill_id: SKILL_ID, slug: EXERCISE_SLUG, is_published: false }],
+    exercises: [
+      {
+        id: EXERCISE_ID,
+        skill_id: SKILL_ID,
+        slug: EXERCISE_SLUG,
+        exercise_type: "dictation",
+        is_published: false,
+      },
+    ],
     exercise_items: [{ id: ITEM_ID, exercise_id: EXERCISE_ID, media_segment_id: null }],
     media_assets: [],
     media_segments: [],
@@ -251,6 +275,7 @@ const VALID_UPLOAD = {
   courseSlug: COURSE_SLUG,
   skillCode: SKILL_CODE,
   exerciseSlug: EXERCISE_SLUG,
+  exerciseType: "dictation",
   mimeType: "audio/mpeg",
   sizeBytes: 2048,
 };
@@ -311,6 +336,81 @@ describe("requestUploadUrl", () => {
 
     expect((await requestUploadUrl(VALID_UPLOAD)).ok).toBe(false);
     expect(adminTables.media_assets).toEqual([]);
+  });
+
+  it("resolves an exercise named by its type as well as its slug", async () => {
+    // The unique key on `exercises` is (skill_id, slug, exercise_type) since Phase 03 Task 1's
+    // migration, so the type is half of the exercise's identity rather than metadata about it.
+    // The fixture exercise is a dictation, so a dictation request has to resolve.
+    expect(await requestUploadUrl({ ...VALID_UPLOAD, exerciseType: "dictation" })).toMatchObject({
+      ok: true,
+    });
+  });
+
+  it("rejects an exercise type that does not match the exercise", async () => {
+    // The reason the type is carried into the lookup instead of being discarded at the
+    // boundary: a cloze request against a dictation-only skill must not silently file audio
+    // against the dictation, which is what a lookup pinned on the slug alone did.
+    const result = await requestUploadUrl({ ...VALID_UPLOAD, exerciseType: "cloze" });
+
+    expect(result).toEqual({
+      ok: false,
+      error: "The exercise slug does not match any exercise in that skill.",
+    });
+    expect(adminTables.media_assets).toEqual([]);
+  });
+
+  it("requires an exercise type, and names the field to choose", async () => {
+    // Without one the exercise cannot be identified at all, so the schema refuses rather than
+    // resolving an arbitrary row. Worded like the other three "Choose a …" messages beside it.
+    const result = await requestUploadUrl({ ...VALID_UPLOAD, exerciseType: "" });
+
+    expect(result).toEqual({ ok: false, error: "Choose an exercise type for this recording." });
+    expect(adminTables.media_assets).toEqual([]);
+  });
+
+  it("selects the exercise of the requested type when two exercises share a slug", async () => {
+    // The regression the widened key makes reachable, and the one this task exists for. Two
+    // exercises under one skill may legitimately share a slug -- dropping
+    // `exercises_skill_slug_key` was the entire point -- and `maybeSingle()` refuses two rows
+    // rather than picking one. Before the predicate was added, the request below came back
+    // `MEDIA_TEMPORARILY_UNAVAILABLE`, because that is how `oneOrThrow` reports a coercion
+    // error: an outage message issued for content that was there all along.
+    adminTables.exercises = [
+      {
+        id: EXERCISE_ID,
+        skill_id: SKILL_ID,
+        slug: EXERCISE_SLUG,
+        exercise_type: "dictation",
+        is_published: false,
+      },
+      {
+        id: CLOZE_EXERCISE_ID,
+        skill_id: SKILL_ID,
+        slug: EXERCISE_SLUG,
+        exercise_type: "cloze",
+        is_published: false,
+      },
+    ];
+
+    expect(await requestUploadUrl({ ...VALID_UPLOAD, exerciseType: "dictation" })).toMatchObject({
+      ok: true,
+    });
+    expect(await requestUploadUrl({ ...VALID_UPLOAD, exerciseType: "cloze" })).toMatchObject({
+      ok: true,
+    });
+
+    // A third type names neither exercise, and is answered with the same message a wrong slug
+    // is: the slug and the type together are the exercise's name, so either half being wrong
+    // is one wrong name.
+    expect(await requestUploadUrl({ ...VALID_UPLOAD, exerciseType: "writing" })).toEqual({
+      ok: false,
+      error: "The exercise slug does not match any exercise in that skill.",
+    });
+
+    // Two accepted requests, two rows, and nothing signed for the refusal.
+    expect(adminTables.media_assets).toHaveLength(2);
+    expect(presignUploadUrlMock).toHaveBeenCalledTimes(2);
   });
 
   it("a disallowed mime type names the type in the message", async () => {

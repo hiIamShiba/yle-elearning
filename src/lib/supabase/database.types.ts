@@ -327,9 +327,12 @@ export type Database = {
           id: string
           instructions: string | null
           is_published: boolean
+          permission_status: string
           settings: Json
           skill_id: string
           slug: string
+          source_provider: string
+          source_url: string | null
           title: string
           updated_at: string
         }
@@ -342,9 +345,12 @@ export type Database = {
           id?: string
           instructions?: string | null
           is_published?: boolean
+          permission_status?: string
           settings?: Json
           skill_id: string
           slug: string
+          source_provider?: string
+          source_url?: string | null
           title: string
           updated_at?: string
         }
@@ -357,9 +363,12 @@ export type Database = {
           id?: string
           instructions?: string | null
           is_published?: boolean
+          permission_status?: string
           settings?: Json
           skill_id?: string
           slug?: string
+          source_provider?: string
+          source_url?: string | null
           title?: string
           updated_at?: string
         }
