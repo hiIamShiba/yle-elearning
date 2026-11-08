@@ -18,6 +18,10 @@ Before changing code, read:
 
 Then inspect the existing repository. Do not assume files or APIs that are not present.
 
+### Delegation
+
+When subagent delegation is available and permitted, prefer `explorer` to locate existing code, `implementer` for scoped implementation, and `reviewer` for an independent review of implementation changes. Use `bug-fixer` for difficult bugs or failed fixes. Provide each agent the task, relevant context, and boundaries; inspect its results and retain responsibility for final verification. Delegate independent work in parallel only when it will not conflict, and follow any higher-priority restrictions on delegation.
+
 ## 3. Architectural invariants
 
 ### Application
