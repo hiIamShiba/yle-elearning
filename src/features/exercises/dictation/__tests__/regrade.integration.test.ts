@@ -53,13 +53,15 @@ beforeAll(async () => {
   const skill = await admin.from("skills").insert({ code: `REGRADE-${stamp}`, name: "Regrade fixture" }).select("id").single();
   if (skill.error) throw skill.error;
   skillId = skill.data.id;
-  const exercise = await admin.from("exercises").insert({ skill_id: skillId, slug: `regrade-${stamp}`, title: "Regrade fixture", exercise_type: "dictation", is_published: true }).select("id").single();
+  const exercise = await admin.from("exercises").insert({ skill_id: skillId, slug: `regrade-${stamp}`, title: "Regrade fixture", exercise_type: "dictation", is_published: false }).select("id").single();
   if (exercise.error) throw exercise.error;
   exerciseId = exercise.data.id;
   const items = await admin.from("exercise_items").insert(fixtures.map((_, i) => ({ exercise_id: exerciseId, position: i + 1, content: {} }))).select("id, position").order("position");
   if (items.error) throw items.error;
   const keys = await admin.from("answer_keys").insert(items.data.map(item => ({ exercise_item_id: item.id, answer: { transcript: fixtures[item.position - 1].transcript }, scoring_config: config })));
   if (keys.error) throw keys.error;
+  const publication = await admin.from("exercises").update({is_published: true}).eq("id", exerciseId);
+  if (publication.error) throw publication.error;
 
   const submitted = await submitDictation({ exerciseId, answers: items.data.map(item => ({ exerciseItemId: item.id, response: fixtures[item.position - 1].response })).reverse() });
   if (!submitted.ok) throw new Error(`Submission failed: ${submitted.error}`);
@@ -146,6 +148,8 @@ describe.skipIf(!run)("persisted dictation regrading", () => {
       content.items[0].transcript = "one two";
       timings[0].transcriptSha256 = createHash("sha256").update("one two").digest("hex");
       const changedConfig = { ...config, ignoreCase: false };
+      const draft = await admin.from("exercises").update({is_published: false}).eq("id", seedExerciseId);
+      if (draft.error) throw draft.error;
       const updated = await admin.from("answer_keys").update({ scoring_config: changedConfig }).eq("exercise_item_id", String(item.id));
       if (updated.error) throw updated.error;
       const configKey = await store.find("answer_keys", { exercise_item_id: item.id });

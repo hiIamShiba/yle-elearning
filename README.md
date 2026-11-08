@@ -4,6 +4,8 @@ This repository is the implementation specification for an English e-learning pl
 
 ## Product principle
 
+For browser testing, run `pnpm dev`, open http://localhost:3000, and sign in with a provisioned account. The [manual testing guide](docs/manual-testing.md) covers student practice, saved progress, teacher content, audio, and imports.
+
 Build a reusable learning platform, not a PET-only website.
 
 Core domain hierarchy:
@@ -48,8 +50,8 @@ Do not start implementation from a phase document alone.
 | 1 | Auth + database | Secure user/session/role/data layer | Complete |
 | 2 | R2 audio | Secure audio upload/access pipeline | Complete |
 | 3 | Dictation engine | Student dictation, grading and persisted results | [Complete](notes/phase-03-completion.md) |
-| 4 | Content management | Teacher/admin content workflow | Planned |
-| 5 | Student learning/progress | Dashboard, attempts, progress | Planned |
+| 4 | Content management | Teacher/admin content workflow | [Complete](notes/phase-04-completion.md) |
+| 5 | Student learning/progress | Dashboard, attempts, progress | [Complete](notes/phase-05-completion.md) |
 | 6 | Quality + deployment | Production-ready small-scale deployment | Planned |
 | 7 | Expansion preparation | Reusable exercise architecture + future skill/course hooks | Planned |
 

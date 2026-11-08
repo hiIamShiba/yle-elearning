@@ -193,7 +193,7 @@ export async function requestUploadUrl(input: unknown): Promise<UploadUrlResult>
     // (skill_id, slug, exercise_type) and a slug alone can now name two of them. `maybeSingle()`
     // refuses two rows rather than picking one, so omitting the type would turn a second exercise
     // under a skill into a reported outage instead of the request it is.
-    await resolveUploadTarget({ courseSlug, skillCode, exerciseSlug, exerciseType });
+    await resolveUploadTarget({ courseSlug, skillCode, exerciseSlug, exerciseType }, profile);
 
     const mimeType = requireAllowedAudioMimeType(parsed.data.mimeType);
     assertUploadSizeWithinLimit(sizeBytes);
@@ -242,7 +242,7 @@ export async function finalizeUpload(
   mediaAssetId: string,
   durationMs?: number,
 ): Promise<ActionResult> {
-  await requireRole("teacher", "admin");
+  const profile = await requireRole("teacher", "admin");
 
   // Parsed even though the parameter is typed: the declared type is erased before the request
   // reaches this function, so it describes the callers in the repository and nothing that arrives
@@ -255,10 +255,12 @@ export async function finalizeUpload(
   try {
     // Service role: the caller was authorized by role a line ago, and `findVisibleAsset` would be
     // the wrong tool here because it only returns the columns a student may read.
-    const asset = await readAssetAsService(mediaAssetId);
+    const asset = await readAssetAsService(mediaAssetId, profile);
     if (!asset) {
       return { ok: false, error: `No media asset with id ${mediaAssetId}.` };
     }
+    // Finalization is one-way. A replay must not change duration under a published segment.
+    if (asset.uploadState === "ready") return { ok: true };
 
     // The key came from a row rather than from a request body, which is the only reason this cast
     // is safe: `MediaObjectKey` is a brand on an origin, not a validation.
@@ -332,7 +334,7 @@ export async function attachMediaToItem(input: {
   startMs?: number;
   endMs?: number;
 }): Promise<{ ok: true; segmentId: string } | { ok: false; error: string }> {
-  await requireRole("teacher", "admin");
+  const profile = await requireRole("teacher", "admin");
 
   // Parsed even though the parameter is typed: the declared type is erased before the request
   // reaches this function, so it describes the callers in the repository and nothing that arrives
@@ -343,7 +345,7 @@ export async function attachMediaToItem(input: {
   }
 
   try {
-    const segmentId = await attachAssetToItem(parsed.data);
+    const segmentId = await attachAssetToItem(parsed.data, profile);
     return { ok: true, segmentId };
   } catch (error) {
     if (error instanceof MediaValidationError) {

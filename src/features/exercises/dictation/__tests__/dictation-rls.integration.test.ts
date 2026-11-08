@@ -42,7 +42,7 @@ beforeAll(async () => {
   const skill = await admin.from("skills").insert({ id: id.skill, code: `DICT-${stamp}`, name: "Dictation RLS" });
   if (skill.error) throw skill.error;
   const exercises = await admin.from("exercises").insert([
-    { id: id.published, skill_id: id.skill, slug: `published-${stamp}`, title: "Published", exercise_type: "dictation", is_published: true },
+    { id: id.published, skill_id: id.skill, slug: `published-${stamp}`, title: "Published", exercise_type: "dictation", is_published: false },
     { id: id.draft, skill_id: id.skill, slug: `draft-${stamp}`, title: "Draft", exercise_type: "dictation", is_published: false },
   ]);
   if (exercises.error) throw exercises.error;
@@ -53,6 +53,8 @@ beforeAll(async () => {
   if (items.error) throw items.error;
   const key = await admin.from("answer_keys").insert({ id: id.key, exercise_item_id: id.item, answer: { text: "fixture" } });
   if (key.error) throw key.error;
+  const publication = await admin.from("exercises").update({is_published: true}).eq("id", id.published);
+  if (publication.error) throw publication.error;
   const attempts = await admin.from("attempts").insert([
     { id: id.attemptA, user_id: users[0], exercise_id: id.published, submitted_at: "2026-01-01T00:00:00Z", score: 1, max_score: 1 },
     { id: id.attemptB, user_id: users[1], exercise_id: id.published },

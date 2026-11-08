@@ -336,6 +336,12 @@ async function main() {
   for (const userBatch of batches(userIds)) {
     const assets = await readE2eAssets(supabase, userBatch);
     const exerciseIds = await readMatchingIds(supabase, "exercises", "created_by", userBatch);
+    // Publication guards also protect service-role writes. Only these confirmed
+    // disposable accounts' lessons may be unlocked before media cascades run.
+    if (exerciseIds.length) {
+      const unpublished = await supabase.from("exercises").update({ is_published: false }).in("id", exerciseIds);
+      if (unpublished.error) throw unpublished.error;
+    }
 
     // Objects before rows, and a row is deleted only once its object is gone. A failed object
     // delete therefore leaves its row behind for the next run to find -- the row still names the

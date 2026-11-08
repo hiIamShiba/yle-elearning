@@ -32,12 +32,14 @@ beforeAll(async () => {
   const skill = await admin.from("skills").insert({ code: `ANSWER-${stamp}`, name: "Answer RLS fixture" }).select("id").single();
   if (skill.error) throw skill.error;
   skillId = skill.data.id;
-  const exercise = await admin.from("exercises").insert({ skill_id: skillId, slug: `answer-${stamp}`, title: "Answer RLS", exercise_type: "dictation", is_published: true }).select("id").single();
+  const exercise = await admin.from("exercises").insert({ skill_id: skillId, slug: `answer-${stamp}`, title: "Answer RLS", exercise_type: "dictation", is_published: false }).select("id").single();
   if (exercise.error) throw exercise.error;
   exerciseId = exercise.data.id;
   const items = await admin.from("exercise_items").insert(Array.from({ length: 5 }, (_, i) => ({ exercise_id: exerciseId, position: i + 1, content: {} }))).select("id, position").order("position");
   if (items.error) throw items.error;
   itemIds = items.data.map(item => item.id);
+  const publication = await admin.from("exercises").update({is_published: true}).eq("id", exerciseId);
+  if (publication.error) throw publication.error;
   const draft = await admin.from("attempts").insert({ user_id: userId, exercise_id: exerciseId }).select("id").single();
   if (draft.error) throw draft.error;
   draftId = draft.data.id;

@@ -757,3 +757,28 @@
     @apply font-sans;
   }
 }
+
+/* Workspace palette: soft neutrals with a single evergreen accent. */
+:root {
+  --background: #f5f7f6;
+  --foreground: #192d29;
+  --card: #ffffff;
+  --card-foreground: #192d29;
+  --primary: #226251;
+  --primary-foreground: #ffffff;
+  --secondary: #e8efec;
+  --secondary-foreground: #254d41;
+  --muted: #eaf0ed;
+  --muted-foreground: #566b63;
+  --accent: #e0ece6;
+  --accent-foreground: #194a3a;
+  --border: #dce5df;
+  --input: #c9d6ce;
+  --ring: #43806a;
+  --radius: 0.75rem;
+}
+
+body { line-height: 1.6; }
+button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
+textarea, input, select { max-width: 100%; }
+::selection { background: #cee5d8; color: #192d29; }

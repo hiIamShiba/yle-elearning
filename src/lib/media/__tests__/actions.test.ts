@@ -222,6 +222,7 @@ function baseAdminTables(): Tables {
         slug: EXERCISE_SLUG,
         exercise_type: "dictation",
         is_published: false,
+        created_by: TEACHER_ID,
       },
     ],
     exercise_items: [{ id: ITEM_ID, exercise_id: EXERCISE_ID, media_segment_id: null }],
@@ -294,6 +295,35 @@ beforeEach(() => {
 });
 
 // ---------------------------------------------------------------------------
+
+describe("media content ownership", () => {
+  it("refuses uploading under another teacher's exercise before signing or inserting", async () => {
+    adminTables.exercises[0].created_by = STUDENT_ID;
+    expect(await requestUploadUrl(VALID_UPLOAD)).toMatchObject({ ok: false });
+    expect(presignUploadUrlMock).not.toHaveBeenCalled();
+    expect(adminTables.media_assets).toEqual([]);
+  });
+  it("refuses finalizing another teacher's asset before reading storage", async () => {
+    addAsset({ created_by: STUDENT_ID, upload_state: "pending" });
+    expect(await finalizeUpload(ASSET_ID)).toMatchObject({ ok: false });
+    expect(headObjectMock).not.toHaveBeenCalled();
+    expect(assetRow()?.upload_state).toBe("pending");
+  });
+  it.each(["foreign exercise", "foreign asset", "published exercise"])("refuses attachment to %s without writing a segment", async (reason) => {
+    addAsset({ created_by: reason === "foreign asset" ? STUDENT_ID : TEACHER_ID });
+    if (reason === "foreign exercise") adminTables.exercises[0].created_by = STUDENT_ID;
+    if (reason === "published exercise") adminTables.exercises[0].is_published = true;
+    expect(await attachMediaToItem({mediaAssetId: ASSET_ID, exerciseItemId: ITEM_ID})).toMatchObject({ok: false});
+    expect(adminTables.media_segments).toEqual([]);
+    expect(adminTables.exercise_items[0].media_segment_id).toBeNull();
+  });
+  it("lets an administrator attach another teacher's recording to a draft", async () => {
+    sessionTables.profiles = [profile("admin", TEACHER_ID)];
+    adminTables.exercises[0].created_by = STUDENT_ID;
+    addAsset({created_by: STUDENT_ID});
+    expect(await attachMediaToItem({mediaAssetId: ASSET_ID, exerciseItemId: ITEM_ID})).toMatchObject({ok: true});
+  });
+});
 
 describe("requestUploadUrl", () => {
   it("a student cannot request an upload url", async () => {
@@ -379,6 +409,7 @@ describe("requestUploadUrl", () => {
     adminTables.exercises = [
       {
         id: EXERCISE_ID,
+        created_by: TEACHER_ID,
         skill_id: SKILL_ID,
         slug: EXERCISE_SLUG,
         exercise_type: "dictation",
@@ -390,6 +421,7 @@ describe("requestUploadUrl", () => {
         slug: EXERCISE_SLUG,
         exercise_type: "cloze",
         is_published: false,
+        created_by: TEACHER_ID,
       },
     ];
 
@@ -510,6 +542,21 @@ describe("requestUploadUrl", () => {
 });
 
 describe("finalizeUpload", () => {
+  it("keeps the first finalization metadata when a ready asset is finalized again", async () => {
+    addAsset({upload_state:"ready",duration_ms:1000,size_bytes:2048});
+    expect(await finalizeUpload(ASSET_ID, 1)).toEqual({ok:true});
+    expect(assetRow()).toMatchObject({duration_ms:1000,size_bytes:2048});
+    expect(headObjectMock).not.toHaveBeenCalled();
+  });
+  it("does not overwrite metadata when another finalizer finishes during the storage check", async () => {
+    const asset=addAsset({upload_state:"pending",duration_ms:null});
+    headObjectMock.mockImplementationOnce(async () => {
+      asset.upload_state="ready"; asset.duration_ms=1000;
+      return {sizeBytes:2048,contentType:"audio/mpeg"};
+    });
+    expect(await finalizeUpload(ASSET_ID, 1)).toMatchObject({ok:false});
+    expect(assetRow()).toMatchObject({upload_state:"ready",duration_ms:1000});
+  });
   it("finalize refuses an object larger than the cap", async () => {
     // Review Focus 1: the declared `sizeBytes` is client input and only HEAD reveals the truth.
     addAsset({ upload_state: "pending", size_bytes: null });
@@ -594,7 +641,7 @@ describe("finalizeUpload", () => {
         queryLog
           .filter((query) => query.client === "admin" && query.table === "media_assets")
           .map((query) => query.columns),
-      ).toEqual(["object_key, mime_type", "id"]);
+      ).toEqual(["object_key, mime_type, created_by, upload_state", "id"]);
     }
   });
 

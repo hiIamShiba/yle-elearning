@@ -518,7 +518,14 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      dictation_publication_snapshot: {
+        Args: { exercise_id: string }
+        Returns: Json
+      }
+      publish_dictation_snapshot: {
+        Args: { exercise_id: string; expected_snapshot: Json }
+        Returns: boolean
+      }
     }
     Enums: {
       [_ in never]: never

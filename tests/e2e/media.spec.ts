@@ -449,13 +449,15 @@ test.beforeAll(async () => {
         skill_id: ids.skill,
         slug: `e2e-media-a-published-${stamp}`,
         title: "E2E media fixture (published)",
+        created_by: ids.teacher,
         exercise_type: "dictation",
-        is_published: true,
+        is_published: false,
       },
       {
         skill_id: ids.skill,
         slug: `e2e-media-b-draft-${stamp}`,
         title: "E2E media fixture (draft)",
+        created_by: ids.teacher,
         exercise_type: "dictation",
         is_published: false,
       },
@@ -463,6 +465,7 @@ test.beforeAll(async () => {
         skill_id: ids.skill,
         slug: `e2e-media-a-published-${stamp}`,
         title: "E2E media fixture (other type)",
+        created_by: ids.teacher,
         exercise_type: "other",
         is_published: false,
       },
@@ -472,8 +475,8 @@ test.beforeAll(async () => {
 
   // Matched back by `is_published` rather than by position in the returned array, so which row is
   // which is a fact about the data rather than about the order two objects were written in.
-  const published = exercises.find((row) => row.is_published);
-  const draft = exercises.find((row) => !row.is_published && row.exercise_type === "dictation");
+  const published = exercises.find((row) => row.slug.startsWith("e2e-media-a-published-") && row.exercise_type === "dictation");
+  const draft = exercises.find((row) => row.slug.startsWith("e2e-media-b-draft-") && row.exercise_type === "dictation");
   const sameSlug = exercises.find((row) => row.exercise_type === "other");
   if (!published?.slug || !draft?.slug || !sameSlug) throw new Error("The fixture exercises were not created.");
   ids.publishedExercise = published.id;
@@ -500,6 +503,12 @@ test.afterAll(async () => {
   if (!RUN) return;
 
   const admin = getSupabaseAdminClient();
+  // These disposable fixtures must leave publication before their media links can be removed.
+  const exerciseIds = [ids.publishedExercise, ids.draftExercise, ids.sameSlugExercise].filter(Boolean);
+  if (exerciseIds.length) {
+    const draft = await admin.from("exercises").update({is_published: false}).in("id", exerciseIds);
+    if (draft.error) throw draft.error;
+  }
 
   // Objects first, and only *this run's* objects: `.eq("created_by", …)` is load-bearing rather than
   // tidier. An unfiltered select would return every asset in the project, and calling `deleteObject` on
@@ -664,6 +673,10 @@ test.describe("audio upload, attach and playback", () => {
   test("a teacher uploads audio and attaches it to an item", async ({ page }) => {
     test.setTimeout(180_000);
 
+    // Audio attachment now follows the content editor's draft-only rule.
+    const preparation = await getSupabaseAdminClient().from("exercises").update({is_published: false}).eq("id", ids.publishedExercise);
+    if (preparation.error) throw preparation.error;
+
     await signIn(page, teacherEmail);
     await page.goto("/teacher/audio");
 
@@ -690,6 +703,9 @@ test.describe("audio upload, attach and playback", () => {
     await expect(page.getByTestId("audio-status")).toContainText("recorded", SERVER_ROUND_TRIP);
 
     await attachToItem(page, publishedAssetId, ids.publishedItem);
+
+    const publication = await getSupabaseAdminClient().from("exercises").update({is_published: true}).eq("id", ids.publishedExercise);
+    if (publication.error) throw publication.error;
 
     // Reloaded between the two recordings, for a reason that is easy to get wrong: `attach-status`
     // survives a second submit, so without the reload the next `toContainText` would match the

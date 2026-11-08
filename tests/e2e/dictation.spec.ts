@@ -85,7 +85,7 @@ test.describe("dictation against live services", () => {
     await getR2Client().send(new CopyObjectCommand({ Bucket: bucket, Key: key, CopySource: `${bucket}/${SEED_KEY}` }));
     const { error: readyError } = await admin.from("media_assets").update({ upload_state: "ready", duration_ms: asset.duration_ms }).eq("id", ids.asset);
     if (readyError) throw readyError;
-    const { data: exercise, error: exerciseError } = await admin.from("exercises").insert({ skill_id: seedSkill.id, created_by: ids.student, source_provider: "original", permission_status: "owned", slug: `e2e-dictation-${stamp}`, title: "E2E dictation exercise", exercise_type: "dictation", is_published: true }).select("id").single();
+    const { data: exercise, error: exerciseError } = await admin.from("exercises").insert({ skill_id: seedSkill.id, created_by: ids.student, source_provider: "original", permission_status: "owned", slug: `e2e-dictation-${stamp}`, title: "E2E dictation exercise", exercise_type: "dictation", is_published: false }).select("id").single();
     if (exerciseError) throw exerciseError;
     ids.exercise = exercise.id;
     // Record each ID immediately so teardown can recover even from partial setup.
@@ -98,6 +98,8 @@ test.describe("dictation against live services", () => {
       const { error: keyError } = await admin.from("answer_keys").insert({ exercise_item_id: item.id, answer: { transcript: transcript[i] }, scoring_config: { mode: "word_accuracy", ignoreCase: true, ignorePunctuation: true } });
       if (keyError) throw keyError;
     }
+    const publication = await admin.from("exercises").update({is_published: true}).eq("id", ids.exercise);
+    if (publication.error) throw publication.error;
   });
 
   test.afterAll(async () => {

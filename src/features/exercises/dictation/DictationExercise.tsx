@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, useTransition } from "react";
+import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
 import { submitDictation } from "@/features/exercises/dictation/actions";
@@ -28,18 +29,21 @@ export function DictationExercise({ payload }: { payload: DictationExercisePaylo
   }
 
   return (
-    <div className="flex flex-1 flex-col items-center px-6 py-16">
-      <div className="w-full max-w-2xl space-y-6">
+    <div className="mx-auto max-w-3xl">
+      <div className="space-y-6">
+        <Link href="/learn" className="text-sm font-medium text-muted-foreground hover:underline">← Back to learning</Link>
         <header className="space-y-2">
-          <h1 className="text-2xl font-semibold">{payload.title}</h1>
+          <p className="text-xs font-semibold uppercase tracking-widest text-primary">Listening · Dictation</p>
+          <h1 className="text-3xl font-semibold tracking-tight">{payload.title}</h1>
           {payload.instructions && <p className="text-muted-foreground">{payload.instructions}</p>}
+          <p className="text-sm text-muted-foreground">Play each recording, type what you hear, then submit to see your feedback. You can replay as often as you need.</p>
         </header>
-        {result && <p role="status" className="font-medium">Overall score: {Math.round(result.score / result.maxScore * 100)}%</p>}
+        {result && <section className="rounded-xl border bg-card p-6"><p className="text-sm text-muted-foreground">Practice complete · Attempt saved</p><p role="status" className="mt-2 text-2xl font-semibold">Overall score: {Math.round(result.score / result.maxScore * 100)}%</p><p className="mt-2 text-sm text-muted-foreground">Review the transcripts and word feedback below before trying again.</p><div className="mt-5 flex flex-wrap gap-3"><Button onClick={() => { activePlayerRef.current?.cancel(); setResult(null); setResponses({}); }}>Try again</Button><Link href="/history" className="self-center text-sm font-medium underline">View attempt history</Link></div></section>}
         {payload.items.map(item => <DictationItem key={item.id} item={item} activePlayerRef={activePlayerRef} response={responses[item.id] ?? ""}
           onChange={value => setResponses(previous => ({ ...previous, [item.id]: value }))}
           result={result?.items.find(graded => graded.exerciseItemId === item.id)} pending={pending} />)}
         {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
-        {!result && <Button type="button" onClick={submit} disabled={pending}>{pending ? "Submitting..." : "Submit answers"}</Button>}
+        {!result && <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border bg-card p-5"><p className="text-sm text-muted-foreground">{payload.items.filter(item => responses[item.id]?.trim()).length} of {payload.items.length} answers entered</p><Button type="button" onClick={submit} disabled={pending}>{pending ? "Submitting..." : "Submit answers"}</Button></div>}
       </div>
     </div>
   );

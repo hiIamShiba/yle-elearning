@@ -5,7 +5,7 @@ export default function AboutPage() {
     <div className="flex flex-1 flex-col items-center justify-center bg-zinc-50 px-6 py-16 dark:bg-black">
       <main className="w-full max-w-2xl rounded-2xl border border-zinc-200 bg-white p-10 shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
         <p className="text-sm font-medium uppercase tracking-wide text-zinc-500">
-          Phase 01 · Auth and data
+          Practice with purpose
         </p>
         <h1 className="mt-3 text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
           English Learning Platform
@@ -15,9 +15,9 @@ export default function AboutPage() {
           is B1 Preliminary (PET), starting with listening dictation exercises.
         </p>
         <ul className="mt-6 list-disc space-y-1 pl-6 text-sm text-zinc-600 dark:text-zinc-400">
-          <li>Courses and skills are data, not hard-coded routes</li>
-          <li>Server-side grading keeps answer keys private</li>
-          <li>Audio streams from private object storage</li>
+          <li>Browse your courses and choose a listening exercise.</li>
+          <li>Listen, write what you hear, and get word-by-word feedback.</li>
+          <li>Review your attempts and return for another practice session.</li>
         </ul>
 
         <div className="mt-8 flex flex-wrap gap-3">

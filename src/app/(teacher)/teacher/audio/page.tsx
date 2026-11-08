@@ -28,9 +28,9 @@ import { UploadForm } from "./upload-form";
  * route of its own for the bytes (spec §3, §10).
  */
 export default async function TeacherAudioPage() {
-  await requireRole("teacher", "admin");
+  const profile = await requireRole("teacher", "admin");
 
-  const catalog = await readUploadCatalog();
+  const catalog = await readUploadCatalog(profile);
 
   return (
     <div className="flex flex-1 flex-col items-center px-6 py-16">

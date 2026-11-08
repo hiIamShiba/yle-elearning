@@ -1,0 +1,46 @@
+# Testing the platform yourself
+
+Run `pnpm dev`, open <http://localhost:3000>, and sign in with your provisioned student or teacher account. Public account registration is closed; use an existing account created by your administrator. Never paste credentials into the repository.
+
+## Student learning
+
+1. Open **My learning** from the sidebar (or the mobile navigation).
+2. Open a course, choose **Listening**, and select **Start practice** on a dictation exercise.
+3. Play each recording, enter what you hear, and submit your answers. Review your overall score and word feedback.
+4. Open **Attempt history**, then **View result**. Your answers and saved score should remain after a browser refresh.
+5. Choose **Practice again** to make another attempt. The exercise list should keep your best score while history retains both attempts.
+6. Return to **Overview**. Completed exercise count, average accuracy, recent activity, and course completion should reflect saved attempts.
+7. Sign out, sign in again, and confirm your progress remains. A different student account should show its own progress only.
+
+If no course or exercise appears, a teacher needs to publish course content first. Empty states intentionally avoid displaying sample scores as real progress.
+
+## Teacher workspace
+
+1. Sign in as a teacher or admin and open **Teaching workspace**.
+2. Open **Manage courses & skills**. Create or edit a course, assign Listening, and enable **Visible to students**.
+3. Return to the workspace and choose **Create exercise**. Enter the title, slug, skill, instructions, and content permission, then save the draft.
+4. Add a dictation item with its correct transcript. Open **Upload & attach audio**, upload a recording, and copy its returned media asset ID.
+5. Attach the recording to the item, setting start/end times in milliseconds. Repeat for each item.
+6. Return to the exercise editor, preview the audio, and choose **Validate & publish**. Fix any validation messages shown.
+7. Switch to a student account and open the course to practice. To edit a published exercise, unpublish it first. Teachers manage their own exercises; admins can manage all exercises.
+
+Only publish content you have permission to use. Exercises in the existing data model belong to skills, so courses assigned the same skill share that skill's exercises.
+
+## Importing existing recordings
+
+The browser import page and operator commands accept the canonical JSON format in `docs/content-spec.md`. A recording must already be registered and finalized through the audio workflow; import does not upload arbitrary local audio. Create the referenced course and assign its skill first.
+
+```text
+pnpm content:validate path/to/file.json
+pnpm content:import path/to/file.json --actor <teacher-or-admin-profile-uuid>
+```
+
+Validation checks the schema and referenced course, skill assignment, ready recording, and duration without writing. Add `--actor <profile-uuid>` to validation to check recording ownership too. Import verifies that the actor has a teacher or admin role and requires teachers to own the recording. It creates an unpublished draft, preserves provenance and scoring, and refuses duplicate exercise keys. Review and publish from the browser. A partially failed import stays unpublished for repair in the exercise library; rerunning never overwrites it.
+
+These commands load ignored `.env.local` credentials through the shared environment helpers. They require Node 22.15 or newer for the built-in module hook (use a current Node 22 release with native TypeScript support).
+
+## Automated checks
+
+The full local gate is `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`, and `pnpm test:e2e`. Live-service suites require their documented flags: `E2E_AUTH=1` enables authentication and student learning tests, and `E2E_DICTATION=1` enables dictation audio tests. The Playwright configuration loads `.env.local` without printing credentials.
+
+Playwright starts a dev server unless `PLAYWRIGHT_BASE_URL` is set. Do not run a production build while a dev-server browser test is active; both write `.next` output. Fixture accounts use the guarded `e2e-` prefix and tests clean up their own data.
