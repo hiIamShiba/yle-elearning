@@ -51,6 +51,9 @@
  * short prefix of one.
  */
 
+// Node executes this script directly and requires the TypeScript extension.
+// @ts-expect-error Node resolves the extension at runtime.
+import { cleanupClassrooms } from "./cleanup-classrooms.ts";
 import { DeleteObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
@@ -329,6 +332,7 @@ async function main() {
 
   const userIds = await listE2eUserIds(supabase, prefix);
   console.log(`Looking for media created by "${prefix}*" users (${userIds.length} user(s)).`);
+  await cleanupClassrooms(supabase, userIds);
 
   const totals = { objects: 0, mediaAssets: 0, mediaSegments: 0, exerciseItems: 0, exercises: 0 };
   let objectFailures = 0;
