@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { RetryDictationLink } from "@/features/exercises/dictation/RetryDictationLink";
 import { attemptPercentage, progressLabel, summarizeProgress, type LearningAttempt } from "@/features/learning/progress";
 import type { LearningData } from "@/features/learning/loader";
 
@@ -28,7 +29,7 @@ export function ExerciseList({ exercises, attempts }: { exercises: LearningData[
   if (!exercises.length) return <EmptyState title="No exercises yet">Your teacher will add practice here when it is ready.</EmptyState>;
   return <div className="divide-y overflow-hidden rounded-xl border bg-card">{exercises.map((exercise, index) => {
     const saved = progress.byExercise.get(exercise.id);
-    return <article key={exercise.id} className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:p-6"><span className="hidden size-10 shrink-0 items-center justify-center rounded-lg bg-muted text-sm font-medium text-muted-foreground sm:flex">{String(index + 1).padStart(2, "0")}</span><div className="flex-1"><p className="mb-1 text-xs text-muted-foreground">Dictation{exercise.difficulty ? ` · ${exercise.difficulty}` : ""}</p><h3 className="font-semibold">{exercise.title}</h3><p className="mt-2 text-xs text-muted-foreground">{progressLabel(saved)}{saved?.best !== null && saved?.best !== undefined ? ` · Best ${saved.best}%` : ""}</p></div><Link className={actionClass} href={`/learn/exercises/${exercise.id}`}>{saved?.completed ? "Practice again" : saved?.attempts ? "Continue practice" : "Start practice"}</Link></article>;
+    return <article key={exercise.id} className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:p-6"><span className="hidden size-10 shrink-0 items-center justify-center rounded-lg bg-muted text-sm font-medium text-muted-foreground sm:flex">{String(index + 1).padStart(2, "0")}</span><div className="flex-1"><p className="mb-1 text-xs text-muted-foreground">Dictation{exercise.difficulty ? ` · ${exercise.difficulty}` : ""}</p><h3 className="font-semibold">{exercise.title}</h3><p className="mt-2 text-xs text-muted-foreground">{progressLabel(saved)}{saved?.best !== null && saved?.best !== undefined ? ` · Best ${saved.best}%` : ""}</p></div>{saved?.completed ? <RetryDictationLink className={actionClass} href={`/learn/exercises/${exercise.id}`}>Practice again</RetryDictationLink> : <Link className={actionClass} href={`/learn/exercises/${exercise.id}`}>{saved?.attempts ? "Continue practice" : "Start practice"}</Link>}</article>;
   })}</div>;
 }
 

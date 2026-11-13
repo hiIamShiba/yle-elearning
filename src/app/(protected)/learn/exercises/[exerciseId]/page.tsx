@@ -3,8 +3,8 @@ import { loadDictationExercise } from "@/features/exercises/dictation/loader";
 import { requireAuth } from "@/lib/auth/require-auth";
 
 export default async function DictationExercisePage({ params }: PageProps<"/learn/exercises/[exerciseId]">) {
-  await requireAuth();
+  const user = await requireAuth();
   const { exerciseId } = await params;
   const payload = await loadDictationExercise(exerciseId);
-  return <DictationExercise payload={payload} />;
+  return <DictationExercise payload={payload} userId={user.id} />;
 }

@@ -278,7 +278,16 @@ test.describe("dictation against live services", () => {
     test.setTimeout(90_000);
     await login(page); await openExercise(page); await expireClientUrl(page);
     const gate = barrier(); let held = false;
-    await interceptActions(page, async route => { held = true; await gate.wait; await route.continue().catch(() => {}); });
+    await interceptActions(page, async route => {
+      // Buffer the real action result so releasing the gate delivers a complete response.
+      const response = await route.fetch({ timeout: 30_000, maxRedirects: 0 });
+      expect(response.status()).toBe(200);
+      const body = await response.text();
+      expect(body.includes('"ok":true')).toBe(true);
+      held = true;
+      await gate.wait;
+      await route.fulfill({ response, body });
+    });
     try {
       const audio = page.locator("audio").first();
       await audio.evaluate((a: HTMLAudioElement) => {
@@ -290,8 +299,15 @@ test.describe("dictation against live services", () => {
       await page.getByRole("button", { name: "Play", exact: true }).first().click();
       await expect.poll(() => held, { timeout: 30_000 }).toBe(true);
       await page.getByRole("button", { name: "Stop", exact: true }).first().click();
-      const response = page.waitForResponse(r => r.request().method() === "POST" && !!r.request().headers()["next-action"]);
-      gate.release(); await (await response).finished();
+      await page.evaluate(() => performance.clearResourceTimings());
+      const delivered = page.waitForResponse(r => r.request().method() === "POST" && !!r.request().headers()["next-action"], { timeout: 30_000 });
+      gate.release();
+      const response = await delivered;
+      expect(response.status()).toBe(200);
+      await page.waitForFunction(url => performance.getEntriesByName(url, "resource").some(entry => {
+        const resource = entry as PerformanceResourceTiming;
+        return resource.initiatorType === "fetch" && resource.responseEnd > 0;
+      }), response.url(), { timeout: 30_000 });
       // Let the Flight response be processed and keep observing beyond one frame.
       await page.evaluate(async () => { await new Promise(resolve => setTimeout(resolve, 600)); await new Promise(requestAnimationFrame); });
       expect(await audio.evaluate((a: HTMLAudioElement) => ({ paused: a.paused, calls: (a as HTMLAudioElement & { playCalls: number }).playCalls }))).toEqual({ paused: true, calls: 0 });

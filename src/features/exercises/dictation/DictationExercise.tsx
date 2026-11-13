@@ -5,10 +5,12 @@ import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
 import { submitDictation } from "@/features/exercises/dictation/actions";
+import { clearSubmissionReceipt, submissionReceipt, type ReceiptMemory } from "@/features/exercises/dictation/submission-receipt";
 import { DictationItem } from "@/features/exercises/dictation/DictationItem";
 import type { DictationExercisePayload, SubmitDictationResult } from "@/features/exercises/dictation/types";
 
-export function DictationExercise({ payload }: { payload: DictationExercisePayload }) {
+export function DictationExercise({ payload, assignmentId, userId }: { payload: DictationExercisePayload; assignmentId?: string; userId: string }) {
+  const receipt = useRef<ReceiptMemory["current"]>(null);
   const activePlayerRef = useRef<{ cancel: () => void } | null>(null);
   const [responses, setResponses] = useState<Record<string, string>>({});
   const [result, setResult] = useState<Extract<SubmitDictationResult, { ok: true }> | null>(null);
@@ -19,7 +21,14 @@ export function DictationExercise({ payload }: { payload: DictationExercisePaylo
     setError(null);
     startTransition(async () => {
       try {
-        const submitted = await submitDictation({ exerciseId: payload.exerciseId, answers: payload.items.map(item => ({ exerciseItemId: item.id, response: responses[item.id] ?? "" })) });
+        const answers = payload.items.map(item => ({ exerciseItemId: item.id, response: responses[item.id] ?? "" }));
+        const retry = new URLSearchParams(window.location.search).get("retry") ?? "";
+        const storageKey = `dictation-submission:${userId}:${assignmentId ?? payload.exerciseId}:${retry}`;
+        const requestBytes = new TextEncoder().encode(JSON.stringify(answers));
+        const digest = await crypto.subtle.digest("SHA-256", requestBytes);
+        const request = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+        const submissionId = submissionReceipt(storageKey, request, receipt);
+        const submitted = await submitDictation({ exerciseId: payload.exerciseId, assignmentId, submissionId, answers });
         if (!submitted.ok) { setError(submitted.error); return; }
         setResult(submitted);
       } catch {
@@ -38,7 +47,7 @@ export function DictationExercise({ payload }: { payload: DictationExercisePaylo
           {payload.instructions && <p className="text-muted-foreground">{payload.instructions}</p>}
           <p className="text-sm text-muted-foreground">Play each recording, type what you hear, then submit to see your feedback. You can replay as often as you need.</p>
         </header>
-        {result && <section className="rounded-xl border bg-card p-6"><p className="text-sm text-muted-foreground">Practice complete · Attempt saved</p><p role="status" className="mt-2 text-2xl font-semibold">Overall score: {Math.round(result.score / result.maxScore * 100)}%</p><p className="mt-2 text-sm text-muted-foreground">Review the transcripts and word feedback below before trying again.</p><div className="mt-5 flex flex-wrap gap-3"><Button onClick={() => { activePlayerRef.current?.cancel(); setResult(null); setResponses({}); }}>Try again</Button><Link href="/history" className="self-center text-sm font-medium underline">View attempt history</Link></div></section>}
+        {result && <section className="rounded-xl border bg-card p-6"><p className="text-sm text-muted-foreground">Practice complete · Attempt saved</p><p role="status" className="mt-2 text-2xl font-semibold">Overall score: {Math.round(result.score / result.maxScore * 100)}%</p><p className="mt-2 text-sm text-muted-foreground">Review the transcripts and word feedback below before trying again.</p><div className="mt-5 flex flex-wrap gap-3"><Button onClick={() => { activePlayerRef.current?.cancel(); setResult(null); setResponses({}); clearSubmissionReceipt(`dictation-submission:${userId}:${assignmentId ?? payload.exerciseId}:${new URLSearchParams(window.location.search).get("retry") ?? ""}`, receipt); }}>Try again</Button><Link href="/history" className="self-center text-sm font-medium underline">View attempt history</Link></div></section>}
         {payload.items.map(item => <DictationItem key={item.id} item={item} activePlayerRef={activePlayerRef} response={responses[item.id] ?? ""}
           onChange={value => setResponses(previous => ({ ...previous, [item.id]: value }))}
           result={result?.items.find(graded => graded.exerciseItemId === item.id)} pending={pending} />)}

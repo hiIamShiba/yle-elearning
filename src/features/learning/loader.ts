@@ -24,7 +24,7 @@ export const loadLearning = cache(async () => {
     allRows((from, to) => db.from("skills").select("id, code, name").order("name").order("id").range(from, to)),
     allRows((from, to) => db.from("course_skills").select("course_id, skill_id").order("course_id").order("skill_id").range(from, to)),
     allRows((from, to) => db.from("exercises").select("id, title, slug, skill_id, difficulty, instructions").eq("is_published", true).eq("exercise_type", "dictation").order("title").order("id").range(from, to)),
-    allRows((from, to) => db.from("attempts").select("id, exercise_id, started_at, submitted_at, score, max_score").eq("user_id", user.id).order("started_at", { ascending: false }).order("id").range(from, to)),
+    allRows((from, to) => db.from("attempts").select("id, assignment_id, exercise_id, started_at, submitted_at, score, max_score").eq("user_id", user.id).order("started_at", { ascending: false }).order("id").range(from, to)),
   ]);
   return { courses, skills, courseSkills, exercises, attempts };
 });
