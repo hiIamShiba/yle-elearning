@@ -1,6 +1,6 @@
 # Implementation Plan — English E-learning Platform (PET Dictation)
 
-Status: active. Current phase: **Phase 00 — Foundation**.
+Status: **Phase 06 — Classroom pilot and deployment delivered**. Phases 00–05 are complete. Phase 07 remains planned. The current delivery plan is in `docs/dictation-classroom-pilot.md`.
 
 Goal: a working PET (B1 Preliminary) dictation exercise by the end of Phase 03, built on the reusable domain hierarchy `Course -> Skill -> Exercise -> Exercise Item -> Attempt -> Answer`.
 

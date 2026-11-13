@@ -52,7 +52,7 @@ Do not start implementation from a phase document alone.
 | 3 | Dictation engine | Student dictation, grading and persisted results | [Complete](notes/phase-03-completion.md) |
 | 4 | Content management | Teacher/admin content workflow | [Complete](notes/phase-04-completion.md) |
 | 5 | Student learning/progress | Dashboard, attempts, progress | [Complete](notes/phase-05-completion.md) |
-| 6 | Quality + deployment | Production-ready small-scale deployment | Planned |
+| 6 | Classroom pilot + deployment | Teacher groups, Dictation assignments, production deployment | [Delivered](notes/phase-06-completion.md) |
 | 7 | Expansion preparation | Reusable exercise architecture + future skill/course hooks | Planned |
 
 Per-phase outcomes live in `notes/phase-XX-completion.md`; outstanding work is tracked in

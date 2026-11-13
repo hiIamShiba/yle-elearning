@@ -16,6 +16,12 @@ If no course or exercise appears, a teacher needs to publish course content firs
 
 ## Teacher workspace
 
+Open **Class groups** from the teaching workspace and create a group. Add each provisioned learner by their sign-in email, then assign a published Dictation with confirmed permission. Open the assignment to see every group member, including those awaiting submission. Submitted rows show the latest percentage and time.
+
+Students open their assignment from the dashboard. A submitted assignment shows its saved score and result link. **Retry assignment**, **Practice again**, and **Try again** create intentional new attempts. Reloading the same submission and resending identical answers reuses its saved result. Assigned transcripts and item content are protected from editing. A teacher can unpublish a retired exercise while existing results remain available.
+
+Run the disposable five-account rehearsal with `E2E_CLASSROOM=1 pnpm test:e2e tests/e2e/classroom.spec.ts --workers=1`. Set `CLASSROOM_REHEARSAL_STUDENTS=10` for the ten-student rehearsal. These tests use the original owned seed Dictation and clean up their own group, assignment, attempts and accounts. Real learner addresses will be decided after the rehearsal.
+
 1. Sign in as a teacher or admin and open **Teaching workspace**.
 2. Open **Manage courses & skills**. Create or edit a course, assign Listening, and enable **Visible to students**.
 3. Return to the workspace and choose **Create exercise**. Enter the title, slug, skill, instructions, and content permission, then save the draft.

@@ -48,3 +48,6 @@ tsconfig.tsbuildinfo
 
 # vercel
 .vercel
+
+# Supabase CLI telemetry cache
+.supabase/
