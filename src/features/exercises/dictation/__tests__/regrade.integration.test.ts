@@ -63,7 +63,20 @@ beforeAll(async () => {
   const publication = await admin.from("exercises").update({is_published: true}).eq("id", exerciseId);
   if (publication.error) throw publication.error;
 
-  const submitted = await submitDictation({ exerciseId, answers: items.data.map(item => ({ exerciseItemId: item.id, response: fixtures[item.position - 1].response })).reverse() });
+  const request = { exerciseId, submissionId: crypto.randomUUID(), answers: items.data.map(item => ({ exerciseItemId: item.id, response: fixtures[item.position - 1].response })).reverse() };
+  const [submitted, repeated] = await Promise.all([submitDictation(request), submitDictation(request)]);
+  expect(repeated).toEqual(submitted);
+  const conflicting = await submitDictation({ ...request, answers: request.answers.map(answer => ({ ...answer, response: "changed" })) });
+  expect(conflicting.ok).toBe(false);
+  const count = await admin.from("attempts").select("id", { count: "exact", head: true }).eq("id", request.submissionId);
+  expect(count.count).toBe(1);
+  const sessionRpc = await session.rpc("save_dictation_submission", { p_submission_id: crypto.randomUUID(), p_user_id: userId, p_exercise_id: exerciseId, p_assignment_id: null, p_request: [], p_result: {}, p_answers: [], p_expected: [] });
+  expect(sessionRpc.error).not.toBeNull();
+  const brokenId = crypto.randomUUID();
+  const broken = await admin.rpc("save_dictation_submission", { p_submission_id: brokenId, p_user_id: userId, p_exercise_id: exerciseId, p_assignment_id: null, p_request: [], p_result: { score: 1 }, p_answers: [{ exercise_item_id: "invalid" }], p_expected: items.data.map(item => ({ id: item.id, answer: { transcript: fixtures[item.position - 1].transcript }, config })) });
+  expect(broken.error).not.toBeNull();
+  const rolledBack = await admin.from("attempts").select("id").eq("id", brokenId);
+  expect(rolledBack.data).toEqual([]);
   if (!submitted.ok) throw new Error(`Submission failed: ${submitted.error}`);
   attemptId = submitted.attemptId;
   const attempt = await admin.from("attempts").select("score, user_id, submitted_at").eq("id", attemptId).single();
