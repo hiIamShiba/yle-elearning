@@ -228,7 +228,8 @@ beforeAll(async () => {
       slug: `media-rls-published-${stamp}`,
       title: "Published",
       exercise_type: "dictation",
-      is_published: true,
+      is_published: false,
+      created_by: ids.teacher,
     })
     .select("id")
     .single();
@@ -242,6 +243,7 @@ beforeAll(async () => {
       title: "Draft",
       exercise_type: "dictation",
       is_published: false,
+      created_by: ids.teacher,
     })
     .select("id")
     .single();
@@ -301,7 +303,8 @@ beforeAll(async () => {
       slug: `media-rls-revoked-${stamp}`,
       title: "Revocable",
       exercise_type: "dictation",
-      is_published: true,
+      is_published: false,
+      created_by: ids.teacher,
     })
     .select("id")
     .single();
@@ -330,8 +333,8 @@ beforeAll(async () => {
     .from("exercise_items")
     .insert([
       { exercise_id: ids.draftExercise, position: 2, content: { text: "write" } },
-      { exercise_id: ids.publishedExercise, position: 3, content: { text: "bounds" } },
-      { exercise_id: ids.publishedExercise, position: 4, content: { text: "attached" } },
+      { exercise_id: ids.draftExercise, position: 3, content: { text: "bounds" } },
+      { exercise_id: ids.draftExercise, position: 4, content: { text: "attached" } },
     ])
     .select("id");
   ids.writeItem = extraItems![0].id;
@@ -349,8 +352,10 @@ beforeAll(async () => {
   // Unattached on purpose, and `ready` with a known duration, so `attachMediaToItem` has
   // something real to accept or refuse. Nothing reaches it through RLS either way, which is
   // what makes "a refused attach wrote no segment" a checkable claim.
-  const boundsAsset = await createAsset({ label: "bounds", durationMs: 1000 });
+  const boundsAsset = await createAsset({ label: "bounds", durationMs: 1000, createdBy: ids.teacher });
   ids.boundsAsset = boundsAsset.assetId;
+  const publication = await admin.from("exercises").update({is_published: true}).in("id", [ids.publishedExercise, ids.revokedExercise]);
+  if (publication.error) throw publication.error;
 }, 60_000);
 
 afterAll(async () => {

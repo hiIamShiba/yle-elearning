@@ -757,3 +757,139 @@
     @apply font-sans;
   }
 }
+
+/* Academy palette sampled from logo.jpg: plum #993598, pink #fc65b6,
+   blush #f5bace. Darker plum supports readable text and white button labels. */
+:root {
+  --background: #fcf8fc;
+  --foreground: #34263b;
+  --card: #ffffff;
+  --card-foreground: #34263b;
+  --popover: #ffffff;
+  --popover-foreground: #34263b;
+  --primary: #873086;
+  --primary-foreground: #ffffff;
+  --secondary: #f5bace;
+  --secondary-foreground: #57204e;
+  --muted: #f4edf5;
+  --muted-foreground: #756279;
+  --accent: #fce5f2;
+  --accent-foreground: #762776;
+  --border: #eadeeb;
+  --input: #a487ad;
+  --ring: #993598;
+  --brand-pink: #fc65b6;
+  --brand-blush: #f5bace;
+  --radius: 0.625rem;
+}
+
+.dark {
+  --background: #211a26;
+  --foreground: #f9f0fa;
+  --card: #2d2333;
+  --card-foreground: #f9f0fa;
+  --popover: #2d2333;
+  --popover-foreground: #f9f0fa;
+  --primary: #f0a6df;
+  --primary-foreground: #3d173b;
+  --secondary: #543044;
+  --secondary-foreground: #f5bace;
+  --muted: #3a2d40;
+  --muted-foreground: #c9b5ce;
+  --accent: #4a2b47;
+  --accent-foreground: #f8c6e8;
+  --border: #503c56;
+  --input: #74567c;
+  --ring: #f0a6df;
+}
+
+body { line-height: 1.6; }
+button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
+textarea, input, select { max-width: 100%; }
+::selection { background: #f5bace; color: #34263b; }
+
+@layer base {
+  :where(a, button, input, textarea, select):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 4px;
+  }
+}
+
+.login-story {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #70266f;
+}
+
+.workspace-sidebar { padding: 1.25rem; background: var(--card); border-bottom: 1px solid var(--border); }
+.workspace-nav { padding: .25rem; margin: -.25rem; }
+.workspace-nav-links { display: none; padding-top: 1.5rem; }
+.workspace-nav[data-open="true"] .workspace-nav-links { display: block; }
+.nav-section { flex-shrink: 0; }
+.nav-section + .nav-section { margin-top: 2rem; }
+.nav-link { display: flex; align-items: center; gap: .75rem; min-height: 2.75rem; padding: .625rem .75rem; border-radius: .625rem; color: var(--muted-foreground); white-space: nowrap; font-size: .8125rem; font-weight: 500; transition: background-color 160ms ease, color 160ms ease; }
+.nav-link:hover { background: var(--muted); color: var(--foreground); }
+.nav-link-active, .nav-link-active:hover { background: var(--accent); color: var(--primary); font-weight: 600; }
+.learning-workspace { display: grid; align-items: start; gap: 2rem; }
+.next-practice { padding: 1.75rem; border-radius: 1rem; background: var(--primary); color: var(--primary-foreground); }
+.practice-action { display: inline-flex; min-height: 2.75rem; align-items: center; justify-content: center; gap: .75rem; flex-shrink: 0; padding: .625rem 1rem; border-radius: .625rem; background: var(--card); color: var(--primary); font-size: .8125rem; font-weight: 600; transition: background-color 160ms ease; }
+.practice-action:hover { background: var(--accent); }
+.academy-course { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; padding: 1.5rem; border: 1px solid var(--border); border-radius: .875rem; background: var(--card); }
+.course-cover { display: flex; min-height: 7.5rem; width: 5.5rem; flex-shrink: 0; flex-direction: column; justify-content: space-between; border-radius: .5rem; padding: 1rem; color: var(--primary); background: var(--accent); border: 1px solid color-mix(in srgb, var(--primary) 12%, transparent); }
+.empty-state { padding: 2rem; border: 1px solid var(--border); border-radius: .875rem; background: var(--card); }
+.activity-rail .empty-state { padding: 1.5rem; background: transparent; }
+.activity-rail .divide-y { background: transparent; border-width: 0; border-radius: 0; }
+.activity-rail article { align-items: flex-start; padding: 1rem 0; gap: .75rem; }
+.activity-rail article > div:first-child { flex-basis: 100%; font-size: .8125rem; }
+.activity-rail article > div:last-child { width: 100%; justify-content: space-between; }
+.activity-rail article > div:last-child > span { border-radius: .375rem; padding: .25rem .5rem; font-size: .8125rem; }
+.course-intro { display: flex; align-items: center; justify-content: space-between; gap: 2rem; margin-bottom: 2rem; padding: 2rem; border: 1px solid var(--border); border-radius: 1rem; background: var(--card); }
+.course-intro header { margin-bottom: 1.5rem; }
+.skill-row { display: flex; align-items: center; gap: 1rem; padding: 1.5rem; border-radius: .75rem; transition: background-color 160ms ease; }
+.skill-row:hover { background: var(--muted); }
+.study-guide { padding: 1.5rem 0; border-top: 1px solid var(--border); }
+.exercise-row { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; padding: 1.5rem; }
+.exercise-row > a { margin-left: 3.5rem; }
+.exercise-row > div { flex-basis: calc(100% - 4rem); }
+input, textarea { caret-color: var(--primary); }
+.workspace-content { overflow-wrap: anywhere; }
+
+@media (min-width: 640px) {
+  .next-practice { padding: 2rem; }
+  .exercise-row { flex-wrap: nowrap; }
+  .exercise-row > a { margin-left: 0; }
+  .exercise-row > div { flex-basis: auto; }
+}
+@media (min-width: 1024px) {
+  .workspace-sidebar { position: sticky; top: 0; display: flex; height: 100dvh; flex-direction: column; gap: 0; overflow-y: auto; padding: 2rem 1.25rem 1.25rem; border-right: 1px solid var(--border); border-bottom: 0; }
+  .workspace-nav { display: block; overflow: visible; margin-bottom: 2.5rem; }
+  .workspace-nav-links { display: block; padding-top: 0; }
+}
+@media (min-width: 1280px) {
+  .learning-workspace { grid-template-columns: minmax(0, 1fr) 280px; }
+}
+@media (max-width: 639px) {
+  .course-cover { width: 4rem; min-height: 6.5rem; padding: .75rem; }
+  .academy-course, .course-intro { padding: 1.25rem; }
+  .next-practice { padding: 1.5rem; }
+}
+
+progress {
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  background: var(--muted);
+}
+progress::-webkit-progress-bar { background: var(--muted); }
+progress::-webkit-progress-value { background: var(--primary); border-radius: 999px; }
+progress::-moz-progress-bar { background: var(--primary); border-radius: 999px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
+}

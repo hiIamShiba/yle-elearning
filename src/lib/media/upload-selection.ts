@@ -17,7 +17,12 @@ import type { CatalogExercise, CatalogSkill, UploadCatalog } from "@/lib/media/r
  */
 
 /** What the three dropdowns are set to, and all that one action call needs from them. */
-export type UploadSelection = { courseSlug: string; skillCode: string; exerciseSlug: string };
+export type UploadSelection = {
+  courseSlug: string;
+  skillCode: string;
+  exerciseSlug: string;
+  exerciseType: string;
+};
 
 /**
  * The two cascade filters.
@@ -48,6 +53,12 @@ export function exercisesInSkill(catalog: UploadCatalog, skillCode: string): Cat
  * When `courseSlug` is given the walk is confined to that course, which is how the cascade resets
  * after a teacher picks a course.
  *
+ * `exerciseType` is returned alongside `exerciseSlug` rather than defaulted or re-derived by the
+ * caller. The unique key on `exercises` is (skill_id, slug, exercise_type), so a slug no longer
+ * identifies an exercise inside a skill: two of them can share one, and `requestUploadUrl` needs
+ * both halves to resolve a row. A selection that carried only the slug would have to guess the
+ * type, and a guess is how audio ends up filed against the wrong exercise.
+ *
  * Deterministic and side-effect free: the catalog is not mutated, and nothing is read from the
  * environment or the clock. That matters because the caller passes the result straight to
  * `useState`'s initialiser, so a function that could answer differently on a second call would make the
@@ -66,7 +77,12 @@ export function firstUploadableSelection(
     for (const skill of skillsInCourse(catalog, course.slug)) {
       const exercises = exercisesInSkill(catalog, skill.code);
       if (exercises.length > 0) {
-        return { courseSlug: course.slug, skillCode: skill.code, exerciseSlug: exercises[0].slug };
+        return {
+          courseSlug: course.slug,
+          skillCode: skill.code,
+          exerciseSlug: exercises[0].slug,
+          exerciseType: exercises[0].exerciseType,
+        };
       }
     }
   }
@@ -88,5 +104,6 @@ export function firstUploadableSelection(
     courseSlug: course?.slug ?? "",
     skillCode: skill?.code ?? "",
     exerciseSlug: "",
+    exerciseType: "",
   };
 }

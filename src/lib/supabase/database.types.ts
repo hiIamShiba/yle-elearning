@@ -124,6 +124,7 @@ export type Database = {
       }
       attempts: {
         Row: {
+          assignment_id: string | null
           exercise_id: string
           id: string
           max_score: number | null
@@ -134,6 +135,7 @@ export type Database = {
           user_id: string
         }
         Insert: {
+          assignment_id?: string | null
           exercise_id: string
           id?: string
           max_score?: number | null
@@ -144,6 +146,7 @@ export type Database = {
           user_id: string
         }
         Update: {
+          assignment_id?: string | null
           exercise_id?: string
           id?: string
           max_score?: number | null
@@ -154,6 +157,13 @@ export type Database = {
           user_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "attempts_assignment_id_fkey"
+            columns: ["assignment_id"]
+            isOneToOne: false
+            referencedRelation: "classroom_assignments"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "attempts_exercise_id_fkey"
             columns: ["exercise_id"]
@@ -168,6 +178,30 @@ export type Database = {
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
+        ]
+      }
+      classroom_groups: {
+        Row: { id: string; teacher_id: string; name: string; created_at: string }
+        Insert: { id?: string; teacher_id: string; name: string; created_at?: string }
+        Update: { id?: string; teacher_id?: string; name?: string; created_at?: string }
+        Relationships: [{ foreignKeyName: "classroom_groups_teacher_id_fkey"; columns: ["teacher_id"]; isOneToOne: false; referencedRelation: "profiles"; referencedColumns: ["id"] }]
+      }
+      classroom_members: {
+        Row: { group_id: string; student_id: string; created_at: string }
+        Insert: { group_id: string; student_id: string; created_at?: string }
+        Update: { group_id?: string; student_id?: string; created_at?: string }
+        Relationships: [
+          { foreignKeyName: "classroom_members_group_id_fkey"; columns: ["group_id"]; isOneToOne: false; referencedRelation: "classroom_groups"; referencedColumns: ["id"] },
+          { foreignKeyName: "classroom_members_student_id_fkey"; columns: ["student_id"]; isOneToOne: false; referencedRelation: "profiles"; referencedColumns: ["id"] },
+        ]
+      }
+      classroom_assignments: {
+        Row: { id: string; group_id: string; exercise_id: string; created_at: string }
+        Insert: { id?: string; group_id: string; exercise_id: string; created_at?: string }
+        Update: { id?: string; group_id?: string; exercise_id?: string; created_at?: string }
+        Relationships: [
+          { foreignKeyName: "classroom_assignments_group_id_fkey"; columns: ["group_id"]; isOneToOne: false; referencedRelation: "classroom_groups"; referencedColumns: ["id"] },
+          { foreignKeyName: "classroom_assignments_exercise_id_fkey"; columns: ["exercise_id"]; isOneToOne: false; referencedRelation: "exercises"; referencedColumns: ["id"] },
         ]
       }
       course_skills: {
@@ -327,9 +361,12 @@ export type Database = {
           id: string
           instructions: string | null
           is_published: boolean
+          permission_status: string
           settings: Json
           skill_id: string
           slug: string
+          source_provider: string
+          source_url: string | null
           title: string
           updated_at: string
         }
@@ -342,9 +379,12 @@ export type Database = {
           id?: string
           instructions?: string | null
           is_published?: boolean
+          permission_status?: string
           settings?: Json
           skill_id: string
           slug: string
+          source_provider?: string
+          source_url?: string | null
           title: string
           updated_at?: string
         }
@@ -357,9 +397,12 @@ export type Database = {
           id?: string
           instructions?: string | null
           is_published?: boolean
+          permission_status?: string
           settings?: Json
           skill_id?: string
           slug?: string
+          source_provider?: string
+          source_url?: string | null
           title?: string
           updated_at?: string
         }
@@ -509,7 +552,19 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      add_classroom_member: { Args: { p_group_id: string; p_student_email: string }; Returns: boolean }
+      classroom_group_roster: { Args: { p_group_id: string }; Returns: { student_id: string; display_name: string | null }[] }
+      classroom_roster: { Args: { p_assignment_id: string }; Returns: { student_id: string; display_name: string | null; score: number | null; max_score: number | null; submitted_at: string | null }[] }
+      get_dictation_submission: { Args: { p_submission_id: string; p_user_id: string; p_exercise_id: string; p_assignment_id: string | null; p_request: Json }; Returns: Json }
+      save_dictation_submission: { Args: { p_submission_id: string; p_user_id: string; p_exercise_id: string; p_assignment_id: string | null; p_request: Json; p_result: Json; p_answers: Json; p_expected: Json }; Returns: Json }
+      dictation_publication_snapshot: {
+        Args: { exercise_id: string }
+        Returns: Json
+      }
+      publish_dictation_snapshot: {
+        Args: { exercise_id: string; expected_snapshot: Json }
+        Returns: boolean
+      }
     }
     Enums: {
       [_ in never]: never

@@ -1,55 +1,54 @@
 import Link from "next/link";
-
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Icon } from "@/components/ui/icon";
+import { RetryDictationLink } from "@/features/exercises/dictation/RetryDictationLink";
+import { studentAssignments } from "@/features/classroom/queries";
 import { getProfile } from "@/lib/auth/get-profile";
 import { requireAuth } from "@/lib/auth/require-auth";
-import { signOut } from "@/lib/auth/actions";
+import { loadLearning } from "@/features/learning/loader";
+import { attemptPercentage, summarizeProgress } from "@/features/learning/progress";
+import { actionClass, AttemptList, CourseList, PageHeading } from "@/features/learning/components";
 
 export default async function DashboardPage() {
   const user = await requireAuth();
-  const profile = await getProfile();
-
-  return (
-    <div className="flex flex-1 flex-col items-center justify-center px-6 py-16">
-      <Card className="w-full max-w-sm">
-        <CardHeader>
-          <CardTitle role="heading" aria-level={1}>
-            Dashboard
-          </CardTitle>
-          <CardDescription>Signed in as {user.email}</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <dl className="space-y-2 text-sm">
-            <div className="flex justify-between">
-              <dt className="text-muted-foreground">Display name</dt>
-              <dd data-testid="display-name">{profile?.display_name ?? "—"}</dd>
+  const [profile, data, assignments] = await Promise.all([getProfile(), loadLearning(), studentAssignments()]);
+  const progress = summarizeProgress(data.attempts);
+  const next = data.exercises.find(exercise => !progress.byExercise.get(exercise.id)?.completed) ?? data.exercises[0];
+  const latestByAssignment = new Map<string, (typeof data.attempts)[number]>();
+  for (const attempt of data.attempts) {
+    if (!attempt.assignment_id || !attempt.submitted_at) continue;
+    const previous = latestByAssignment.get(attempt.assignment_id);
+    if (!previous?.submitted_at || attempt.submitted_at > previous.submitted_at) {
+      latestByAssignment.set(attempt.assignment_id, attempt);
+    }
+  }
+  return <div>
+    <PageHeading title="Dashboard"><p>Welcome back{profile?.display_name ? `, ${profile.display_name}` : ""}. A little practice goes a long way.</p></PageHeading>
+    <div className="learning-workspace">
+    <div className="min-w-0 space-y-9">
+    {!assignments.length && <section className="next-practice"><div className="flex items-center gap-3 text-sm text-primary-foreground/80"><Icon name="headphones" className="size-5" /><span>Listening practice</span></div><h2 className="mt-5 max-w-sm text-2xl font-semibold leading-snug tracking-tight">Ready for your next listening session?</h2><p className="mt-3 max-w-md text-sm leading-6 text-primary-foreground/80">Listen closely, type what you hear, and learn from each result.</p><div className="mt-7 flex flex-wrap items-center justify-between gap-5 border-t border-primary-foreground/20 pt-5">{next && <p className="min-w-0 text-sm font-medium">{next.title}</p>}{next ? <RetryDictationLink href={`/learn/exercises/${next.id}`} className="practice-action">Start practicing<Icon name="arrow" className="size-4" /></RetryDictationLink> : <Link href="/learn" className="practice-action">Explore courses<Icon name="arrow" className="size-4" /></Link>}</div></section>}
+    {assignments.length > 0 && <section>
+      <div className="mb-5 flex items-center gap-3"><Icon name="teaching" className="size-5 text-primary" /><h2 className="text-xl font-semibold">Class assignments</h2><span className="ml-auto text-xs text-muted-foreground">{assignments.length} assigned</span></div>
+      <ul className="divide-y rounded-xl border bg-card">
+        {assignments.map(assignment => {
+          const latest = latestByAssignment.get(assignment.id);
+          return <li key={assignment.id} className="flex flex-wrap items-center justify-between gap-4 p-5">
+            <div>
+              <p className="font-medium">{assignment.title ?? "Exercise withdrawn"}</p>
+              <p className="text-sm text-muted-foreground">{latest ? `Submitted · ${attemptPercentage(latest)}%` : "Awaiting submission"}</p>
             </div>
-            <div className="flex justify-between">
-              <dt className="text-muted-foreground">Role</dt>
-              <dd data-testid="role">{profile?.role ?? "—"}</dd>
-            </div>
-          </dl>
-
-          <form action={signOut}>
-            <Button type="submit" variant="outline" className="w-full">
-              Sign out
-            </Button>
-          </form>
-
-          <p className="text-sm text-muted-foreground">
-            <Link href="/" className="underline">
-              Back to home
-            </Link>
-          </p>
-        </CardContent>
-      </Card>
+            {assignment.title && (latest ? <RetryDictationLink href={`/assignments/${assignment.id}`} className={actionClass}>Retry assignment</RetryDictationLink> : <Link href={`/assignments/${assignment.id}`} className={actionClass}>Start assignment</Link>)}
+            {latest && <Link href={`/history/${latest.id}`} className="text-sm text-primary underline">View saved result</Link>}
+          </li>;
+        })}
+      </ul>
+    </section>}
+    <section><div className="mb-5 flex flex-wrap items-center justify-between gap-3"><h2 className="text-xl font-semibold tracking-tight">Your courses</h2><Link href="/learn" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary hover:underline">Browse courses<Icon name="arrow" className="size-4" /></Link></div><CourseList data={data} layout="list" /></section>
     </div>
-  );
+    <aside className="min-w-0 space-y-8" aria-label="Learning summary">
+      <section className="rounded-xl border bg-card p-6" aria-label="Learning progress"><h2 className="mb-5 flex items-center gap-3 text-base font-semibold"><Icon name="overview" className="size-[18px] text-primary" />Your progress</h2><dl className="divide-y">{[{ label: "Exercises completed", value: progress.completed }, { label: "Average accuracy", value: progress.average === null ? "—" : `${progress.average}%` }, { label: "Submitted attempts", value: progress.submitted }].map(stat => <div key={stat.label} className="flex items-center justify-between gap-4 py-4 first:pt-0 last:pb-0"><dt className="text-sm text-muted-foreground">{stat.label}</dt><dd className="text-xl font-semibold tabular-nums">{stat.value}</dd></div>)}</dl></section>
+      <section className="activity-rail"><div className="mb-4 flex items-center justify-between gap-3"><h2 className="text-base font-semibold">Recent activity</h2><Icon name="history" className="size-[18px] text-muted-foreground" /></div><AttemptList attempts={data.attempts.slice(0, 3)} exercises={data.exercises} /><Link href="/history" className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary hover:underline">View all attempts<Icon name="arrow" className="size-4" /></Link></section>
+    </aside>
+    </div>
+    <footer className="mt-10 flex flex-wrap items-start justify-between gap-4 border-t pt-5 text-xs text-muted-foreground"><div className="min-w-0"><p className="break-all">Signed in as {user.email}</p><dl className="mt-2 flex flex-wrap gap-x-5 gap-y-2"><div className="flex gap-2"><dt>Display name</dt><dd data-testid="display-name">{profile?.display_name ?? "—"}</dd></div><div className="flex gap-2"><dt>Role</dt><dd data-testid="role">{profile?.role ?? "—"}</dd></div></dl></div>{(profile?.role === "teacher" || profile?.role === "admin") && <Link className="inline-flex min-h-11 items-center gap-2 font-medium text-primary hover:underline" href="/teacher">Open teacher workspace<Icon name="arrow" className="size-4" /></Link>}</footer>
+  </div>;
 }

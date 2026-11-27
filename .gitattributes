@@ -1,0 +1,43 @@
+# Line endings are pinned in the repository rather than left to `core.autocrlf`.
+#
+# `core.autocrlf` is a *local* setting, so it is set per clone: the checkout that produced the
+# Phase 02 commits had it `true` and others may not have it at all, which means two clones of the
+# same commit could disagree about what a file's bytes are. The visible symptom was
+# `LF will be replaced by CRLF the next time Git touches it` on nearly every file Git looked at,
+# and a whole-file diff on any checkout that landed the other way.
+#
+# `text=auto` makes Git decide text from the file's own content rather than from its extension, so
+# a file with no extension is classified correctly. `eol=lf` then fixes the *working tree* form to
+# LF on every platform, including this Windows checkout, where `core.autocrlf=true` would
+# otherwise rewrite every text file to CRLF. Repository blobs are already LF — this file does not
+# renormalise anything, it only stops Git from undoing that on checkout.
+#
+# `text=auto` is a heuristic, so the binary types are named explicitly below as well. `binary` is
+# shorthand for `-text -diff`: Git neither normalises them nor tries to render them as text
+# patches, which matters twice over — `src/app/favicon.ico` is the only binary tracked today, and
+# it is byte-identical after a forced re-checkout only because this attribute is present. The
+# extension list is here so the first image, font or recording added to the repository is already
+# marked, rather than being normalised by a heuristic that guessed wrong.
+* text=auto eol=lf
+
+*.ico binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.avif binary
+
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+
+*.mp3 binary
+*.wav binary
+*.m4a binary
+*.mp4 binary
+*.mov binary
+
+*.pdf binary
+*.zip binary

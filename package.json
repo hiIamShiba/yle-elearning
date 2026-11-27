@@ -2,6 +2,9 @@
   "name": "yle-elearning",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -12,9 +15,14 @@
     "test:watch": "vitest",
     "test:integration": "vitest run --config vitest.integration.config.mts",
     "test:e2e": "playwright test",
-    "test:e2e:cleanup": "node --env-file-if-exists=.env.local scripts/cleanup-e2e-users.ts",
+    "test:e2e:cleanup": "pnpm test:e2e:cleanup:all",
     "test:e2e:cleanup:media": "node --env-file-if-exists=.env.local scripts/cleanup-media.ts",
-    "seed": "node --env-file-if-exists=.env.local scripts/seed.ts"
+    "test:e2e:cleanup:all": "node --env-file-if-exists=.env.local scripts/cleanup-e2e-all.ts",
+    "seed": "node --env-file-if-exists=.env.local scripts/seed.ts",
+    "audio:dictation": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/make-dictation-audio.ps1",
+    "seed:content": "node --env-file-if-exists=.env.local scripts/seed-content.ts",
+    "content:validate": "node --import ./scripts/content-loader.mjs --env-file-if-exists=.env.local scripts/content-cli.ts validate",
+    "content:import": "node --import ./scripts/content-loader.mjs --env-file-if-exists=.env.local scripts/content-cli.ts import"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1138.0",

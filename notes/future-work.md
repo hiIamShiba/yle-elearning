@@ -5,9 +5,6 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
 
 ## Security
 
-- **Rotate the service role key.** The `sb_secret_…` value was shared in a chat transcript
-  during Phase 01 setup. Regenerate in Project Settings → API and update `.env.local`. It
-  bypasses RLS entirely, so this is the one credential worth rotating.
 - **Leaked-password screening is Pro-gated.** The toggle in Supabase Auth → Email refuses to
   save on the Free plan, so it is not active. It stays off deliberately rather than appearing
   enabled while enforcing nothing. Revisit if the project moves to Pro. The rest of the
@@ -16,23 +13,19 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
 ## Phase 02 prerequisites
 
 - **Cloudflare R2**: account, private bucket and credentials are in place — bucket
-  `yle-elearning-audio` verified reachable (HeadBucket 200), presigning verified, empty.
+  `yle-elearning-audio` verified reachable (HeadBucket 200), presigning verified; the bucket has since been seeded.
   **Still outstanding: bucket CORS.** `GetBucketCors` returns 403 with the current R2
   token, so CORS cannot be read or set from the app and must be configured in the
   Cloudflare dashboard (Phase 02 needs `GET`/`PUT`/`HEAD` from the web origin, with
   `Content-Type` in `AllowedHeaders` because the upload signature binds it).
-- **Sample dictation audio is in place**: `local-assets/audio/sample.mp3` (3.0 MB, MPEG layer III,
-  56 kbps mono, ~7.4 min). The E2E suite uploads it for real, so the MP3 byte path is now covered —
-  verified passing. Before this file landed, the suite synthesised a short WAV, which exercised the
-  same code path but not the MP3 bytes.
 
 ## Phase 02 design decisions deferred
 
 - **`exercises.course_id`.** Phase 02 deliberately did not add it: the object key is
-  validated as course + (course, skill) link + exercise by (skill, slug), which needs no
+  validated as course + (course, skill) link + exercise by (skill, slug, type), which needs no
   new column. The cost is that an exercise cannot be traced to a course, so playback
   cannot be enrollment-gated. Phase 04 owns the fix; the unique key
-  `(skill_id, slug)` likely becomes `(course_id, slug)`.
+  `(skill_id, slug, exercise_type)` may need a course-aware replacement.
 - **Enrollment-gated playback.** Deferred for the same reason. Until then a published
   exercise's audio is playable by any signed-in user, which matches the existing RLS
   posture (published `exercises`/`exercise_items` are already readable by `anon`).
@@ -79,7 +72,53 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
   binding — a defence-in-depth stack, not content validation. Revisit with transcoding,
   or the moment anyone other than a teacher can reach an upload form.
 
+## Phase 03 verification and follow-ups
+
+- **Local migration remains pending:** `20261105015422` was applied and tested on the intended
+  hosted target; apply and verify it separately when local development resumes.
+- **Regrade fixture cleanup:** improve cleanup when fixture seeding fails partway through; this is
+  a nonblocking test reliability follow-up, not an atomicity guarantee.
+- **Cleanup diagnostics:** a creator-less tracked original/owned seed asset triggers a misleading
+  unreachable-object warning despite its live references. Preserve it and improve the warning; do
+  not infer that all creator-less rows are test debris. Node's `MODULE_TYPELESS_PACKAGE_JSON`
+  warnings also remain; investigate narrowly rather than changing package semantics broadly.
+- **Optional seeded-teacher E2E:** `role gate` / `admits the seeded teacher account` needs both
+  `E2E_TEACHER_EMAIL` and `E2E_TEACHER_PASSWORD`; provisioned student and teacher role tests ran.
+- **Seed item removal is refused.** Obsolete positions require a history-preserving atomic workflow;
+  concurrent seed operators are not serialized across R2 and Postgres.
+- **Upload exercise selection:** slug-only catalog ordering is nondeterministic on ties;
+  wrong type error wording, raw type labels and the fake
+  PostgREST error code are smaller follow-ups.
+- **Test improvements:** add mixed normalization and repeated-token/residual-gap cases; strengthen
+  assert provenance default; avoid unnecessary schema-test casts. Live player cases passed, but
+  the unmount test uses internal `window.next.router`, present in the installed Next
+  browser build including production but version-sensitive; Flight response rewriting and bounded
+  timing observations are also sensitive.
+- **Full precision LCS:** extras do not lower the score or `isCorrect` if all expected words match;
+  decide whether a future product policy should penalize them.
+
+## Phase 05 prerequisites
+
+- **Abandoned-attempt TTL:** attempts are created on submit, so navigating away beforehand leaves
+  nothing. A crash between insert and update can leave residue. Define a TTL only once attempts are
+  displayed, when abandonment can be distinguished from an old attempt worth retaining.
+- **Exercise discovery:** no discovery route exists; students currently need a direct URL.
+
+## Phase 06 prerequisite
+
+- **Audio generation is Windows-only:** `scripts/make-dictation-audio.ps1` uses System.Speech;
+  no documented macOS/Linux alternative exists.
+
 ## Local development
+
+- **The local Vector container was crash-looping on an IPv6 routing fault, and is now disabled.**
+  Supabase's local log aggregator connects to the Docker daemon to capture container logs; on this
+  host it resolved the daemon gateway to an IPv6 address and got `Network unreachable`, so it shut
+  itself down and its restart policy looped it indefinitely. `supabase stop && supabase start` does
+  **not** fix it — that was the first guess and it was wrong. `[analytics] enabled = false` in
+  `supabase/config.toml` stops the container being created at all; every other local service starts
+  normally and nothing in the project reads those logs. Flip it back if your Docker has IPv6
+  connectivity to the host and you want `supabase logs`.
 
 - `supabase start` requires Docker Desktop. The stack replays every migration from scratch,
   so it doubles as a check that migrations are portable — a migration that only works
@@ -113,46 +152,59 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
   1–8. `gen_random_uuid()` always passes, so nothing today is affected — but a Phase 03/04 seed
   script that writes a "nice-looking" id such as `00000000-0000-0000-0000-000000000001` will be
   rejected at the action boundary. Verified against Zod 4.6.5.
-- **Cleanup ordering: run `test:e2e:cleanup:media` before `test:e2e:cleanup`.**
-  `media_assets.created_by` is `on delete set null`, so deleting the auth users first nulls the
-  creator of every row an E2E run wrote. A row with no creator cannot be traced back to a test
-  account — it is indistinguishable from a real teacher's, and from a real teacher's deleted one —
-  so `scripts/cleanup-media.ts` cannot identify it and can only count and warn. The objects behind
-  those rows then stay in R2 with no row naming them, which is the one shape of leftover this
-  project cannot clean up again. Nothing enforces the order: a combined cleanup script, or a
-  Playwright `globalTeardown` that calls media cleanup first, would make it the only way to run it.
-- **A failing media E2E run deliberately leaves `e2e-` accounts behind.** `tests/e2e/media.spec.ts`
-  keeps its throwaway teacher and student when it cannot confirm every object it created was deleted,
-  or when its read of its own asset rows fails. That is the correct trade — an account is removable by
-  the prefix sweep, an orphaned recording is not — but it means a repeatedly-failing suite accumulates
-  accounts quietly. `playwright.config.ts` sets `retries: 2`, and each retry re-runs `beforeAll`, so one
-  failing test can leave up to three sets of two accounts before anyone notices; `fullyParallel: true`
-  multiplies that by the worker count. The teardown warns on stdout when it keeps them, and
-  `pnpm test:e2e:cleanup` removes them by prefix, so nothing is at risk — but the count needs watching,
-  and the same `globalTeardown` idea above would close it properly.
-- **Every command that reads `.env.local` needed its own loader; four of them did not have one.**
-  Vite, Playwright and bare `node` all leave `.env.local` out of `process.env`, so
-  `RUN_INTEGRATION=1 pnpm test:integration`, `E2E_MEDIA=1 pnpm test:e2e`, `pnpm seed`,
-  `pnpm test:e2e:cleanup` and `pnpm test:e2e:cleanup:media` all failed on a clean checkout with the
-  same misleading "Invalid environment configuration: SUPABASE_SERVICE_ROLE_KEY" or "Copy .env.example
-  to .env.local" — the key was in the file and simply never reached the process. Found while running
-  the Phase 02 completion gate. **Fixed during Phase 02**: `src/lib/media/__tests__/setup-env.ts`
-  (Vitest `setupFiles`) and `playwright.config.ts` (loaded at config time) call Node's
-  `process.loadEnvFile`, which leaves already-set variables alone and tolerates the missing file CI
-  has; the three operator scripts are reached through `node --env-file-if-exists=.env.local` in
-  `package.json`. No dependency was added. The general lesson worth keeping: a new script that reads
-  `process.env` inherits this bug unless its entry point is one of those two forms.
-- **Two cleanup safety properties are hand-verified only.** The `E2E_EMAIL_PREFIX` guard in
-  `scripts/cleanup-media.ts` and `scripts/cleanup-e2e-users.ts` was exercised by hand with nine
-  bad values, and the playback route's staff-draft branch (a teacher presigning a *draft*
-  asset's audio, which the E2E never does) was checked once over HTTP. No test fails if either is
-  removed, and the prefix rule is duplicated across the two scripts with nothing keeping them in
-  step. A static check beside `src/lib/media/__tests__/r2-boundary.test.ts` would pin both.
+- **The `E2E_EMAIL_PREFIX` guard is still hand-verified only.** The ordering of the cleanup
+  scripts is now pinned by tests, but the prefix rule inside `scripts/cleanup-media.ts` and
+  `scripts/cleanup-e2e-users.ts` is not: it was exercised by hand with nine bad values and no
+  test fails if either guard is deleted. The rule is also duplicated across the two scripts with
+  nothing keeping them in step. This is the one input that decides whether a cleanup deletes
+  throwaway test accounts or every account in the project, so it deserves the same treatment the
+  ordering got.
+- **The playback route's staff-draft branch has no test.** A teacher presigning a *draft* asset's
+  audio works, and was checked once over HTTP during Phase 02, but the E2E only covers the
+  student-denied direction. The row-visibility half is integration-tested, so what is missing is
+  that the route reaches it: a refactor that denied staff the same way it denies students would
+  pass every current test.
 - **Local Node is 24, CI is 22.** No version manager is installed (`nvm`/`fnm`/`volta`
   all absent). Verification used a portable Node 22.23.3 extracted outside the repo, so the
   Node 22 gate is reproducible without touching the system install.
+- **Manual-test fixtures are still in the hosted database.** Two exercises
+  (`manual-test-published`, `manual-test-draft`, each with one item) and three accounts
+  (`teacher-dev@`, `admin-dev@`, `student-dev@example.com`, password `dev-only-password`) were
+  provisioned for manual testing after Phase 02. `scripts/cleanup-media.ts` will not remove them —
+  it selects by `created_by` against the `e2e-` email prefix, and these belong to real accounts.
+  Remove them before Phase 03 or they will read as authored course content; Phase 03 also needs
+  to decide what the real B1 course content is.
+- **The E2E suite asserts nothing about the browser console.** Both defects found during Phase 02
+  manual testing — a hydration mismatch and a Base UI warning on `/forbidden` — fired as console
+  errors *while every test passed*, because nothing captures console output. The
+  `a student cannot reach the upload page` test visits that exact route and only checked the URL.
+  **Deferred to Phase 03 deliberately**, so the allowlist is written once against real console noise
+  rather than twice.
+
+  What to build: a helper attached to each test's `page` that collects `console` messages of type
+  `error` and `pageerror` (uncaught exceptions), asserting the list is empty at test end — wired into
+  the media and smoke suites. Assert on `pageerror` unconditionally, and on console `error` behind a
+  short explicit allowlist of messages known to be benign. A blanket "zero console errors" rule will
+  eventually fail on a dev-mode Next.js notice or a failed favicon request, and the tempting response
+  is then to widen the allowlist until it catches nothing — worse than not having it. Failures must
+  print the actual message, not a count.
+
+  Note that the agent-facing browser tools can read a page's console interactively, which makes them
+  a useful *second opinion* on the finished assertion — catching the case where it passes because the
+  filter is too wide. They cannot be part of the suite: nothing in `tests/e2e/` can invoke them, so
+  they would not run in CI or protect a future change.
+- **`pnpm test:e2e:cleanup` no longer matches its name.** It delegates to the combined runner, so
+  it now deletes media as well as accounts. That is deliberate — it preserves muscle memory while
+  removing the orphaning behaviour — but a reader could reasonably expect accounts only. Deleting
+  the entry outright would cost a comment rewrite in `tests/e2e/media.spec.ts` and the Phase 02
+  completion note.
 
 ## Resolved
+
+- **Phase 03 hosted live acceptance:** the graded-answer migration was applied to the intended
+  hosted target; 58 integration tests, the seed and no-op rerun, real playback/submission, all nine
+  dictation E2E cases, and safe cleanup completed. See `notes/phase-03-completion.md` for the
+  optional seeded-teacher skip, local migration status and precise cleanup bounds.
 
 - Supabase project created and linked; `.env.local` populated.
 - `auto_expose_new_tables = false` set in `supabase/config.toml` to match the hosted
@@ -166,6 +218,9 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
   Supabase Auth and the Zod schema, no composition rules, no rotation. Composition rules were
   considered and rejected on the NIST SP 800-63B grounds recorded there. Confirmed the admin
   API enforces the minimum, so provisioning would break if the policy is ever tightened.
+- **Service role key rotated.** The `sb_secret_…` value shared in a chat transcript during Phase 01
+  setup has been replaced in Project Settings → API, and `.env.local` carries the new key. Verified:
+  the admin client authenticates, and the full Phase 02 gate passes against the rotated key.
 - **`authenticated` holds no write privilege on the media tables** (migration
   `20261004221034_media_authenticated_write_revoked`). Phase 01's `grant select, insert,
   update, delete … to authenticated` survived the §11.2 column-grant change, which narrowed
@@ -193,12 +248,67 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
   row so a client key is never an input to a write path; playback is gated on published
   exercise + signed-in user. Limits: 10 MiB, 5-minute GET and PUT TTL, MIME allowlist
   `audio/mpeg` / `audio/mp3` / `audio/wav`.
-- **Trailing newline is unenforced.** A one-off sweep (task 7, commit `c56fc10`) added the missing
-  EOF newline to 13 tracked text files under `src/` and `supabase/migrations/`, but nothing prevents
-  recurrence: `eslint.config.mjs` has no `eol-last` rule and there is no Prettier config, so a file
-  without a trailing newline passes `pnpm lint` silently. Add `"eol-last": "error"` to the ESLint
-  config, or a `.prettierrc` with `endOfLine: "lf"`, to make it permanent.
-- **Line endings are not pinned in the repo.** `core.autocrlf=true` is set locally and there is no
-  `.gitattributes`, so Git warns `LF will be replaced by CRLF the next time Git touches it` on every
-  LF-only file and a Windows clone can churn whole files on checkout. A `.gitattributes` with
-  `* text=auto eol=lf` would settle it. Flagged during the same sweep.
+- **Cleanup ordering is enforced, not documented.** `media_assets.created_by` is
+  `on delete set null`, so `pnpm test:e2e:cleanup` used to null the creator of every row an
+  E2E run wrote, after which `scripts/cleanup-media.ts` could only count them and warn and the
+  objects behind them stayed in a private bucket with no row naming them. The order was prose in
+  two script headers and `.env.example`, which a person has to read at the moment they can get
+  it wrong. Now: `scripts/cleanup-e2e-all.ts` runs media then accounts and **stops before the
+  account sweep if the media sweep did not complete**, `pnpm test:e2e:cleanup:all` runs that, and
+  a Playwright `globalTeardown` runs it at the end of every `pnpm test:e2e` — so an interrupted
+  run heals on the next one, whatever gates that next run sets. The teardown never fails the
+  Playwright run: it caught its own failures and reported them. Verified by forcing
+  `tests/e2e/media.spec.ts`'s object delete to throw, which made the suite keep 2 rows and 2
+  accounts by design; the teardown then reported `Removed 2 object(s), 2 media_assets row(s),
+  2 media_segments row(s)` and only afterwards `Deleting 2 user(s)`.
+
+  Enforced at every entry point too, not only the new ones. A review caught that `pnpm test:e2e:cleanup`
+  had survived as a standalone script running `cleanup-e2e-users.ts` with no media step — which is
+  the orphan as a single command, and contradicted the claim that the order is enforced rather than
+  documented. It now **delegates to the runner**, and `scripts/cleanup-e2e-users.ts` has no entry
+  point of its own: `pnpm test:e2e:cleanup`, `pnpm test:e2e:cleanup:all` and the `globalTeardown`
+  are all one runner, and reaching the account script alone means running `node` on the file
+  directly, which the header says not to do. `pnpm test:e2e:cleanup:media` is kept as a standalone
+  entry because it deletes media and never an account, so it cannot orphan anything; it is the safe
+  half, not a hole in the rule. `.env.example` and both script headers now describe the enforced
+  order instead of teaching a sequence. `scripts/__tests__/cleanup-e2e-all.test.ts` pins the order,
+  the stop-on-failure behaviour and the entry-point paths, and runs under `pnpm test` via the
+  `scripts/**/__tests__` glob added to `vitest.config.mts` (AGENTS.md §7).
+- **The failing media run no longer accumulates accounts silently.** It still keeps them, and
+  that is still the correct trade, but the `globalTeardown` above now sweeps them on the way
+  out of the same run, so the `retries: 2` × `fullyParallel` multiplication described above is
+  bounded by one run instead of by somebody noticing.
+- **Trailing newline is enforced, for JS/TS.** `"eol-last": "error"` is in `eslint.config.mjs`, so
+  the recurrence the Phase 02 sweep (task 7, commit `c56fc10`) fixed by hand can no longer pass
+  `pnpm lint` **in JavaScript and TypeScript**. Verified by stripping the newline from
+  `src/lib/media/mime.ts` — lint fails with `Newline required at end of file but not found` — and by
+  the rule firing on two new files the editor silently truncated while this was being written.
+  `notes/phase-02-completion.md` needed the same one-byte fix first.
+
+  The coverage is narrower than "the repository", and the earlier wording of this entry claimed
+  otherwise. ESLint only opens the file types the config names, so it cannot reach `.md`, `.css` or
+  `.svg` at all: the five `public/*.svg` files still have no trailing newline, and nothing will
+  fail if they acquire one differently. That is a non-issue — they are text, `.gitattributes`
+  correctly leaves them text, and nothing serving them cares — but it does mean the enforcement is
+  per-file-type rather than repo-wide, and a claim of the latter would be the kind of thing that
+  stops being true silently. `src/app/favicon.ico` is the other file the rule does not reach, and
+  for the opposite reason: it is binary, so it must never be given an exemption or a newline.
+- **Line endings are pinned.** `.gitattributes` carries `* text=auto eol=lf` plus explicit
+  `binary` marks, so the `LF will be replaced by CRLF` warnings stop and a Windows clone checks
+  out LF. Committed blobs were already LF, so this renormalised nothing — confirmed by
+  `git add --renormalize`, by a forced re-checkout of `AGENTS.md` flipping CRLF→LF with a clean
+  `git status` afterwards, and by `src/app/favicon.ico` surviving the same forced re-checkout
+  byte-identical (`binary` is doing its job).
+- **Every command that reads `.env.local` now has a loader.** Vite, Playwright and bare `node` all
+  leave the file out of `process.env`, so five commands failed on a clean checkout with a misleading
+  "Invalid environment configuration: SUPABASE_SERVICE_ROLE_KEY" — the key was in the file and never
+  reached the process. `src/lib/media/__tests__/setup-env.ts` (Vitest `setupFiles`) and
+  `playwright.config.ts` now call Node's `process.loadEnvFile`, which leaves already-set variables
+  alone and tolerates the missing file CI has; the operator scripts are reached through
+  `node --env-file-if-exists=.env.local` in `package.json`. No dependency was added. **The lesson
+  worth keeping:** a new script that reads `process.env` inherits this bug unless its entry point is
+  one of those two forms.
+- **Sample dictation audio is in place**: `local-assets/audio/sample.mp3` (3.0 MB, MPEG layer III,
+  56 kbps mono, ~7.4 min), gitignored and overridable with `E2E_SAMPLE_AUDIO`. The E2E suite uploads
+  it for real, so the MP3 byte path is covered — verified passing. Its provenance is still open; see
+  **Sample MP3 provenance** under Later phases.

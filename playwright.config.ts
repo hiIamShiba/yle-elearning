@@ -36,6 +36,13 @@ const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? "http://localhost:3000";
 
 export default defineConfig({
   testDir: "./tests/e2e",
+  // Runs after every E2E run and cannot fail it. `tests/e2e/global-teardown.ts` cleans up media
+  // before accounts, in that order, because `media_assets.created_by` is `ON DELETE SET NULL` and
+  // the other order orphans recordings in a bucket nothing can list. Wired here rather than left to
+  // a `pnpm` script because a step an operator has to remember is a step an interrupted run skips.
+  // Deliberately not gated on `E2E_MEDIA`/`E2E_AUTH` -- the run that most needs cleaning up is the
+  // one that was interrupted, and the run after it may have neither variable set.
+  globalTeardown: "./tests/e2e/global-teardown.ts",
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,

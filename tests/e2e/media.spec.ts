@@ -119,6 +119,7 @@ const ids = {
   skill: "",
   publishedExercise: "",
   draftExercise: "",
+  sameSlugExercise: "",
   publishedItem: "",
   draftItem: "",
   teacher: "",
@@ -131,9 +132,6 @@ let studentEmail = "";
 /** Written by the upload test, read by the two playback tests. A UUID, parsed out of `audio-status`. */
 let publishedAssetId = "";
 let draftAssetId = "";
-
-/** The draft exercise's slug, needed because the upload form must be told which exercise to file under. */
-let draftExerciseSlug = "";
 
 /**
  * This run's course slug and skill code, which the upload form is pointed at explicitly.
@@ -451,28 +449,39 @@ test.beforeAll(async () => {
         skill_id: ids.skill,
         slug: `e2e-media-a-published-${stamp}`,
         title: "E2E media fixture (published)",
+        created_by: ids.teacher,
         exercise_type: "dictation",
-        is_published: true,
+        is_published: false,
       },
       {
         skill_id: ids.skill,
         slug: `e2e-media-b-draft-${stamp}`,
         title: "E2E media fixture (draft)",
+        created_by: ids.teacher,
         exercise_type: "dictation",
         is_published: false,
       },
+      {
+        skill_id: ids.skill,
+        slug: `e2e-media-a-published-${stamp}`,
+        title: "E2E media fixture (other type)",
+        created_by: ids.teacher,
+        exercise_type: "other",
+        is_published: false,
+      },
     ])
-    .select("id, slug, is_published");
+    .select("id, slug, is_published, exercise_type");
   if (exerciseError) throw exerciseError;
 
   // Matched back by `is_published` rather than by position in the returned array, so which row is
   // which is a fact about the data rather than about the order two objects were written in.
-  const published = exercises.find((row) => row.is_published);
-  const draft = exercises.find((row) => !row.is_published);
-  if (!published?.slug || !draft?.slug) throw new Error("The fixture exercises were not created.");
+  const published = exercises.find((row) => row.slug.startsWith("e2e-media-a-published-") && row.exercise_type === "dictation");
+  const draft = exercises.find((row) => row.slug.startsWith("e2e-media-b-draft-") && row.exercise_type === "dictation");
+  const sameSlug = exercises.find((row) => row.exercise_type === "other");
+  if (!published?.slug || !draft?.slug || !sameSlug) throw new Error("The fixture exercises were not created.");
   ids.publishedExercise = published.id;
   ids.draftExercise = draft.id;
-  draftExerciseSlug = draft.slug;
+  ids.sameSlugExercise = sameSlug.id;
 
   const { data: items, error: itemError } = await admin
     .from("exercise_items")
@@ -494,6 +503,12 @@ test.afterAll(async () => {
   if (!RUN) return;
 
   const admin = getSupabaseAdminClient();
+  // These disposable fixtures must leave publication before their media links can be removed.
+  const exerciseIds = [ids.publishedExercise, ids.draftExercise, ids.sameSlugExercise].filter(Boolean);
+  if (exerciseIds.length) {
+    const draft = await admin.from("exercises").update({is_published: false}).in("id", exerciseIds);
+    if (draft.error) throw draft.error;
+  }
 
   // Objects first, and only *this run's* objects: `.eq("created_by", …)` is load-bearing rather than
   // tidier. An unfiltered select would return every asset in the project, and calling `deleteObject` on
@@ -632,8 +647,8 @@ test.afterAll(async () => {
         ? `[media e2e] Kept both test accounts (teacher ${ids.teacher}, student ${ids.student}) and ` +
             `${keptAssetIds.length} media asset row(s) whose objects could not be confirmed deleted` +
             (readFailed ? ", and the read of this run's assets had failed" : "") +
-            ". Run pnpm test:e2e:cleanup:media to finish; running pnpm test:e2e:cleanup first would " +
-            "delete the accounts and orphan the recordings for good."
+            ". Run pnpm test:e2e:cleanup:all to finish; it cleans media before accounts, which is " +
+            "the only order that cannot orphan a recording."
         : "[media e2e] No teacher account was recorded, so beforeAll did not finish provisioning the " +
             "fixture. Nothing was uploaded and no account was created; the leftover rows are catalog " +
             "debris and carry no object, so they are safe to ignore or delete by hand.",
@@ -658,6 +673,10 @@ test.describe("audio upload, attach and playback", () => {
   test("a teacher uploads audio and attaches it to an item", async ({ page }) => {
     test.setTimeout(180_000);
 
+    // Audio attachment now follows the content editor's draft-only rule.
+    const preparation = await getSupabaseAdminClient().from("exercises").update({is_published: false}).eq("id", ids.publishedExercise);
+    if (preparation.error) throw preparation.error;
+
     await signIn(page, teacherEmail);
     await page.goto("/teacher/audio");
 
@@ -671,6 +690,7 @@ test.describe("audio upload, attach and playback", () => {
     // each holding its own catalog rows, the default can resolve to the other worker's, whose teardown
     // then removes it.
     await pointAtFixture(page);
+    await page.getByTestId("audio-exercise").selectOption(ids.publishedExercise);
 
     publishedAssetId = await uploadSample(page);
 
@@ -683,6 +703,9 @@ test.describe("audio upload, attach and playback", () => {
     await expect(page.getByTestId("audio-status")).toContainText("recorded", SERVER_ROUND_TRIP);
 
     await attachToItem(page, publishedAssetId, ids.publishedItem);
+
+    const publication = await getSupabaseAdminClient().from("exercises").update({is_published: true}).eq("id", ids.publishedExercise);
+    if (publication.error) throw publication.error;
 
     // Reloaded between the two recordings, for a reason that is easy to get wrong: `attach-status`
     // survives a second submit, so without the reload the next `toContainText` would match the
@@ -699,7 +722,7 @@ test.describe("audio upload, attach and playback", () => {
     // This is the one `selectOption` on `audio-exercise` in the file, and it is safe because the
     // cascade was just re-pointed at a skill that owns exercises, so the control is a `<select>` and
     // the option is one this fixture created.
-    await page.getByTestId("audio-exercise").selectOption(draftExerciseSlug);
+    await page.getByTestId("audio-exercise").selectOption(ids.draftExercise);
     draftAssetId = await uploadSample(page);
     await attachToItem(page, draftAssetId, ids.draftItem);
 
@@ -709,6 +732,20 @@ test.describe("audio upload, attach and playback", () => {
     // so the denial would pass for the wrong reason, or fail for a reason that has nothing to do with
     // publication.
     expect(draftAssetId).not.toBe(publishedAssetId);
+  });
+
+  test("same-slug exercises remain accurately selected after a cascade reset", async ({ page }) => {
+    await signIn(page, teacherEmail);
+    await page.goto("/teacher/audio");
+    await pointAtFixture(page);
+    const select = page.getByTestId("audio-exercise");
+    const first = await select.locator("option").first().getAttribute("value");
+    expect([ids.publishedExercise, ids.sameSlugExercise]).toContain(first);
+    const second = first === ids.publishedExercise ? ids.sameSlugExercise : ids.publishedExercise;
+    await select.selectOption(second);
+    await expect(select).toHaveValue(second);
+    await page.getByTestId("audio-skill").selectOption(fixtureSkillCode);
+    await expect(select).toHaveValue(first!);
   });
 
   test("a student can play audio attached to a published exercise", async ({ page }) => {

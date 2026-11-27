@@ -213,12 +213,55 @@ test.describe("role gate", () => {
     await expect(page.getByTestId("role")).toHaveText("teacher");
   });
 
-  test.skip(
-    !teacherEmail || !teacherPassword,
-    "Set E2E_TEACHER_EMAIL and E2E_TEACHER_PASSWORD to check the seeded account",
-  );
+  test("teaching navigation identifies the current tool on desktop and mobile", async ({ page }) => {
+    test.setTimeout(90_000);
+    await signIn(page, await provision("navigation", "teacher"));
+    await expect(page).toHaveURL(/\/dashboard$/);
+    const nav = page.getByRole("navigation", { name: "Main navigation", exact: true });
+    for (const [route, label, title, capture] of [
+      ["/teacher", "Teaching workspace", "Teacher area", "teacher"],
+      ["/teacher/groups", "Class groups", "Class groups", "groups"],
+      ["/teacher/audio", "Audio library", "Audio", "audio"],
+    ]) {
+      await page.goto(route);
+      await expect(page.getByRole("heading", { name: title, exact: true })).toBeVisible();
+      await expect(nav.getByRole("link", { name: label, exact: true })).toHaveAttribute("aria-current", "page");
+      await expect(nav.locator('[aria-current="page"]')).toHaveCount(1);
+      for (const width of [360, 768, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+        await page.screenshot({ path: `.tmp/qa/academy-${capture}-${width}.png`, fullPage: true });
+      }
+    }
+    await page.setViewportSize({ width: 360, height: 900 });
+    const toggle = nav.getByRole("button", { name: "Navigation menu", exact: true });
+    await expect(toggle).toContainText("Audio library");
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await toggle.focus();
+    await page.keyboard.press("Enter");
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    const groups = nav.getByRole("link", { name: "Class groups", exact: true });
+    await expect(groups).toBeVisible();
+    await page.screenshot({ path: ".tmp/qa/academy-mobile-navigation.png", fullPage: true });
+    await groups.focus();
+    await page.keyboard.press("Escape");
+    await expect(toggle).toBeFocused();
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await toggle.click();
+    await groups.click();
+    await expect(page).toHaveURL(/\/teacher\/groups$/);
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await expect(toggle).toContainText("Class groups");
+    await page.getByRole("button", { name: "Sign out", exact: true }).filter({ visible: true }).click();
+    await expect(page).toHaveURL(/\/login/);
+  });
 
   test("admits the seeded teacher account", async ({ page }) => {
+    test.skip(
+      !teacherEmail || !teacherPassword,
+      "Set E2E_TEACHER_EMAIL and E2E_TEACHER_PASSWORD to check the seeded account",
+    );
+
     await signIn(page, teacherEmail!, teacherPassword!);
     await expect(page).toHaveURL(/\/dashboard$/);
 

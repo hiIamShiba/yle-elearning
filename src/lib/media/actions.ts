@@ -78,6 +78,7 @@ const requestUploadUrlSchema = z.object({
   courseSlug: z.string().min(1, "Choose a course for this recording."),
   skillCode: z.string().min(1, "Choose a skill for this recording."),
   exerciseSlug: z.string().min(1, "Choose an exercise for this recording."),
+  exerciseType: z.string().min(1, "Choose an exercise type for this recording."),
   mimeType: z.string(),
   sizeBytes: z.number(),
 });
@@ -156,12 +157,12 @@ function forAsset(message: string, mediaAssetId: string): string {
 /**
  * Asks for a PUT that writes one object, on behalf of a teacher or admin.
  *
- * The sequence is fixed and load-bearing. `resolveUploadTarget` checks that the three slugs name a
- * real course, a skill linked to it and an exercise in that skill; the MIME and size assertions
- * check what the caller declared; `buildMediaObjectKey` mints the only key that may ever be
- * presigned; and only then is the row written. Everything that can reject the request happens
- * before `createPendingAsset`, so a teacher who uploads the wrong file type is not left with an
- * orphaned pending row to clean up.
+ * The sequence is fixed and load-bearing. `resolveUploadTarget` checks that the three slugs and the
+ * exercise type name a real course, a skill linked to it and an exercise in that skill; the MIME
+ * and size assertions check what the caller declared; `buildMediaObjectKey` mints the only key that
+ * may ever be presigned; and only then is the row written. Everything that can reject the request
+ * happens before `createPendingAsset`, so a teacher who uploads the wrong file type is not left
+ * with an orphaned pending row to clean up.
  *
  * The row is created before the PUT, not after. That is the trade spec §5 makes: a failed or
  * expired upload is retried against the same asset id, and a `pending` row nobody finishes is
@@ -179,7 +180,7 @@ export async function requestUploadUrl(input: unknown): Promise<UploadUrlResult>
     return { ok: false, error: firstIssueMessage(parsed.error) };
   }
 
-  const { courseSlug, skillCode, exerciseSlug, sizeBytes } = parsed.data;
+  const { courseSlug, skillCode, exerciseSlug, exerciseType, sizeBytes } = parsed.data;
 
   try {
     // Resolved and discarded, and the discard is the point rather than an oversight: what
@@ -187,7 +188,12 @@ export async function requestUploadUrl(input: unknown): Promise<UploadUrlResult>
     // it and an exercise in that skill, and `media_assets` records no relationship to any of them.
     // The ids come back for a caller that has to record one; the key is built from the slugs,
     // which `buildMediaObjectKey` has already proven safe to put in a path.
-    await resolveUploadTarget({ courseSlug, skillCode, exerciseSlug });
+    //
+    // The exercise is identified by slug *and* type, because the unique key on `exercises` is
+    // (skill_id, slug, exercise_type) and a slug alone can now name two of them. `maybeSingle()`
+    // refuses two rows rather than picking one, so omitting the type would turn a second exercise
+    // under a skill into a reported outage instead of the request it is.
+    await resolveUploadTarget({ courseSlug, skillCode, exerciseSlug, exerciseType }, profile);
 
     const mimeType = requireAllowedAudioMimeType(parsed.data.mimeType);
     assertUploadSizeWithinLimit(sizeBytes);
@@ -236,7 +242,7 @@ export async function finalizeUpload(
   mediaAssetId: string,
   durationMs?: number,
 ): Promise<ActionResult> {
-  await requireRole("teacher", "admin");
+  const profile = await requireRole("teacher", "admin");
 
   // Parsed even though the parameter is typed: the declared type is erased before the request
   // reaches this function, so it describes the callers in the repository and nothing that arrives
@@ -249,10 +255,12 @@ export async function finalizeUpload(
   try {
     // Service role: the caller was authorized by role a line ago, and `findVisibleAsset` would be
     // the wrong tool here because it only returns the columns a student may read.
-    const asset = await readAssetAsService(mediaAssetId);
+    const asset = await readAssetAsService(mediaAssetId, profile);
     if (!asset) {
       return { ok: false, error: `No media asset with id ${mediaAssetId}.` };
     }
+    // Finalization is one-way. A replay must not change duration under a published segment.
+    if (asset.uploadState === "ready") return { ok: true };
 
     // The key came from a row rather than from a request body, which is the only reason this cast
     // is safe: `MediaObjectKey` is a brand on an origin, not a validation.
@@ -326,7 +334,7 @@ export async function attachMediaToItem(input: {
   startMs?: number;
   endMs?: number;
 }): Promise<{ ok: true; segmentId: string } | { ok: false; error: string }> {
-  await requireRole("teacher", "admin");
+  const profile = await requireRole("teacher", "admin");
 
   // Parsed even though the parameter is typed: the declared type is erased before the request
   // reaches this function, so it describes the callers in the repository and nothing that arrives
@@ -337,7 +345,7 @@ export async function attachMediaToItem(input: {
   }
 
   try {
-    const segmentId = await attachAssetToItem(parsed.data);
+    const segmentId = await attachAssetToItem(parsed.data, profile);
     return { ok: true, segmentId };
   } catch (error) {
     if (error instanceof MediaValidationError) {

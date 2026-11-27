@@ -45,6 +45,14 @@ export type UploadTarget = {
   exerciseId: string;
 };
 
+export type MediaActor = { id: string; role: string };
+
+function assertOwnedContent(actor: MediaActor, creatorId: string | null) {
+  if (actor.role !== "admin" && (actor.role !== "teacher" || creatorId !== actor.id)) {
+    throw new MediaValidationError("This content is not available for your account.");
+  }
+}
+
 /**
  * What `finalizeUpload` needs from an asset row, and nothing else.
  *
@@ -62,6 +70,7 @@ export type UploadTarget = {
 export type StaffAsset = {
   objectKey: string;
   mimeType: string | null;
+  uploadState: string;
 };
 
 /**
@@ -92,12 +101,21 @@ function oneOrThrow<T>(result: PostgrestSingleResponse<T>): T | null {
  * `course_skills` is the middle lookup because `exercises` has no `course_id`: the only thing
  * proving that a skill belongs to the named course is the link table. Without it a valid skill
  * from another course would mint a key under this one's path.
+ *
+ * `exercise_type` is part of the exercise lookup because the unique key on `exercises` is
+ * (skill_id, slug, exercise_type) -- two exercises under one skill may now legitimately share a
+ * slug, which the narrower key they replaced did not allow. Leaving the predicate out would not
+ * make the lookup ambiguous so much as broken: `maybeSingle()` refuses two rows rather than
+ * picking one, so a second exercise under a skill turned every upload into a store error. The
+ * key is unaffected -- it is built from the slugs, which `buildMediaObjectKey` has already proven
+ * safe to put in a path -- so what the type buys here is a single row, not a different path.
  */
 export async function resolveUploadTarget(input: {
   courseSlug: string;
   skillCode: string;
   exerciseSlug: string;
-}): Promise<UploadTarget> {
+  exerciseType: string;
+}, actor: MediaActor): Promise<UploadTarget> {
   const admin = await getSupabaseAdminClient();
 
   const course = oneOrThrow(
@@ -129,14 +147,17 @@ export async function resolveUploadTarget(input: {
   const exercise = oneOrThrow(
     await admin
       .from("exercises")
-      .select("id")
+      .select("id, created_by")
       .eq("skill_id", skill.id)
       .eq("slug", input.exerciseSlug)
+      .eq("exercise_type", input.exerciseType)
       .maybeSingle(),
   );
   if (!exercise) {
     throw new MediaValidationError("The exercise slug does not match any exercise in that skill.");
   }
+
+  assertOwnedContent(actor, exercise.created_by);
 
   return { courseId: course.id, skillId: skill.id, exerciseId: exercise.id };
 }
@@ -212,6 +233,7 @@ export async function finalizeAsset(args: {
         ...(args.durationMs === undefined ? {} : { duration_ms: args.durationMs }),
       })
       .eq("id", args.mediaAssetId)
+      .eq("upload_state", "pending")
       .select("id")
       .maybeSingle(),
   );
@@ -243,13 +265,13 @@ export async function attachAssetToItem(args: {
   exerciseItemId: string;
   startMs?: number;
   endMs?: number;
-}): Promise<string> {
+}, actor: MediaActor): Promise<string> {
   const admin = await getSupabaseAdminClient();
 
   const asset = oneOrThrow(
     await admin
       .from("media_assets")
-      .select("id, upload_state, duration_ms")
+      .select("id, upload_state, duration_ms, created_by")
       .eq("id", args.mediaAssetId)
       .maybeSingle(),
   );
@@ -257,6 +279,8 @@ export async function attachAssetToItem(args: {
   if (!asset) {
     throw new MediaValidationError(`No media asset with id ${args.mediaAssetId}.`);
   }
+
+  assertOwnedContent(actor, asset.created_by);
 
   if (asset.upload_state !== "ready") {
     throw new MediaValidationError(
@@ -292,11 +316,17 @@ export async function attachAssetToItem(args: {
   }
 
   const item = oneOrThrow(
-    await admin.from("exercise_items").select("id").eq("id", args.exerciseItemId).maybeSingle(),
+    await admin.from("exercise_items").select("id, exercise_id").eq("id", args.exerciseItemId).maybeSingle(),
   );
   if (!item) {
     throw new MediaValidationError(`No exercise item with id ${args.exerciseItemId}.`);
   }
+
+  // Phase 04 narrows the earlier role-only workflow: only an owned draft may change audio.
+  const exercise = oneOrThrow(await admin.from("exercises").select("id, created_by, is_published").eq("id", item.exercise_id).maybeSingle());
+  if (!exercise) throw new MediaValidationError("The exercise is no longer available.");
+  assertOwnedContent(actor, exercise.created_by);
+  if (exercise.is_published) throw new MediaValidationError("Unpublish this exercise before changing its audio.");
 
   const segment = oneOrThrow(
     await admin
@@ -346,6 +376,12 @@ export type CatalogSkill = { code: string; name: string; courseSlugs: string[] }
  * The code is what `requestUploadUrl` takes and what the object key contains, so resolving it here
  * means the browser only ever holds identifiers the action can act on directly.
  *
+ * `exerciseType` is carried for exactly the same reason: the teacher page has to name an exercise
+ * by its slug and its type together, because the unique key on `exercises` is
+ * (skill_id, slug, exercise_type) and two exercises in one skill may share a slug. A page that
+ * offered only the slug would render two indistinguishable rows, and the action it posts to would
+ * refuse both until one of them was removed.
+ *
  * `isPublished` is carried rather than filtered on, so the teacher UI can label a draft. Drafts are
  * included deliberately: audio is prepared before an exercise is published, and a page that hid
  * them would make the only correct order impossible (spec §4.1).
@@ -354,6 +390,7 @@ export type CatalogExercise = {
   id: string;
   slug: string;
   title: string;
+  exerciseType: string;
   skillCode: string;
   isPublished: boolean;
 };
@@ -408,7 +445,7 @@ function listOrThrow<T>(result: PostgrestResponse<T>): T[] {
  * `requireRole` before calling it. Adding a second role check here would mean the caller and the
  * callee each holding the list of allowed roles, which is the thing that drifts.
  */
-export async function readUploadCatalog(): Promise<UploadCatalog> {
+export async function readUploadCatalog(actor: MediaActor): Promise<UploadCatalog> {
   const admin = await getSupabaseAdminClient();
 
   const [courseRows, skillRows, linkRows, exerciseRows, itemRows] = await Promise.all([
@@ -418,15 +455,19 @@ export async function readUploadCatalog(): Promise<UploadCatalog> {
     admin.from("courses").select("id, slug, name").order("slug"),
     admin.from("skills").select("id, code, name").order("code"),
     admin.from("course_skills").select("course_id, skill_id"),
-    admin.from("exercises").select("id, slug, title, skill_id, is_published").order("slug"),
+    admin
+      .from("exercises")
+      .select("id, slug, title, skill_id, exercise_type, is_published, created_by")
+      .order("slug"),
     admin.from("exercise_items").select("id, exercise_id, position, prompt").order("position"),
   ]);
 
   const courses = listOrThrow(courseRows);
   const skills = listOrThrow(skillRows);
   const links = listOrThrow(linkRows);
-  const exercises = listOrThrow(exerciseRows);
-  const items = listOrThrow(itemRows);
+  const exercises = listOrThrow(exerciseRows).filter(exercise => actor.role === "admin" || exercise.created_by === actor.id);
+  const draftIds = new Set(exercises.filter(exercise => !exercise.is_published).map(exercise => exercise.id));
+  const items = listOrThrow(itemRows).filter(item => draftIds.has(item.exercise_id));
 
   // Both maps are built by one pass over each source table rather than by a lookup per exercise:
   // `resolveUploadTarget` resolved the same triple one row at a time, and the difference matters
@@ -464,6 +505,10 @@ export async function readUploadCatalog(): Promise<UploadCatalog> {
       id: exercise.id,
       slug: exercise.slug,
       title: exercise.title,
+      // Part of the exercise's identity on the teacher page, not decoration: two exercises under
+      // one skill can share a slug, and a dropdown that named them by slug alone could not tell
+      // them apart.
+      exerciseType: exercise.exercise_type,
       // A skill deleted while its exercises survived is impossible under the foreign key, so the
       // fallback names the anomaly rather than inventing a code the upload action would then reject
       // with a much less specific message.
@@ -524,20 +569,22 @@ export async function findVisibleAsset(
  * Used by the staff path (`finalizeUpload`), which has already decided by role. `StaffAsset`
  * explains why the select is two columns rather than the whole row.
  */
-export async function readAssetAsService(mediaAssetId: string): Promise<StaffAsset | null> {
+export async function readAssetAsService(mediaAssetId: string, actor: MediaActor): Promise<StaffAsset | null> {
   const admin = await getSupabaseAdminClient();
 
   const row = oneOrThrow(
     await admin
       .from("media_assets")
-      .select("object_key, mime_type")
+      .select("object_key, mime_type, created_by, upload_state")
       .eq("id", mediaAssetId)
       .maybeSingle(),
   );
 
   if (!row) return null;
 
-  return { objectKey: row.object_key, mimeType: row.mime_type };
+  assertOwnedContent(actor, row.created_by);
+
+  return { objectKey: row.object_key, mimeType: row.mime_type, uploadState: row.upload_state };
 }
 
 /**

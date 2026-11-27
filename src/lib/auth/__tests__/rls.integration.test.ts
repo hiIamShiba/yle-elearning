@@ -103,8 +103,9 @@ beforeAll(async () => {
       skill_id: skill!.id,
       slug: `rls-${stamp}`,
       title: "RLS fixture exercise",
+      created_by: ids.teacher,
       exercise_type: "dictation",
-      is_published: true,
+      is_published: false,
     })
     .select("id")
     .single();
@@ -118,6 +119,7 @@ beforeAll(async () => {
   ids.item = item!.id;
 
   await admin.from("answer_keys").insert({ exercise_item_id: ids.item, answer: { correct: "x" } });
+  await admin.from("exercises").update({is_published: true}).eq("id", ids.exercise);
 
   const { data: attemptA } = await admin
     .from("attempts")
