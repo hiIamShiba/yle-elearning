@@ -109,16 +109,20 @@ test.describe("multi-exercise learner and teacher flow", () => {
     await expect(page).toHaveURL(/\/dashboard$/, { timeout: 30_000 });
 
     await page.goto(`/learn/courses/${courseSlug}/READING`);
-    await expect(page.getByRole("heading", { name: "Example Reading Test" })).toBeVisible();
-    await page.getByRole("link", { name: "Start practice" }).click();
+    const targetCard = page.getByRole("article").filter({ has: page.locator(`a[href="/learn/exercises/${exerciseId}"]`) });
+    await expect(targetCard.getByRole("heading", { name: "Example Reading Test" })).toBeVisible();
+    await targetCard.getByRole("link", { name: "Start practice" }).click();
     await expect(page).toHaveURL(new RegExp(`/learn/exercises/${exerciseId}$`));
 
+    await page.getByRole("button", { name: "Start test" }).click();
     await page.getByLabel("B. Turn off phone sounds and avoid bringing food.").check();
-    await page.getByLabel("B. City Sketchers — outdoor drawing meetups in parks every Sunday.").check();
+    await page.getByRole("button", { name: /Part 2: Matching Clubs/ }).click();
+    await page.getByLabel(/Minh enjoys drawing/).selectOption("club-b");
+    await page.getByRole("button", { name: /Part 6: Open Cloze/ }).click();
     await page.getByLabel(/Gap \(1\)/).fill("up");
-    await page.getByRole("button", { name: "Submit answers" }).click();
+    await page.getByRole("button", { name: "Submit test" }).first().click();
 
-    await expect(page.getByText("Score: 3 / 3")).toBeVisible();
+    await expect(page.getByText("3 / 3")).toBeVisible();
     await page.getByRole("link", { name: "View saved result" }).click();
     await expect(page).toHaveURL(/\/history\/[a-f0-9-]+$/);
     await expect(page.getByText("100%", { exact: true })).toBeVisible();

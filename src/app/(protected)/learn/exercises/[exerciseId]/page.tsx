@@ -6,8 +6,11 @@ import { GrammarBankWorkspace } from "@/features/exercises/grammar/GrammarBankWo
 import { GrammarLearnWorkspace } from "@/features/exercises/grammar/GrammarLearnWorkspace";
 import { StructuredExerciseRunner } from "@/features/exercises/structured/StructuredExerciseRunner";
 import { loadStructuredExercise } from "@/features/exercises/structured/loader";
+import { TimedTestRunner } from "@/features/exercises/test-runner/TimedTestRunner";
+import { loadActiveTimedAttempt } from "@/features/exercises/test-runner/lifecycle";
 import { VocabDeckWorkspace, type VocabMode } from "@/features/exercises/vocab/VocabDeckWorkspace";
 import { requireAuth } from "@/lib/auth/require-auth";
+import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 
 function parseVocabMode(raw: string | undefined): VocabMode {
@@ -78,6 +81,15 @@ export default async function ExercisePage({
       "grammar_lesson",
     );
     return <GrammarBankWorkspace payload={payload} linkedLessonId={linkedLessonId} />;
+  }
+
+  if (exercise.exercise_type === "reading_test" || exercise.exercise_type === "listening_test") {
+    const admin = getSupabaseAdminClient();
+    const initialState = await loadActiveTimedAttempt(admin, {
+      userId: user.id,
+      exerciseId: exercise.id,
+    });
+    return <TimedTestRunner payload={payload} initialState={initialState} />;
   }
 
   return <StructuredExerciseRunner payload={payload} />;

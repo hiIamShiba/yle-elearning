@@ -1,4 +1,4 @@
-﻿
+
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[]
 
 export type Database = {
@@ -524,6 +524,9 @@ isOneToOne: false
               "display_name": string,"max_score": number,"score": number,"student_id": string,"submitted_at": string
             }[]
                            },
+"commit_timed_attempt_finalization":
+{ Args: { "p_answers": Json,"p_attempt_id": string,"p_expected": Json,"p_expected_latest_save"?: string,"p_finalization_reason": string,"p_max_score": number,"p_now"?: string,"p_result": Json,"p_score": number,"p_user_id": string }; Returns: Json
+                           },
 "dictation_publication_snapshot":
 { Args: { "exercise_id": string }; Returns: Json
                            },
@@ -539,6 +542,9 @@ isOneToOne: false
 "import_exercise_draft":
 { Args: { "p_actor_id": string,"p_actor_role": string,"p_exercise": Json,"p_items": Json,"p_media_links": Json,"p_parts": Json,"p_skill_id": string }; Returns: Json
                            },
+"load_active_timed_attempt":
+{ Args: { "p_exercise_id": string,"p_now"?: string | null,"p_user_id": string }; Returns: Json
+                           },
 "publish_dictation_snapshot":
 { Args: { "exercise_id": string,"expected_snapshot": Json }; Returns: boolean
                            },
@@ -550,6 +556,12 @@ isOneToOne: false
                            },
 "save_exercise_submission":
 { Args: { "p_answers": Json,"p_assignment_id": string | null,"p_exercise_id": string,"p_expected": Json,"p_finalization_reason": string,"p_max_score": number,"p_metadata": Json,"p_request": Json,"p_result": Json,"p_score": number,"p_submission_id": string,"p_user_id": string }; Returns: Json
+                           },
+"save_timed_attempt_answers":
+{ Args: { "p_answers": Json,"p_attempt_id": string,"p_now"?: string | null,"p_user_id": string }; Returns: Json
+                           },
+"start_timed_attempt":
+{ Args: { "p_assignment_id": string | null,"p_duration_minutes": number | null,"p_exercise_id": string,"p_now"?: string | null,"p_user_id": string }; Returns: Json
                            }
           }
           Enums: {

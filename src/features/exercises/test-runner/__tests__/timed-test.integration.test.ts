@@ -1,0 +1,276 @@
+import { randomUUID } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { createClient } from "@supabase/supabase-js";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { importExerciseDraft } from "@/features/content/import-exercise";
+import { publishExercise } from "@/features/content/publish-exercise";
+import type { StructuredExerciseImport } from "@/features/exercises/contracts/types";
+import {
+  finalizeTimedAttempt,
+  loadActiveTimedAttempt,
+  saveTimedAttemptAnswers,
+  startTimedAttempt,
+} from "@/features/exercises/test-runner/lifecycle";
+import type { Database } from "@/lib/supabase/database.types";
+
+const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const anonKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+const runIntegration = process.env.RUN_INTEGRATION === "1";
+
+if (runIntegration && (!url || !anonKey || !serviceKey)) {
+  throw new Error("Integration tests require local Supabase credentials.");
+}
+
+describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
+  const admin = createClient<Database>(url!, serviceKey!, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+
+  const stamp = randomUUID();
+  const courseSlug = `int-timed-${stamp}`;
+  const password = "int-timed-password-1";
+  let teacherId = "";
+  let studentAId = "";
+  let studentBId = "";
+  let studentAEmail = "";
+  let courseId = "";
+  let skillId = "";
+  let createdReadingSkill = false;
+  let exerciseId = "";
+  const itemIdsByKey = new Map<string, string>();
+
+  beforeAll(async () => {
+    const tRes = await admin.auth.admin.createUser({
+      email: `e2e-int-t-${stamp}@example.com`,
+      password,
+      email_confirm: true,
+    });
+    if (tRes.error || !tRes.data.user) throw tRes.error ?? new Error("No teacher");
+    teacherId = tRes.data.user.id;
+    await admin.from("profiles").update({ role: "teacher" }).eq("id", teacherId);
+
+    studentAEmail = `e2e-int-a-${stamp}@example.com`;
+    const aRes = await admin.auth.admin.createUser({
+      email: studentAEmail,
+      password,
+      email_confirm: true,
+    });
+    if (aRes.error || !aRes.data.user) throw aRes.error ?? new Error("No student A");
+    studentAId = aRes.data.user.id;
+
+    const bRes = await admin.auth.admin.createUser({
+      email: `e2e-int-b-${stamp}@example.com`,
+      password,
+      email_confirm: true,
+    });
+    if (bRes.error || !bRes.data.user) throw bRes.error ?? new Error("No student B");
+    studentBId = bRes.data.user.id;
+
+    const course = await admin
+      .from("courses")
+      .insert({ slug: courseSlug, name: "Integration Timed Test Course", is_published: true })
+      .select("id")
+      .single();
+    if (course.error) throw course.error;
+    courseId = course.data.id;
+
+    const existingSkill = await admin.from("skills").select("id").eq("code", "READING").maybeSingle();
+    if (existingSkill.data) {
+      skillId = existingSkill.data.id;
+    } else {
+      const createdSkill = await admin.from("skills").insert({ code: "READING", name: "Reading" }).select("id").single();
+      if (createdSkill.error) throw createdSkill.error;
+      skillId = createdSkill.data.id;
+      createdReadingSkill = true;
+    }
+    const link = await admin.from("course_skills").insert({ course_id: courseId, skill_id: skillId });
+    if (link.error) throw link.error;
+
+    const fixturePath = join(
+      process.cwd(),
+      "src",
+      "features",
+      "exercises",
+      "contracts",
+      "fixtures",
+      "reading-test.example.json",
+    );
+    const fixture = JSON.parse(readFileSync(fixturePath, "utf8")) as StructuredExerciseImport;
+    fixture.courseSlug = courseSlug;
+    fixture.slug = `int-reading-${stamp}`;
+
+    const imported = await importExerciseDraft(admin, fixture, { id: teacherId, role: "teacher" });
+    exerciseId = imported.exerciseId;
+    await publishExercise(admin, exerciseId, { id: teacherId, role: "teacher" });
+
+    const { data: items } = await admin
+      .from("exercise_items")
+      .select("id, stable_key")
+      .eq("exercise_id", exerciseId);
+    for (const item of items ?? []) {
+      if (item.stable_key) itemIdsByKey.set(item.stable_key, item.id);
+    }
+  });
+
+  afterAll(async () => {
+    for (const uid of [studentAId, studentBId].filter(Boolean)) {
+      await admin.from("attempts").delete().eq("user_id", uid);
+    }
+    if (exerciseId) await admin.from("exercises").delete().eq("id", exerciseId);
+    if (courseId) await admin.from("courses").delete().eq("id", courseId);
+    if (createdReadingSkill && skillId) await admin.from("skills").delete().eq("id", skillId);
+    for (const uid of [studentAId, studentBId, teacherId].filter(Boolean)) {
+      await admin.auth.admin.deleteUser(uid);
+    }
+  });
+
+  it("handles controlled-clock saves, reload recovery, late save rejection, expiry finalization, and duplicate submit", async () => {
+    const q1Id = itemIdsByKey.get("r-q1")!;
+    const q2Id = itemIdsByKey.get("r-q2")!;
+
+    const t0 = new Date("2026-11-28T10:00:00.000Z");
+    const started = await startTimedAttempt(
+      admin,
+      { userId: studentAId, exerciseId, durationMinutes: 10 },
+      t0,
+    );
+    expect(started.ok).toBe(true);
+    if (!started.ok || started.state.status !== "active") throw new Error("Expected active start");
+    const attemptId = started.state.attempt.attemptId;
+    expect(Date.parse(started.state.attempt.expiresAt!)).toBe(t0.getTime() + 10 * 60_000);
+
+    // Pre-deadline auto-save succeeds.
+    const savedBefore = await saveTimedAttemptAnswers(
+      admin,
+      {
+        attemptId,
+        userId: studentAId,
+        responses: [{ exerciseItemId: q1Id, optionId: "opt-b" }],
+      },
+      new Date(t0.getTime() + 120_000),
+    );
+    expect(savedBefore).toMatchObject({ ok: true, status: "saved" });
+
+    // Simulated page reload mid-test recovers saved answers and server deadline.
+    const reloaded = await loadActiveTimedAttempt(
+      admin,
+      { userId: studentAId, exerciseId },
+      new Date(t0.getTime() + 300_000),
+    );
+    expect(reloaded.status).toBe("active");
+    if (reloaded.status === "active") {
+      expect(reloaded.attempt.attemptId).toBe(attemptId);
+      expect(reloaded.attempt.answers[q1Id]).toEqual({ optionId: "opt-b" });
+    }
+
+    // Late save racing past expiry is deterministically rejected and leaves DB unchanged.
+    const pastDeadline = new Date(t0.getTime() + 10 * 60_000 + 1);
+    const lateSave = await saveTimedAttemptAnswers(
+      admin,
+      {
+        attemptId,
+        userId: studentAId,
+        responses: [
+          { exerciseItemId: q1Id, optionId: "opt-a" },
+          { exerciseItemId: q2Id, optionId: "club-b" },
+        ],
+      },
+      pastDeadline,
+    );
+    expect(lateSave).toEqual({ ok: true, status: "expired" });
+
+    // Finalizing after deadline ignores late answers and grades only saved pre-deadline answers.
+    const finalized = await finalizeTimedAttempt(
+      admin,
+      {
+        attemptId,
+        userId: studentAId,
+        reason: "manual",
+        responses: [{ exerciseItemId: q2Id, optionId: "club-b" }],
+      },
+      pastDeadline,
+    );
+    expect(finalized).toMatchObject({
+      ok: true,
+      attemptId,
+      finalizationReason: "expired",
+      score: 1,
+      maxScore: 3,
+      answeredCount: 1,
+      unansweredCount: 2,
+    });
+
+    // Duplicate finalization returns the same receipt idempotently.
+    const duplicate = await finalizeTimedAttempt(
+      admin,
+      { attemptId, userId: studentAId, reason: "expired" },
+      new Date(pastDeadline.getTime() + 5000),
+    );
+    expect(duplicate).toEqual(finalized);
+  });
+
+  it("enforces RLS and cross-user isolation for active and expired timed attempts", async () => {
+    const q1Id = itemIdsByKey.get("r-q1")!;
+    const t0 = new Date("2026-11-28T11:00:00.000Z");
+    const started = await startTimedAttempt(
+      admin,
+      { userId: studentAId, exerciseId, durationMinutes: 5 },
+      t0,
+    );
+    if (!started.ok || started.state.status !== "active") throw new Error("Expected active start");
+    const attemptId = started.state.attempt.attemptId;
+
+    const studentClient = createClient<Database>(url!, anonKey!, {
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
+    const signIn = await studentClient.auth.signInWithPassword({
+      email: studentAEmail,
+      password,
+    });
+    if (signIn.error) throw signIn.error;
+
+    // Student cannot tamper with timed_test attempt metadata or submitted_at directly via client SDK.
+    const metaUpdate = await studentClient
+      .from("attempts")
+      .update({ metadata: { tampered: true } })
+      .eq("id", attemptId)
+      .select("id");
+    expect(metaUpdate.data ?? []).toHaveLength(0);
+
+    const colUpdate = await studentClient
+      .from("attempts")
+      .update({ submitted_at: new Date().toISOString() })
+      .eq("id", attemptId);
+    expect(colUpdate.error).not.toBeNull();
+
+    // Student B cannot finalize or save into Student A's attempt.
+    const stolenSave = await saveTimedAttemptAnswers(
+      admin,
+      { attemptId, userId: studentBId, responses: [{ exerciseItemId: q1Id, optionId: "opt-b" }] },
+      t0,
+    );
+    expect(stolenSave.ok).toBe(false);
+
+    // Once real wall-clock deadline passes, RLS blocks direct client inserts into attempt_answers.
+    await admin
+      .from("attempts")
+      .update({ expires_at: new Date(Date.now() - 10_000).toISOString() })
+      .eq("id", attemptId);
+
+    const lateDirectInsert = await studentClient.from("attempt_answers").insert({
+      attempt_id: attemptId,
+      exercise_item_id: q1Id,
+      response: { optionId: "opt-b" },
+    });
+    expect(lateDirectInsert.error).not.toBeNull();
+
+    // Clean up pending attempt via finalization.
+    const autoFinalized = await loadActiveTimedAttempt(admin, {
+      userId: studentAId,
+      exerciseId,
+    });
+    expect(autoFinalized.status).toBe("expired_finalized");
+  });
+});
