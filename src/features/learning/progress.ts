@@ -33,6 +33,36 @@ export function summarizeProgress(attempts: LearningAttempt[]) {
   };
 }
 
-export function progressLabel(progress?: { completed: boolean; attempts: number }) {
-  return progress?.completed ? "Completed" : progress?.attempts ? "In progress" : "Not started";
+export function progressLabel(progress?: { completed: boolean; attempts: number }, studied = false) {
+  return progress?.completed ? "Completed" : progress?.attempts ? "In progress" : studied ? "Studied" : "Not started";
 }
+
+export type LearningStudyCompletion = {
+  id: string;
+  exercise_id: string;
+  mode: string;
+  completed_at: string;
+};
+
+export function summarizeStudyProgress(completions: LearningStudyCompletion[]) {
+  const byExercise = new Map<string, { studied: boolean; modes: string[]; lastCompletedAt: string }>();
+  for (const completion of completions) {
+    const existing = byExercise.get(completion.exercise_id);
+    if (!existing) {
+      byExercise.set(completion.exercise_id, {
+        studied: true,
+        modes: [completion.mode],
+        lastCompletedAt: completion.completed_at,
+      });
+    } else {
+      if (!existing.modes.includes(completion.mode)) {
+        existing.modes.push(completion.mode);
+      }
+      if (completion.completed_at > existing.lastCompletedAt) {
+        existing.lastCompletedAt = completion.completed_at;
+      }
+    }
+  }
+  return byExercise;
+}
+

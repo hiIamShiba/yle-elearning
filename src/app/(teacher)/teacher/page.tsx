@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { contentCatalog } from "@/features/content/queries";
+import { exerciseTypeLabel } from "@/features/exercises/registry";
 
 /** Teacher-only route. Identity and role are checked again by every content action. */
 export default async function TeacherPage() {
@@ -48,11 +49,11 @@ export default async function TeacherPage() {
                 <li key={exercise.id} className="flex flex-wrap items-center justify-between gap-4 p-5 sm:px-6">
                   <div className="min-w-0">
                     <h3 className="break-words font-semibold">{exercise.title}</h3>
-                    <p className="mt-1 text-sm text-muted-foreground">{skills.find(skill => skill.id === exercise.skill_id)?.name} · {exercise.exercise_type}</p>
+                    <p className="mt-1 text-sm text-muted-foreground">{skills.find(skill => skill.id === exercise.skill_id)?.name} · {exerciseTypeLabel(exercise.exercise_type)}</p>
                   </div>
                   <div className="flex items-center gap-4">
                     <span className={`rounded-full px-3 py-1 text-xs font-medium ${exercise.is_published ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground"}`}>{exercise.is_published ? "Published" : "Draft"}</span>
-                    {exercise.exercise_type === "dictation" && <Link href={`/teacher/exercises/${exercise.id}`} className="inline-flex min-h-11 items-center text-sm font-medium text-primary underline underline-offset-4">Manage</Link>}
+                    <Link href={`/teacher/exercises/${exercise.id}`} className="inline-flex min-h-11 items-center text-sm font-medium text-primary underline underline-offset-4">Manage</Link>
                   </div>
                 </li>
               ))}

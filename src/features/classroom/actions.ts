@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { CLASSROOM_SUPPORTED_EXERCISE_TYPES } from "@/features/exercises/registry";
 import { requireRole } from "@/lib/auth/require-role";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -40,7 +41,7 @@ export async function createAssignment(_state: ClassroomFormState, data: FormDat
   const db = await getSupabaseServerClient();
   const [group, exercise] = await Promise.all([
     db.from("classroom_groups").select("id").eq("id", parsed.data.groupId).eq("teacher_id", profile.id).maybeSingle(),
-    db.from("exercises").select("id").eq("id", parsed.data.exerciseId).eq("exercise_type", "dictation").eq("is_published", true).in("permission_status", ["owned", "licensed", "permission-granted"]).maybeSingle(),
+    db.from("exercises").select("id").eq("id", parsed.data.exerciseId).in("exercise_type", [...CLASSROOM_SUPPORTED_EXERCISE_TYPES]).eq("is_published", true).in("permission_status", ["owned", "licensed", "permission-granted"]).maybeSingle(),
   ]);
   if (group.error || !group.data || exercise.error || !exercise.data) return { error: "Group or published exercise could not be found." };
   const result = await db.from("classroom_assignments").insert({ group_id: parsed.data.groupId, exercise_id: parsed.data.exerciseId }).select("id").single();

@@ -6,9 +6,7 @@ import { z } from "zod";
 import { requireRole } from "@/lib/auth/require-role";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 import { exerciseEditor, managedExercise } from "@/features/content/queries";
-import { courseSchema, exerciseSchema, itemSchema, publicationIssues } from "@/features/content/schemas";
-import { headObject } from "@/lib/media/storage";
-import type { MediaObjectKey } from "@/lib/media/object-key";
+import { courseSchema, exerciseSchema, itemSchema } from "@/features/content/schemas";
 
 export type ContentFormState = {error?: string; success?: string};
 function value(data: FormData, name: string) { return String(data.get(name) ?? ""); }
@@ -56,32 +54,11 @@ export async function setPublication(_previous: ContentFormState, data: FormData
     const id = z.uuid().parse(value(data,"id"));
     const publish = z.enum(["publish", "unpublish"]).parse(value(data,"intent")) === "publish";
     const authorized = await managedExercise(id);
-    const snapshot = publish ? await authorized.db.rpc("dictation_publication_snapshot", {exercise_id: id}) : null;
-    if (publish && (snapshot?.error || !snapshot?.data)) throw new Error("Content could not be checked. Please try again.");
-    const {db, exercise, items} = await exerciseEditor(id);
     if (publish) {
-      const issues = publicationIssues({permissionStatus: exercise.permission_status, items: items.map(item => ({position: item.position, transcript: item.transcript, hasAudio: !!item.media_segment_id}))});
-      if (issues.length) throw new Error(issues.join(" "));
-      const scoring = z.object({mode: z.literal("word_accuracy"), ignoreCase: z.boolean(), ignorePunctuation: z.boolean()});
-      if (items.some(item => !scoring.safeParse(item.scoringConfig).success)) throw new Error("Every item needs valid scoring settings.");
-      const segmentIds = items.flatMap(item => item.media_segment_id ? [item.media_segment_id] : []);
-      const segments = await db.from("media_segments").select("id, media_asset_id, start_ms, end_ms").in("id", segmentIds);
-      if (segments.error || segments.data?.length !== new Set(segmentIds).size) throw new Error("One or more audio segments are missing.");
-      const assetIds = [...new Set(segments.data.map(segment => segment.media_asset_id))];
-      const assets = await db.from("media_assets").select("id, object_key, upload_state, duration_ms").in("id", assetIds);
-      if (assets.error || assets.data?.length !== assetIds.length) throw new Error("One or more recordings are missing.");
-      for (const segment of segments.data) {
-        const asset = assets.data.find(row => row.id === segment.media_asset_id);
-        if (!asset || asset.upload_state !== "ready" || segment.start_ms < 0 || segment.end_ms <= segment.start_ms || (asset.duration_ms !== null && segment.end_ms > asset.duration_ms)) throw new Error("Audio is not ready or segment bounds are invalid.");
-      }
-      const objects = await Promise.all(assets.data.map(asset => headObject(asset.object_key as MediaObjectKey)));
-      if (objects.some(object => !object || object.sizeBytes <= 0)) throw new Error("A recording is missing from storage. Upload it again before publishing.");
-    }
-    if (publish && snapshot?.data) {
-      const result = await db.rpc("publish_dictation_snapshot", {exercise_id: id, expected_snapshot: snapshot.data});
-      if (result.error || !result.data) throw new Error("Content changed while it was being checked. Review it and publish again.");
+      const { publishExercise } = await import("@/features/content/publish-exercise");
+      await publishExercise(authorized.db, id, authorized.profile);
     } else {
-      const result = await db.from("exercises").update({is_published: false}).eq("id", id);
+      const result = await authorized.db.from("exercises").update({is_published: false}).eq("id", id);
       if (result.error) throw new Error("Publication could not be updated.");
     }
     refresh(); return {success: publish ? "Published. Students can now practice this exercise." : "Unpublished. You can now edit the draft."};
@@ -119,8 +96,9 @@ export async function importContent(_previous: ContentFormState, data: FormData)
     if (raw.length > 1000000) throw new Error("The import is too large. Use at most 1 MB of JSON.");
     let input: unknown;
     try { input = JSON.parse(raw); } catch { throw new Error("Enter valid JSON."); }
-    const {importDictation} = await import("@/features/content/import-dictation");
-    id = await importDictation(getSupabaseAdminClient(), input, profile);
+    const { importExerciseDraft } = await import("@/features/content/import-exercise");
+    const imported = await importExerciseDraft(getSupabaseAdminClient(), input, profile);
+    id = imported.exerciseId;
   } catch(error) { return failed(error); }
   refresh(); redirect(`/teacher/exercises/${id}`);
 }

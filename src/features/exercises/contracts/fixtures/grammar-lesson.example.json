@@ -1,0 +1,81 @@
+{
+  "courseSlug": "b1-preliminary",
+  "skillCode": "GRAMMAR",
+  "exerciseType": "grammar_lesson",
+  "slug": "example-defining-clauses-learn",
+  "title": "Example Grammar Learn: Relative Pronouns",
+  "instructions": "Read the explanation blocks in order, then complete the short checkpoint.",
+  "difficulty": "B1",
+  "contentVersion": "1.0.0",
+  "source": {
+    "provider": "original",
+    "sourceUrl": null,
+    "permissionStatus": "owned",
+    "attribution": null
+  },
+  "parts": [
+    {
+      "partKey": "theory",
+      "position": 1,
+      "title": "Theory: Who, Which, and That",
+      "instructions": "Read each rule carefully.",
+      "stimulus": { "kind": "theory", "summary": "Choosing relative pronouns for people and things." }
+    },
+    {
+      "partKey": "checkpoint",
+      "position": 2,
+      "title": "Quick Checkpoint",
+      "instructions": "Answer these questions to check your understanding.",
+      "stimulus": { "kind": "none" }
+    }
+  ],
+  "items": [
+    {
+      "stableKey": "theory-who-which",
+      "partKey": "theory",
+      "position": 1,
+      "itemKind": "theory_block",
+      "content": {
+        "kind": "theory_block",
+        "heading": "Using who, which, and that",
+        "body": "Dùng 'who' cho người và 'which' cho vật. Trong mệnh đề quan hệ xác định, 'that' có thể thay thế cho cả 'who' và 'which'.",
+        "examples": [
+          "The guide who met us at the station was very helpful.",
+          "The bus which goes to the museum leaves every ten minutes."
+        ],
+        "table": {
+          "headers": ["Pronoun", "Refers to", "Example"],
+          "rows": [
+            ["who / that", "People", "The student who won the prize"],
+            ["which / that", "Things", "The book which I borrowed"]
+          ]
+        },
+        "callout": "Do not omit the relative pronoun when it is the subject of the relative clause."
+      },
+      "sourceRef": { "sourceId": "ORIG-GRAMMAR", "page": 1 }
+    },
+    {
+      "stableKey": "checkpoint-q1",
+      "partKey": "checkpoint",
+      "position": 2,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Choose the correct option: The teacher ____ explained the timetable spoke slowly.",
+        "options": [
+          { "id": "opt-a", "label": "A", "text": "who" },
+          { "id": "opt-b", "label": "B", "text": "which" },
+          { "id": "opt-c", "label": "C", "text": "where" }
+        ]
+      },
+      "sourceRef": { "sourceId": "ORIG-GRAMMAR", "page": 2, "questionNumber": 1 },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-a",
+          "explanation": "'The teacher' refers to a person, so 'who' is required."
+        },
+        "scoringConfig": { "mode": "exact_option" }
+      }
+    }
+  ]
+}

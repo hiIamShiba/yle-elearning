@@ -72,4 +72,14 @@ describe("operator content commands", () => {
     await expect(runContentCommand(db, parseContentArguments(["import", "lesson.json", "--actor", actorId]), input)).rejects.toThrow(/already exists/);
     expect(writes.map(write => write.table)).toEqual(["exercises"]);
   });
+  it("parses publish arguments and requires an actor and exercise uuid", () => {
+    const exerciseId = "11111111-1111-4111-8111-111111111111";
+    expect(() => parseContentArguments(["publish", exerciseId])).toThrow(/actor/);
+    expect(() => parseContentArguments(["publish", "not-a-uuid", "--actor", actorId])).toThrow();
+    expect(parseContentArguments(["publish", exerciseId, "--actor", actorId])).toEqual({
+      mode: "publish",
+      exerciseId,
+      actorId,
+    });
+  });
 });

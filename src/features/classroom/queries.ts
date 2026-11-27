@@ -2,6 +2,7 @@ import "server-only";
 
 import { notFound } from "next/navigation";
 import { z } from "zod";
+import { CLASSROOM_SUPPORTED_EXERCISE_TYPES } from "@/features/exercises/registry";
 import { requireAuth } from "@/lib/auth/require-auth";
 import { requireRole } from "@/lib/auth/require-role";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
@@ -52,7 +53,7 @@ export async function teacherGroup(id: string) {
   const [roster, assignments, exercises] = await Promise.all([
     db.rpc("classroom_group_roster", {p_group_id: id}),
     db.from("classroom_assignments").select("id, exercise_id, created_at").eq("group_id", id).order("created_at", {ascending: false}),
-    db.from("exercises").select("id, title").eq("exercise_type", "dictation").eq("is_published", true).in("permission_status", ["owned", "licensed", "permission-granted"]).order("title"),
+    db.from("exercises").select("id, title").in("exercise_type", [...CLASSROOM_SUPPORTED_EXERCISE_TYPES]).eq("is_published", true).in("permission_status", ["owned", "licensed", "permission-granted"]).order("title"),
   ]);
   check(roster.error); check(assignments.error); check(exercises.error);
   return {group: group.data, roster: roster.data ?? [], assignments: assignments.data ?? [], exercises: exercises.data ?? []};

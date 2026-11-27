@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
 import { RetryDictationLink } from "@/features/exercises/dictation/RetryDictationLink";
-import { attemptPercentage, progressLabel, summarizeProgress, type LearningAttempt } from "@/features/learning/progress";
+import { exerciseTypeLabel } from "@/features/exercises/registry";
+import { attemptPercentage, progressLabel, summarizeProgress, summarizeStudyProgress, type LearningAttempt, type LearningStudyCompletion } from "@/features/learning/progress";
 import type { LearningData } from "@/features/learning/loader";
 
 export const actionClass = "inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
@@ -31,12 +32,17 @@ export function CourseList({ data, layout = "grid" }: { data: LearningData; layo
   })}</div>;
 }
 
-export function ExerciseList({ exercises, attempts }: { exercises: LearningData["exercises"]; attempts: LearningAttempt[] }) {
+export function ExerciseList({ exercises, attempts, studyCompletions = [] }: { exercises: LearningData["exercises"]; attempts: LearningAttempt[]; studyCompletions?: LearningStudyCompletion[] }) {
   const progress = summarizeProgress(attempts);
+  const studied = summarizeStudyProgress(studyCompletions);
   if (!exercises.length) return <EmptyState title="No exercises yet">Your teacher will add practice here when it is ready.</EmptyState>;
   return <div className="divide-y rounded-xl border bg-card">{exercises.map((exercise, index) => {
     const saved = progress.byExercise.get(exercise.id);
-    return <article key={exercise.id} className="exercise-row"><span className={`flex size-10 shrink-0 items-center justify-center rounded-full text-sm font-medium ${saved?.completed ? "bg-accent text-primary" : "border text-muted-foreground"}`} aria-label={saved?.completed ? "Completed" : undefined}>{saved?.completed ? <Icon name="check" className="size-5" /> : index + 1}</span><div className="min-w-0 flex-1"><h3 className="font-semibold">{exercise.title}</h3><p className="mt-1 text-xs text-muted-foreground">Dictation{exercise.difficulty ? ` · ${exercise.difficulty}` : ""}</p><p className="mt-2 text-xs text-muted-foreground">{progressLabel(saved)}{saved?.best !== null && saved?.best !== undefined ? ` · Best ${saved.best}%` : ""}</p></div>{saved?.completed ? <RetryDictationLink className={actionClass} href={`/learn/exercises/${exercise.id}`}>Practice again</RetryDictationLink> : <Link className={actionClass} href={`/learn/exercises/${exercise.id}`}>{saved?.attempts ? "Continue practice" : "Start practice"}</Link>}</article>;
+    const isStudied = studied.has(exercise.id);
+    const done = Boolean(saved?.completed || isStudied);
+    const isDictation = exercise.exercise_type === "dictation";
+    const actionLabel = saved?.completed ? "Practice again" : saved?.attempts ? "Continue practice" : isStudied ? "Review or practice" : "Start practice";
+    return <article key={exercise.id} className="exercise-row"><span className={`flex size-10 shrink-0 items-center justify-center rounded-full text-sm font-medium ${done ? "bg-accent text-primary" : "border text-muted-foreground"}`} aria-label={done ? "Completed" : undefined}>{done ? <Icon name="check" className="size-5" /> : index + 1}</span><div className="min-w-0 flex-1"><h3 className="font-semibold">{exercise.title}</h3><p className="mt-1 text-xs text-muted-foreground">{exerciseTypeLabel(exercise.exercise_type)}{exercise.difficulty ? ` · ${exercise.difficulty}` : ""}</p><p className="mt-2 text-xs text-muted-foreground">{progressLabel(saved, isStudied)}{saved?.best !== null && saved?.best !== undefined ? ` · Best ${saved.best}%` : ""}</p></div>{isDictation && saved?.completed ? <RetryDictationLink className={actionClass} href={`/learn/exercises/${exercise.id}`}>{actionLabel}</RetryDictationLink> : <Link className={actionClass} href={`/learn/exercises/${exercise.id}`}>{actionLabel}</Link>}</article>;
   })}</div>;
 }
 

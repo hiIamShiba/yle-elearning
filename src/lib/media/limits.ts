@@ -19,6 +19,11 @@
 export const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 
 /**
+ * 5 MiB cap for private exercise images (e.g. Listening Part 1 picture choices).
+ */
+export const MAX_IMAGE_UPLOAD_BYTES = 5 * 1024 * 1024;
+
+/**
  * Five minutes for a student playback URL.
  *
  * A presigned URL is a bearer token: anyone holding it plays the audio, and it can end up in a

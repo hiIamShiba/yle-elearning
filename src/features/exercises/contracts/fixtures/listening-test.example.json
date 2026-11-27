@@ -1,0 +1,100 @@
+{
+  "courseSlug": "b1-preliminary",
+  "skillCode": "LISTENING",
+  "exerciseType": "listening_test",
+  "slug": "example-listening-paper",
+  "title": "Example Listening Test",
+  "instructions": "Listen to each part recording and answer the questions.",
+  "difficulty": "B1",
+  "contentVersion": "1.0.0",
+  "settings": { "defaultDurationMinutes": 30, "maxDurationMinutes": 60 },
+  "source": {
+    "provider": "original",
+    "sourceUrl": null,
+    "permissionStatus": "owned",
+    "attribution": null
+  },
+  "parts": [
+    {
+      "partKey": "part-1",
+      "position": 1,
+      "title": "Part 1: Short recordings with pictures",
+      "instructions": "Choose the correct picture (A, B, or C).",
+      "stimulus": { "kind": "none" },
+      "audioObjectKey": "courses/b1-preliminary/LISTENING/example-listening-paper/audio/11111111-1111-4111-8111-111111111111.mp3"
+    },
+    {
+      "partKey": "part-3",
+      "position": 2,
+      "title": "Part 3: Gap fill",
+      "instructions": "Write one or two words or a number.",
+      "stimulus": {
+        "kind": "passage",
+        "title": "Museum Workshop Notes",
+        "paragraphs": ["Day of workshop: (2) ____"]
+      },
+      "audioObjectKey": "courses/b1-preliminary/LISTENING/example-listening-paper/audio/22222222-2222-4222-8222-222222222222.mp3"
+    }
+  ],
+  "items": [
+    {
+      "stableKey": "l-q1",
+      "partKey": "part-1",
+      "position": 1,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "What did the speaker buy for the trip?",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "A blue backpack",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/example-listening-paper/images/33333333-3333-4333-8333-333333333333.png",
+            "imageAlt": "Illustration of a blue backpack"
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "A small umbrella",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/example-listening-paper/images/44444444-4444-4444-8444-444444444444.png",
+            "imageAlt": "Illustration of a small umbrella"
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "A water bottle",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/example-listening-paper/images/55555555-5555-4555-8555-555555555555.png",
+            "imageAlt": "Illustration of a water bottle"
+          }
+        ]
+      },
+      "sourceRef": { "sourceId": "ORIG-LISTENING", "page": 1, "questionNumber": 1, "trackPart": "Part 1" },
+      "answerKey": {
+        "answer": { "correctOptionId": "opt-a" },
+        "scoringConfig": { "mode": "exact_option" }
+      }
+    },
+    {
+      "stableKey": "l-q2",
+      "partKey": "part-3",
+      "position": 2,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Day of workshop: ____",
+        "maxWords": 2
+      },
+      "sourceRef": { "sourceId": "ORIG-LISTENING", "page": 3, "questionNumber": 2, "trackPart": "Part 3" },
+      "answerKey": {
+        "answer": { "acceptedAnswers": ["Thursday", "Thurs"] },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    }
+  ]
+}

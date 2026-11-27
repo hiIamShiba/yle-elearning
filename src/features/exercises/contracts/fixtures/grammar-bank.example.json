@@ -1,0 +1,75 @@
+{
+  "courseSlug": "b1-preliminary",
+  "skillCode": "GRAMMAR",
+  "exerciseType": "grammar_bank",
+  "slug": "example-relative-clauses-bank",
+  "title": "Example Grammar Exercise: Combining Sentences",
+  "instructions": "Complete each sentence using the correct relative pronoun or rewrite.",
+  "difficulty": "B1",
+  "contentVersion": "1.0.0",
+  "source": {
+    "provider": "original",
+    "sourceUrl": null,
+    "permissionStatus": "owned",
+    "attribution": null
+  },
+  "parts": [
+    {
+      "partKey": "section-1",
+      "position": 1,
+      "title": "Fill in and combine",
+      "instructions": "Answer each item below.",
+      "stimulus": { "kind": "none" }
+    }
+  ],
+  "items": [
+    {
+      "stableKey": "bank-q1",
+      "partKey": "section-1",
+      "position": 1,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Complete with one relative pronoun: This is the notebook ____ I left on the desk.",
+        "placeholder": "Type one word...",
+        "maxWords": 1
+      },
+      "sourceRef": { "sourceId": "ORIG-BANK", "page": 1, "questionNumber": 1 },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": ["which", "that"],
+          "explanation": "Both 'which' and 'that' are valid for things in a defining clause."
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "bank-q2-self",
+      "partKey": "section-1",
+      "position": 2,
+      "itemKind": "self_check",
+      "content": {
+        "kind": "self_check",
+        "stem": "Combine the sentences using a non-defining relative clause.",
+        "sourceSentence": "My sister lives in Da Nang. She works as an architect.",
+        "guidance": "Remember to use commas around the extra information."
+      },
+      "sourceRef": { "sourceId": "ORIG-BANK", "page": 1, "questionNumber": 2 },
+      "answerKey": {
+        "answer": {
+          "modelAnswers": [
+            "My sister, who works as an architect, lives in Da Nang.",
+            "My sister, who lives in Da Nang, works as an architect."
+          ],
+          "rubric": "Check that both commas and 'who' (not 'that') are included."
+        },
+        "scoringConfig": { "mode": "self_check" }
+      }
+    }
+  ]
+}

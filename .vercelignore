@@ -10,6 +10,8 @@
 .supabase
 node_modules
 local-assets
+data/raw
+data/working
 playwright-report
 test-results
 blob-report

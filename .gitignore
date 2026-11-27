@@ -38,6 +38,10 @@ local-assets/*
 !local-assets/.gitkeep
 !local-assets/README.md
 
+# raw source materials and working OCR — stay local, never committed
+data/raw/
+data/working/
+
 # typescript
 *.tsbuildinfo
 tsconfig.tsbuildinfo

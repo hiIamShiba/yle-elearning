@@ -1,5 +1,5 @@
 import { MediaValidationError } from "@/lib/media/errors";
-import { MAX_UPLOAD_BYTES } from "@/lib/media/limits";
+import { MAX_IMAGE_UPLOAD_BYTES, MAX_UPLOAD_BYTES } from "@/lib/media/limits";
 
 /**
  * The only MIME types this application will store.
@@ -141,3 +141,49 @@ export function assertAllowedAudioMimeType(value: string): void {
       `Parameters such as "; charset=" are not accepted.`,
   );
 }
+
+/** Closed allowlist for private exercise images (kept separate from audio MIME validation). */
+export const ALLOWED_IMAGE_MIME_TYPES = ["image/png", "image/jpeg", "image/webp"] as const;
+
+export type AllowedImageMimeType = (typeof ALLOWED_IMAGE_MIME_TYPES)[number];
+
+export function isAllowedImageMimeType(value: string): value is AllowedImageMimeType {
+  return (ALLOWED_IMAGE_MIME_TYPES as readonly string[]).includes(value);
+}
+
+const IMAGE_EXTENSION_BY_MIME_TYPE = {
+  "image/png": "png",
+  "image/jpeg": "jpg",
+  "image/webp": "webp",
+} as const satisfies Record<AllowedImageMimeType, "png" | "jpg" | "webp">;
+
+export function imageExtensionForMimeType(mimeType: AllowedImageMimeType): "png" | "jpg" | "webp" {
+  return IMAGE_EXTENSION_BY_MIME_TYPE[mimeType];
+}
+
+const MAX_IMAGE_UPLOAD_MB = MAX_IMAGE_UPLOAD_BYTES / (1024 * 1024);
+
+export function assertImageUploadSizeWithinLimit(sizeBytes: number): void {
+  if (!Number.isInteger(sizeBytes) || sizeBytes < 0) {
+    throw new MediaValidationError(
+      `Upload size must be a whole number of bytes, received ${sizeBytes}.`,
+    );
+  }
+
+  if (sizeBytes > MAX_IMAGE_UPLOAD_BYTES) {
+    throw new MediaValidationError(
+      `Image files must be ${MAX_IMAGE_UPLOAD_MB} MB or smaller (${MAX_IMAGE_UPLOAD_BYTES} bytes).`,
+    );
+  }
+}
+
+export function assertAllowedImageMimeType(value: string): void {
+  if (isAllowedImageMimeType(value)) return;
+
+  throw new MediaValidationError(
+    `"${echoOfMimeType(value)}" is not an accepted image type. ` +
+      `Use one of: ${ALLOWED_IMAGE_MIME_TYPES.join(", ")}. ` +
+      `Parameters such as "; charset=" are not accepted.`,
+  );
+}
+

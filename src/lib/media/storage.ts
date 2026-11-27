@@ -9,7 +9,7 @@ import {
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 
 import { PLAYBACK_URL_TTL_SECONDS, UPLOAD_URL_TTL_SECONDS } from "@/lib/media/limits";
-import type { AllowedAudioMimeType } from "@/lib/media/mime";
+import type { AllowedAudioMimeType, AllowedImageMimeType } from "@/lib/media/mime";
 import type { MediaObjectKey } from "@/lib/media/object-key";
 import { getR2BucketName, getR2Client } from "@/lib/r2/client";
 
@@ -123,7 +123,7 @@ function isAbsentObjectError(error: unknown): boolean {
  */
 export async function presignUploadUrl(
   key: MediaObjectKey,
-  mimeType: AllowedAudioMimeType,
+  mimeType: AllowedAudioMimeType | AllowedImageMimeType,
 ): Promise<PresignedUrl> {
   const expiresIn = UPLOAD_URL_TTL_SECONDS;
   const expiresAt = expiryFromNow(expiresIn);
