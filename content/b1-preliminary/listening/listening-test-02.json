@@ -1,0 +1,1065 @@
+{
+  "courseSlug": "b1-preliminary",
+  "skillCode": "LISTENING",
+  "exerciseType": "listening_test",
+  "slug": "listening-test-02",
+  "title": "Listening Practice Test 2",
+  "instructions": "Listen to each recording carefully and answer questions 1–25. You can move between parts and control playback from the active part bar.",
+  "difficulty": "B1",
+  "contentVersion": "1.0.0",
+  "settings": {
+    "defaultDurationMinutes": 30,
+    "maxDurationMinutes": 60
+  },
+  "source": {
+    "provider": "Cambridge B1 Preliminary (PET Trainer)",
+    "sourceUrl": null,
+    "permissionStatus": "permission-granted",
+    "attribution": null
+  },
+  "parts": [
+    {
+      "partKey": "part-1",
+      "position": 1,
+      "title": "Part 1: Questions 1–7",
+      "instructions": "For each question, choose the correct picture (A, B, or C).",
+      "stimulus": {
+        "kind": "none"
+      },
+      "audioObjectKey": "courses/b1-preliminary/LISTENING/listening-test-02/audio/cb5e82c4-90a4-5a77-8a25-084a67fbd723.mp3"
+    },
+    {
+      "partKey": "part-2",
+      "position": 2,
+      "title": "Part 2: Questions 8–13",
+      "instructions": "You will hear six short dialogues. For each question, choose the correct answer (A, B, or C).",
+      "stimulus": {
+        "kind": "none"
+      },
+      "audioObjectKey": "courses/b1-preliminary/LISTENING/listening-test-02/audio/e37abbd4-10b3-5c22-8cb6-02c0c32c2cd4.mp3"
+    },
+    {
+      "partKey": "part-3",
+      "position": 3,
+      "title": "Part 3: Questions 14–19",
+      "instructions": "Listen and write one or two words or a number or a date or a time in each gap.",
+      "stimulus": {
+        "kind": "passage",
+        "title": "School photography competition",
+        "paragraphs": [
+          "You will hear a teacher giving some information about a school photography competition.",
+          "The subject of this year's competition is (14) ____",
+          "Photos must show some (15) ____",
+          "A local (16) ____ will judge the competition.",
+          "First prize is a photography (17) ____",
+          "Send your entries in by (18) ____ at the latest.",
+          "School secretary's email address is k.(19)____@school.com"
+        ]
+      },
+      "audioObjectKey": "courses/b1-preliminary/LISTENING/listening-test-02/audio/a47e2ec4-ea43-5805-a036-cd4e55cbdb25.mp3"
+    },
+    {
+      "partKey": "part-4",
+      "position": 4,
+      "title": "Part 4: Questions 20–25",
+      "instructions": "For each question, choose the correct answer (A, B, or C).",
+      "stimulus": {
+        "kind": "passage",
+        "title": "Test 2 Interview",
+        "paragraphs": [
+          "You will hear an interview with a 15-year-old boy called Callum, who runs a successful book review website for teenagers."
+        ]
+      },
+      "audioObjectKey": "courses/b1-preliminary/LISTENING/listening-test-02/audio/4c99bd42-75c5-5bdf-9b2e-adaed72ffb49.mp3"
+    }
+  ],
+  "items": [
+    {
+      "stableKey": "l02-q01",
+      "partKey": "part-1",
+      "position": 1,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Where did the boy find his mobile phone?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-02/images/9eb656d1-c411-55cd-9282-3ade4d804e91.png",
+            "imageAlt": "A mobile phone inside an open school desk drawer"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-02/images/5d52f22e-85ee-5b1e-8baa-37f540d2d46f.png",
+            "imageAlt": "A school blazer hanging inside an open wardrobe"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-02/images/4fb5d009-d846-5494-a73f-40c54fdd3a7a.png",
+            "imageAlt": "A mobile phone lying on the seat inside a car"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L02",
+        "page": 1,
+        "questionNumber": 1,
+        "trackPart": "Part 1"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "b"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l02-q02",
+      "partKey": "part-1",
+      "position": 2,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Which programme does the girl want to watch?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-02/images/054922d9-9edd-525f-adc9-7d91e16d2e30.png",
+            "imageAlt": "A television screen showing whales swimming in the ocean"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-02/images/a8270430-1e7e-5f70-9b9d-af09eb9e89e9.png",
+            "imageAlt": "A television screen showing girls playing a basketball match"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-02/images/ade34a42-b57a-5af6-83c2-6660dd7b380f.png",
+            "imageAlt": "A television screen showing three contestants sitting at quiz desks"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L02",
+        "page": 1,
+        "questionNumber": 2,
+        "trackPart": "Part 1"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "a"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l02-q03",
+      "partKey": "part-1",
+      "position": 3,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Which animals did the girl enjoy seeing the most?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-02/images/1555f1d0-048c-5ae1-aeb7-cdfa21ded58b.png",
+            "imageAlt": "An adult elephant and a baby elephant standing in an enclosure"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-02/images/f1a5b41a-605d-58bb-af16-db5b9ffe31d6.png",
+            "imageAlt": "Monkeys climbing inside a tall mesh enclosure with branches"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-02/images/0ba3b537-07be-5b12-962a-910eb6a6526d.png",
+            "imageAlt": "Two crocodiles swimming in a pool beside a rocky bank in an enclosure"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L02",
+        "page": 1,
+        "questionNumber": 3,
+        "trackPart": "Part 1"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "b"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l02-q04",
+      "partKey": "part-1",
+      "position": 4,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "What will the boy look like in his school play?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-02/images/0d4fd01a-135a-5170-bb3e-ca497dd76bef.png",
+            "imageAlt": "A man in a waistcoat and bow tie wearing glasses, short dark hair, and a moustache"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-02/images/6a5f1bdb-fd86-55db-886e-92b5bf0611d1.png",
+            "imageAlt": "A man in a waistcoat and bow tie with long curly hair and no glasses or moustache"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-02/images/7d847278-4da0-5be3-9e21-b1d9dab1e3a1.png",
+            "imageAlt": "A man in a waistcoat and bow tie wearing glasses with long curly hair and no moustache"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L02",
+        "page": 2,
+        "questionNumber": 4,
+        "trackPart": "Part 1"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "c"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l02-q05",
+      "partKey": "part-1",
+      "position": 5,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "What's the weather going to be like tomorrow?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-02/images/804db2fe-ebc5-5cbc-a023-fe2054ff5219.png",
+            "imageAlt": "A boy struggling with an umbrella in heavy rain and strong wind"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-02/images/0f4e696c-5e21-50c7-8ebe-8fa813354a23.png",
+            "imageAlt": "A boy walking along a path under a bright sun with fluffy clouds and calm trees"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-02/images/2c8e21ca-d464-524e-b726-ed69adf00ca4.png",
+            "imageAlt": "A boy walking along a path under a bright sun with strong wind blowing leaves from a bent tree"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L02",
+        "page": 2,
+        "questionNumber": 5,
+        "trackPart": "Part 1"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "c"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l02-q06",
+      "partKey": "part-1",
+      "position": 6,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Where does the girl want to meet her friend?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-02/images/e74c6842-b054-52cf-9690-dbb40c0c5939.png",
+            "imageAlt": "An outdoor cafe table with an umbrella outside windows labelled CAFE"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-02/images/5692e9b2-3e15-548c-bd5f-097a23f5e07a.png",
+            "imageAlt": "A clothing shop window displaying a suit mannequin and a dress mannequin"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-02/images/1b589835-f0ec-5680-b8cd-2ad7ee19dfbc.png",
+            "imageAlt": "A clock tower with benches around its base in a town square"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L02",
+        "page": 2,
+        "questionNumber": 6,
+        "trackPart": "Part 1"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "a"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l02-q07",
+      "partKey": "part-1",
+      "position": 7,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "How much did the book cost?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-02/images/97158934-de1b-5730-ab68-3c9533806ee9.png",
+            "imageAlt": "A price label showing £13.99"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-02/images/0fbff74e-c307-5639-9c99-12c05e5bd9df.png",
+            "imageAlt": "A price label showing £15.99"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-02/images/887882d5-c2be-5229-a400-7b13963d5943.png",
+            "imageAlt": "A price label showing £17.99"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L02",
+        "page": 2,
+        "questionNumber": 7,
+        "trackPart": "Part 1"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "b"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l02-q08",
+      "partKey": "part-2",
+      "position": 8,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "You will hear two friends talking about a music performance. The friends agree that",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "the concert hall was too big."
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "the performance was too short."
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "the musicians needed more practice."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L02",
+        "page": 3,
+        "questionNumber": 8,
+        "trackPart": "Part 2"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "a"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l02-q09",
+      "partKey": "part-2",
+      "position": 9,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "You will hear two friends talking about a play they have seen recently. What surprised the girl about the play?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "how young the audience was"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "how unusual the ending was"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "how good the acting was"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L02",
+        "page": 3,
+        "questionNumber": 9,
+        "trackPart": "Part 2"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "c"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l02-q10",
+      "partKey": "part-2",
+      "position": 10,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "You will hear a boy telling a friend about an art course he went on. What did the boy enjoy most about it?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "the strong focus on drawing and painting"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "the teacher's sense of humour"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "the variety of practice activities"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L02",
+        "page": 3,
+        "questionNumber": 10,
+        "trackPart": "Part 2"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "c"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l02-q11",
+      "partKey": "part-2",
+      "position": 11,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "You will hear two friends talking about getting to school. The girl thinks that walking to school with her friends",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "is a good way to be sociable."
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "takes longer than walking alone."
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "causes problems for other pedestrians."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L02",
+        "page": 3,
+        "questionNumber": 11,
+        "trackPart": "Part 2"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "b"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l02-q12",
+      "partKey": "part-2",
+      "position": 12,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "You will hear a boy talking to a friend about his new house. How does the boy feel about it?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "pleased with its location"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "amazed at how big it is"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "satisfied with how it's decorated"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L02",
+        "page": 3,
+        "questionNumber": 12,
+        "trackPart": "Part 2"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "a"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l02-q13",
+      "partKey": "part-2",
+      "position": 13,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "You will hear a girl talking about a day out with her family. Why did the girl's family choose to go to the river?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "There are many things to do."
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "It's close to where they live."
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "It's a good place for a picnic."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L02",
+        "page": 3,
+        "questionNumber": 13,
+        "trackPart": "Part 2"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "c"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l02-q14",
+      "partKey": "part-3",
+      "position": 14,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "The subject of this year's competition is ____",
+        "maxWords": 2
+      },
+      "sourceRef": {
+        "sourceId": "L02",
+        "page": 4,
+        "questionNumber": 14,
+        "trackPart": "Part 3"
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "environment",
+            "the environment"
+          ]
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "l02-q15",
+      "partKey": "part-3",
+      "position": 15,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Photos must show some ____",
+        "maxWords": 2
+      },
+      "sourceRef": {
+        "sourceId": "L02",
+        "page": 4,
+        "questionNumber": 15,
+        "trackPart": "Part 3"
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "wildlife"
+          ]
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "l02-q16",
+      "partKey": "part-3",
+      "position": 16,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "A local ____ will judge the competition.",
+        "maxWords": 2
+      },
+      "sourceRef": {
+        "sourceId": "L02",
+        "page": 4,
+        "questionNumber": 16,
+        "trackPart": "Part 3"
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "writer"
+          ]
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "l02-q17",
+      "partKey": "part-3",
+      "position": 17,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "First prize is a photography ____",
+        "maxWords": 2
+      },
+      "sourceRef": {
+        "sourceId": "L02",
+        "page": 4,
+        "questionNumber": 17,
+        "trackPart": "Part 3"
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "course"
+          ]
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "l02-q18",
+      "partKey": "part-3",
+      "position": 18,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Send your entries in by ____ at the latest.",
+        "maxWords": 4
+      },
+      "sourceRef": {
+        "sourceId": "L02",
+        "page": 4,
+        "questionNumber": 18,
+        "trackPart": "Part 3"
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "15 February",
+            "15th February",
+            "February 15",
+            "February 15th",
+            "15th of February",
+            "15 Feb",
+            "15th Feb"
+          ]
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "l02-q19",
+      "partKey": "part-3",
+      "position": 19,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "School secretary's email address is k.____@school.com",
+        "maxWords": 2
+      },
+      "sourceRef": {
+        "sourceId": "L02",
+        "page": 4,
+        "questionNumber": 19,
+        "trackPart": "Part 3"
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "mitchell"
+          ]
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "l02-q20",
+      "partKey": "part-4",
+      "position": 20,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "How did Callum learn about setting up a website?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "through lessons at school"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "by using information online"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "a family member taught him"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L02",
+        "page": 5,
+        "questionNumber": 20,
+        "trackPart": "Part 4"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "c"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l02-q21",
+      "partKey": "part-4",
+      "position": 21,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Why did Callum decide to set up a book review website?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "to develop teenagers' writing skills"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "to encourage teenagers to read more"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "to create an online discussion among teenagers"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L02",
+        "page": 5,
+        "questionNumber": 21,
+        "trackPart": "Part 4"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "b"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l02-q22",
+      "partKey": "part-4",
+      "position": 22,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "How did Callum feel when his site first went online?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "pleased with its quality"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "certain it would be popular"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "positive it would achieve its aims"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L02",
+        "page": 5,
+        "questionNumber": 22,
+        "trackPart": "Part 4"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "a"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l02-q23",
+      "partKey": "part-4",
+      "position": 23,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "What does Callum say about a typical day?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "It's usually full of variety."
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "It's always extremely busy."
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "It's impossible to predict what will happen."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L02",
+        "page": 5,
+        "questionNumber": 23,
+        "trackPart": "Part 4"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "a"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l02-q24",
+      "partKey": "part-4",
+      "position": 24,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "When Callum is eighteen he'd like to",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "work for a big company."
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "study for a degree."
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "run a business."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L02",
+        "page": 5,
+        "questionNumber": 24,
+        "trackPart": "Part 4"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "c"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l02-q25",
+      "partKey": "part-4",
+      "position": 25,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "What is Callum's new website for?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "using music to help people"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "presenting new music"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "learning how to play music"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L02",
+        "page": 5,
+        "questionNumber": 25,
+        "trackPart": "Part 4"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "a"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    }
+  ]
+}
