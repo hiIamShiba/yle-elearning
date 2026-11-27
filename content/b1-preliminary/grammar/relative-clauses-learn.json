@@ -1,0 +1,455 @@
+{
+  "courseSlug": "b1-preliminary",
+  "skillCode": "GRAMMAR",
+  "exerciseType": "grammar_lesson",
+  "slug": "relative-clauses-learn",
+  "title": "Relative Clauses — Learn",
+  "instructions": "Đọc toàn bộ phần lý thuyết mệnh đề quan hệ theo thứ tự, sau đó làm 5 câu kiểm tra nhanh hoặc mở thẳng ngân hàng bài tập.",
+  "difficulty": "B1",
+  "contentVersion": "1.0.0",
+  "settings": {
+    "linkedBankSlug": "relative-clauses-bank"
+  },
+  "source": {
+    "provider": "grammar-relative-clauses-g01",
+    "sourceUrl": null,
+    "permissionStatus": "permission-granted",
+    "attribution": "Supplied Relative Clauses theory and exercises (G01)"
+  },
+  "parts": [
+    {
+      "partKey": "part-1-definition",
+      "position": 1,
+      "title": "I. Định nghĩa & Cấu trúc câu (Definition & Structure)",
+      "instructions": "Đọc kỹ khái niệm mệnh đề quan hệ và hai vị trí đứng sau chủ ngữ / tân ngữ.",
+      "stimulus": {
+        "kind": "theory",
+        "summary": "Mệnh đề quan hệ bổ nghĩa cho danh từ hoặc đại từ đứng trước nó (G01 p. 1)."
+      }
+    },
+    {
+      "partKey": "part-2-pronouns-adverbs",
+      "position": 2,
+      "title": "II. Đại từ quan hệ, Trạng từ quan hệ & Lưu ý (pp. 1–2)",
+      "instructions": "Nắm vững cách dùng who, whom, which, whose, that và where, when, why cùng 6 quy tắc lưu ý.",
+      "stimulus": {
+        "kind": "theory",
+        "summary": "Bảng đại từ/trạng từ quan hệ và các ngoại lệ quan trọng (G01 pp. 1–2)."
+      }
+    },
+    {
+      "partKey": "part-3-types",
+      "position": 3,
+      "title": "III. Mệnh đề xác định & Không xác định (p. 3)",
+      "instructions": "Phân biệt mệnh đề quan hệ xác định (defining) và không xác định (non-defining).",
+      "stimulus": {
+        "kind": "theory",
+        "summary": "Cách nhận biết và quy tắc dấu phẩy / cấm dùng 'that' (G01 p. 3)."
+      }
+    },
+    {
+      "partKey": "part-4-reduction",
+      "position": 4,
+      "title": "IV. Rút gọn mệnh đề quan hệ (pp. 3–4)",
+      "instructions": "Học cách lược bỏ đại từ tân ngữ và rút gọn chủ ngữ bằng V-ing, V3/ed, và to-Verb.",
+      "stimulus": {
+        "kind": "theory",
+        "summary": "4 cách rút gọn mệnh đề quan hệ (G01 pp. 3–4)."
+      }
+    },
+    {
+      "partKey": "part-5-checkpoint",
+      "position": 5,
+      "title": "Checkpoint: Kiểm tra nhanh (5 câu)",
+      "instructions": "Hoàn thành 5 câu hỏi ngắn để củng cố kiến thức, hoặc mở thẳng ngân hàng bài tập đầy đủ.",
+      "stimulus": {
+        "kind": "none"
+      }
+    }
+  ],
+  "items": [
+    {
+      "stableKey": "learn-def-1",
+      "partKey": "part-1-definition",
+      "position": 1,
+      "itemKind": "theory_block",
+      "content": {
+        "kind": "theory_block",
+        "heading": "I. Định nghĩa & Hai cấu trúc chính",
+        "body": "Mệnh đề quan hệ (Relative clause) là mệnh đề phụ dùng để nối với mệnh đề chính thông qua các đại từ quan hệ hoặc trạng từ quan hệ.\nMệnh đề quan hệ thường đứng sau các đại từ, danh từ nhằm bổ nghĩa và giải thích rõ hơn cho danh từ, đại từ đó.\n\n• Cấu trúc câu với mệnh đề quan hệ đứng sau chủ ngữ:\n  S + (Đại từ quan hệ + S + V + O) + V + O\n  S + (Đại từ quan hệ + V + O) + V + O\n\n• Cấu trúc câu với mệnh đề quan hệ đứng sau tân ngữ:\n  S + V + O + (Đại từ quan hệ + S + V + O)\n  S + V + O + (Đại từ quan hệ + V + O)",
+        "examples": [
+          "The girl whom you are talking to is my sister. ([whom you are talking to] bổ nghĩa cho Chủ ngữ)",
+          "The man who is working so hard is my boss. ([who is working so hard] bổ nghĩa cho Chủ ngữ 'The man')",
+          "I really like the dress which my friend gave me for my 18th birthday. ([which my friend gave me...] bổ nghĩa cho Tân ngữ 'the dress')",
+          "Today my teacher gave me a notebook which has lots of exercises to do. ([which has lots of exercises to do] bổ nghĩa cho Tân ngữ 'a notebook')"
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "G01",
+        "page": 1
+      }
+    },
+    {
+      "stableKey": "learn-pronouns-1",
+      "partKey": "part-2-pronouns-adverbs",
+      "position": 2,
+      "itemKind": "theory_block",
+      "content": {
+        "kind": "theory_block",
+        "heading": "II.1. Đại từ quan hệ (WHO – WHOM – WHICH – WHOSE – THAT)",
+        "body": "Bảng tổng hợp chức năng và đối tượng thay thế của 5 đại từ quan hệ cơ bản.",
+        "table": {
+          "headers": [
+            "Đại từ",
+            "Chức năng & Đối tượng",
+            "Ví dụ"
+          ],
+          "rows": [
+            [
+              "WHO",
+              "Làm chủ ngữ, tân ngữ, thay từ chỉ người",
+              "I told you about the woman who lives next door."
+            ],
+            [
+              "WHOM",
+              "Làm tân ngữ, thay từ chỉ người",
+              "The girl whom you saw yesterday is my girlfriend."
+            ],
+            [
+              "WHICH",
+              "Làm chủ ngữ, tân ngữ, thay từ chỉ vật",
+              "This is the movie which I watch the most."
+            ],
+            [
+              "WHOSE",
+              "Chỉ sự sở hữu của người và vật, thay tính từ sở hữu",
+              "Do you know the boy whose mother is a nurse?"
+            ],
+            [
+              "THAT",
+              "Làm chủ ngữ, tân ngữ, thay từ chỉ người, vật",
+              "I don’t like kids that talk a lot in the class."
+            ]
+          ]
+        }
+      },
+      "sourceRef": {
+        "sourceId": "G01",
+        "page": 1
+      }
+    },
+    {
+      "stableKey": "learn-adverbs-2",
+      "partKey": "part-2-pronouns-adverbs",
+      "position": 3,
+      "itemKind": "theory_block",
+      "content": {
+        "kind": "theory_block",
+        "heading": "II.2. Trạng từ quan hệ (WHERE – WHEN – WHY)",
+        "body": "Dùng trạng từ quan hệ để thay thế cho cụm trạng từ chỉ nơi chốn, thời gian, hoặc lý do.",
+        "table": {
+          "headers": [
+            "Trạng từ",
+            "Cách dùng",
+            "Ví dụ"
+          ],
+          "rows": [
+            [
+              "WHERE",
+              "Thay cho từ chỉ nơi chốn ('there'); Where = (at / in / on) which",
+              "The hotel where we stayed wasn’t very clean. (= The hotel at which we stayed...)"
+            ],
+            [
+              "WHEN",
+              "Thay cho từ chỉ thời gian; When = (at / in / on) which",
+              "Do you still remember the day when we first met? (= ...the day on which we first met?)"
+            ],
+            [
+              "WHY",
+              "Dùng cho mệnh đề chỉ lý do, thay cho 'for that reason' / 'for the reason'",
+              "I don’t know the reason why you didn’t go to school."
+            ]
+          ]
+        }
+      },
+      "sourceRef": {
+        "sourceId": "G01",
+        "page": 2
+      }
+    },
+    {
+      "stableKey": "learn-notes-3",
+      "partKey": "part-2-pronouns-adverbs",
+      "position": 4,
+      "itemKind": "theory_block",
+      "content": {
+        "kind": "theory_block",
+        "heading": "* LƯU Ý QUAN TRỌNG (6 quy tắc & ngoại lệ)",
+        "body": "1. Giới từ trong mệnh đề quan hệ có thể đặt trước hoặc sau mệnh đề quan hệ (chỉ áp dụng với whom và which).\n2. Có thể dùng which (sau dấu phẩy) thay cho cả mệnh đề đứng trước.\n3. Ở vị trí túc từ, whom có thể được thay bằng who.\n4. Trong mệnh đề quan hệ xác định, chúng ta có thể lược bỏ các đại từ quan hệ làm túc từ: whom, which, who, that.\n5. Các cụm từ chỉ số lượng some of, both of, all of, neither of, many of, none of… có thể dùng trước whom, which và whose.\n6. KHÔNG dùng THAT, WHO sau giới từ.",
+        "examples": [
+          "Mr. Brown, with whom we studied last year, is a nice teacher. / Mr. Brown, whom we studied with last year, is a nice teacher.",
+          "She can’t come to my birthday party, which makes me sad.",
+          "I’d like to talk to the man whom / who I met at your birthday party.",
+          "The book (which) you lent me was very interesting.",
+          "Daisy has three brothers, all of whom are teachers. / She tried on three dresses, none of which fitted her.",
+          "The house in which I was born is for sale. (KHÔNG dùng 'in that' hay 'in who')."
+        ],
+        "callout": "Quy tắc vàng: Không dùng 'that' hoặc 'who' ngay sau giới từ; luôn dùng 'which' (vật) hoặc 'whom' (người)."
+      },
+      "sourceRef": {
+        "sourceId": "G01",
+        "page": 2
+      }
+    },
+    {
+      "stableKey": "learn-types-4",
+      "partKey": "part-3-types",
+      "position": 5,
+      "itemKind": "theory_block",
+      "content": {
+        "kind": "theory_block",
+        "heading": "III. Phân biệt Mệnh đề Xác định & Không xác định",
+        "body": "1. Mệnh đề quan hệ xác định (Defining): dùng để xác định danh từ đứng trước, đem đến ý nghĩa cần thiết cho câu. Nếu thiếu nó thì câu không đủ nghĩa.\n2. Mệnh đề quan hệ không xác định (Non-defining): cung cấp thêm thông tin về người/vật. Không có nó câu vẫn đủ nghĩa. KHÔNG được dùng 'THAT' và phải ngăn với mệnh đề chính bằng dấu phẩy (,).\n\n* Dấu hiệu nhận biết mệnh đề quan hệ không xác định (cần dùng dấu phẩy):\n• This / that / these / those + N\n• Tính từ sở hữu + N (my, his, her, their...)\n• Tên riêng (Mr. Pike, Paris, London...)",
+        "examples": [
+          "Xác định: The man who keeps the school library is Mr. Green.",
+          "Không xác định: That man, whom you saw yesterday, is Mr. Pike."
+        ],
+        "callout": "Mệnh đề có dấu phẩy (không xác định) KHÔNG BAO GIỜ dùng 'that' và không lược bỏ đại từ quan hệ."
+      },
+      "sourceRef": {
+        "sourceId": "G01",
+        "page": 3
+      }
+    },
+    {
+      "stableKey": "learn-reduction-obj",
+      "partKey": "part-4-reduction",
+      "position": 6,
+      "itemKind": "theory_block",
+      "content": {
+        "kind": "theory_block",
+        "heading": "IV.1. Rút gọn khi đại từ quan hệ làm tân ngữ",
+        "body": "- Lược bỏ đại từ quan hệ (who, whom, which, that).\n- Nếu có giới từ đứng trước đại từ quan hệ thì đảo giới từ ra cuối mệnh đề.",
+        "examples": [
+          "It is the best movie that my friend has ever seen. → It is the best movie my friend has ever seen.",
+          "There is a table on which we can put our bags. → There is a table we can put our bags on."
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "G01",
+        "page": 3
+      }
+    },
+    {
+      "stableKey": "learn-reduction-subj",
+      "partKey": "part-4-reduction",
+      "position": 7,
+      "itemKind": "theory_block",
+      "content": {
+        "kind": "theory_block",
+        "heading": "IV.2. Rút gọn khi đại từ quan hệ làm chủ ngữ (V-ing / V3-ed / to-Verb)",
+        "body": "a) Rút gọn bằng V-ing: lược bỏ đại từ quan hệ; nếu mệnh đề mang nghĩa chủ động thì dùng V-ing.\nb) Rút gọn bằng V3/ed: lược bỏ đại từ quan hệ; nếu mệnh đề mang nghĩa bị động thì rút thành quá khứ phân từ (V3/ed).\nc) Rút gọn bằng to-Verb: lược bỏ đại từ quan hệ; nếu trước danh từ có 'the first, the second, the last, the only' hoặc so sánh nhất thì rút thành cụm To-infinitive.",
+        "examples": [
+          "Chủ động (V-ing): The man who talked with you is my father. → The man talking with you is my father.",
+          "Bị động (V3/ed): The book which was bought by my mother is interesting. → The book bought by my mother is interesting.",
+          "To-infinitive: John was the last person that got the news. → John was the last person to get the news."
+        ],
+        "callout": "Nhớ kiểm tra nghĩa chủ động (V-ing) vs bị động (V3/ed), và các từ đứng đầu thứ tự (the first/last/only/so sánh nhất → to-Verb)."
+      },
+      "sourceRef": {
+        "sourceId": "G01",
+        "page": 4
+      }
+    },
+    {
+      "stableKey": "cp-q1",
+      "partKey": "part-5-checkpoint",
+      "position": 8,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Choose the correct relative pronoun: A police officer ____ car was parked nearby helped us.",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "who"
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "whose"
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "whom"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "G01",
+        "page": 1
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-b",
+          "explanation": "'whose' shows possession before a noun ('whose car')."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "cp-q2",
+      "partKey": "part-5-checkpoint",
+      "position": 9,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Which sentence is correct after a preposition?",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "The town in that my parents live is peaceful."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "The town in which my parents live is peaceful."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "The town in where my parents live is peaceful."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "G01",
+        "page": 2
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-b",
+          "explanation": "Never use 'that' after a preposition; use 'in which' (or 'where' without 'in')."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "cp-q3",
+      "partKey": "part-5-checkpoint",
+      "position": 10,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Complete the non-defining clause: My grandfather, ____ is 75, walks every morning.",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "who"
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "that"
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "which"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "G01",
+        "page": 3
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-a",
+          "explanation": "Non-defining clauses (with commas) cannot use 'that'."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "cp-q4",
+      "partKey": "part-5-checkpoint",
+      "position": 11,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Choose the correct reduced relative clause: John was the last person ____ the news.",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "getting"
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "got"
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "to get"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "G01",
+        "page": 4
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-c",
+          "explanation": "After 'the last person' (ordinal/superlative), reduce using a to-infinitive ('to get')."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "cp-q5",
+      "partKey": "part-5-checkpoint",
+      "position": 12,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Fill in one relative adverb: This is the station ____ Emily met James.",
+        "placeholder": "Type one word...",
+        "maxWords": 1
+      },
+      "sourceRef": {
+        "sourceId": "G01",
+        "page": 4
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "where"
+          ],
+          "explanation": "'station' is a place where an action happened ('at which' -> 'where')."
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    }
+  ]
+}

@@ -14,6 +14,7 @@ import { getSupabaseServerClient } from "@/lib/supabase/server";
 
 const submissionSchema = z.object({
   exerciseId: z.uuid(),
+  partId: z.uuid().optional(),
   submissionId: z.uuid().optional(),
   assignmentId: z.uuid().optional(),
   finalizationReason: z.enum(["manual", "expired"]).default("manual"),
@@ -46,13 +47,14 @@ export async function submitStructuredExercise(input: unknown): Promise<SubmitSt
   const parsed = submissionSchema.safeParse(input);
   if (!parsed.success) return failure("Invalid submission.");
 
-  const { exerciseId, assignmentId, finalizationReason, metadata, responses } = parsed.data;
+  const { exerciseId, partId, assignmentId, finalizationReason, metadata, responses } = parsed.data;
   const submissionId = parsed.data.submissionId ?? crypto.randomUUID();
   const seenItems = new Set<string>();
   for (const response of responses) {
     if (seenItems.has(response.exerciseItemId)) return failure("Invalid submission.");
     seenItems.add(response.exerciseItemId);
   }
+  const receiptRequest = (partId ? { partId, responses } : responses) as Json;
 
   try {
     const admin = getSupabaseAdminClient();
@@ -61,7 +63,7 @@ export async function submitStructuredExercise(input: unknown): Promise<SubmitSt
       p_user_id: user.id,
       p_exercise_id: exerciseId,
       p_assignment_id: assignmentId ?? null,
-      p_request: responses as Json,
+      p_request: receiptRequest,
     });
     if (priorError) return failure("Could not save your submission.");
     if (prior) return prior as Extract<SubmitStructuredResult, { ok: true }>;
@@ -89,14 +91,17 @@ export async function submitStructuredExercise(input: unknown): Promise<SubmitSt
 
     const { data: items, error: itemsError } = await session
       .from("exercise_items")
-      .select("id, position, item_kind")
+      .select("id, part_id, position, item_kind")
       .eq("exercise_id", exercise.id)
       .order("position")
       .order("id");
     if (itemsError || !items?.length) return failure("Exercise unavailable.");
 
-    const gradableItems = items.filter(
-      (item): item is { id: string; position: number; item_kind: "question" | "self_check" } =>
+    const scopedItems = partId ? items.filter((item) => item.part_id === partId) : items;
+    if (partId && !scopedItems.length) return failure("Section unavailable.");
+
+    const gradableItems = scopedItems.filter(
+      (item): item is { id: string; part_id: string | null; position: number; item_kind: "question" | "self_check" } =>
         item.item_kind === "question" || item.item_kind === "self_check",
     );
     const gradableIds = new Set(gradableItems.map((item) => item.id));
@@ -177,7 +182,7 @@ export async function submitStructuredExercise(input: unknown): Promise<SubmitSt
       p_user_id: user.id,
       p_exercise_id: exercise.id,
       p_assignment_id: assignmentId ?? null,
-      p_request: responses as Json,
+      p_request: receiptRequest,
       p_result: result as Json,
       p_answers: pAnswers as Json,
       p_expected: expectedSnapshot as Json,
