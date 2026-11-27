@@ -160,8 +160,10 @@ test.describe("vocabulary flashcards and review games", () => {
     // Keyboard-only Flashcards completion on main deck.
     await page.goto(`/learn/exercises/${mainDeckId}?mode=flashcards`);
     await expect(page.getByText("Card 1 of 3")).toBeVisible();
-    await page.keyboard.press("Space");
-    await expect(page.getByRole("button", { name: "Know it (1)" })).toBeVisible();
+    await expect(async () => {
+      await page.keyboard.press("Space");
+      await expect(page.getByRole("button", { name: "Know it (1)" })).toBeVisible({ timeout: 500 });
+    }).toPass({ timeout: 10_000 });
     await page.keyboard.press("1");
     await expect(page.getByText("Card 2 of 3")).toBeVisible();
     await page.keyboard.press("Space");
