@@ -1,6 +1,6 @@
 # Spec — Foundation Conventions (Phase 00)
 
-Status: active for Phase 00. Scope otherwise defined by `phases/phase-00-foundation.md`.
+Conventions established during Phase 00.
 
 ## 1. Stack
 
@@ -10,8 +10,6 @@ Status: active for Phase 00. Scope otherwise defined by `phases/phase-00-foundat
 - pnpm as package manager
 - Vitest (unit), Playwright (E2E)
 - Zod (validation), `@supabase/supabase-js` + `@supabase/ssr`, AWS SDK S3 client (R2)
-
-No other runtime dependencies unless a later phase doc requires them.
 
 ## 2. Folder layout
 
@@ -35,8 +33,7 @@ supabase/
 scripts/                    # seed/content stubs; no secrets
 tests/                      # Playwright e2e (or e2e/ colocated per config)
 specs/                      # feature specifications
-phases/                     # phase documents (scope source of truth)
-docs/                       # architecture, data model, security, content, plan
+docs/                       # architecture, data model, security, content
 notes/                      # phase completion notes, future-work.md
 .github/workflows/ci.yml
 .env.example
@@ -59,7 +56,7 @@ Domain logic later lives under `src/features/...` or `src/lib/<domain>/`, not in
 
 ## 4. Environment variable rules
 
-- Names match `phases/phase-00-foundation.md` (current Supabase naming: `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`).
+- See [the environment template](../.env.example) for variable names, including `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
 - Only `NEXT_PUBLIC_*` may be referenced from client components.
 - `SUPABASE_SERVICE_ROLE_KEY`, `R2_*` are server-only; never imported by client components.
 - `.env.example` is committed; `.env.local` / `.env*.local` are gitignored; real credentials never committed.

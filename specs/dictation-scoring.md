@@ -1,7 +1,7 @@
 # Spec — Dictation Scoring (Phase 03)
 
 Status: draft (confirm final edge-case table at phase start; algorithm below is normative).  
-Scope source of truth: `phases/phase-03-dictation-engine.md`, `docs/content-spec.md` Dictation answer rules.
+See the [Dictation answer rules](../docs/content-spec.md#dictation-answer-rules) and [Dictation engine design](../docs/superpowers/specs/2026-10-12-phase-03-dictation-engine-design.md).
 
 ## 1. Principles
 

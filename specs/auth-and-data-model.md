@@ -1,7 +1,7 @@
 # Spec — Authentication and Data Model (Phase 01)
 
 Status: **finalized** — design approved, implementation not started.
-Scope source of truth: `phases/phase-01-auth-database.md`, `docs/data-model.md`, `docs/security.md`.
+See the [data model](../docs/data-model.md) and [security specification](../docs/security.md).
 
 ## 0. Decisions locked in design
 
@@ -140,8 +140,6 @@ hygiene, not an exploit fix: without it `anon` can call the function, but `auth.
 for an anon caller, so it discloses nothing it could not already read.
 
 ### 3.2 Phase-01 verification list
-
-From `phases/phase-01-auth-database.md`:
 
 - anon cannot read unpublished protected content;
 - students cannot read `answer_keys`;
