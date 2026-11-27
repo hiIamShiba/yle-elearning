@@ -139,6 +139,12 @@ test.describe("dictation against live services", () => {
     expect(response?.status()).toBe(200);
     const html = await response!.text();
     for (const word of ["Mabel", "paints", "quiet", "villages", "Curious", "neighbours", "gather", "plums"]) expect(html.toLowerCase()).not.toContain(word.toLowerCase());
+    for (const width of [360, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await expect(page.getByLabel("Your answer for item 1")).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+      await page.screenshot({ path: `.tmp/qa/academy-practice-${width}.png`, fullPage: true });
+    }
     const audio = page.locator("audio").first();
     await expect.poll(() => audio.evaluate((a: HTMLAudioElement) => ({ duration: a.duration, error: a.error?.code ?? null })), { timeout: 30_000 }).toMatchObject({ error: null, duration: expect.any(Number) });
     await expect.poll(() => audio.evaluate((a: HTMLAudioElement) => a.duration), { timeout: 30_000 }).toBeGreaterThan(0);

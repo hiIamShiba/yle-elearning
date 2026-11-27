@@ -106,4 +106,43 @@ test.describe("student learning and saved progress", () => {
     await expect(page.getByRole("heading", { name: /back on track|404/i })).toBeVisible();
     await expect(page.getByText("80%", { exact: true })).toHaveCount(0);
   });
+
+  test("keeps practice first and navigation clear across learner screens", async ({ page }) => {
+    test.setTimeout(90_000);
+    await login(page, 0);
+    const nav = page.getByRole("navigation", { name: "Main navigation", exact: true });
+    for (const width of [360, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      if (width < 1024) await nav.getByRole("button", { name: "Navigation menu" }).click();
+      await expect(nav.getByRole("link", { name: "Overview", exact: true })).toHaveAttribute("aria-current", "page");
+      await expect(nav.locator('[aria-current="page"]')).toHaveCount(1);
+      if (width < 1024) await page.keyboard.press("Escape");
+      const practice = await page.getByRole("heading", { name: "Ready for your next listening session?" }).boundingBox();
+      const summary = await page.getByRole("heading", { name: "Your progress", exact: true }).boundingBox();
+      if (width < 1280) {
+        expect(practice!.y).toBeLessThan(summary!.y);
+        const courses = await page.getByRole("heading", { name: "Your courses", exact: true }).boundingBox();
+        expect(courses!.y).toBeLessThan(summary!.y);
+      } else expect(practice!.x).toBeLessThan(summary!.x);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+      await page.screenshot({ path: `.tmp/qa/academy-dashboard-${width}.png`, fullPage: true });
+    }
+    for (const [route, title, capture] of [
+      ["/learn", "Courses", "courses"],
+      [`/learn/courses/${fixture.slug}`, "E2E learning course", "course"],
+      [`/learn/courses/${fixture.slug}/${fixture.skillCode}`, "E2E listening skill", "skill"],
+    ]) {
+      await page.goto(route);
+      await expect(page.getByRole("heading", { name: title, exact: true })).toBeVisible();
+      await expect(nav.getByRole("link", { name: "My learning", exact: true })).toHaveAttribute("aria-current", "page");
+      await expect(nav.locator('[aria-current="page"]')).toHaveCount(1);
+      for (const width of [360, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+        await page.screenshot({ path: `.tmp/qa/academy-${capture}-${width}.png`, fullPage: true });
+      }
+    }
+    await nav.getByRole("link", { name: "Attempt history", exact: true }).click();
+    await expect(nav.getByRole("link", { name: "Attempt history", exact: true })).toHaveAttribute("aria-current", "page");
+  });
 });

@@ -50,3 +50,11 @@ These commands load ignored `.env.local` credentials through the shared environm
 The full local gate is `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`, and `pnpm test:e2e`. Live-service suites require their documented flags: `E2E_AUTH=1` enables authentication and student learning tests, and `E2E_DICTATION=1` enables dictation audio tests. The Playwright configuration loads `.env.local` without printing credentials.
 
 Playwright starts a dev server unless `PLAYWRIGHT_BASE_URL` is set. Do not run a production build while a dev-server browser test is active; both write `.next` output. Fixture accounts use the guarded `e2e-` prefix and tests clean up their own data.
+
+### Windows builds in a restricted agent session
+
+If `pnpm build` reports `globals.css` followed by `node process exited before we could connect to it with exit code: 0`, the error is at the PostCSS worker startup boundary. Turbopack starts a separate Node process that connects back over `127.0.0.1`. It also creates dependency directory junctions under `.next`; a restricted session can fail there with `Access is denied. (os error 5)`.
+
+Run the build from a normal terminal outside the agent sandbox, using the project's Node 22 runtime and pinned pnpm version. In an agent session, request an execution-permission escalation for the build rather than changing application code. If an interrupted or denied build leaves inconsistent generated output, stop active dev/build processes, remove only the generated `.next` directory, and run `pnpm build` again in that unrestricted context.
+
+The worker restriction was isolated and verified on 14 November 2026: the same generated PostCSS worker exited before connecting inside the sandbox and connected successfully outside it. A fresh production build then passed. See [the diagnosis record](../notes/build-worker-diagnosis.md) for the reproduction and validation results.

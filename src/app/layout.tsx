@@ -14,6 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "English Learning Platform",
+  icons: { icon: "/logo.jpg", apple: "/logo.jpg" },
   description:
     "Practice English with structured courses and exercises. Starting with PET dictation.",
 };

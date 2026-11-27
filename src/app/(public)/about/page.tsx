@@ -1,33 +1,29 @@
 import Link from "next/link";
+import { Brand } from "@/components/brand";
+import { actionClass } from "@/features/learning/components";
+import { Icon } from "@/components/ui/icon";
 
 export default function AboutPage() {
   return (
-    <div className="flex flex-1 flex-col items-center justify-center bg-zinc-50 px-6 py-16 dark:bg-black">
-      <main className="w-full max-w-2xl rounded-2xl border border-zinc-200 bg-white p-10 shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
-        <p className="text-sm font-medium uppercase tracking-wide text-zinc-500">
-          Practice with purpose
-        </p>
-        <h1 className="mt-3 text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
+    <div className="flex min-h-dvh flex-1 flex-col">
+      <header className="border-b bg-card px-5 py-5 sm:px-10"><div className="mx-auto max-w-6xl"><Link href="/login" className="inline-block"><Brand /></Link></div></header>
+      <main className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-12 px-5 py-12 sm:px-10 lg:grid-cols-[1.1fr_1fr] lg:gap-20 lg:py-20">
+        <div><h1 className="text-4xl font-semibold leading-tight tracking-tight text-balance text-foreground sm:text-5xl">
           English Learning Platform
         </h1>
-        <p className="mt-4 text-lg leading-7 text-zinc-600 dark:text-zinc-400">
+        <p className="mt-5 text-lg leading-8 text-muted-foreground">
           A reusable platform for structured English practice. The first course
           is B1 Preliminary (PET), starting with listening dictation exercises.
         </p>
-        <ul className="mt-6 list-disc space-y-1 pl-6 text-sm text-zinc-600 dark:text-zinc-400">
-          <li>Browse your courses and choose a listening exercise.</li>
-          <li>Listen, write what you hear, and get word-by-word feedback.</li>
-          <li>Review your attempts and return for another practice session.</li>
-        </ul>
-
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
             href="/login"
-            className="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-800 dark:bg-zinc-50 dark:text-zinc-900 dark:hover:bg-zinc-200"
+            className={actionClass}
           >
-            Sign in
+            Sign in<Icon name="arrow" className="ml-3 size-4" />
           </Link>
-        </div>
+        </div></div>
+        <section className="rounded-2xl bg-primary p-7 text-primary-foreground sm:p-10"><h2 className="text-2xl font-semibold tracking-tight">Practice with purpose</h2><ul className="mt-8 divide-y divide-white/20">{[{icon: "book" as const, title: "Find your focus", text: "Browse your courses and choose a listening exercise."}, {icon: "headphones" as const, title: "Listen. Write. Improve.", text: "Listen, write what you hear, and get word-by-word feedback."}, {icon: "history" as const, title: "Keep moving forward", text: "Review your attempts and return for another practice session."}].map(item => <li key={item.title} className="flex gap-4 py-6 first:pt-0 last:pb-0"><Icon name={item.icon} className="mt-1 size-5 text-primary-foreground/75" /><div><h3 className="font-medium">{item.title}</h3><p className="mt-2 text-sm leading-6 text-primary-foreground/80">{item.text}</p></div></li>)}</ul></section>
       </main>
     </div>
   );
