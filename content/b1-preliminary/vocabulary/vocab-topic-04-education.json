@@ -1,0 +1,1423 @@
+{
+  "courseSlug": "b1-preliminary",
+  "skillCode": "VOCABULARY",
+  "exerciseType": "vocab_deck",
+  "slug": "vocab-topic-04-education",
+  "title": "Topic 4: Education",
+  "instructions": "Study the topic cards in short batches, then test yourself with Choose the meaning or Type the word.",
+  "difficulty": "B1",
+  "contentVersion": "1.0.0",
+  "source": {
+    "provider": "pet-vocab-v01",
+    "sourceUrl": null,
+    "permissionStatus": "permission-granted",
+    "attribution": "Supplied B1 PET vocabulary list (V01)"
+  },
+  "parts": [
+    {
+      "partKey": "topic-04",
+      "position": 1,
+      "title": "Topic 4: Education",
+      "instructions": "Review the English headword, reveal pronunciation and meaning, or launch a review game.",
+      "stimulus": {
+        "kind": "none"
+      },
+      "metadata": {
+        "topicNumber": 4
+      }
+    }
+  ],
+  "items": [
+    {
+      "stableKey": "topic-04-001",
+      "partKey": "topic-04",
+      "position": 1,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "absent",
+        "meaningVi": "vắng học",
+        "ipa": "/ˈæb.səns/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 9,
+        "questionNumber": 1
+      }
+    },
+    {
+      "stableKey": "topic-04-002",
+      "partKey": "topic-04",
+      "position": 2,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "advanced",
+        "meaningVi": "nâng cao",
+        "ipa": "/ədˈvɑːnst/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 9,
+        "questionNumber": 2
+      }
+    },
+    {
+      "stableKey": "topic-04-003",
+      "partKey": "topic-04",
+      "position": 3,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "arithmetic",
+        "meaningVi": "số học",
+        "ipa": "/əˈrɪθ.mə.tɪk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 9,
+        "questionNumber": 3
+      }
+    },
+    {
+      "stableKey": "topic-04-004",
+      "partKey": "topic-04",
+      "position": 4,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "art",
+        "meaningVi": "mỹ thuật",
+        "ipa": "/ɑːt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 9,
+        "questionNumber": 4
+      }
+    },
+    {
+      "stableKey": "topic-04-005",
+      "partKey": "topic-04",
+      "position": 5,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "beginner",
+        "meaningVi": "người mới bắt đầu",
+        "ipa": "/bɪˈɡɪn.ər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 9,
+        "questionNumber": 5
+      }
+    },
+    {
+      "stableKey": "topic-04-006",
+      "partKey": "topic-04",
+      "position": 6,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "bell",
+        "meaningVi": "chuông",
+        "ipa": "/bel/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 9,
+        "questionNumber": 6
+      }
+    },
+    {
+      "stableKey": "topic-04-007",
+      "partKey": "topic-04",
+      "position": 7,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "biology",
+        "meaningVi": "sinh học",
+        "ipa": "/baɪˈɒl.ə.dʒi/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 9,
+        "questionNumber": 7
+      }
+    },
+    {
+      "stableKey": "topic-04-008",
+      "partKey": "topic-04",
+      "position": 8,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "blackboard",
+        "meaningVi": "bảng đen",
+        "ipa": "/ˈblæk.bɔːd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 9,
+        "questionNumber": 8
+      }
+    },
+    {
+      "stableKey": "topic-04-009",
+      "partKey": "topic-04",
+      "position": 9,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "board",
+        "meaningVi": "bảng",
+        "ipa": "/bɔːd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 9,
+        "questionNumber": 9
+      }
+    },
+    {
+      "stableKey": "topic-04-010",
+      "partKey": "topic-04",
+      "position": 10,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "book",
+        "meaningVi": "sách",
+        "ipa": "/bʊk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 9,
+        "questionNumber": 10
+      }
+    },
+    {
+      "stableKey": "topic-04-011",
+      "partKey": "topic-04",
+      "position": 11,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "bookshelf",
+        "meaningVi": "kệ sách",
+        "ipa": "/ˈbʊk.ʃelf/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 9,
+        "questionNumber": 11
+      }
+    },
+    {
+      "stableKey": "topic-04-012",
+      "partKey": "topic-04",
+      "position": 12,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "break up",
+        "meaningVi": "tan trường",
+        "ipa": "/breɪk. ʌp /"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 9,
+        "questionNumber": 12
+      }
+    },
+    {
+      "stableKey": "topic-04-013",
+      "partKey": "topic-04",
+      "position": 13,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "break(time)",
+        "meaningVi": "giờ giải lao",
+        "variants": [
+          "break",
+          "breaktime"
+        ],
+        "ipa": "/breɪk. taɪm /"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 9,
+        "questionNumber": 13
+      }
+    },
+    {
+      "stableKey": "topic-04-014",
+      "partKey": "topic-04",
+      "position": 14,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "certificate",
+        "meaningVi": "giấy chứng nhận",
+        "ipa": "/səˈtɪf.ɪ.kət/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 9,
+        "questionNumber": 14
+      }
+    },
+    {
+      "stableKey": "topic-04-015",
+      "partKey": "topic-04",
+      "position": 15,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "chemistry",
+        "meaningVi": "hóa học",
+        "ipa": "/ˈkem.ɪ.stri/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 9,
+        "questionNumber": 15
+      }
+    },
+    {
+      "stableKey": "topic-04-016",
+      "partKey": "topic-04",
+      "position": 16,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "class",
+        "meaningVi": "lớp",
+        "ipa": "/klɑːs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 9,
+        "questionNumber": 16
+      }
+    },
+    {
+      "stableKey": "topic-04-017",
+      "partKey": "topic-04",
+      "position": 17,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "classroom",
+        "meaningVi": "phòng học",
+        "ipa": "/ˈklɑːs.ruːm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 9,
+        "questionNumber": 17
+      }
+    },
+    {
+      "stableKey": "topic-04-018",
+      "partKey": "topic-04",
+      "position": 18,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "clever",
+        "meaningVi": "thông minh",
+        "ipa": "/ˈklev.ər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 9,
+        "questionNumber": 18
+      }
+    },
+    {
+      "stableKey": "topic-04-019",
+      "partKey": "topic-04",
+      "position": 19,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "coach",
+        "meaningVi": "huấn luyện viên",
+        "ipa": "/kəʊtʃ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 9,
+        "questionNumber": 19
+      }
+    },
+    {
+      "stableKey": "topic-04-020",
+      "partKey": "topic-04",
+      "position": 20,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "college",
+        "meaningVi": "trường cao đẳng",
+        "ipa": "/ˈkɒl.ɪdʒ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 9,
+        "questionNumber": 20
+      }
+    },
+    {
+      "stableKey": "topic-04-021",
+      "partKey": "topic-04",
+      "position": 21,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "composition",
+        "meaningVi": "thành phần",
+        "ipa": "/ˌkɒm.pəˈzɪʃ.ən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 9,
+        "questionNumber": 21
+      }
+    },
+    {
+      "stableKey": "topic-04-022",
+      "partKey": "topic-04",
+      "position": 22,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "course",
+        "meaningVi": "khóa học",
+        "ipa": "/kɔːs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 9,
+        "questionNumber": 22
+      }
+    },
+    {
+      "stableKey": "topic-04-023",
+      "partKey": "topic-04",
+      "position": 23,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "curriculum",
+        "meaningVi": "chương trình đào tạo",
+        "ipa": "/kəˈrɪk.jə.ləm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 9,
+        "questionNumber": 23
+      }
+    },
+    {
+      "stableKey": "topic-04-024",
+      "partKey": "topic-04",
+      "position": 24,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "degree",
+        "meaningVi": "mức độ",
+        "ipa": "/dɪˈɡriː/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 9,
+        "questionNumber": 24
+      }
+    },
+    {
+      "stableKey": "topic-04-025",
+      "partKey": "topic-04",
+      "position": 25,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "desk",
+        "meaningVi": "bàn học",
+        "ipa": "/desk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 10,
+        "questionNumber": 25
+      }
+    },
+    {
+      "stableKey": "topic-04-026",
+      "partKey": "topic-04",
+      "position": 26,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "dictionary",
+        "meaningVi": "từ điển",
+        "ipa": "/ˈdɪk.ʃən.ər.i/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 10,
+        "questionNumber": 26
+      }
+    },
+    {
+      "stableKey": "topic-04-027",
+      "partKey": "topic-04",
+      "position": 27,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "diploma",
+        "meaningVi": "bằng tốt nghiệp",
+        "ipa": "/dɪˈpləʊ.mə/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 10,
+        "questionNumber": 27
+      }
+    },
+    {
+      "stableKey": "topic-04-028",
+      "partKey": "topic-04",
+      "position": 28,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "drama",
+        "meaningVi": "phim truyền hình",
+        "ipa": "/ˈdrɑː.mə/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 10,
+        "questionNumber": 28
+      }
+    },
+    {
+      "stableKey": "topic-04-029",
+      "partKey": "topic-04",
+      "position": 29,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "economics",
+        "meaningVi": "kinh tế",
+        "ipa": "/ˌiː.kəˈnɒm.ɪks/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 10,
+        "questionNumber": 29
+      }
+    },
+    {
+      "stableKey": "topic-04-030",
+      "partKey": "topic-04",
+      "position": 30,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "elementary",
+        "meaningVi": "trường tiểu học",
+        "ipa": "/ˌel.ɪˈmen.tər.i/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 10,
+        "questionNumber": 30
+      }
+    },
+    {
+      "stableKey": "topic-04-031",
+      "partKey": "topic-04",
+      "position": 31,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "essay",
+        "meaningVi": "bài luận",
+        "ipa": "/ˈes.eɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 10,
+        "questionNumber": 31
+      }
+    },
+    {
+      "stableKey": "topic-04-032",
+      "partKey": "topic-04",
+      "position": 32,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "geography",
+        "meaningVi": "môn địa lý",
+        "ipa": "/dʒiˈɒɡ.rə.fi/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 10,
+        "questionNumber": 32
+      }
+    },
+    {
+      "stableKey": "topic-04-033",
+      "partKey": "topic-04",
+      "position": 33,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "handwriting",
+        "meaningVi": "chữ viết tay",
+        "ipa": "/ˈhændˌraɪ.tɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 10,
+        "questionNumber": 33
+      }
+    },
+    {
+      "stableKey": "topic-04-034",
+      "partKey": "topic-04",
+      "position": 34,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "history",
+        "meaningVi": "môn lịch sử",
+        "ipa": "/ˈhɪs.tər.i/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 10,
+        "questionNumber": 34
+      }
+    },
+    {
+      "stableKey": "topic-04-035",
+      "partKey": "topic-04",
+      "position": 35,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "homework",
+        "meaningVi": "bài tập về nhà",
+        "ipa": "/ˈhəʊm.wɜːk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 10,
+        "questionNumber": 35
+      }
+    },
+    {
+      "stableKey": "topic-04-036",
+      "partKey": "topic-04",
+      "position": 36,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "information",
+        "meaningVi": "thông tin",
+        "ipa": "/ˌɪn.fəˈmeɪ.ʃən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 10,
+        "questionNumber": 36
+      }
+    },
+    {
+      "stableKey": "topic-04-037",
+      "partKey": "topic-04",
+      "position": 37,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "instructions",
+        "meaningVi": "hướng dẫn",
+        "ipa": "/ɪnˈstrʌk·ʃənz/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 10,
+        "questionNumber": 37
+      }
+    },
+    {
+      "stableKey": "topic-04-038",
+      "partKey": "topic-04",
+      "position": 38,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "instructor",
+        "meaningVi": "giảng viên",
+        "ipa": "/ɪnˈstrʌk.tər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 10,
+        "questionNumber": 38
+      }
+    },
+    {
+      "stableKey": "topic-04-039",
+      "partKey": "topic-04",
+      "position": 39,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "intermediate",
+        "meaningVi": "trung cấp",
+        "ipa": "/ˌɪn.təˈmiː.di.ət/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 10,
+        "questionNumber": 39
+      }
+    },
+    {
+      "stableKey": "topic-04-040",
+      "partKey": "topic-04",
+      "position": 40,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "IT",
+        "meaningVi": "công nghệ thông tin"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 10,
+        "questionNumber": 40
+      }
+    },
+    {
+      "stableKey": "topic-04-041",
+      "partKey": "topic-04",
+      "position": 41,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "know",
+        "meaningVi": "hiểu biết",
+        "ipa": "/nəʊ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 10,
+        "questionNumber": 41
+      }
+    },
+    {
+      "stableKey": "topic-04-042",
+      "partKey": "topic-04",
+      "position": 42,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "laboratory (lab)",
+        "meaningVi": "phòng thí nghiệm",
+        "variants": [
+          "laboratory",
+          "laboratory lab"
+        ],
+        "ipa": "/ləˈbɒr.ə.tər.i/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 10,
+        "questionNumber": 42
+      }
+    },
+    {
+      "stableKey": "topic-04-043",
+      "partKey": "topic-04",
+      "position": 43,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "language",
+        "meaningVi": "ngôn ngữ",
+        "ipa": "/ˈlæŋ.ɡwɪdʒ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 10,
+        "questionNumber": 43
+      }
+    },
+    {
+      "stableKey": "topic-04-044",
+      "partKey": "topic-04",
+      "position": 44,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "learn",
+        "meaningVi": "học tập",
+        "ipa": "/lɜːn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 10,
+        "questionNumber": 44
+      }
+    },
+    {
+      "stableKey": "topic-04-045",
+      "partKey": "topic-04",
+      "position": 45,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "lesson",
+        "meaningVi": "bài học",
+        "ipa": "/ˈles.ən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 10,
+        "questionNumber": 45
+      }
+    },
+    {
+      "stableKey": "topic-04-046",
+      "partKey": "topic-04",
+      "position": 46,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "level",
+        "meaningVi": "cấp độ",
+        "ipa": "/ˈlev.əl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 10,
+        "questionNumber": 46
+      }
+    },
+    {
+      "stableKey": "topic-04-047",
+      "partKey": "topic-04",
+      "position": 47,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "library",
+        "meaningVi": "thư viện",
+        "ipa": "/ˈlaɪ.brər.i/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 10,
+        "questionNumber": 47
+      }
+    },
+    {
+      "stableKey": "topic-04-048",
+      "partKey": "topic-04",
+      "position": 48,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "mark",
+        "meaningVi": "điểm số",
+        "ipa": "/mɑːk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 10,
+        "questionNumber": 48
+      }
+    },
+    {
+      "stableKey": "topic-04-049",
+      "partKey": "topic-04",
+      "position": 49,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "math(s)",
+        "meaningVi": "môn toán",
+        "variants": [
+          "math",
+          "maths"
+        ],
+        "ipa": "/mæθs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 10,
+        "questionNumber": 49
+      }
+    },
+    {
+      "stableKey": "topic-04-050",
+      "partKey": "topic-04",
+      "position": 50,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "mathematics",
+        "meaningVi": "toán học",
+        "ipa": "/ˌmæθˈmæt.ɪks/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 10,
+        "questionNumber": 50
+      }
+    },
+    {
+      "stableKey": "topic-04-051",
+      "partKey": "topic-04",
+      "position": 51,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "music",
+        "meaningVi": "âm nhạc",
+        "ipa": "/ˈmjuː.zɪk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 10,
+        "questionNumber": 51
+      }
+    },
+    {
+      "stableKey": "topic-04-052",
+      "partKey": "topic-04",
+      "position": 52,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "nature studies",
+        "meaningVi": "các môn tự nhiên",
+        "ipa": "/ˈneɪ.tʃər. ˈstʌd·iz /"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 11,
+        "questionNumber": 52
+      }
+    },
+    {
+      "stableKey": "topic-04-053",
+      "partKey": "topic-04",
+      "position": 53,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "note",
+        "meaningVi": "ghi chú",
+        "ipa": "/nəʊt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 11,
+        "questionNumber": 53
+      }
+    },
+    {
+      "stableKey": "topic-04-054",
+      "partKey": "topic-04",
+      "position": 54,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "notice board",
+        "meaningVi": "bảng thông báo",
+        "ipa": "/ˈnəʊ.tɪs.bɔːd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 11,
+        "questionNumber": 54
+      }
+    },
+    {
+      "stableKey": "topic-04-055",
+      "partKey": "topic-04",
+      "position": 55,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "pencil case",
+        "meaningVi": "hộp bút",
+        "ipa": "/ˈpen.səl ˌkeɪs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 11,
+        "questionNumber": 55
+      }
+    },
+    {
+      "stableKey": "topic-04-056",
+      "partKey": "topic-04",
+      "position": 56,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "photography",
+        "meaningVi": "nhiếp ảnh",
+        "ipa": "/fəˈtɒɡ.rə.fi/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 11,
+        "questionNumber": 56
+      }
+    },
+    {
+      "stableKey": "topic-04-057",
+      "partKey": "topic-04",
+      "position": 57,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "physics",
+        "meaningVi": "môn vật lý",
+        "ipa": "/ˈfɪz.ɪks/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 11,
+        "questionNumber": 57
+      }
+    },
+    {
+      "stableKey": "topic-04-058",
+      "partKey": "topic-04",
+      "position": 58,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "practice",
+        "meaningVi": "sự luyện tập",
+        "ipa": "/ˈpræk.tɪs/",
+        "partOfSpeech": "n"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 11,
+        "questionNumber": 58
+      }
+    },
+    {
+      "stableKey": "topic-04-059",
+      "partKey": "topic-04",
+      "position": 59,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "practise",
+        "meaningVi": "luyện tập",
+        "ipa": "/ˈpræk.tɪs/",
+        "partOfSpeech": "v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 11,
+        "questionNumber": 59
+      }
+    },
+    {
+      "stableKey": "topic-04-060",
+      "partKey": "topic-04",
+      "position": 60,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "primary school",
+        "meaningVi": "trường tiểu học",
+        "ipa": "/ˈpraɪ.mə.ri ˌskuːl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 11,
+        "questionNumber": 60
+      }
+    },
+    {
+      "stableKey": "topic-04-061",
+      "partKey": "topic-04",
+      "position": 61,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "project",
+        "meaningVi": "dự án",
+        "ipa": "/ˈprɒdʒ.ekt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 11,
+        "questionNumber": 61
+      }
+    },
+    {
+      "stableKey": "topic-04-062",
+      "partKey": "topic-04",
+      "position": 62,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "pupil",
+        "meaningVi": "học sinh",
+        "ipa": "/ˈpjuː.pəl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 11,
+        "questionNumber": 62
+      }
+    },
+    {
+      "stableKey": "topic-04-063",
+      "partKey": "topic-04",
+      "position": 63,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "qualification",
+        "meaningVi": "trình độ chuyên môn",
+        "ipa": "/ˌkwɒl.ɪ.fɪˈkeɪ.ʃən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 11,
+        "questionNumber": 63
+      }
+    },
+    {
+      "stableKey": "topic-04-064",
+      "partKey": "topic-04",
+      "position": 64,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "read",
+        "meaningVi": "đọc",
+        "ipa": "/riːd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 11,
+        "questionNumber": 64
+      }
+    },
+    {
+      "stableKey": "topic-04-065",
+      "partKey": "topic-04",
+      "position": 65,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "register",
+        "meaningVi": "đăng ký",
+        "ipa": "/ˈredʒ.ɪ.stər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 11,
+        "questionNumber": 65
+      }
+    },
+    {
+      "stableKey": "topic-04-066",
+      "partKey": "topic-04",
+      "position": 66,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "remember",
+        "meaningVi": "ghi nhớ",
+        "ipa": "/rɪˈmem.bər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 11,
+        "questionNumber": 66
+      }
+    },
+    {
+      "stableKey": "topic-04-067",
+      "partKey": "topic-04",
+      "position": 67,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "rubber",
+        "meaningVi": "cục gôm,tẩy",
+        "ipa": "/ˈrʌb.ər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 11,
+        "questionNumber": 67
+      }
+    },
+    {
+      "stableKey": "topic-04-068",
+      "partKey": "topic-04",
+      "position": 68,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "ruler",
+        "meaningVi": "cây thước",
+        "ipa": "/ˈruː.lər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 11,
+        "questionNumber": 68
+      }
+    },
+    {
+      "stableKey": "topic-04-069",
+      "partKey": "topic-04",
+      "position": 69,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "school",
+        "meaningVi": "trường học",
+        "ipa": "/skuːl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 11,
+        "questionNumber": 69
+      }
+    },
+    {
+      "stableKey": "topic-04-070",
+      "partKey": "topic-04",
+      "position": 70,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "science",
+        "meaningVi": "môn khoa học",
+        "ipa": "/ˈsaɪ.əns/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 11,
+        "questionNumber": 70
+      }
+    },
+    {
+      "stableKey": "topic-04-071",
+      "partKey": "topic-04",
+      "position": 71,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "secondary",
+        "meaningVi": "trường trung học",
+        "ipa": "/ˈsek.ən.dri/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 11,
+        "questionNumber": 71
+      }
+    },
+    {
+      "stableKey": "topic-04-072",
+      "partKey": "topic-04",
+      "position": 72,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "student",
+        "meaningVi": "học sinh",
+        "ipa": "/ˈstjuː.dənt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 11,
+        "questionNumber": 72
+      }
+    },
+    {
+      "stableKey": "topic-04-073",
+      "partKey": "topic-04",
+      "position": 73,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "studies",
+        "meaningVi": "nghiên cứu",
+        "ipa": "/ˈstʌd·iz/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 11,
+        "questionNumber": 73
+      }
+    },
+    {
+      "stableKey": "topic-04-074",
+      "partKey": "topic-04",
+      "position": 74,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "study",
+        "meaningVi": "học tập",
+        "ipa": "/ˈstʌd.i/",
+        "partOfSpeech": "v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 11,
+        "questionNumber": 74
+      }
+    },
+    {
+      "stableKey": "topic-04-075",
+      "partKey": "topic-04",
+      "position": 75,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "subject",
+        "meaningVi": "môn học",
+        "ipa": "/ˈsʌb.dʒekt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 11,
+        "questionNumber": 75
+      }
+    },
+    {
+      "stableKey": "topic-04-076",
+      "partKey": "topic-04",
+      "position": 76,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "teach",
+        "meaningVi": "dạy học",
+        "ipa": "/tiːtʃ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 11,
+        "questionNumber": 76
+      }
+    },
+    {
+      "stableKey": "topic-04-077",
+      "partKey": "topic-04",
+      "position": 77,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "teacher",
+        "meaningVi": "giáo viên",
+        "ipa": "/ˈtiː.tʃər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 11,
+        "questionNumber": 77
+      }
+    },
+    {
+      "stableKey": "topic-04-078",
+      "partKey": "topic-04",
+      "position": 78,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "technology",
+        "meaningVi": "môn công nghệ",
+        "ipa": "/tekˈnɒl.ə.dʒi/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 11,
+        "questionNumber": 78
+      }
+    },
+    {
+      "stableKey": "topic-04-079",
+      "partKey": "topic-04",
+      "position": 79,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "term",
+        "meaningVi": "học kỳ",
+        "ipa": "/tɜːm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 12,
+        "questionNumber": 79
+      }
+    },
+    {
+      "stableKey": "topic-04-080",
+      "partKey": "topic-04",
+      "position": 80,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "test",
+        "meaningVi": "bài kiểm tra",
+        "ipa": "/test/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 12,
+        "questionNumber": 80
+      }
+    },
+    {
+      "stableKey": "topic-04-081",
+      "partKey": "topic-04",
+      "position": 81,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "university",
+        "meaningVi": "trường đại học",
+        "ipa": "/ˌjuː.nɪˈvɜː.sə.ti/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 12,
+        "questionNumber": 81
+      }
+    }
+  ]
+}

@@ -1,0 +1,1757 @@
+{
+  "courseSlug": "b1-preliminary",
+  "skillCode": "VOCABULARY",
+  "exerciseType": "vocab_deck",
+  "slug": "vocab-topic-08-health-medicine-and-exercise",
+  "title": "Topic 8: Health, medicine and exercise",
+  "instructions": "Study the topic cards in short batches, then test yourself with Choose the meaning or Type the word.",
+  "difficulty": "B1",
+  "contentVersion": "1.0.0",
+  "source": {
+    "provider": "pet-vocab-v01",
+    "sourceUrl": null,
+    "permissionStatus": "permission-granted",
+    "attribution": "Supplied B1 PET vocabulary list (V01)"
+  },
+  "parts": [
+    {
+      "partKey": "topic-08",
+      "position": 1,
+      "title": "Topic 8: Health, medicine and exercise",
+      "instructions": "Review the English headword, reveal pronunciation and meaning, or launch a review game.",
+      "stimulus": {
+        "kind": "none"
+      },
+      "metadata": {
+        "topicNumber": 8
+      }
+    }
+  ],
+  "items": [
+    {
+      "stableKey": "topic-08-001",
+      "partKey": "topic-08",
+      "position": 1,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "accident",
+        "meaningVi": "tai nạn",
+        "ipa": "/ˈæk.sɪ.dənt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 22,
+        "questionNumber": 1
+      }
+    },
+    {
+      "stableKey": "topic-08-002",
+      "partKey": "topic-08",
+      "position": 2,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "ache",
+        "meaningVi": "chỗ đau",
+        "ipa": "/eɪk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 22,
+        "questionNumber": 2
+      }
+    },
+    {
+      "stableKey": "topic-08-003",
+      "partKey": "topic-08",
+      "position": 3,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "ambulance",
+        "meaningVi": "xe cứu thương",
+        "ipa": "/ˈæm.bjə.ləns/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 22,
+        "questionNumber": 3
+      }
+    },
+    {
+      "stableKey": "topic-08-004",
+      "partKey": "topic-08",
+      "position": 4,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "ankle",
+        "meaningVi": "mắt cá nhân",
+        "ipa": "/ˈæŋ.kəl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 23,
+        "questionNumber": 4
+      }
+    },
+    {
+      "stableKey": "topic-08-005",
+      "partKey": "topic-08",
+      "position": 5,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "appointment",
+        "meaningVi": "cuộc gặp mặt",
+        "ipa": "/əˈpɔɪnt.mənt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 23,
+        "questionNumber": 5
+      }
+    },
+    {
+      "stableKey": "topic-08-006",
+      "partKey": "topic-08",
+      "position": 6,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "arm",
+        "meaningVi": "cánh tay",
+        "ipa": "/ɑːm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 23,
+        "questionNumber": 6
+      }
+    },
+    {
+      "stableKey": "topic-08-007",
+      "partKey": "topic-08",
+      "position": 7,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "aspirin",
+        "meaningVi": "thuốc giảm đau",
+        "ipa": "/ˈæs.prɪn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 23,
+        "questionNumber": 7
+      }
+    },
+    {
+      "stableKey": "topic-08-008",
+      "partKey": "topic-08",
+      "position": 8,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "baby",
+        "meaningVi": "em bé",
+        "ipa": "/beɪ.bi/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 23,
+        "questionNumber": 8
+      }
+    },
+    {
+      "stableKey": "topic-08-009",
+      "partKey": "topic-08",
+      "position": 9,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "bandage",
+        "meaningVi": "băng gạc",
+        "ipa": "/ˈbæn.dɪdʒ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 23,
+        "questionNumber": 9
+      }
+    },
+    {
+      "stableKey": "topic-08-010",
+      "partKey": "topic-08",
+      "position": 10,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "bleed",
+        "meaningVi": "chảy máu",
+        "ipa": "/bliːd/",
+        "partOfSpeech": "v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 23,
+        "questionNumber": 10
+      }
+    },
+    {
+      "stableKey": "topic-08-011",
+      "partKey": "topic-08",
+      "position": 11,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "blood",
+        "meaningVi": "máu",
+        "ipa": "/blʌd/",
+        "partOfSpeech": "n"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 23,
+        "questionNumber": 11
+      }
+    },
+    {
+      "stableKey": "topic-08-012",
+      "partKey": "topic-08",
+      "position": 12,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "body",
+        "meaningVi": "cơ thể",
+        "ipa": "/ˈbɒd:.i/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 23,
+        "questionNumber": 12
+      }
+    },
+    {
+      "stableKey": "topic-08-013",
+      "partKey": "topic-08",
+      "position": 13,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "bone",
+        "meaningVi": "xương",
+        "ipa": "/bəʊn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 23,
+        "questionNumber": 13
+      }
+    },
+    {
+      "stableKey": "topic-08-014",
+      "partKey": "topic-08",
+      "position": 14,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "brain",
+        "meaningVi": "não",
+        "ipa": "/breɪn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 23,
+        "questionNumber": 14
+      }
+    },
+    {
+      "stableKey": "topic-08-015",
+      "partKey": "topic-08",
+      "position": 15,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "break",
+        "meaningVi": "vỡ",
+        "ipa": "/breɪk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 23,
+        "questionNumber": 15
+      }
+    },
+    {
+      "stableKey": "topic-08-016",
+      "partKey": "topic-08",
+      "position": 16,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "breath",
+        "meaningVi": "hơi thở",
+        "ipa": "/breθ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 23,
+        "questionNumber": 16
+      }
+    },
+    {
+      "stableKey": "topic-08-017",
+      "partKey": "topic-08",
+      "position": 17,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "breathe",
+        "meaningVi": "hít thở",
+        "ipa": "/briːð/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 23,
+        "questionNumber": 17
+      }
+    },
+    {
+      "stableKey": "topic-08-018",
+      "partKey": "topic-08",
+      "position": 18,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "check",
+        "meaningVi": "kiểm tra",
+        "ipa": "/tʃek/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 23,
+        "questionNumber": 18
+      }
+    },
+    {
+      "stableKey": "topic-08-019",
+      "partKey": "topic-08",
+      "position": 19,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "chemist",
+        "meaningVi": "hiệu thuốc",
+        "ipa": "/ˈkem.ɪst/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 23,
+        "questionNumber": 19
+      }
+    },
+    {
+      "stableKey": "topic-08-020",
+      "partKey": "topic-08",
+      "position": 20,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "chin",
+        "meaningVi": "cái cằm",
+        "ipa": "/tʃɪn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 23,
+        "questionNumber": 20
+      }
+    },
+    {
+      "stableKey": "topic-08-021",
+      "partKey": "topic-08",
+      "position": 21,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "clean",
+        "meaningVi": "sạch sẽ",
+        "ipa": "/kliːn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 23,
+        "questionNumber": 21
+      }
+    },
+    {
+      "stableKey": "topic-08-022",
+      "partKey": "topic-08",
+      "position": 22,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "cold",
+        "meaningVi": "lạnh",
+        "ipa": "/kəʊld/",
+        "partOfSpeech": "n"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 23,
+        "questionNumber": 22
+      }
+    },
+    {
+      "stableKey": "topic-08-023",
+      "partKey": "topic-08",
+      "position": 23,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "comb",
+        "meaningVi": "cái lược",
+        "ipa": "/kəʊm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 23,
+        "questionNumber": 23
+      }
+    },
+    {
+      "stableKey": "topic-08-024",
+      "partKey": "topic-08",
+      "position": 24,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "cough",
+        "meaningVi": "ho",
+        "ipa": "/kɒf/",
+        "partOfSpeech": "n & v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 23,
+        "questionNumber": 24
+      }
+    },
+    {
+      "stableKey": "topic-08-025",
+      "partKey": "topic-08",
+      "position": 25,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "cut",
+        "meaningVi": "cắt",
+        "ipa": "/kʌt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 23,
+        "questionNumber": 25
+      }
+    },
+    {
+      "stableKey": "topic-08-026",
+      "partKey": "topic-08",
+      "position": 26,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "damage",
+        "meaningVi": "tổn thương",
+        "ipa": "/ˈdæm.ɪdʒ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 23,
+        "questionNumber": 26
+      }
+    },
+    {
+      "stableKey": "topic-08-027",
+      "partKey": "topic-08",
+      "position": 27,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "danger",
+        "meaningVi": "sự nguy hiểm",
+        "ipa": "/ˈdeɪn.dʒər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 23,
+        "questionNumber": 27
+      }
+    },
+    {
+      "stableKey": "topic-08-028",
+      "partKey": "topic-08",
+      "position": 28,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "dangerous",
+        "meaningVi": "nguy hiểm",
+        "ipa": "/ˈdeɪn.dʒər.əs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 23,
+        "questionNumber": 28
+      }
+    },
+    {
+      "stableKey": "topic-08-029",
+      "partKey": "topic-08",
+      "position": 29,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "dead",
+        "meaningVi": "chết",
+        "ipa": "/ded/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 23,
+        "questionNumber": 29
+      }
+    },
+    {
+      "stableKey": "topic-08-030",
+      "partKey": "topic-08",
+      "position": 30,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "dentist",
+        "meaningVi": "nha sĩ",
+        "ipa": "/ˈden.tɪst/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 23,
+        "questionNumber": 30
+      }
+    },
+    {
+      "stableKey": "topic-08-031",
+      "partKey": "topic-08",
+      "position": 31,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "die",
+        "meaningVi": "chết",
+        "ipa": "/daɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 24,
+        "questionNumber": 31
+      }
+    },
+    {
+      "stableKey": "topic-08-032",
+      "partKey": "topic-08",
+      "position": 32,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "diet",
+        "meaningVi": "ăn kiêng",
+        "ipa": "/ˈdaɪ.ət/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 24,
+        "questionNumber": 32
+      }
+    },
+    {
+      "stableKey": "topic-08-033",
+      "partKey": "topic-08",
+      "position": 33,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "doctor",
+        "meaningVi": "bác sĩ",
+        "ipa": "/ˈdɒk.tər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 24,
+        "questionNumber": 33
+      }
+    },
+    {
+      "stableKey": "topic-08-034",
+      "partKey": "topic-08",
+      "position": 34,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "ear",
+        "meaningVi": "tai",
+        "ipa": "/ɪər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 24,
+        "questionNumber": 34
+      }
+    },
+    {
+      "stableKey": "topic-08-035",
+      "partKey": "topic-08",
+      "position": 35,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "earache",
+        "meaningVi": "đau tai",
+        "ipa": "/ˈɪə.reɪk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 24,
+        "questionNumber": 35
+      }
+    },
+    {
+      "stableKey": "topic-08-036",
+      "partKey": "topic-08",
+      "position": 36,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "emergency",
+        "meaningVi": "khẩn cấp",
+        "ipa": "/ɪˈmɜː.dʒən.si/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 24,
+        "questionNumber": 36
+      }
+    },
+    {
+      "stableKey": "topic-08-037",
+      "partKey": "topic-08",
+      "position": 37,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "exercise",
+        "meaningVi": "bài tập thể dục",
+        "ipa": "/ˈɛksəsaɪz/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 24,
+        "questionNumber": 37
+      }
+    },
+    {
+      "stableKey": "topic-08-038",
+      "partKey": "topic-08",
+      "position": 38,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "eye",
+        "meaningVi": "mắt",
+        "ipa": "/aɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 24,
+        "questionNumber": 38
+      }
+    },
+    {
+      "stableKey": "topic-08-039",
+      "partKey": "topic-08",
+      "position": 39,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "face",
+        "meaningVi": "khuôn mặt",
+        "ipa": "/feɪs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 24,
+        "questionNumber": 39
+      }
+    },
+    {
+      "stableKey": "topic-08-040",
+      "partKey": "topic-08",
+      "position": 40,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "fall",
+        "meaningVi": "ngã",
+        "ipa": "/fɔ:l/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 24,
+        "questionNumber": 40
+      }
+    },
+    {
+      "stableKey": "topic-08-041",
+      "partKey": "topic-08",
+      "position": 41,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "feel better/ill/sick",
+        "meaningVi": "khoẻ hơn / bệnh",
+        "ipa": "/fiːl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 24,
+        "questionNumber": 41
+      }
+    },
+    {
+      "stableKey": "topic-08-042",
+      "partKey": "topic-08",
+      "position": 42,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "fever",
+        "meaningVi": "sốt",
+        "ipa": "/ˈfiː..vər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 24,
+        "questionNumber": 42
+      }
+    },
+    {
+      "stableKey": "topic-08-043",
+      "partKey": "topic-08",
+      "position": 43,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "finger",
+        "meaningVi": "ngón tay",
+        "ipa": "/ˈfɪŋ.ɡər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 24,
+        "questionNumber": 43
+      }
+    },
+    {
+      "stableKey": "topic-08-044",
+      "partKey": "topic-08",
+      "position": 44,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "fit",
+        "meaningVi": "khoẻ mạnh",
+        "ipa": "/fɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 24,
+        "questionNumber": 44
+      }
+    },
+    {
+      "stableKey": "topic-08-045",
+      "partKey": "topic-08",
+      "position": 45,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "flu",
+        "meaningVi": "cảm cúm",
+        "ipa": "/fluː/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 24,
+        "questionNumber": 45
+      }
+    },
+    {
+      "stableKey": "topic-08-046",
+      "partKey": "topic-08",
+      "position": 46,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "foot",
+        "meaningVi": "bàn chân",
+        "ipa": "/fʊt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 24,
+        "questionNumber": 46
+      }
+    },
+    {
+      "stableKey": "topic-08-047",
+      "partKey": "topic-08",
+      "position": 47,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "get better/worse",
+        "meaningVi": "hơn / tệ hơn",
+        "ipa": "/ɡet/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 24,
+        "questionNumber": 47
+      }
+    },
+    {
+      "stableKey": "topic-08-048",
+      "partKey": "topic-08",
+      "position": 48,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "go jogging",
+        "meaningVi": "đi bộ thể dục",
+        "ipa": "/ɡəʊ//ˈdʒɒ:ɡ.ɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 24,
+        "questionNumber": 48
+      }
+    },
+    {
+      "stableKey": "topic-08-049",
+      "partKey": "topic-08",
+      "position": 49,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "gym",
+        "meaningVi": "phòng tập thể hình",
+        "ipa": "/dʒɪm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 24,
+        "questionNumber": 49
+      }
+    },
+    {
+      "stableKey": "topic-08-050",
+      "partKey": "topic-08",
+      "position": 50,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "gymnastics",
+        "meaningVi": "thể dục dụng cụ",
+        "ipa": "/dʒɪmˈnæs.tɪks/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 24,
+        "questionNumber": 50
+      }
+    },
+    {
+      "stableKey": "topic-08-051",
+      "partKey": "topic-08",
+      "position": 51,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "hair",
+        "meaningVi": "tóc",
+        "ipa": "/heər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 24,
+        "questionNumber": 51
+      }
+    },
+    {
+      "stableKey": "topic-08-052",
+      "partKey": "topic-08",
+      "position": 52,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "hand",
+        "meaningVi": "bàn tay",
+        "ipa": "/hænd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 24,
+        "questionNumber": 52
+      }
+    },
+    {
+      "stableKey": "topic-08-053",
+      "partKey": "topic-08",
+      "position": 53,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "head",
+        "meaningVi": "đầu",
+        "ipa": "/hed/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 24,
+        "questionNumber": 53
+      }
+    },
+    {
+      "stableKey": "topic-08-054",
+      "partKey": "topic-08",
+      "position": 54,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "headache",
+        "meaningVi": "đau đầu",
+        "ipa": "/ˈhed.eɪk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 24,
+        "questionNumber": 54
+      }
+    },
+    {
+      "stableKey": "topic-08-055",
+      "partKey": "topic-08",
+      "position": 55,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "health",
+        "meaningVi": "sức khoẻ",
+        "ipa": "/helθ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 24,
+        "questionNumber": 55
+      }
+    },
+    {
+      "stableKey": "topic-08-056",
+      "partKey": "topic-08",
+      "position": 56,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "hear",
+        "meaningVi": "nghe",
+        "ipa": "/hɪər/",
+        "partOfSpeech": "v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 24,
+        "questionNumber": 56
+      }
+    },
+    {
+      "stableKey": "topic-08-057",
+      "partKey": "topic-08",
+      "position": 57,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "heart",
+        "meaningVi": "trái tim",
+        "ipa": "/hɑːt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 24,
+        "questionNumber": 57
+      }
+    },
+    {
+      "stableKey": "topic-08-058",
+      "partKey": "topic-08",
+      "position": 58,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "heel",
+        "meaningVi": "gót chân",
+        "ipa": "/hiːl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 25,
+        "questionNumber": 58
+      }
+    },
+    {
+      "stableKey": "topic-08-059",
+      "partKey": "topic-08",
+      "position": 59,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "hospital",
+        "meaningVi": "bệnh viện",
+        "ipa": "/ˈhɒs.pɪ.təl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 25,
+        "questionNumber": 59
+      }
+    },
+    {
+      "stableKey": "topic-08-060",
+      "partKey": "topic-08",
+      "position": 60,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "hurt",
+        "meaningVi": "đau",
+        "ipa": "/hɜːt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 25,
+        "questionNumber": 60
+      }
+    },
+    {
+      "stableKey": "topic-08-061",
+      "partKey": "topic-08",
+      "position": 61,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "ill",
+        "meaningVi": "bị bệnh",
+        "ipa": "/ɪl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 25,
+        "questionNumber": 61
+      }
+    },
+    {
+      "stableKey": "topic-08-062",
+      "partKey": "topic-08",
+      "position": 62,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "illness",
+        "meaningVi": "bệnh",
+        "ipa": "/ˈɪl.nəs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 25,
+        "questionNumber": 62
+      }
+    },
+    {
+      "stableKey": "topic-08-063",
+      "partKey": "topic-08",
+      "position": 63,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "injure",
+        "meaningVi": "bị thương",
+        "ipa": "/ˈɪn.dʒər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 25,
+        "questionNumber": 63
+      }
+    },
+    {
+      "stableKey": "topic-08-064",
+      "partKey": "topic-08",
+      "position": 64,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "keep fit",
+        "meaningVi": "giữ cơ thể khoẻ",
+        "ipa": "/ˌkiːpˈfɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 25,
+        "questionNumber": 64
+      }
+    },
+    {
+      "stableKey": "topic-08-065",
+      "partKey": "topic-08",
+      "position": 65,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "knee",
+        "meaningVi": "đầu gối",
+        "ipa": "/niː/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 25,
+        "questionNumber": 65
+      }
+    },
+    {
+      "stableKey": "topic-08-066",
+      "partKey": "topic-08",
+      "position": 66,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "leg",
+        "meaningVi": "chân",
+        "ipa": "/leɡ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 25,
+        "questionNumber": 66
+      }
+    },
+    {
+      "stableKey": "topic-08-067",
+      "partKey": "topic-08",
+      "position": 67,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "lie down",
+        "meaningVi": "nằm xuống",
+        "ipa": "/laɪ. daʊn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 25,
+        "questionNumber": 67
+      }
+    },
+    {
+      "stableKey": "topic-08-068",
+      "partKey": "topic-08",
+      "position": 68,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "medicine",
+        "meaningVi": "thuốc",
+        "ipa": "/ˈmed.ɪ.sən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 25,
+        "questionNumber": 68
+      }
+    },
+    {
+      "stableKey": "topic-08-069",
+      "partKey": "topic-08",
+      "position": 69,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "nose",
+        "meaningVi": "mũi",
+        "ipa": "/nəʊz/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 25,
+        "questionNumber": 69
+      }
+    },
+    {
+      "stableKey": "topic-08-070",
+      "partKey": "topic-08",
+      "position": 70,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "nurse",
+        "meaningVi": "y tá",
+        "ipa": "/nɜːs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 25,
+        "questionNumber": 70
+      }
+    },
+    {
+      "stableKey": "topic-08-071",
+      "partKey": "topic-08",
+      "position": 71,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "operate",
+        "meaningVi": "phẫu thuật",
+        "ipa": "/ˈɒp.ər.eɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 25,
+        "questionNumber": 71
+      }
+    },
+    {
+      "stableKey": "topic-08-072",
+      "partKey": "topic-08",
+      "position": 72,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "operation",
+        "meaningVi": "cuộc phẫu thuật",
+        "ipa": "/ˌɒp.ərˈeɪ.ʃən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 25,
+        "questionNumber": 72
+      }
+    },
+    {
+      "stableKey": "topic-08-073",
+      "partKey": "topic-08",
+      "position": 73,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "pain",
+        "meaningVi": "chỗ đau",
+        "ipa": "/peɪn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 25,
+        "questionNumber": 73
+      }
+    },
+    {
+      "stableKey": "topic-08-074",
+      "partKey": "topic-08",
+      "position": 74,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "painful",
+        "meaningVi": "đau",
+        "ipa": "/ˈpeɪn.fəl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 25,
+        "questionNumber": 74
+      }
+    },
+    {
+      "stableKey": "topic-08-075",
+      "partKey": "topic-08",
+      "position": 75,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "patient",
+        "meaningVi": "bệnh nhân",
+        "ipa": "/ˈpeɪ.ʃənt/",
+        "partOfSpeech": "n"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 25,
+        "questionNumber": 75
+      }
+    },
+    {
+      "stableKey": "topic-08-076",
+      "partKey": "topic-08",
+      "position": 76,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "pharmacy",
+        "meaningVi": "nhà thuốc",
+        "ipa": "/ˈfɑː.mə.si/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 25,
+        "questionNumber": 76
+      }
+    },
+    {
+      "stableKey": "topic-08-077",
+      "partKey": "topic-08",
+      "position": 77,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "pill",
+        "meaningVi": "viên nén",
+        "ipa": "/pɪl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 25,
+        "questionNumber": 77
+      }
+    },
+    {
+      "stableKey": "topic-08-078",
+      "partKey": "topic-08",
+      "position": 78,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "prescription",
+        "meaningVi": "đơn thuốc",
+        "ipa": "/prɪˈ.skrɪp.ʃən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 25,
+        "questionNumber": 78
+      }
+    },
+    {
+      "stableKey": "topic-08-079",
+      "partKey": "topic-08",
+      "position": 79,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "problem",
+        "meaningVi": "vấn đề",
+        "ipa": "/prɒb.ləm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 25,
+        "questionNumber": 79
+      }
+    },
+    {
+      "stableKey": "topic-08-080",
+      "partKey": "topic-08",
+      "position": 80,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "recover",
+        "meaningVi": "bình phục",
+        "ipa": "/rɪˈkʌv.ər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 25,
+        "questionNumber": 80
+      }
+    },
+    {
+      "stableKey": "topic-08-081",
+      "partKey": "topic-08",
+      "position": 81,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "rest",
+        "meaningVi": "nghỉ ngơi",
+        "ipa": "/rest/",
+        "partOfSpeech": "n & v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 25,
+        "questionNumber": 81
+      }
+    },
+    {
+      "stableKey": "topic-08-082",
+      "partKey": "topic-08",
+      "position": 82,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "run",
+        "meaningVi": "chạy",
+        "ipa": "/rʌn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 25,
+        "questionNumber": 82
+      }
+    },
+    {
+      "stableKey": "topic-08-083",
+      "partKey": "topic-08",
+      "position": 83,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "shoulder",
+        "meaningVi": "vai",
+        "ipa": "/ˈʃəʊl.dər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 25,
+        "questionNumber": 83
+      }
+    },
+    {
+      "stableKey": "topic-08-084",
+      "partKey": "topic-08",
+      "position": 84,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "sick",
+        "meaningVi": "ốm, cảm",
+        "ipa": "/sɪk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 25,
+        "questionNumber": 84
+      }
+    },
+    {
+      "stableKey": "topic-08-085",
+      "partKey": "topic-08",
+      "position": 85,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "skin",
+        "meaningVi": "da",
+        "ipa": "/skɪn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 26,
+        "questionNumber": 85
+      }
+    },
+    {
+      "stableKey": "topic-08-086",
+      "partKey": "topic-08",
+      "position": 86,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "soap",
+        "meaningVi": "xà bông",
+        "ipa": "/səʊp/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 26,
+        "questionNumber": 86
+      }
+    },
+    {
+      "stableKey": "topic-08-087",
+      "partKey": "topic-08",
+      "position": 87,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "sore throat",
+        "meaningVi": "đau họng",
+        "ipa": "/ˌsɔːˈθrəʊt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 26,
+        "questionNumber": 87
+      }
+    },
+    {
+      "stableKey": "topic-08-088",
+      "partKey": "topic-08",
+      "position": 88,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "stomach",
+        "meaningVi": "dạ dày",
+        "ipa": "/ˈstʌm.ək/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 26,
+        "questionNumber": 88
+      }
+    },
+    {
+      "stableKey": "topic-08-089",
+      "partKey": "topic-08",
+      "position": 89,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "stomachache",
+        "meaningVi": "đau dạ dày",
+        "ipa": "/ˈstʌm.ək.eɪk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 26,
+        "questionNumber": 89
+      }
+    },
+    {
+      "stableKey": "topic-08-090",
+      "partKey": "topic-08",
+      "position": 90,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "stress",
+        "meaningVi": "áp lực",
+        "ipa": "/stres/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 26,
+        "questionNumber": 90
+      }
+    },
+    {
+      "stableKey": "topic-08-091",
+      "partKey": "topic-08",
+      "position": 91,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "swim",
+        "meaningVi": "bơi",
+        "ipa": "/swɪm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 26,
+        "questionNumber": 91
+      }
+    },
+    {
+      "stableKey": "topic-08-092",
+      "partKey": "topic-08",
+      "position": 92,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "tablet",
+        "meaningVi": "viên (thuốc)",
+        "ipa": "/ˈtæb.lət/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 26,
+        "questionNumber": 92
+      }
+    },
+    {
+      "stableKey": "topic-08-093",
+      "partKey": "topic-08",
+      "position": 93,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "take exercise",
+        "meaningVi": "tập thể dục",
+        "ipa": "/teɪk/ /ˈek.sə.saɪz/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 26,
+        "questionNumber": 93
+      }
+    },
+    {
+      "stableKey": "topic-08-094",
+      "partKey": "topic-08",
+      "position": 94,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "temperature",
+        "meaningVi": "nhiệt độ",
+        "ipa": "/ˈtem.prə.tʃər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 26,
+        "questionNumber": 94
+      }
+    },
+    {
+      "stableKey": "topic-08-095",
+      "partKey": "topic-08",
+      "position": 95,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "thumb",
+        "meaningVi": "ngón cái",
+        "ipa": "/θʌm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 26,
+        "questionNumber": 95
+      }
+    },
+    {
+      "stableKey": "topic-08-096",
+      "partKey": "topic-08",
+      "position": 96,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "toes",
+        "meaningVi": "ngón chân",
+        "ipa": "/təʊz/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 26,
+        "questionNumber": 96
+      }
+    },
+    {
+      "stableKey": "topic-08-097",
+      "partKey": "topic-08",
+      "position": 97,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "tooth",
+        "meaningVi": "răng",
+        "ipa": "/tuːθ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 26,
+        "questionNumber": 97
+      }
+    },
+    {
+      "stableKey": "topic-08-098",
+      "partKey": "topic-08",
+      "position": 98,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "toothache",
+        "meaningVi": "đau răng",
+        "ipa": "/ˈtuːθ.eɪk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 26,
+        "questionNumber": 98
+      }
+    },
+    {
+      "stableKey": "topic-08-099",
+      "partKey": "topic-08",
+      "position": 99,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "toothbrush",
+        "meaningVi": "bàn chải đánh răng",
+        "ipa": "/ˈtuːθ.brʌʃ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 26,
+        "questionNumber": 99
+      }
+    },
+    {
+      "stableKey": "topic-08-100",
+      "partKey": "topic-08",
+      "position": 100,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "walk",
+        "meaningVi": "đi bộ",
+        "ipa": "/wɔːk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 26,
+        "questionNumber": 100
+      }
+    },
+    {
+      "stableKey": "topic-08-101",
+      "partKey": "topic-08",
+      "position": 101,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "well",
+        "meaningVi": "tốt, khoẻ",
+        "ipa": "/wel/",
+        "partOfSpeech": "adj"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 26,
+        "questionNumber": 101
+      }
+    }
+  ]
+}

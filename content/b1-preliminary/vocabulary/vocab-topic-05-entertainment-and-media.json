@@ -1,0 +1,1868 @@
+{
+  "courseSlug": "b1-preliminary",
+  "skillCode": "VOCABULARY",
+  "exerciseType": "vocab_deck",
+  "slug": "vocab-topic-05-entertainment-and-media",
+  "title": "Topic 5: Entertainment and media",
+  "instructions": "Study the topic cards in short batches, then test yourself with Choose the meaning or Type the word.",
+  "difficulty": "B1",
+  "contentVersion": "1.0.0",
+  "source": {
+    "provider": "pet-vocab-v01",
+    "sourceUrl": null,
+    "permissionStatus": "permission-granted",
+    "attribution": "Supplied B1 PET vocabulary list (V01)"
+  },
+  "parts": [
+    {
+      "partKey": "topic-05",
+      "position": 1,
+      "title": "Topic 5: Entertainment and media",
+      "instructions": "Review the English headword, reveal pronunciation and meaning, or launch a review game.",
+      "stimulus": {
+        "kind": "none"
+      },
+      "metadata": {
+        "topicNumber": 5
+      }
+    }
+  ],
+  "items": [
+    {
+      "stableKey": "topic-05-001",
+      "partKey": "topic-05",
+      "position": 1,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "act",
+        "meaningVi": "diễn",
+        "ipa": "/ækt/",
+        "partOfSpeech": "v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 12,
+        "questionNumber": 1
+      }
+    },
+    {
+      "stableKey": "topic-05-002",
+      "partKey": "topic-05",
+      "position": 2,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "action",
+        "meaningVi": "hành động",
+        "ipa": "/ˈæk.ʃən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 12,
+        "questionNumber": 2
+      }
+    },
+    {
+      "stableKey": "topic-05-003",
+      "partKey": "topic-05",
+      "position": 3,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "actor",
+        "meaningVi": "diễn viên nam",
+        "ipa": "/ˈæk.tər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 12,
+        "questionNumber": 3
+      }
+    },
+    {
+      "stableKey": "topic-05-004",
+      "partKey": "topic-05",
+      "position": 4,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "actress",
+        "meaningVi": "diễn viên nữ",
+        "ipa": "/ˈæk.trəs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 12,
+        "questionNumber": 4
+      }
+    },
+    {
+      "stableKey": "topic-05-005",
+      "partKey": "topic-05",
+      "position": 5,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "ad",
+        "meaningVi": "quảng cáo",
+        "ipa": "/æd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 12,
+        "questionNumber": 5
+      }
+    },
+    {
+      "stableKey": "topic-05-006",
+      "partKey": "topic-05",
+      "position": 6,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "admission",
+        "meaningVi": "sự chấp thuận",
+        "ipa": "/ədˈmɪʃ.ən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 12,
+        "questionNumber": 6
+      }
+    },
+    {
+      "stableKey": "topic-05-007",
+      "partKey": "topic-05",
+      "position": 7,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "adventure",
+        "meaningVi": "cuộc phiêu lưu",
+        "ipa": "/ədˈven.tʃər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 12,
+        "questionNumber": 7
+      }
+    },
+    {
+      "stableKey": "topic-05-008",
+      "partKey": "topic-05",
+      "position": 8,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "advert",
+        "meaningVi": "quảng cáo",
+        "ipa": "/ˈæd.vɜːt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 12,
+        "questionNumber": 8
+      }
+    },
+    {
+      "stableKey": "topic-05-009",
+      "partKey": "topic-05",
+      "position": 9,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "advertisement",
+        "meaningVi": "mẫu quảng cáo",
+        "ipa": "/ədˈvɜː.tɪs.mənt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 12,
+        "questionNumber": 9
+      }
+    },
+    {
+      "stableKey": "topic-05-010",
+      "partKey": "topic-05",
+      "position": 10,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "art",
+        "meaningVi": "nghệ thuật",
+        "ipa": "/ɑːt"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 12,
+        "questionNumber": 10
+      }
+    },
+    {
+      "stableKey": "topic-05-011",
+      "partKey": "topic-05",
+      "position": 11,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "article",
+        "meaningVi": "bài báo",
+        "ipa": "/ˈɑː.tɪ.kəl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 12,
+        "questionNumber": 11
+      }
+    },
+    {
+      "stableKey": "topic-05-012",
+      "partKey": "topic-05",
+      "position": 12,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "audience",
+        "meaningVi": "khán giả",
+        "ipa": "/ˈɔː.di.əns/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 12,
+        "questionNumber": 12
+      }
+    },
+    {
+      "stableKey": "topic-05-013",
+      "partKey": "topic-05",
+      "position": 13,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "ballet",
+        "meaningVi": "múa ba lê",
+        "ipa": "/ˈbæl.eɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 12,
+        "questionNumber": 13
+      }
+    },
+    {
+      "stableKey": "topic-05-014",
+      "partKey": "topic-05",
+      "position": 14,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "band",
+        "meaningVi": "ban nhạc",
+        "ipa": "/bænd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 12,
+        "questionNumber": 14
+      }
+    },
+    {
+      "stableKey": "topic-05-015",
+      "partKey": "topic-05",
+      "position": 15,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "board game",
+        "meaningVi": "trò chơi dạng bảng",
+        "ipa": "/ˈbɔːd ˌɡeɪm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 12,
+        "questionNumber": 15
+      }
+    },
+    {
+      "stableKey": "topic-05-016",
+      "partKey": "topic-05",
+      "position": 16,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "book",
+        "meaningVi": "quyển sách",
+        "ipa": "/bʊk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 12,
+        "questionNumber": 16
+      }
+    },
+    {
+      "stableKey": "topic-05-017",
+      "partKey": "topic-05",
+      "position": 17,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "camera",
+        "meaningVi": "máy chụp hình",
+        "ipa": "/ˈkæm.rə/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 12,
+        "questionNumber": 17
+      }
+    },
+    {
+      "stableKey": "topic-05-018",
+      "partKey": "topic-05",
+      "position": 18,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "card",
+        "meaningVi": "thẻ",
+        "ipa": "/kɑːd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 12,
+        "questionNumber": 18
+      }
+    },
+    {
+      "stableKey": "topic-05-019",
+      "partKey": "topic-05",
+      "position": 19,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "cartoon",
+        "meaningVi": "phim hoạt hình",
+        "ipa": "/kɑːˈtuːn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 12,
+        "questionNumber": 19
+      }
+    },
+    {
+      "stableKey": "topic-05-020",
+      "partKey": "topic-05",
+      "position": 20,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "CD (player)",
+        "meaningVi": "đầu đĩa CD",
+        "variants": [
+          "CD",
+          "CD player"
+        ],
+        "ipa": "/ˌsiːˈdiː ˌpleɪ.ər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 12,
+        "questionNumber": 20
+      }
+    },
+    {
+      "stableKey": "topic-05-021",
+      "partKey": "topic-05",
+      "position": 21,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "celebrity",
+        "meaningVi": "người nổi tiếng",
+        "ipa": "/səˈleb.rə.ti/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 12,
+        "questionNumber": 21
+      }
+    },
+    {
+      "stableKey": "topic-05-022",
+      "partKey": "topic-05",
+      "position": 22,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "channel",
+        "meaningVi": "kênh",
+        "ipa": "/ˈtʃæn.əl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 13,
+        "questionNumber": 22
+      }
+    },
+    {
+      "stableKey": "topic-05-023",
+      "partKey": "topic-05",
+      "position": 23,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "chat show",
+        "meaningVi": "chương trình trò chuyện",
+        "ipa": "/ˈtʃæt ˌʃəʊ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 13,
+        "questionNumber": 23
+      }
+    },
+    {
+      "stableKey": "topic-05-024",
+      "partKey": "topic-05",
+      "position": 24,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "chess",
+        "meaningVi": "cờ",
+        "ipa": "/tʃes/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 13,
+        "questionNumber": 24
+      }
+    },
+    {
+      "stableKey": "topic-05-025",
+      "partKey": "topic-05",
+      "position": 25,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "cinema",
+        "meaningVi": "rạp chiếu phim",
+        "ipa": "/ˈsɪn.ə.mɑː/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 13,
+        "questionNumber": 25
+      }
+    },
+    {
+      "stableKey": "topic-05-026",
+      "partKey": "topic-05",
+      "position": 26,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "circus",
+        "meaningVi": "rạp xiếc",
+        "ipa": "/ˈsɜː.kəs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 13,
+        "questionNumber": 26
+      }
+    },
+    {
+      "stableKey": "topic-05-027",
+      "partKey": "topic-05",
+      "position": 27,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "classical music",
+        "meaningVi": "nhạc cổ điển",
+        "ipa": "/ˌklæs.ɪ.kəl ˈmjuː.zɪk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 13,
+        "questionNumber": 27
+      }
+    },
+    {
+      "stableKey": "topic-05-028",
+      "partKey": "topic-05",
+      "position": 28,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "comedy",
+        "meaningVi": "phim hài",
+        "ipa": "/ˈkɒm.ə.di/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 13,
+        "questionNumber": 28
+      }
+    },
+    {
+      "stableKey": "topic-05-029",
+      "partKey": "topic-05",
+      "position": 29,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "comic",
+        "meaningVi": "truyện tranh",
+        "ipa": "/ˈkɒm.ɪk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 13,
+        "questionNumber": 29
+      }
+    },
+    {
+      "stableKey": "topic-05-030",
+      "partKey": "topic-05",
+      "position": 30,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "competition",
+        "meaningVi": "cuộc thi",
+        "ipa": "/ˌkɒm.pəˈtɪʃ.ən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 13,
+        "questionNumber": 30
+      }
+    },
+    {
+      "stableKey": "topic-05-031",
+      "partKey": "topic-05",
+      "position": 31,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "concert",
+        "meaningVi": "buổi hòa nhạc",
+        "ipa": "/ˈkɒn.sət/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 13,
+        "questionNumber": 31
+      }
+    },
+    {
+      "stableKey": "topic-05-032",
+      "partKey": "topic-05",
+      "position": 32,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "CO-Rom",
+        "meaningVi": "ổ đĩa CD",
+        "ipa": "/kəʊ- rɒm /"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 13,
+        "questionNumber": 32
+      }
+    },
+    {
+      "stableKey": "topic-05-033",
+      "partKey": "topic-05",
+      "position": 33,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "dance",
+        "meaningVi": "nhảy",
+        "ipa": "/dɑːns/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 13,
+        "questionNumber": 33
+      }
+    },
+    {
+      "stableKey": "topic-05-034",
+      "partKey": "topic-05",
+      "position": 34,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "dancer",
+        "meaningVi": "vũ công",
+        "ipa": "/ˈdɑːn.sər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 13,
+        "questionNumber": 34
+      }
+    },
+    {
+      "stableKey": "topic-05-035",
+      "partKey": "topic-05",
+      "position": 35,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "disc",
+        "meaningVi": "đĩa",
+        "ipa": "/dɪsk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 13,
+        "questionNumber": 35
+      }
+    },
+    {
+      "stableKey": "topic-05-036",
+      "partKey": "topic-05",
+      "position": 36,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "disco",
+        "meaningVi": "clb khiêu vũ",
+        "ipa": "/ˈdɪs.kəʊ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 13,
+        "questionNumber": 36
+      }
+    },
+    {
+      "stableKey": "topic-05-037",
+      "partKey": "topic-05",
+      "position": 37,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "display",
+        "meaningVi": "trưng bày",
+        "ipa": "/dɪˈspleɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 13,
+        "questionNumber": 37
+      }
+    },
+    {
+      "stableKey": "topic-05-038",
+      "partKey": "topic-05",
+      "position": 38,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "DJ / disc jockey",
+        "meaningVi": "người chỉnh nhạc",
+        "variants": [
+          "DJ",
+          "disc jockey"
+        ],
+        "ipa": "/ˈdɪsk ˌdʒɒk.i/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 13,
+        "questionNumber": 38
+      }
+    },
+    {
+      "stableKey": "topic-05-039",
+      "partKey": "topic-05",
+      "position": 39,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "documentary",
+        "meaningVi": "phim tài liệu",
+        "ipa": "/ˌdɒk.jəˈmen.tər.i/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 13,
+        "questionNumber": 39
+      }
+    },
+    {
+      "stableKey": "topic-05-040",
+      "partKey": "topic-05",
+      "position": 40,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "drama",
+        "meaningVi": "vở kịch",
+        "ipa": "/ˈdrɑː.mə/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 13,
+        "questionNumber": 40
+      }
+    },
+    {
+      "stableKey": "topic-05-041",
+      "partKey": "topic-05",
+      "position": 41,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "draw",
+        "meaningVi": "vẽ",
+        "ipa": "/drɔː/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 13,
+        "questionNumber": 41
+      }
+    },
+    {
+      "stableKey": "topic-05-042",
+      "partKey": "topic-05",
+      "position": 42,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "drawing",
+        "meaningVi": "bức vẽ",
+        "ipa": "/ˈdrɔː.ɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 13,
+        "questionNumber": 42
+      }
+    },
+    {
+      "stableKey": "topic-05-043",
+      "partKey": "topic-05",
+      "position": 43,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "DVD (player)",
+        "meaningVi": "đầu DVD",
+        "variants": [
+          "DVD",
+          "DVD player"
+        ],
+        "ipa": "/ˌdiː.viːˈdiː. ˈpleɪ.ər /"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 13,
+        "questionNumber": 43
+      }
+    },
+    {
+      "stableKey": "topic-05-044",
+      "partKey": "topic-05",
+      "position": 44,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "entrance",
+        "meaningVi": "cổng vào",
+        "ipa": "/ˈen.trəns/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 13,
+        "questionNumber": 44
+      }
+    },
+    {
+      "stableKey": "topic-05-045",
+      "partKey": "topic-05",
+      "position": 45,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "exhibition",
+        "meaningVi": "buổi triển lãm",
+        "ipa": "/ˌek.sɪˈbɪʃ.ən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 13,
+        "questionNumber": 45
+      }
+    },
+    {
+      "stableKey": "topic-05-046",
+      "partKey": "topic-05",
+      "position": 46,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "exit",
+        "meaningVi": "lối thoát",
+        "ipa": "/ˈek.sɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 13,
+        "questionNumber": 46
+      }
+    },
+    {
+      "stableKey": "topic-05-047",
+      "partKey": "topic-05",
+      "position": 47,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "festival",
+        "meaningVi": "lễ hội",
+        "ipa": "/ˈfes.tɪ.vəl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 13,
+        "questionNumber": 47
+      }
+    },
+    {
+      "stableKey": "topic-05-048",
+      "partKey": "topic-05",
+      "position": 48,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "film",
+        "meaningVi": "phim ảnh",
+        "ipa": "/fɪlm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 13,
+        "questionNumber": 48
+      }
+    },
+    {
+      "stableKey": "topic-05-049",
+      "partKey": "topic-05",
+      "position": 49,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "film maker",
+        "meaningVi": "nhà sản xuất phim",
+        "ipa": "/ˈfɪlmˌmeɪ.kər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 14,
+        "questionNumber": 49
+      }
+    },
+    {
+      "stableKey": "topic-05-050",
+      "partKey": "topic-05",
+      "position": 50,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "film star",
+        "meaningVi": "ngôi sao điện ảnh",
+        "ipa": "/ˈfɪlm ˌstɑːr/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 14,
+        "questionNumber": 50
+      }
+    },
+    {
+      "stableKey": "topic-05-051",
+      "partKey": "topic-05",
+      "position": 51,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "fireworks",
+        "meaningVi": "pháo hoa",
+        "ipa": "/ˈfɑɪərˌwɜrks/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 14,
+        "questionNumber": 51
+      }
+    },
+    {
+      "stableKey": "topic-05-052",
+      "partKey": "topic-05",
+      "position": 52,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "folk music",
+        "meaningVi": "nhạc dân gia",
+        "ipa": "/ˈfoʊk ˌmju·zɪk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 14,
+        "questionNumber": 52
+      }
+    },
+    {
+      "stableKey": "topic-05-053",
+      "partKey": "topic-05",
+      "position": 53,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "fun",
+        "meaningVi": "vui vẻ",
+        "ipa": "/fʌn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 14,
+        "questionNumber": 53
+      }
+    },
+    {
+      "stableKey": "topic-05-054",
+      "partKey": "topic-05",
+      "position": 54,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "go out",
+        "meaningVi": "hẹn hò",
+        "ipa": "/ɡəʊ. aʊt /"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 14,
+        "questionNumber": 54
+      }
+    },
+    {
+      "stableKey": "topic-05-055",
+      "partKey": "topic-05",
+      "position": 55,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "group",
+        "meaningVi": "nhóm, đội",
+        "ipa": "/ɡruːp/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 14,
+        "questionNumber": 55
+      }
+    },
+    {
+      "stableKey": "topic-05-056",
+      "partKey": "topic-05",
+      "position": 56,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "guitar",
+        "meaningVi": "đàn ghita",
+        "ipa": "/ɡɪˈtɑːr/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 14,
+        "questionNumber": 56
+      }
+    },
+    {
+      "stableKey": "topic-05-057",
+      "partKey": "topic-05",
+      "position": 57,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "guitarist",
+        "meaningVi": "nghệ sĩ ghita",
+        "ipa": "/ɡɪˈtɑː.rɪst/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 14,
+        "questionNumber": 57
+      }
+    },
+    {
+      "stableKey": "topic-05-058",
+      "partKey": "topic-05",
+      "position": 58,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "headline",
+        "meaningVi": "tiêu đề",
+        "ipa": "/ˈhed.laɪn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 14,
+        "questionNumber": 58
+      }
+    },
+    {
+      "stableKey": "topic-05-059",
+      "partKey": "topic-05",
+      "position": 59,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "hero",
+        "meaningVi": "anh hùng",
+        "ipa": "/ˈhɪə.rəʊ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 14,
+        "questionNumber": 59
+      }
+    },
+    {
+      "stableKey": "topic-05-060",
+      "partKey": "topic-05",
+      "position": 60,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "heroine",
+        "meaningVi": "nữ anh hùng",
+        "ipa": "/ˈher.əʊ.ɪn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 14,
+        "questionNumber": 60
+      }
+    },
+    {
+      "stableKey": "topic-05-061",
+      "partKey": "topic-05",
+      "position": 61,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "hip hop",
+        "meaningVi": "nhạc hip-hop",
+        "ipa": "/ˈhɪp.hɒp/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 14,
+        "questionNumber": 61
+      }
+    },
+    {
+      "stableKey": "topic-05-062",
+      "partKey": "topic-05",
+      "position": 62,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "hit song",
+        "meaningVi": "ca khúc hit",
+        "ipa": "/hɪt. sɒŋ /"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 14,
+        "questionNumber": 62
+      }
+    },
+    {
+      "stableKey": "topic-05-063",
+      "partKey": "topic-05",
+      "position": 63,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "horror",
+        "meaningVi": "kinh dị",
+        "ipa": "/ˈhɒr.ər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 14,
+        "questionNumber": 63
+      }
+    },
+    {
+      "stableKey": "topic-05-064",
+      "partKey": "topic-05",
+      "position": 64,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "instrument",
+        "meaningVi": "nhạc cụ",
+        "ipa": "/ˈɪn.strə.mənt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 14,
+        "questionNumber": 64
+      }
+    },
+    {
+      "stableKey": "topic-05-065",
+      "partKey": "topic-05",
+      "position": 65,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "interval",
+        "meaningVi": "chuyển cảnh",
+        "ipa": "/ˈɪn.tə.vəl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 14,
+        "questionNumber": 65
+      }
+    },
+    {
+      "stableKey": "topic-05-066",
+      "partKey": "topic-05",
+      "position": 66,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "interview(er)",
+        "meaningVi": "người phỏng vấn",
+        "variants": [
+          "interview",
+          "interviewer"
+        ],
+        "ipa": "/ˈɪn.tə.vjuː.ər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 14,
+        "questionNumber": 66
+      }
+    },
+    {
+      "stableKey": "topic-05-067",
+      "partKey": "topic-05",
+      "position": 67,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "jazz music",
+        "meaningVi": "nhạc jazz",
+        "ipa": "/dʒæz. ˈmjuː.zɪk /"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 14,
+        "questionNumber": 67
+      }
+    },
+    {
+      "stableKey": "topic-05-068",
+      "partKey": "topic-05",
+      "position": 68,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "journalist",
+        "meaningVi": "nhà báo",
+        "ipa": "/ˈdʒɜː.nə.lɪst/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 14,
+        "questionNumber": 68
+      }
+    },
+    {
+      "stableKey": "topic-05-069",
+      "partKey": "topic-05",
+      "position": 69,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "keyboard",
+        "meaningVi": "bàn phím",
+        "ipa": "/ˈkiː.bɔːd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 14,
+        "questionNumber": 69
+      }
+    },
+    {
+      "stableKey": "topic-05-070",
+      "partKey": "topic-05",
+      "position": 70,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "laugh",
+        "meaningVi": "cười to tiếng",
+        "ipa": "/lɑːf/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 14,
+        "questionNumber": 70
+      }
+    },
+    {
+      "stableKey": "topic-05-071",
+      "partKey": "topic-05",
+      "position": 71,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "listen to",
+        "meaningVi": "lắng nghe",
+        "ipa": "/ˈlɪs.ən. tuː /"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 14,
+        "questionNumber": 71
+      }
+    },
+    {
+      "stableKey": "topic-05-072",
+      "partKey": "topic-05",
+      "position": 72,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "look at",
+        "meaningVi": "nhìn",
+        "ipa": "/lʊk. æt /"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 14,
+        "questionNumber": 72
+      }
+    },
+    {
+      "stableKey": "topic-05-073",
+      "partKey": "topic-05",
+      "position": 73,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "magazine",
+        "meaningVi": "tạp chí",
+        "ipa": "/ˌmæɡ.əˈziːn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 14,
+        "questionNumber": 73
+      }
+    },
+    {
+      "stableKey": "topic-05-074",
+      "partKey": "topic-05",
+      "position": 74,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "magic",
+        "meaningVi": "phép thuật",
+        "ipa": "/ˈmædʒ.ɪk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 14,
+        "questionNumber": 74
+      }
+    },
+    {
+      "stableKey": "topic-05-075",
+      "partKey": "topic-05",
+      "position": 75,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "MP3 player",
+        "meaningVi": "máy nghe nhạc",
+        "ipa": "/em.piːˈθriː ˌpleɪ.ər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 14,
+        "questionNumber": 75
+      }
+    },
+    {
+      "stableKey": "topic-05-076",
+      "partKey": "topic-05",
+      "position": 76,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "museum",
+        "meaningVi": "viện bảo tang",
+        "ipa": "/mjuːˈziː.əm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 15,
+        "questionNumber": 76
+      }
+    },
+    {
+      "stableKey": "topic-05-077",
+      "partKey": "topic-05",
+      "position": 77,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "music",
+        "meaningVi": "âm nhạc",
+        "ipa": "/ˈmjuː.zɪk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 15,
+        "questionNumber": 77
+      }
+    },
+    {
+      "stableKey": "topic-05-078",
+      "partKey": "topic-05",
+      "position": 78,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "musician",
+        "meaningVi": "nhạc sĩ",
+        "ipa": "/mjuːˈzɪʃ.ən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 15,
+        "questionNumber": 78
+      }
+    },
+    {
+      "stableKey": "topic-05-079",
+      "partKey": "topic-05",
+      "position": 79,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "news",
+        "meaningVi": "tin tức",
+        "ipa": "/njuːz/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 15,
+        "questionNumber": 79
+      }
+    },
+    {
+      "stableKey": "topic-05-080",
+      "partKey": "topic-05",
+      "position": 80,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "newspaper",
+        "meaningVi": "báo chí",
+        "ipa": "/ˈnjuːzˌpeɪ.pər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 15,
+        "questionNumber": 80
+      }
+    },
+    {
+      "stableKey": "topic-05-081",
+      "partKey": "topic-05",
+      "position": 81,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "opera",
+        "meaningVi": "nhạc opera",
+        "ipa": "/ˈɒp.ər.ə/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 15,
+        "questionNumber": 81
+      }
+    },
+    {
+      "stableKey": "topic-05-082",
+      "partKey": "topic-05",
+      "position": 82,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "orchestra",
+        "meaningVi": "dàn nhạc giao hưởng",
+        "ipa": "/ˈɔː.kɪ.strə/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 15,
+        "questionNumber": 82
+      }
+    },
+    {
+      "stableKey": "topic-05-083",
+      "partKey": "topic-05",
+      "position": 83,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "paint",
+        "meaningVi": "màu sơn",
+        "ipa": "/peɪnt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 15,
+        "questionNumber": 83
+      }
+    },
+    {
+      "stableKey": "topic-05-084",
+      "partKey": "topic-05",
+      "position": 84,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "painter",
+        "meaningVi": "họa sĩ",
+        "ipa": "/ˈpeɪn.tər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 15,
+        "questionNumber": 84
+      }
+    },
+    {
+      "stableKey": "topic-05-085",
+      "partKey": "topic-05",
+      "position": 85,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "perform",
+        "meaningVi": "trình diễn",
+        "ipa": "/pəˈfɔːm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 15,
+        "questionNumber": 85
+      }
+    },
+    {
+      "stableKey": "topic-05-086",
+      "partKey": "topic-05",
+      "position": 86,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "performance",
+        "meaningVi": "tiết mục",
+        "ipa": "/pəˈfɔː.məns/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 15,
+        "questionNumber": 86
+      }
+    },
+    {
+      "stableKey": "topic-05-087",
+      "partKey": "topic-05",
+      "position": 87,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "performer",
+        "meaningVi": "người biểu diễn",
+        "ipa": "/pəˈfɔː.mər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 15,
+        "questionNumber": 87
+      }
+    },
+    {
+      "stableKey": "topic-05-088",
+      "partKey": "topic-05",
+      "position": 88,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "play",
+        "meaningVi": "vở kịch",
+        "ipa": "/pleɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 15,
+        "questionNumber": 88
+      }
+    },
+    {
+      "stableKey": "topic-05-089",
+      "partKey": "topic-05",
+      "position": 89,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "poem",
+        "meaningVi": "bài thơ",
+        "ipa": "/ˈpəʊ.ɪm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 15,
+        "questionNumber": 89
+      }
+    },
+    {
+      "stableKey": "topic-05-090",
+      "partKey": "topic-05",
+      "position": 90,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "pop music",
+        "meaningVi": "nhạc pop",
+        "ipa": "/pɒp ˈmjuː.zɪk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 15,
+        "questionNumber": 90
+      }
+    },
+    {
+      "stableKey": "topic-05-091",
+      "partKey": "topic-05",
+      "position": 91,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "programme",
+        "meaningVi": "chương trình",
+        "ipa": "/ˈprəʊ.ɡræm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 15,
+        "questionNumber": 91
+      }
+    },
+    {
+      "stableKey": "topic-05-092",
+      "partKey": "topic-05",
+      "position": 92,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "quiz",
+        "meaningVi": "câu đố",
+        "ipa": "/kwɪz/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 15,
+        "questionNumber": 92
+      }
+    },
+    {
+      "stableKey": "topic-05-093",
+      "partKey": "topic-05",
+      "position": 93,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "recording",
+        "meaningVi": "bản ghi âm",
+        "ipa": "/rɪˈkɔː.dɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 15,
+        "questionNumber": 93
+      }
+    },
+    {
+      "stableKey": "topic-05-094",
+      "partKey": "topic-05",
+      "position": 94,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "review",
+        "meaningVi": "phê bình",
+        "ipa": "/rɪˈvjuː/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 15,
+        "questionNumber": 94
+      }
+    },
+    {
+      "stableKey": "topic-05-095",
+      "partKey": "topic-05",
+      "position": 95,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "rock music",
+        "meaningVi": "nhạc rock",
+        "ipa": "/rɒk. ˈmjuː.zɪk /"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 15,
+        "questionNumber": 95
+      }
+    },
+    {
+      "stableKey": "topic-05-096",
+      "partKey": "topic-05",
+      "position": 96,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "romantic",
+        "meaningVi": "lãng mạn",
+        "ipa": "/rəʊˈmæntɪk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 15,
+        "questionNumber": 96
+      }
+    },
+    {
+      "stableKey": "topic-05-097",
+      "partKey": "topic-05",
+      "position": 97,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "row",
+        "meaningVi": "hàng, dãy (ghế)",
+        "ipa": "/rəʊ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 15,
+        "questionNumber": 97
+      }
+    },
+    {
+      "stableKey": "topic-05-098",
+      "partKey": "topic-05",
+      "position": 98,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "scene",
+        "meaningVi": "cảnh phim",
+        "ipa": "/siːn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 15,
+        "questionNumber": 98
+      }
+    },
+    {
+      "stableKey": "topic-05-099",
+      "partKey": "topic-05",
+      "position": 99,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "series",
+        "meaningVi": "đợt, chuỗi",
+        "ipa": "/ˈsɪə.riːz/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 15,
+        "questionNumber": 99
+      }
+    },
+    {
+      "stableKey": "topic-05-100",
+      "partKey": "topic-05",
+      "position": 100,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "soap opera",
+        "meaningVi": "vở kịch nhiều kì",
+        "ipa": "/ˈsəʊp ˌɒp.ər.ə/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 15,
+        "questionNumber": 100
+      }
+    },
+    {
+      "stableKey": "topic-05-101",
+      "partKey": "topic-05",
+      "position": 101,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "stage",
+        "meaningVi": "sân khấu",
+        "ipa": "/steɪdʒ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 15,
+        "questionNumber": 101
+      }
+    },
+    {
+      "stableKey": "topic-05-102",
+      "partKey": "topic-05",
+      "position": 102,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "star",
+        "meaningVi": "ngôi sao",
+        "ipa": "/stɑː(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 15,
+        "questionNumber": 102
+      }
+    },
+    {
+      "stableKey": "topic-05-103",
+      "partKey": "topic-05",
+      "position": 103,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "studio",
+        "meaningVi": "phòng thu",
+        "ipa": "/ˈstjuːdiəʊ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 16,
+        "questionNumber": 103
+      }
+    },
+    {
+      "stableKey": "topic-05-104",
+      "partKey": "topic-05",
+      "position": 104,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "talk show",
+        "meaningVi": "chương trình trò chuyện",
+        "ipa": "/ˈtɔːk ˌʃəʊ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 16,
+        "questionNumber": 104
+      }
+    },
+    {
+      "stableKey": "topic-05-105",
+      "partKey": "topic-05",
+      "position": 105,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "television",
+        "meaningVi": "ti vi",
+        "ipa": "/ˈtelɪvɪʒn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 16,
+        "questionNumber": 105
+      }
+    },
+    {
+      "stableKey": "topic-05-106",
+      "partKey": "topic-05",
+      "position": 106,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "thriller",
+        "meaningVi": "phim kinh dị",
+        "ipa": "/ˈθrɪlə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 16,
+        "questionNumber": 106
+      }
+    },
+    {
+      "stableKey": "topic-05-107",
+      "partKey": "topic-05",
+      "position": 107,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "video",
+        "meaningVi": "đoạn phim",
+        "ipa": "/ˈvɪd.i.əʊ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 16,
+        "questionNumber": 107
+      }
+    }
+  ]
+}

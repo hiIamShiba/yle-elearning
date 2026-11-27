@@ -1,0 +1,2466 @@
+{
+  "courseSlug": "b1-preliminary",
+  "skillCode": "VOCABULARY",
+  "exerciseType": "vocab_deck",
+  "slug": "vocab-topic-10-house-and-home",
+  "title": "Topic 10: House and home",
+  "instructions": "Study the topic cards in short batches, then test yourself with Choose the meaning or Type the word.",
+  "difficulty": "B1",
+  "contentVersion": "1.0.0",
+  "source": {
+    "provider": "pet-vocab-v01",
+    "sourceUrl": null,
+    "permissionStatus": "permission-granted",
+    "attribution": "Supplied B1 PET vocabulary list (V01)"
+  },
+  "parts": [
+    {
+      "partKey": "topic-10",
+      "position": 1,
+      "title": "Topic 10: House and home",
+      "instructions": "Review the English headword, reveal pronunciation and meaning, or launch a review game.",
+      "stimulus": {
+        "kind": "none"
+      },
+      "metadata": {
+        "topicNumber": 10
+      }
+    }
+  ],
+  "items": [
+    {
+      "stableKey": "topic-10-001",
+      "partKey": "topic-10",
+      "position": 1,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Accommodation",
+        "meaningVi": "chỗ ở",
+        "ipa": "/əˌkɒm.əˈdeɪ.ʃən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 28,
+        "questionNumber": 1
+      }
+    },
+    {
+      "stableKey": "topic-10-002",
+      "partKey": "topic-10",
+      "position": 2,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Address",
+        "meaningVi": "địa chỉ",
+        "ipa": "/əˈdres/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 28,
+        "questionNumber": 2
+      }
+    },
+    {
+      "stableKey": "topic-10-003",
+      "partKey": "topic-10",
+      "position": 3,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Air conditioning",
+        "meaningVi": "máy lạnh",
+        "ipa": "/ˈeə kənˌdɪʃ.ən.ɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 28,
+        "questionNumber": 3
+      }
+    },
+    {
+      "stableKey": "topic-10-004",
+      "partKey": "topic-10",
+      "position": 4,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Alarm (fire/car)",
+        "meaningVi": "chuông báo động",
+        "variants": [
+          "Alarm",
+          "Alarm fire/car"
+        ],
+        "ipa": "/əˈlɑːm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 28,
+        "questionNumber": 4
+      }
+    },
+    {
+      "stableKey": "topic-10-005",
+      "partKey": "topic-10",
+      "position": 5,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Alarm clock",
+        "meaningVi": "chuông báo thức",
+        "ipa": "/əˈlɑːmˌklɒk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 29,
+        "questionNumber": 5
+      }
+    },
+    {
+      "stableKey": "topic-10-006",
+      "partKey": "topic-10",
+      "position": 6,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Antique",
+        "meaningVi": "đồ cổ",
+        "ipa": "/ænˈtiːk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 29,
+        "questionNumber": 6
+      }
+    },
+    {
+      "stableKey": "topic-10-007",
+      "partKey": "topic-10",
+      "position": 7,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Apartment",
+        "meaningVi": "chung cư",
+        "ipa": "/əˈpɑːt.mənt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 29,
+        "questionNumber": 7
+      }
+    },
+    {
+      "stableKey": "topic-10-008",
+      "partKey": "topic-10",
+      "position": 8,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Armchair",
+        "meaningVi": "ghế bành",
+        "ipa": "/ˈɑːm.tʃeər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 29,
+        "questionNumber": 8
+      }
+    },
+    {
+      "stableKey": "topic-10-009",
+      "partKey": "topic-10",
+      "position": 9,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Balcony",
+        "meaningVi": "ban công",
+        "ipa": "/ˈbæl.kə.ni/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 29,
+        "questionNumber": 9
+      }
+    },
+    {
+      "stableKey": "topic-10-010",
+      "partKey": "topic-10",
+      "position": 10,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Basin",
+        "meaningVi": "bồn rửa mặt",
+        "ipa": "/ˈbeɪ.sən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 29,
+        "questionNumber": 10
+      }
+    },
+    {
+      "stableKey": "topic-10-011",
+      "partKey": "topic-10",
+      "position": 11,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Bath(tub)",
+        "meaningVi": "bồn tắm",
+        "variants": [
+          "Bath",
+          "Bathtub"
+        ],
+        "ipa": "/ˈbɑːθ.(tʌb)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 29,
+        "questionNumber": 11
+      }
+    },
+    {
+      "stableKey": "topic-10-012",
+      "partKey": "topic-10",
+      "position": 12,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Bathroom",
+        "meaningVi": "phòng tắm",
+        "ipa": "/ˈbɑːθ.ruːm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 29,
+        "questionNumber": 12
+      }
+    },
+    {
+      "stableKey": "topic-10-013",
+      "partKey": "topic-10",
+      "position": 13,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Bed",
+        "meaningVi": "giường ngủ",
+        "ipa": "/bed/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 29,
+        "questionNumber": 13
+      }
+    },
+    {
+      "stableKey": "topic-10-014",
+      "partKey": "topic-10",
+      "position": 14,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Bedroom",
+        "meaningVi": "phòng ngủ",
+        "ipa": "/ˈbed.ruːm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 29,
+        "questionNumber": 14
+      }
+    },
+    {
+      "stableKey": "topic-10-015",
+      "partKey": "topic-10",
+      "position": 15,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Bell bin",
+        "meaningVi": "thùng rác",
+        "ipa": "/bel/ /bɪn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 29,
+        "questionNumber": 15
+      }
+    },
+    {
+      "stableKey": "topic-10-016",
+      "partKey": "topic-10",
+      "position": 16,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Blanket",
+        "meaningVi": "cái chăn",
+        "ipa": "/ˈblæŋ.kɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 29,
+        "questionNumber": 16
+      }
+    },
+    {
+      "stableKey": "topic-10-017",
+      "partKey": "topic-10",
+      "position": 17,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Blind",
+        "meaningVi": "cái màn",
+        "ipa": "/blaɪnd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 29,
+        "questionNumber": 17
+      }
+    },
+    {
+      "stableKey": "topic-10-018",
+      "partKey": "topic-10",
+      "position": 18,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Block",
+        "meaningVi": "khối",
+        "ipa": "/blɒk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 29,
+        "questionNumber": 18
+      }
+    },
+    {
+      "stableKey": "topic-10-019",
+      "partKey": "topic-10",
+      "position": 19,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Board",
+        "meaningVi": "cái bảng",
+        "ipa": "/bɔːd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 29,
+        "questionNumber": 19
+      }
+    },
+    {
+      "stableKey": "topic-10-020",
+      "partKey": "topic-10",
+      "position": 20,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Bookcase",
+        "meaningVi": "tủ sách",
+        "ipa": "/ˈbʊk.keɪs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 29,
+        "questionNumber": 20
+      }
+    },
+    {
+      "stableKey": "topic-10-021",
+      "partKey": "topic-10",
+      "position": 21,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Bookshelf",
+        "meaningVi": "kệ sách",
+        "ipa": "/ˈbʊk.ʃelf/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 29,
+        "questionNumber": 21
+      }
+    },
+    {
+      "stableKey": "topic-10-022",
+      "partKey": "topic-10",
+      "position": 22,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Bowl",
+        "meaningVi": "cái tô",
+        "ipa": "/bəʊl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 29,
+        "questionNumber": 22
+      }
+    },
+    {
+      "stableKey": "topic-10-023",
+      "partKey": "topic-10",
+      "position": 23,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Box",
+        "meaningVi": "cái hộp",
+        "ipa": "/bɒks/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 29,
+        "questionNumber": 23
+      }
+    },
+    {
+      "stableKey": "topic-10-024",
+      "partKey": "topic-10",
+      "position": 24,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Brush",
+        "meaningVi": "bàn chải",
+        "ipa": "/brʌʃ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 29,
+        "questionNumber": 24
+      }
+    },
+    {
+      "stableKey": "topic-10-025",
+      "partKey": "topic-10",
+      "position": 25,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Bucket",
+        "meaningVi": "cái xô",
+        "ipa": "/ˈbʌk.ɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 29,
+        "questionNumber": 25
+      }
+    },
+    {
+      "stableKey": "topic-10-026",
+      "partKey": "topic-10",
+      "position": 26,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Bulb",
+        "meaningVi": "bóng đèn tròn",
+        "ipa": "/bʌlb/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 29,
+        "questionNumber": 26
+      }
+    },
+    {
+      "stableKey": "topic-10-027",
+      "partKey": "topic-10",
+      "position": 27,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Candle",
+        "meaningVi": "nến",
+        "ipa": "/ˈkæn.dəl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 29,
+        "questionNumber": 27
+      }
+    },
+    {
+      "stableKey": "topic-10-028",
+      "partKey": "topic-10",
+      "position": 28,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Carpet",
+        "meaningVi": "thảm",
+        "ipa": "/ˈkɑː.pɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 29,
+        "questionNumber": 28
+      }
+    },
+    {
+      "stableKey": "topic-10-029",
+      "partKey": "topic-10",
+      "position": 29,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Ceiling",
+        "meaningVi": "trần nhà",
+        "ipa": "/ˈsiː.lɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 29,
+        "questionNumber": 29
+      }
+    },
+    {
+      "stableKey": "topic-10-030",
+      "partKey": "topic-10",
+      "position": 30,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Cellar",
+        "meaningVi": "hầm",
+        "ipa": "/ˈsel.ər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 29,
+        "questionNumber": 30
+      }
+    },
+    {
+      "stableKey": "topic-10-031",
+      "partKey": "topic-10",
+      "position": 31,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Central heating",
+        "meaningVi": "hệ thống sưởi",
+        "ipa": "/ˌsen.trəlˈhiː.tɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 29,
+        "questionNumber": 31
+      }
+    },
+    {
+      "stableKey": "topic-10-032",
+      "partKey": "topic-10",
+      "position": 32,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Chair",
+        "meaningVi": "ghế",
+        "ipa": "/tʃeər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 30,
+        "questionNumber": 32
+      }
+    },
+    {
+      "stableKey": "topic-10-033",
+      "partKey": "topic-10",
+      "position": 33,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Channel (with TV)",
+        "meaningVi": "kênh",
+        "variants": [
+          "Channel",
+          "Channel with TV"
+        ],
+        "ipa": "/ˈtʃæn.əl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 30,
+        "questionNumber": 33
+      }
+    },
+    {
+      "stableKey": "topic-10-034",
+      "partKey": "topic-10",
+      "position": 34,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Chest of drawers",
+        "meaningVi": "tủ ngăn kéo",
+        "ipa": "/ˌtʃest əvˈdrɔː z/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 30,
+        "questionNumber": 34
+      }
+    },
+    {
+      "stableKey": "topic-10-035",
+      "partKey": "topic-10",
+      "position": 35,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Clock",
+        "meaningVi": "đồng hồ treo tường",
+        "ipa": "/klɒk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 30,
+        "questionNumber": 35
+      }
+    },
+    {
+      "stableKey": "topic-10-036",
+      "partKey": "topic-10",
+      "position": 36,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Computer",
+        "meaningVi": "máy tính",
+        "ipa": "/kəmˈpjuː.tər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 30,
+        "questionNumber": 36
+      }
+    },
+    {
+      "stableKey": "topic-10-037",
+      "partKey": "topic-10",
+      "position": 37,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Cooker",
+        "meaningVi": "nồi cơm điện",
+        "ipa": "/ˈkʊk.ər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 30,
+        "questionNumber": 37
+      }
+    },
+    {
+      "stableKey": "topic-10-038",
+      "partKey": "topic-10",
+      "position": 38,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Cottage",
+        "meaningVi": "nhà tranh",
+        "ipa": "/ˈkɒt.ɪdʒ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 30,
+        "questionNumber": 38
+      }
+    },
+    {
+      "stableKey": "topic-10-039",
+      "partKey": "topic-10",
+      "position": 39,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Cupboard",
+        "meaningVi": "tủ bếp",
+        "ipa": "/ˈkʌb.əd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 30,
+        "questionNumber": 39
+      }
+    },
+    {
+      "stableKey": "topic-10-040",
+      "partKey": "topic-10",
+      "position": 40,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Curtain",
+        "meaningVi": "tấm màn",
+        "ipa": "/ˈkɜː.tən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 30,
+        "questionNumber": 40
+      }
+    },
+    {
+      "stableKey": "topic-10-041",
+      "partKey": "topic-10",
+      "position": 41,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Cushion",
+        "meaningVi": "cái đệm",
+        "ipa": "/ˈkʊʃ.ən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 30,
+        "questionNumber": 41
+      }
+    },
+    {
+      "stableKey": "topic-10-042",
+      "partKey": "topic-10",
+      "position": 42,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Digital",
+        "meaningVi": "kỹ thuật số",
+        "ipa": "/ˈdɪdʒ.ɪ.təl/",
+        "partOfSpeech": "adj"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 30,
+        "questionNumber": 42
+      }
+    },
+    {
+      "stableKey": "topic-10-043",
+      "partKey": "topic-10",
+      "position": 43,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Dining room",
+        "meaningVi": "phòng ăn",
+        "ipa": "/ˈdaɪ.nɪŋˌruːm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 30,
+        "questionNumber": 43
+      }
+    },
+    {
+      "stableKey": "topic-10-044",
+      "partKey": "topic-10",
+      "position": 44,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Dish",
+        "meaningVi": "dĩa",
+        "ipa": "/dɪʃ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 30,
+        "questionNumber": 44
+      }
+    },
+    {
+      "stableKey": "topic-10-045",
+      "partKey": "topic-10",
+      "position": 45,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Dishwasher",
+        "meaningVi": "máy rửa chén",
+        "ipa": "/ˈdɪʃˌwɒʃ.ər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 30,
+        "questionNumber": 45
+      }
+    },
+    {
+      "stableKey": "topic-10-046",
+      "partKey": "topic-10",
+      "position": 46,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Door",
+        "meaningVi": "cửa",
+        "ipa": "/dɔːr/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 30,
+        "questionNumber": 46
+      }
+    },
+    {
+      "stableKey": "topic-10-047",
+      "partKey": "topic-10",
+      "position": 47,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Downstair",
+        "meaningVi": "tầng dưới",
+        "ipa": "/ˌdaʊnˈsteəz/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 30,
+        "questionNumber": 47
+      }
+    },
+    {
+      "stableKey": "topic-10-048",
+      "partKey": "topic-10",
+      "position": 48,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Drawer",
+        "meaningVi": "ngăn kéo",
+        "ipa": "/drɔːr/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 30,
+        "questionNumber": 48
+      }
+    },
+    {
+      "stableKey": "topic-10-049",
+      "partKey": "topic-10",
+      "position": 49,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Dustbin",
+        "meaningVi": "thùng rác",
+        "ipa": "/ˈdʌst.bɪn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 30,
+        "questionNumber": 49
+      }
+    },
+    {
+      "stableKey": "topic-10-050",
+      "partKey": "topic-10",
+      "position": 50,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Duvet",
+        "meaningVi": "chăn bông",
+        "ipa": "/ˈduː.veɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 30,
+        "questionNumber": 50
+      }
+    },
+    {
+      "stableKey": "topic-10-051",
+      "partKey": "topic-10",
+      "position": 51,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "DVD (player)",
+        "meaningVi": "đĩa DVD / máy phát DVD",
+        "variants": [
+          "DVD",
+          "DVD player"
+        ],
+        "ipa": "/ˌdiː.viːˈdiː,pleɪ.ər /"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 30,
+        "questionNumber": 51
+      }
+    },
+    {
+      "stableKey": "topic-10-052",
+      "partKey": "topic-10",
+      "position": 52,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Electric(al)",
+        "meaningVi": "điện",
+        "variants": [
+          "Electric",
+          "Electrical"
+        ],
+        "ipa": "/iˈlek.trɪ.k(əl)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 30,
+        "questionNumber": 52
+      }
+    },
+    {
+      "stableKey": "topic-10-053",
+      "partKey": "topic-10",
+      "position": 53,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Entrance",
+        "meaningVi": "cổng vào",
+        "ipa": "/ˈen.trəns/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 30,
+        "questionNumber": 53
+      }
+    },
+    {
+      "stableKey": "topic-10-054",
+      "partKey": "topic-10",
+      "position": 54,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Fan",
+        "meaningVi": "cái quạt",
+        "ipa": "/fæn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 30,
+        "questionNumber": 54
+      }
+    },
+    {
+      "stableKey": "topic-10-055",
+      "partKey": "topic-10",
+      "position": 55,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Flat",
+        "meaningVi": "lầu",
+        "ipa": "/flæt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 30,
+        "questionNumber": 55
+      }
+    },
+    {
+      "stableKey": "topic-10-056",
+      "partKey": "topic-10",
+      "position": 56,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Flatmate",
+        "meaningVi": "bạn cùng phòng",
+        "ipa": "/ˈflæt.meɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 30,
+        "questionNumber": 56
+      }
+    },
+    {
+      "stableKey": "topic-10-057",
+      "partKey": "topic-10",
+      "position": 57,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Floor",
+        "meaningVi": "sàn nhà",
+        "ipa": "/flɔːr/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 30,
+        "questionNumber": 57
+      }
+    },
+    {
+      "stableKey": "topic-10-058",
+      "partKey": "topic-10",
+      "position": 58,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Freezer",
+        "meaningVi": "tủ đông",
+        "ipa": "/ˈfriː.zər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 30,
+        "questionNumber": 58
+      }
+    },
+    {
+      "stableKey": "topic-10-059",
+      "partKey": "topic-10",
+      "position": 59,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Fridge",
+        "meaningVi": "tủ lạnh",
+        "ipa": "/frɪdʒ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 31,
+        "questionNumber": 59
+      }
+    },
+    {
+      "stableKey": "topic-10-060",
+      "partKey": "topic-10",
+      "position": 60,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Frying pan",
+        "meaningVi": "chảo",
+        "ipa": "/ˈfraɪ.ɪŋˌpæn /"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 31,
+        "questionNumber": 60
+      }
+    },
+    {
+      "stableKey": "topic-10-061",
+      "partKey": "topic-10",
+      "position": 61,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Furniture",
+        "meaningVi": "nội thất",
+        "ipa": "/ˈfɜː.nɪ.tʃər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 31,
+        "questionNumber": 61
+      }
+    },
+    {
+      "stableKey": "topic-10-062",
+      "partKey": "topic-10",
+      "position": 62,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Garare",
+        "meaningVi": "nhà cất xe",
+        "ipa": "/ˈɡær.ɑːʒ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 31,
+        "questionNumber": 62
+      }
+    },
+    {
+      "stableKey": "topic-10-063",
+      "partKey": "topic-10",
+      "position": 63,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Garden",
+        "meaningVi": "khu vườn",
+        "ipa": "/ˈɡɑː.dən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 31,
+        "questionNumber": 63
+      }
+    },
+    {
+      "stableKey": "topic-10-064",
+      "partKey": "topic-10",
+      "position": 64,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Gas",
+        "meaningVi": "khí ga",
+        "ipa": "/ɡæs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 31,
+        "questionNumber": 64
+      }
+    },
+    {
+      "stableKey": "topic-10-065",
+      "partKey": "topic-10",
+      "position": 65,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Gate",
+        "meaningVi": "cổng",
+        "ipa": "/ɡeɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 31,
+        "questionNumber": 65
+      }
+    },
+    {
+      "stableKey": "topic-10-066",
+      "partKey": "topic-10",
+      "position": 66,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Grill",
+        "meaningVi": "nướng",
+        "ipa": "/ɡrɪl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 31,
+        "questionNumber": 66
+      }
+    },
+    {
+      "stableKey": "topic-10-067",
+      "partKey": "topic-10",
+      "position": 67,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Ground (floor)",
+        "meaningVi": "mặt đất",
+        "variants": [
+          "Ground",
+          "Ground floor"
+        ],
+        "ipa": "/ɡraʊnd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 31,
+        "questionNumber": 67
+      }
+    },
+    {
+      "stableKey": "topic-10-068",
+      "partKey": "topic-10",
+      "position": 68,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Hall",
+        "meaningVi": "sảnh",
+        "ipa": "/hɔːl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 31,
+        "questionNumber": 68
+      }
+    },
+    {
+      "stableKey": "topic-10-069",
+      "partKey": "topic-10",
+      "position": 69,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Handle",
+        "meaningVi": "tay cầm",
+        "ipa": "/ˈhæn.dəl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 31,
+        "questionNumber": 69
+      }
+    },
+    {
+      "stableKey": "topic-10-070",
+      "partKey": "topic-10",
+      "position": 70,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Heat",
+        "meaningVi": "nhiệt",
+        "ipa": "/hiː t/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 31,
+        "questionNumber": 70
+      }
+    },
+    {
+      "stableKey": "topic-10-071",
+      "partKey": "topic-10",
+      "position": 71,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Heater",
+        "meaningVi": "lò sưởi",
+        "ipa": "/ˈhiː tər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 31,
+        "questionNumber": 71
+      }
+    },
+    {
+      "stableKey": "topic-10-072",
+      "partKey": "topic-10",
+      "position": 72,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Heating",
+        "meaningVi": "sưởi",
+        "ipa": "/ˈhiː.tɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 31,
+        "questionNumber": 72
+      }
+    },
+    {
+      "stableKey": "topic-10-073",
+      "partKey": "topic-10",
+      "position": 73,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Hi-fi",
+        "meaningVi": "hệ thống âm thanh",
+        "ipa": "/ˈhaɪ.faɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 31,
+        "questionNumber": 73
+      }
+    },
+    {
+      "stableKey": "topic-10-074",
+      "partKey": "topic-10",
+      "position": 74,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Home",
+        "meaningVi": "nhà (chỗ ở)",
+        "ipa": "/həʊm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 31,
+        "questionNumber": 74
+      }
+    },
+    {
+      "stableKey": "topic-10-075",
+      "partKey": "topic-10",
+      "position": 75,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "House",
+        "meaningVi": "nhà (căn nhà)",
+        "ipa": "/haʊs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 31,
+        "questionNumber": 75
+      }
+    },
+    {
+      "stableKey": "topic-10-076",
+      "partKey": "topic-10",
+      "position": 76,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Housewife",
+        "meaningVi": "nội trợ",
+        "ipa": "/ˈhaʊs.waɪf/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 31,
+        "questionNumber": 76
+      }
+    },
+    {
+      "stableKey": "topic-10-077",
+      "partKey": "topic-10",
+      "position": 77,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Housework",
+        "meaningVi": "việc nhà",
+        "ipa": "/ˈhaʊs.wɜːk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 31,
+        "questionNumber": 77
+      }
+    },
+    {
+      "stableKey": "topic-10-078",
+      "partKey": "topic-10",
+      "position": 78,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Iron",
+        "meaningVi": "bàn ủi",
+        "ipa": "/aɪən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 31,
+        "questionNumber": 78
+      }
+    },
+    {
+      "stableKey": "topic-10-079",
+      "partKey": "topic-10",
+      "position": 79,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Jug",
+        "meaningVi": "cái bình",
+        "ipa": "/dʒʌɡ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 31,
+        "questionNumber": 79
+      }
+    },
+    {
+      "stableKey": "topic-10-080",
+      "partKey": "topic-10",
+      "position": 80,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Kettle",
+        "meaningVi": "ấm đun nước",
+        "ipa": "/ˈket.əl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 31,
+        "questionNumber": 80
+      }
+    },
+    {
+      "stableKey": "topic-10-081",
+      "partKey": "topic-10",
+      "position": 81,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Key",
+        "meaningVi": "chìa khoá",
+        "ipa": "/kiː /"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 31,
+        "questionNumber": 81
+      }
+    },
+    {
+      "stableKey": "topic-10-082",
+      "partKey": "topic-10",
+      "position": 82,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Kitchen",
+        "meaningVi": "nhà bếp",
+        "ipa": "/ˈkɪtʃ.ən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 31,
+        "questionNumber": 82
+      }
+    },
+    {
+      "stableKey": "topic-10-083",
+      "partKey": "topic-10",
+      "position": 83,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Ladder",
+        "meaningVi": "thang",
+        "ipa": "/ˈlæd.ər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 31,
+        "questionNumber": 83
+      }
+    },
+    {
+      "stableKey": "topic-10-084",
+      "partKey": "topic-10",
+      "position": 84,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Lamp",
+        "meaningVi": "đèn",
+        "ipa": "/læmp/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 31,
+        "questionNumber": 84
+      }
+    },
+    {
+      "stableKey": "topic-10-085",
+      "partKey": "topic-10",
+      "position": 85,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Laptop",
+        "meaningVi": "máy tính xách tay",
+        "ipa": "/ˈlæp.tɒp/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 31,
+        "questionNumber": 85
+      }
+    },
+    {
+      "stableKey": "topic-10-086",
+      "partKey": "topic-10",
+      "position": 86,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Lift",
+        "meaningVi": "thang máy",
+        "ipa": "/lɪft/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 32,
+        "questionNumber": 86
+      }
+    },
+    {
+      "stableKey": "topic-10-087",
+      "partKey": "topic-10",
+      "position": 87,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Light",
+        "meaningVi": "đèn",
+        "ipa": "/laɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 32,
+        "questionNumber": 87
+      }
+    },
+    {
+      "stableKey": "topic-10-088",
+      "partKey": "topic-10",
+      "position": 88,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "(clothes) line",
+        "meaningVi": "dây phơi quần áo",
+        "variants": [
+          "line",
+          "clothes line"
+        ],
+        "ipa": "/laɪn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 32,
+        "questionNumber": 88
+      }
+    },
+    {
+      "stableKey": "topic-10-089",
+      "partKey": "topic-10",
+      "position": 89,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Living-room",
+        "meaningVi": "phòng khách",
+        "ipa": "/ˈlɪv.ɪŋˌruːm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 32,
+        "questionNumber": 89
+      }
+    },
+    {
+      "stableKey": "topic-10-090",
+      "partKey": "topic-10",
+      "position": 90,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Lock",
+        "meaningVi": "ổ khoá",
+        "ipa": "/lɒk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 32,
+        "questionNumber": 90
+      }
+    },
+    {
+      "stableKey": "topic-10-091",
+      "partKey": "topic-10",
+      "position": 91,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Microwave",
+        "meaningVi": "lò vi sóng",
+        "ipa": "/ˈmaɪ.krə.weɪv/",
+        "partOfSpeech": "n"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 32,
+        "questionNumber": 91
+      }
+    },
+    {
+      "stableKey": "topic-10-092",
+      "partKey": "topic-10",
+      "position": 92,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Mirror",
+        "meaningVi": "gương",
+        "ipa": "/ˈmɪr.ər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 32,
+        "questionNumber": 92
+      }
+    },
+    {
+      "stableKey": "topic-10-093",
+      "partKey": "topic-10",
+      "position": 93,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Mug",
+        "meaningVi": "cốc",
+        "ipa": "/mʌɡ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 32,
+        "questionNumber": 93
+      }
+    },
+    {
+      "stableKey": "topic-10-094",
+      "partKey": "topic-10",
+      "position": 94,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Neighbour",
+        "meaningVi": "hàng xóm",
+        "ipa": "/ˈneɪ.bər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 32,
+        "questionNumber": 94
+      }
+    },
+    {
+      "stableKey": "topic-10-095",
+      "partKey": "topic-10",
+      "position": 95,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Oil",
+        "meaningVi": "dầu",
+        "ipa": "/ɔɪl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 32,
+        "questionNumber": 95
+      }
+    },
+    {
+      "stableKey": "topic-10-096",
+      "partKey": "topic-10",
+      "position": 96,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Oven",
+        "meaningVi": "lò nướng",
+        "ipa": "/ˈʌv.ən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 32,
+        "questionNumber": 96
+      }
+    },
+    {
+      "stableKey": "topic-10-097",
+      "partKey": "topic-10",
+      "position": 97,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Pan",
+        "meaningVi": "chảo",
+        "ipa": "/pæn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 32,
+        "questionNumber": 97
+      }
+    },
+    {
+      "stableKey": "topic-10-098",
+      "partKey": "topic-10",
+      "position": 98,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Path",
+        "meaningVi": "con đường",
+        "ipa": "/pɑː θ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 32,
+        "questionNumber": 98
+      }
+    },
+    {
+      "stableKey": "topic-10-099",
+      "partKey": "topic-10",
+      "position": 99,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Pillow",
+        "meaningVi": "cái gối",
+        "ipa": "/ˈpɪl.əʊ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 32,
+        "questionNumber": 99
+      }
+    },
+    {
+      "stableKey": "topic-10-100",
+      "partKey": "topic-10",
+      "position": 100,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Pipe",
+        "meaningVi": "đường ống",
+        "ipa": "/paɪp/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 32,
+        "questionNumber": 100
+      }
+    },
+    {
+      "stableKey": "topic-10-101",
+      "partKey": "topic-10",
+      "position": 101,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Plant",
+        "meaningVi": "thực vật",
+        "ipa": "/plɑː nt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 32,
+        "questionNumber": 101
+      }
+    },
+    {
+      "stableKey": "topic-10-102",
+      "partKey": "topic-10",
+      "position": 102,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Plug",
+        "meaningVi": "phích cắm",
+        "ipa": "/plʌɡ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 32,
+        "questionNumber": 102
+      }
+    },
+    {
+      "stableKey": "topic-10-103",
+      "partKey": "topic-10",
+      "position": 103,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Plug in",
+        "meaningVi": "cắm vào",
+        "ipa": "/ˈplʌɡ.ɪn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 32,
+        "questionNumber": 103
+      }
+    },
+    {
+      "stableKey": "topic-10-104",
+      "partKey": "topic-10",
+      "position": 104,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Poverty",
+        "meaningVi": "nghèo",
+        "ipa": "/ˈpɒv.ə.ti/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 32,
+        "questionNumber": 104
+      }
+    },
+    {
+      "stableKey": "topic-10-105",
+      "partKey": "topic-10",
+      "position": 105,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Radio",
+        "meaningVi": "máy vô tuyến",
+        "ipa": "/ˈreɪ.di.əʊ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 32,
+        "questionNumber": 105
+      }
+    },
+    {
+      "stableKey": "topic-10-106",
+      "partKey": "topic-10",
+      "position": 106,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Refrigerator",
+        "meaningVi": "tủ lạnh",
+        "ipa": "/rɪˈfrɪdʒ.ər.eɪ.tər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 32,
+        "questionNumber": 106
+      }
+    },
+    {
+      "stableKey": "topic-10-107",
+      "partKey": "topic-10",
+      "position": 107,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Remote control",
+        "meaningVi": "điều khiển từ xa",
+        "ipa": "/rɪˌməʊt kənˈ trəʊl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 32,
+        "questionNumber": 107
+      }
+    },
+    {
+      "stableKey": "topic-10-108",
+      "partKey": "topic-10",
+      "position": 108,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Rent",
+        "meaningVi": "thuê",
+        "ipa": "/rent/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 32,
+        "questionNumber": 108
+      }
+    },
+    {
+      "stableKey": "topic-10-109",
+      "partKey": "topic-10",
+      "position": 109,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Repair",
+        "meaningVi": "sửa chữa",
+        "ipa": "/rɪˈ peər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 32,
+        "questionNumber": 109
+      }
+    },
+    {
+      "stableKey": "topic-10-110",
+      "partKey": "topic-10",
+      "position": 110,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Roof",
+        "meaningVi": "mái nhà",
+        "ipa": "/ruː f/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 32,
+        "questionNumber": 110
+      }
+    },
+    {
+      "stableKey": "topic-10-111",
+      "partKey": "topic-10",
+      "position": 111,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Room",
+        "meaningVi": "phòng",
+        "ipa": "/ruː m/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 32,
+        "questionNumber": 111
+      }
+    },
+    {
+      "stableKey": "topic-10-112",
+      "partKey": "topic-10",
+      "position": 112,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Roomate",
+        "meaningVi": "bạn cùng phòng",
+        "ipa": "/ˈruː m.meɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 32,
+        "questionNumber": 112
+      }
+    },
+    {
+      "stableKey": "topic-10-113",
+      "partKey": "topic-10",
+      "position": 113,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Rubbish",
+        "meaningVi": "rác",
+        "ipa": "/ˈrʌb.ɪʃ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 33,
+        "questionNumber": 113
+      }
+    },
+    {
+      "stableKey": "topic-10-114",
+      "partKey": "topic-10",
+      "position": 114,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Safe",
+        "meaningVi": "an toàn",
+        "ipa": "/seɪf/",
+        "partOfSpeech": "adj"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 33,
+        "questionNumber": 114
+      }
+    },
+    {
+      "stableKey": "topic-10-115",
+      "partKey": "topic-10",
+      "position": 115,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Seat",
+        "meaningVi": "chỗ ngồi",
+        "ipa": "/siː t/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 33,
+        "questionNumber": 115
+      }
+    },
+    {
+      "stableKey": "topic-10-116",
+      "partKey": "topic-10",
+      "position": 116,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Sheet",
+        "meaningVi": "tờ giấy",
+        "ipa": "/ʃiː t/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 33,
+        "questionNumber": 116
+      }
+    },
+    {
+      "stableKey": "topic-10-117",
+      "partKey": "topic-10",
+      "position": 117,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Shelf",
+        "meaningVi": "kệ",
+        "ipa": "/ʃelf/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 33,
+        "questionNumber": 117
+      }
+    },
+    {
+      "stableKey": "topic-10-118",
+      "partKey": "topic-10",
+      "position": 118,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Shower",
+        "meaningVi": "vòi sen",
+        "ipa": "/ʃaʊər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 33,
+        "questionNumber": 118
+      }
+    },
+    {
+      "stableKey": "topic-10-119",
+      "partKey": "topic-10",
+      "position": 119,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Sink",
+        "meaningVi": "bồn rửa",
+        "ipa": "/sɪŋk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 33,
+        "questionNumber": 119
+      }
+    },
+    {
+      "stableKey": "topic-10-120",
+      "partKey": "topic-10",
+      "position": 120,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Sitting room",
+        "meaningVi": "phòng chờ",
+        "ipa": "/ˈsɪt.ɪŋ ˌ ruː m/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 33,
+        "questionNumber": 120
+      }
+    },
+    {
+      "stableKey": "topic-10-121",
+      "partKey": "topic-10",
+      "position": 121,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Sofa",
+        "meaningVi": "ghế sô pha",
+        "ipa": "/ˈsəʊ.fə/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 33,
+        "questionNumber": 121
+      }
+    },
+    {
+      "stableKey": "topic-10-122",
+      "partKey": "topic-10",
+      "position": 122,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Stairs",
+        "meaningVi": "cầu thang",
+        "ipa": "/steərz/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 33,
+        "questionNumber": 122
+      }
+    },
+    {
+      "stableKey": "topic-10-123",
+      "partKey": "topic-10",
+      "position": 123,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Stay",
+        "meaningVi": "ở lại",
+        "ipa": "/steɪ/",
+        "partOfSpeech": "v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 33,
+        "questionNumber": 123
+      }
+    },
+    {
+      "stableKey": "topic-10-124",
+      "partKey": "topic-10",
+      "position": 124,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Step",
+        "meaningVi": "bước chân",
+        "ipa": "/step/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 33,
+        "questionNumber": 124
+      }
+    },
+    {
+      "stableKey": "topic-10-125",
+      "partKey": "topic-10",
+      "position": 125,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Surround",
+        "meaningVi": "vây quanh",
+        "ipa": "/səˈraʊnd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 33,
+        "questionNumber": 125
+      }
+    },
+    {
+      "stableKey": "topic-10-126",
+      "partKey": "topic-10",
+      "position": 126,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Switch",
+        "meaningVi": "công tắc",
+        "ipa": "/swɪtʃ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 33,
+        "questionNumber": 126
+      }
+    },
+    {
+      "stableKey": "topic-10-127",
+      "partKey": "topic-10",
+      "position": 127,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Table",
+        "meaningVi": "cái bàn",
+        "ipa": "/ˈteɪ.bəl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 33,
+        "questionNumber": 127
+      }
+    },
+    {
+      "stableKey": "topic-10-128",
+      "partKey": "topic-10",
+      "position": 128,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Tab",
+        "meaningVi": "chuyển hướng",
+        "ipa": "/tæb/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 33,
+        "questionNumber": 128
+      }
+    },
+    {
+      "stableKey": "topic-10-129",
+      "partKey": "topic-10",
+      "position": 129,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Telephone",
+        "meaningVi": "điện thoại",
+        "ipa": "/ˈtel.ɪ.fəʊn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 33,
+        "questionNumber": 129
+      }
+    },
+    {
+      "stableKey": "topic-10-130",
+      "partKey": "topic-10",
+      "position": 130,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Television",
+        "meaningVi": "ti vi",
+        "ipa": "/ˈtel.ɪ.vɪʒ.ən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 33,
+        "questionNumber": 130
+      }
+    },
+    {
+      "stableKey": "topic-10-131",
+      "partKey": "topic-10",
+      "position": 131,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Toilet",
+        "meaningVi": "nhà vệ sinh",
+        "ipa": "/ˈtɔɪ.lət/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 33,
+        "questionNumber": 131
+      }
+    },
+    {
+      "stableKey": "topic-10-132",
+      "partKey": "topic-10",
+      "position": 132,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Towel",
+        "meaningVi": "khăn",
+        "ipa": "/taʊəl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 33,
+        "questionNumber": 132
+      }
+    },
+    {
+      "stableKey": "topic-10-133",
+      "partKey": "topic-10",
+      "position": 133,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Tower",
+        "meaningVi": "toà tháp",
+        "ipa": "/taʊər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 33,
+        "questionNumber": 133
+      }
+    },
+    {
+      "stableKey": "topic-10-134",
+      "partKey": "topic-10",
+      "position": 134,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Toy",
+        "meaningVi": "đồ chơi",
+        "ipa": "/tɔɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 33,
+        "questionNumber": 134
+      }
+    },
+    {
+      "stableKey": "topic-10-135",
+      "partKey": "topic-10",
+      "position": 135,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "TV (screen/set)",
+        "meaningVi": "ti vi",
+        "variants": [
+          "TV",
+          "TV screen/set"
+        ],
+        "ipa": "/ˌtiːˈviː/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 33,
+        "questionNumber": 135
+      }
+    },
+    {
+      "stableKey": "topic-10-136",
+      "partKey": "topic-10",
+      "position": 136,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Upstairs",
+        "meaningVi": "tầng trên",
+        "ipa": "/ʌpˈsteəz/",
+        "partOfSpeech": "adv"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 33,
+        "questionNumber": 136
+      }
+    },
+    {
+      "stableKey": "topic-10-137",
+      "partKey": "topic-10",
+      "position": 137,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Vase",
+        "meaningVi": "cái bình hoa",
+        "ipa": "/vɑːz/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 33,
+        "questionNumber": 137
+      }
+    },
+    {
+      "stableKey": "topic-10-138",
+      "partKey": "topic-10",
+      "position": 138,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Video",
+        "meaningVi": "băng hình",
+        "ipa": "/ˈvɪd.i.əʊ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 33,
+        "questionNumber": 138
+      }
+    },
+    {
+      "stableKey": "topic-10-139",
+      "partKey": "topic-10",
+      "position": 139,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Wall",
+        "meaningVi": "tường",
+        "ipa": "/wɔːl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 33,
+        "questionNumber": 139
+      }
+    },
+    {
+      "stableKey": "topic-10-140",
+      "partKey": "topic-10",
+      "position": 140,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Washing machine",
+        "meaningVi": "máy giặt",
+        "ipa": "/ˈwɒʃ.ɪŋ məˌʃiːn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 34,
+        "questionNumber": 140
+      }
+    },
+    {
+      "stableKey": "topic-10-141",
+      "partKey": "topic-10",
+      "position": 141,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Window",
+        "meaningVi": "cửa sổ",
+        "ipa": "/ˈwɪn.dəʊ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 34,
+        "questionNumber": 141
+      }
+    }
+  ]
+}

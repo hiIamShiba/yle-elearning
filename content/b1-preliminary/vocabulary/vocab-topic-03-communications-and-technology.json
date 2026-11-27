@@ -1,0 +1,1516 @@
+{
+  "courseSlug": "b1-preliminary",
+  "skillCode": "VOCABULARY",
+  "exerciseType": "vocab_deck",
+  "slug": "vocab-topic-03-communications-and-technology",
+  "title": "Topic 3: Communications and technology",
+  "instructions": "Study the topic cards in short batches, then test yourself with Choose the meaning or Type the word.",
+  "difficulty": "B1",
+  "contentVersion": "1.0.0",
+  "source": {
+    "provider": "pet-vocab-v01",
+    "sourceUrl": null,
+    "permissionStatus": "permission-granted",
+    "attribution": "Supplied B1 PET vocabulary list (V01)"
+  },
+  "parts": [
+    {
+      "partKey": "topic-03",
+      "position": 1,
+      "title": "Topic 3: Communications and technology",
+      "instructions": "Review the English headword, reveal pronunciation and meaning, or launch a review game.",
+      "stimulus": {
+        "kind": "none"
+      },
+      "metadata": {
+        "topicNumber": 3
+      }
+    }
+  ],
+  "items": [
+    {
+      "stableKey": "topic-03-001",
+      "partKey": "topic-03",
+      "position": 1,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "computer",
+        "meaningVi": "máy vi tính",
+        "ipa": "/kəmˈpjuː.tər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 5,
+        "questionNumber": 1
+      }
+    },
+    {
+      "stableKey": "topic-03-002",
+      "partKey": "topic-03",
+      "position": 2,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "access",
+        "meaningVi": "truy cập",
+        "ipa": "/ˈæk.ses/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 5,
+        "questionNumber": 2
+      }
+    },
+    {
+      "stableKey": "topic-03-003",
+      "partKey": "topic-03",
+      "position": 3,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "address",
+        "meaningVi": "địa chỉ",
+        "ipa": "/əˈdres/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 5,
+        "questionNumber": 3
+      }
+    },
+    {
+      "stableKey": "topic-03-004",
+      "partKey": "topic-03",
+      "position": 4,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "at (@)",
+        "meaningVi": "a còng (@)",
+        "variants": [
+          "at",
+          "@"
+        ],
+        "ipa": "/æt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 5,
+        "questionNumber": 4
+      }
+    },
+    {
+      "stableKey": "topic-03-005",
+      "partKey": "topic-03",
+      "position": 5,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "blog",
+        "meaningVi": "nhật ký điện tử",
+        "ipa": "/blɒɡ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 5,
+        "questionNumber": 5
+      }
+    },
+    {
+      "stableKey": "topic-03-006",
+      "partKey": "topic-03",
+      "position": 6,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "blogger",
+        "meaningVi": "người viết blog",
+        "ipa": "/ˈblɒɡ.ər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 6,
+        "questionNumber": 6
+      }
+    },
+    {
+      "stableKey": "topic-03-007",
+      "partKey": "topic-03",
+      "position": 7,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "by post",
+        "meaningVi": "gửi bưu điện",
+        "ipa": "/baɪ. pəʊst/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 6,
+        "questionNumber": 7
+      }
+    },
+    {
+      "stableKey": "topic-03-008",
+      "partKey": "topic-03",
+      "position": 8,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "calculator",
+        "meaningVi": "máy tính",
+        "ipa": "/ˈkæl.kjə.leɪ.tər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 6,
+        "questionNumber": 8
+      }
+    },
+    {
+      "stableKey": "topic-03-009",
+      "partKey": "topic-03",
+      "position": 9,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "call back",
+        "meaningVi": "gọi lại",
+        "ipa": "/kɔːl. bæk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 6,
+        "questionNumber": 9
+      }
+    },
+    {
+      "stableKey": "topic-03-010",
+      "partKey": "topic-03",
+      "position": 10,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "call",
+        "meaningVi": "gọi điện thoại",
+        "ipa": "/kɔːl/",
+        "partOfSpeech": "v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 6,
+        "questionNumber": 10
+      }
+    },
+    {
+      "stableKey": "topic-03-011",
+      "partKey": "topic-03",
+      "position": 11,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "CD (player)",
+        "meaningVi": "đầu đĩa CD",
+        "variants": [
+          "CD",
+          "CD player"
+        ],
+        "ipa": "/ˌsiːˈdiː ˌpleɪ.ər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 6,
+        "questionNumber": 11
+      }
+    },
+    {
+      "stableKey": "topic-03-012",
+      "partKey": "topic-03",
+      "position": 12,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "CD-Rom",
+        "meaningVi": "ổ đĩa CD",
+        "ipa": "/ˌsiː.diːˈrɒm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 6,
+        "questionNumber": 12
+      }
+    },
+    {
+      "stableKey": "topic-03-013",
+      "partKey": "topic-03",
+      "position": 13,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "chat",
+        "meaningVi": "trò chuyện",
+        "ipa": "/tʃæt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 6,
+        "questionNumber": 13
+      }
+    },
+    {
+      "stableKey": "topic-03-014",
+      "partKey": "topic-03",
+      "position": 14,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "chat room",
+        "meaningVi": "phòng chat",
+        "ipa": "/ˈtʃæt ˌruːm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 6,
+        "questionNumber": 14
+      }
+    },
+    {
+      "stableKey": "topic-03-015",
+      "partKey": "topic-03",
+      "position": 15,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "click",
+        "meaningVi": "nhấp (chuột)",
+        "ipa": "/klɪk/",
+        "partOfSpeech": "v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 6,
+        "questionNumber": 15
+      }
+    },
+    {
+      "stableKey": "topic-03-016",
+      "partKey": "topic-03",
+      "position": 16,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "connect",
+        "meaningVi": "kết nối",
+        "ipa": "/kəˈnekt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 6,
+        "questionNumber": 16
+      }
+    },
+    {
+      "stableKey": "topic-03-017",
+      "partKey": "topic-03",
+      "position": 17,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "connection",
+        "meaningVi": "đường truyền",
+        "ipa": "/kəˈnek.ʃən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 6,
+        "questionNumber": 17
+      }
+    },
+    {
+      "stableKey": "topic-03-018",
+      "partKey": "topic-03",
+      "position": 18,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "delete",
+        "meaningVi": "xóa bỏ",
+        "ipa": "/dɪˈliːt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 6,
+        "questionNumber": 18
+      }
+    },
+    {
+      "stableKey": "topic-03-019",
+      "partKey": "topic-03",
+      "position": 19,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "dial",
+        "meaningVi": "quay số",
+        "ipa": "/ˈdaɪ.əl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 6,
+        "questionNumber": 19
+      }
+    },
+    {
+      "stableKey": "topic-03-020",
+      "partKey": "topic-03",
+      "position": 20,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "dial up",
+        "meaningVi": "kết nối bằng điện thoại",
+        "ipa": "/ˈdaɪ.əl. ʌp/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 6,
+        "questionNumber": 20
+      }
+    },
+    {
+      "stableKey": "topic-03-021",
+      "partKey": "topic-03",
+      "position": 21,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "digital",
+        "meaningVi": "kĩ thuật số",
+        "ipa": "/ˈdɪdʒ.ɪ.təl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 6,
+        "questionNumber": 21
+      }
+    },
+    {
+      "stableKey": "topic-03-022",
+      "partKey": "topic-03",
+      "position": 22,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "digital camera",
+        "meaningVi": "máy ảnh kỹ thuật số",
+        "ipa": "/ˌdɪdʒ.ɪ.təl ˈkæm.rə/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 6,
+        "questionNumber": 22
+      }
+    },
+    {
+      "stableKey": "topic-03-023",
+      "partKey": "topic-03",
+      "position": 23,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "disc/disk",
+        "meaningVi": "ổ đĩa",
+        "ipa": "/dɪsk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 6,
+        "questionNumber": 23
+      }
+    },
+    {
+      "stableKey": "topic-03-024",
+      "partKey": "topic-03",
+      "position": 24,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "dot",
+        "meaningVi": "dấu chấm",
+        "ipa": "/dɒt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 6,
+        "questionNumber": 24
+      }
+    },
+    {
+      "stableKey": "topic-03-025",
+      "partKey": "topic-03",
+      "position": 25,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "download",
+        "meaningVi": "tải về",
+        "ipa": "/ˌdaʊnˈləʊd/",
+        "partOfSpeech": "n & v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 6,
+        "questionNumber": 25
+      }
+    },
+    {
+      "stableKey": "topic-03-026",
+      "partKey": "topic-03",
+      "position": 26,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "drag",
+        "meaningVi": "kéo",
+        "ipa": "/dræɡ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 6,
+        "questionNumber": 26
+      }
+    },
+    {
+      "stableKey": "topic-03-027",
+      "partKey": "topic-03",
+      "position": 27,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "DVD (player)",
+        "meaningVi": "đầu đĩa DVD",
+        "variants": [
+          "DVD",
+          "DVD player"
+        ],
+        "ipa": "/ˌdiː.viːˈdiː.pleɪ.ər /"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 6,
+        "questionNumber": 27
+      }
+    },
+    {
+      "stableKey": "topic-03-028",
+      "partKey": "topic-03",
+      "position": 28,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "electronic(s)",
+        "meaningVi": "điện tử",
+        "variants": [
+          "electronic",
+          "electronics"
+        ],
+        "ipa": "/ˌel.ekˈtrɒn.ɪk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 6,
+        "questionNumber": 28
+      }
+    },
+    {
+      "stableKey": "topic-03-029",
+      "partKey": "topic-03",
+      "position": 29,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "email",
+        "meaningVi": "thư điện tử",
+        "ipa": "/ˈiː.meɪl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 6,
+        "questionNumber": 29
+      }
+    },
+    {
+      "stableKey": "topic-03-030",
+      "partKey": "topic-03",
+      "position": 30,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "engaged",
+        "meaningVi": "bận rộn",
+        "ipa": "/ɪnˈɡeɪdʒd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 6,
+        "questionNumber": 30
+      }
+    },
+    {
+      "stableKey": "topic-03-031",
+      "partKey": "topic-03",
+      "position": 31,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "enter",
+        "meaningVi": "nhập vào",
+        "ipa": "/ˈen.tər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 6,
+        "questionNumber": 31
+      }
+    },
+    {
+      "stableKey": "topic-03-032",
+      "partKey": "topic-03",
+      "position": 32,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "envelope",
+        "meaningVi": "phong bì",
+        "ipa": "/ˈen.və.ləʊp/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 6,
+        "questionNumber": 32
+      }
+    },
+    {
+      "stableKey": "topic-03-033",
+      "partKey": "topic-03",
+      "position": 33,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "equipment",
+        "meaningVi": "thiết bị",
+        "ipa": "/ɪˈkwɪp.mənt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 7,
+        "questionNumber": 33
+      }
+    },
+    {
+      "stableKey": "topic-03-034",
+      "partKey": "topic-03",
+      "position": 34,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "fax",
+        "meaningVi": "số fax",
+        "ipa": "/fæks/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 7,
+        "questionNumber": 34
+      }
+    },
+    {
+      "stableKey": "topic-03-035",
+      "partKey": "topic-03",
+      "position": 35,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "file hang",
+        "meaningVi": "tệp tin treo",
+        "ipa": "/faɪl. hæŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 7,
+        "questionNumber": 35
+      }
+    },
+    {
+      "stableKey": "topic-03-036",
+      "partKey": "topic-03",
+      "position": 36,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "hardware",
+        "meaningVi": "phần cứng",
+        "ipa": "/ˈhɑːd.weər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 7,
+        "questionNumber": 36
+      }
+    },
+    {
+      "stableKey": "topic-03-037",
+      "partKey": "topic-03",
+      "position": 37,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "headline",
+        "meaningVi": "đường dây",
+        "ipa": "/ˈhed.laɪn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 7,
+        "questionNumber": 37
+      }
+    },
+    {
+      "stableKey": "topic-03-038",
+      "partKey": "topic-03",
+      "position": 38,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "homepage",
+        "meaningVi": "trang chủ",
+        "ipa": "/ˈhəʊm ˌpeɪdʒ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 7,
+        "questionNumber": 38
+      }
+    },
+    {
+      "stableKey": "topic-03-039",
+      "partKey": "topic-03",
+      "position": 39,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "install",
+        "meaningVi": "cài đặt",
+        "ipa": "/ɪnˈstɔːl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 7,
+        "questionNumber": 39
+      }
+    },
+    {
+      "stableKey": "topic-03-040",
+      "partKey": "topic-03",
+      "position": 40,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "internet",
+        "meaningVi": "mạng internet",
+        "ipa": "/ˈɪn.tə.net/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 7,
+        "questionNumber": 40
+      }
+    },
+    {
+      "stableKey": "topic-03-041",
+      "partKey": "topic-03",
+      "position": 41,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "invent",
+        "meaningVi": "phát minh",
+        "ipa": "/ɪnˈvent/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 7,
+        "questionNumber": 41
+      }
+    },
+    {
+      "stableKey": "topic-03-042",
+      "partKey": "topic-03",
+      "position": 42,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "invention",
+        "meaningVi": "sự phát minh",
+        "ipa": "/ɪnˈven.ʃən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 7,
+        "questionNumber": 42
+      }
+    },
+    {
+      "stableKey": "topic-03-043",
+      "partKey": "topic-03",
+      "position": 43,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "IT",
+        "meaningVi": "công nghệ thông tin"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 7,
+        "questionNumber": 43
+      }
+    },
+    {
+      "stableKey": "topic-03-044",
+      "partKey": "topic-03",
+      "position": 44,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "keyboard",
+        "meaningVi": "bàn phím",
+        "ipa": "/ˈkiː.bɔːd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 7,
+        "questionNumber": 44
+      }
+    },
+    {
+      "stableKey": "topic-03-045",
+      "partKey": "topic-03",
+      "position": 45,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "laptop",
+        "meaningVi": "máy tính xách tay",
+        "ipa": "/ˈlæp.tɒp/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 7,
+        "questionNumber": 45
+      }
+    },
+    {
+      "stableKey": "topic-03-046",
+      "partKey": "topic-03",
+      "position": 46,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "machine",
+        "meaningVi": "máy móc",
+        "ipa": "/məˈʃiːn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 7,
+        "questionNumber": 46
+      }
+    },
+    {
+      "stableKey": "topic-03-047",
+      "partKey": "topic-03",
+      "position": 47,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "message",
+        "meaningVi": "tin nhắn",
+        "ipa": "/ˈmes.ɪdʒ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 7,
+        "questionNumber": 47
+      }
+    },
+    {
+      "stableKey": "topic-03-048",
+      "partKey": "topic-03",
+      "position": 48,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "mobile phone",
+        "meaningVi": "điện thoại di động",
+        "ipa": "/ˌməʊ.baɪl ˈfəʊn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 7,
+        "questionNumber": 48
+      }
+    },
+    {
+      "stableKey": "topic-03-049",
+      "partKey": "topic-03",
+      "position": 49,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "mouse",
+        "meaningVi": "con chuột",
+        "ipa": "/maʊs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 7,
+        "questionNumber": 49
+      }
+    },
+    {
+      "stableKey": "topic-03-050",
+      "partKey": "topic-03",
+      "position": 50,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "mouse mat",
+        "meaningVi": "tấm lót chuột",
+        "ipa": "/ˈmaʊs ˌmæt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 7,
+        "questionNumber": 50
+      }
+    },
+    {
+      "stableKey": "topic-03-051",
+      "partKey": "topic-03",
+      "position": 51,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "MP3 player",
+        "meaningVi": "máy nghe nhạc",
+        "ipa": "/em.piːˈθriː ˌpleɪ.ər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 7,
+        "questionNumber": 51
+      }
+    },
+    {
+      "stableKey": "topic-03-052",
+      "partKey": "topic-03",
+      "position": 52,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "net",
+        "meaningVi": "mạng internet",
+        "ipa": "/net/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 7,
+        "questionNumber": 52
+      }
+    },
+    {
+      "stableKey": "topic-03-053",
+      "partKey": "topic-03",
+      "position": 53,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "online",
+        "meaningVi": "trực tuyến",
+        "ipa": "/ˈɒn.laɪn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 7,
+        "questionNumber": 53
+      }
+    },
+    {
+      "stableKey": "topic-03-054",
+      "partKey": "topic-03",
+      "position": 54,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "operator",
+        "meaningVi": "nhà điều hành",
+        "ipa": "/ˈɒp.ər.eɪ.tər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 7,
+        "questionNumber": 54
+      }
+    },
+    {
+      "stableKey": "topic-03-055",
+      "partKey": "topic-03",
+      "position": 55,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "parcel",
+        "meaningVi": "bưu kiện",
+        "ipa": "/ˈpɑː.səl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 7,
+        "questionNumber": 55
+      }
+    },
+    {
+      "stableKey": "topic-03-056",
+      "partKey": "topic-03",
+      "position": 56,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "password",
+        "meaningVi": "mật khẩu",
+        "ipa": "/ˈpɑːs.wɜːd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 7,
+        "questionNumber": 56
+      }
+    },
+    {
+      "stableKey": "topic-03-057",
+      "partKey": "topic-03",
+      "position": 57,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "PC",
+        "meaningVi": "máy tính bàn",
+        "ipa": "/ˌpiːˈsiː/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 7,
+        "questionNumber": 57
+      }
+    },
+    {
+      "stableKey": "topic-03-058",
+      "partKey": "topic-03",
+      "position": 58,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "phone",
+        "meaningVi": "điện thoại",
+        "ipa": "/fəʊn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 7,
+        "questionNumber": 58
+      }
+    },
+    {
+      "stableKey": "topic-03-059",
+      "partKey": "topic-03",
+      "position": 59,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "photograph",
+        "meaningVi": "ảnh chụp",
+        "ipa": "/ˈfəʊ.tə.ɡrɑːf/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 7,
+        "questionNumber": 59
+      }
+    },
+    {
+      "stableKey": "topic-03-060",
+      "partKey": "topic-03",
+      "position": 60,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "photography",
+        "meaningVi": "nhiếp ảnh",
+        "ipa": "/fəˈtɒɡ.rə.fi/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 8,
+        "questionNumber": 60
+      }
+    },
+    {
+      "stableKey": "topic-03-061",
+      "partKey": "topic-03",
+      "position": 61,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "postcard",
+        "meaningVi": "bưu thiếp",
+        "ipa": "/ˈpəʊst.kɑːd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 8,
+        "questionNumber": 61
+      }
+    },
+    {
+      "stableKey": "topic-03-062",
+      "partKey": "topic-03",
+      "position": 62,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "print",
+        "meaningVi": "in ấn",
+        "ipa": "/prɪnt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 8,
+        "questionNumber": 62
+      }
+    },
+    {
+      "stableKey": "topic-03-063",
+      "partKey": "topic-03",
+      "position": 63,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "printer",
+        "meaningVi": "máy in",
+        "ipa": "/ˈprɪn.tər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 8,
+        "questionNumber": 63
+      }
+    },
+    {
+      "stableKey": "topic-03-064",
+      "partKey": "topic-03",
+      "position": 64,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "program(me)",
+        "meaningVi": "chương trình",
+        "variants": [
+          "program",
+          "programme"
+        ],
+        "ipa": "/ˈprəʊ.ɡræm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 8,
+        "questionNumber": 64
+      }
+    },
+    {
+      "stableKey": "topic-03-065",
+      "partKey": "topic-03",
+      "position": 65,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "reply",
+        "meaningVi": "hồi âm",
+        "ipa": "/rɪˈplaɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 8,
+        "questionNumber": 65
+      }
+    },
+    {
+      "stableKey": "topic-03-066",
+      "partKey": "topic-03",
+      "position": 66,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "ring",
+        "meaningVi": "reo",
+        "ipa": "/rɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 8,
+        "questionNumber": 66
+      }
+    },
+    {
+      "stableKey": "topic-03-067",
+      "partKey": "topic-03",
+      "position": 67,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "ring up",
+        "meaningVi": "gọi điện",
+        "ipa": "/rɪŋ. ʌp/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 8,
+        "questionNumber": 67
+      }
+    },
+    {
+      "stableKey": "topic-03-068",
+      "partKey": "topic-03",
+      "position": 68,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "screen",
+        "meaningVi": "màn hình",
+        "ipa": "/skriːn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 8,
+        "questionNumber": 68
+      }
+    },
+    {
+      "stableKey": "topic-03-069",
+      "partKey": "topic-03",
+      "position": 69,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "server",
+        "meaningVi": "máy chủ",
+        "ipa": "/ˈsɜː.vər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 8,
+        "questionNumber": 69
+      }
+    },
+    {
+      "stableKey": "topic-03-070",
+      "partKey": "topic-03",
+      "position": 70,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "software",
+        "meaningVi": "phần mềm",
+        "ipa": "/ˈsɒft.weər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 8,
+        "questionNumber": 70
+      }
+    },
+    {
+      "stableKey": "topic-03-071",
+      "partKey": "topic-03",
+      "position": 71,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "switch off",
+        "meaningVi": "tắt",
+        "ipa": "/swɪtʃ. ɒf/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 8,
+        "questionNumber": 71
+      }
+    },
+    {
+      "stableKey": "topic-03-072",
+      "partKey": "topic-03",
+      "position": 72,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "switch on",
+        "meaningVi": "mở",
+        "ipa": "/swɪtʃ. ɒn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 8,
+        "questionNumber": 72
+      }
+    },
+    {
+      "stableKey": "topic-03-073",
+      "partKey": "topic-03",
+      "position": 73,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "talk",
+        "meaningVi": "nói chuyện",
+        "ipa": "/tɔːk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 8,
+        "questionNumber": 73
+      }
+    },
+    {
+      "stableKey": "topic-03-074",
+      "partKey": "topic-03",
+      "position": 74,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "telephone",
+        "meaningVi": "điện thoại bàn",
+        "ipa": "/ˈtel.ɪ.fəʊn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 8,
+        "questionNumber": 74
+      }
+    },
+    {
+      "stableKey": "topic-03-075",
+      "partKey": "topic-03",
+      "position": 75,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "text",
+        "meaningVi": "văn bản",
+        "ipa": "/tekst/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 8,
+        "questionNumber": 75
+      }
+    },
+    {
+      "stableKey": "topic-03-076",
+      "partKey": "topic-03",
+      "position": 76,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "text message",
+        "meaningVi": "tin nhắn văn bản",
+        "ipa": "/ˈtekst ˌmes.ɪdʒ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 8,
+        "questionNumber": 76
+      }
+    },
+    {
+      "stableKey": "topic-03-077",
+      "partKey": "topic-03",
+      "position": 77,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "turn off",
+        "meaningVi": "tắt",
+        "ipa": "/tɜːn. ɒf /"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 8,
+        "questionNumber": 77
+      }
+    },
+    {
+      "stableKey": "topic-03-078",
+      "partKey": "topic-03",
+      "position": 78,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "turn on",
+        "meaningVi": "mở",
+        "ipa": "/tɜːn. ɒn /"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 8,
+        "questionNumber": 78
+      }
+    },
+    {
+      "stableKey": "topic-03-079",
+      "partKey": "topic-03",
+      "position": 79,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "up",
+        "meaningVi": "lên",
+        "ipa": "/ʌp/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 8,
+        "questionNumber": 79
+      }
+    },
+    {
+      "stableKey": "topic-03-080",
+      "partKey": "topic-03",
+      "position": 80,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "upload",
+        "meaningVi": "tải lên",
+        "ipa": "/ʌpˈləʊd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 8,
+        "questionNumber": 80
+      }
+    },
+    {
+      "stableKey": "topic-03-081",
+      "partKey": "topic-03",
+      "position": 81,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "video clip",
+        "meaningVi": "đoạn ghi hình",
+        "ipa": "/ˈvɪd.i.əʊ ˌklɪp/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 8,
+        "questionNumber": 81
+      }
+    },
+    {
+      "stableKey": "topic-03-082",
+      "partKey": "topic-03",
+      "position": 82,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "volume",
+        "meaningVi": "âm lượng",
+        "ipa": "/ˈvɒl.juːm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 8,
+        "questionNumber": 82
+      }
+    },
+    {
+      "stableKey": "topic-03-083",
+      "partKey": "topic-03",
+      "position": 83,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "web",
+        "meaningVi": "trang web",
+        "ipa": "/web/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 8,
+        "questionNumber": 83
+      }
+    },
+    {
+      "stableKey": "topic-03-084",
+      "partKey": "topic-03",
+      "position": 84,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "web page",
+        "meaningVi": "trang web",
+        "ipa": "/ˈweb ˌpeɪdʒ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 8,
+        "questionNumber": 84
+      }
+    },
+    {
+      "stableKey": "topic-03-085",
+      "partKey": "topic-03",
+      "position": 85,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "webcam",
+        "meaningVi": "thiết bị ghi hình",
+        "ipa": "/ˈweb.kæm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 8,
+        "questionNumber": 85
+      }
+    },
+    {
+      "stableKey": "topic-03-086",
+      "partKey": "topic-03",
+      "position": 86,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "website",
+        "meaningVi": "địa chỉ trang web",
+        "ipa": "/ˈweb.saɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 8,
+        "questionNumber": 86
+      }
+    }
+  ]
+}

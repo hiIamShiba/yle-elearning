@@ -1,0 +1,340 @@
+{
+  "courseSlug": "b1-preliminary",
+  "skillCode": "VOCABULARY",
+  "exerciseType": "vocab_deck",
+  "slug": "vocab-topic-16-services",
+  "title": "Topic 16: Services",
+  "instructions": "Study the topic cards in short batches, then test yourself with Choose the meaning or Type the word.",
+  "difficulty": "B1",
+  "contentVersion": "1.0.0",
+  "source": {
+    "provider": "pet-vocab-v01",
+    "sourceUrl": null,
+    "permissionStatus": "permission-granted",
+    "attribution": "Supplied B1 PET vocabulary list (V01)"
+  },
+  "parts": [
+    {
+      "partKey": "topic-16",
+      "position": 1,
+      "title": "Topic 16: Services",
+      "instructions": "Review the English headword, reveal pronunciation and meaning, or launch a review game.",
+      "stimulus": {
+        "kind": "none"
+      },
+      "metadata": {
+        "topicNumber": 16
+      }
+    }
+  ],
+  "items": [
+    {
+      "stableKey": "topic-16-001",
+      "partKey": "topic-16",
+      "position": 1,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Bank",
+        "meaningVi": "ngân hàng",
+        "ipa": "/bæŋk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 45,
+        "questionNumber": 1
+      }
+    },
+    {
+      "stableKey": "topic-16-002",
+      "partKey": "topic-16",
+      "position": 2,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Café/cafe",
+        "meaningVi": "quán cà phê",
+        "ipa": "/ˈkæf.eɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 45,
+        "questionNumber": 2
+      }
+    },
+    {
+      "stableKey": "topic-16-003",
+      "partKey": "topic-16",
+      "position": 3,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Cafeteria",
+        "meaningVi": "nhà hàng tự phục vụ",
+        "ipa": "/ˌkæf.əˈtɪə.ri.ə/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 45,
+        "questionNumber": 3
+      }
+    },
+    {
+      "stableKey": "topic-16-004",
+      "partKey": "topic-16",
+      "position": 4,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Cinema",
+        "meaningVi": "rạp chiếu phim",
+        "ipa": "/ˈsɪn.ə.mɑː/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 45,
+        "questionNumber": 4
+      }
+    },
+    {
+      "stableKey": "topic-16-005",
+      "partKey": "topic-16",
+      "position": 5,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Dentist",
+        "meaningVi": "nha sĩ",
+        "ipa": "/ˈden.tɪst/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 45,
+        "questionNumber": 5
+      }
+    },
+    {
+      "stableKey": "topic-16-006",
+      "partKey": "topic-16",
+      "position": 6,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Doctor",
+        "meaningVi": "bác sĩ",
+        "ipa": "/ˈdɒk.tər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 45,
+        "questionNumber": 6
+      }
+    },
+    {
+      "stableKey": "topic-16-007",
+      "partKey": "topic-16",
+      "position": 7,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Gallery",
+        "meaningVi": "phòng trưng bày",
+        "ipa": "/ˈɡæl.ər.i/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 45,
+        "questionNumber": 7
+      }
+    },
+    {
+      "stableKey": "topic-16-008",
+      "partKey": "topic-16",
+      "position": 8,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Garage",
+        "meaningVi": "nhà để xe",
+        "ipa": "/ˈɡær.ɑːʒ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 45,
+        "questionNumber": 8
+      }
+    },
+    {
+      "stableKey": "topic-16-009",
+      "partKey": "topic-16",
+      "position": 9,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Hairdresser",
+        "meaningVi": "tiệm làm tóc",
+        "ipa": "/ˈheəˌdres.ər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 45,
+        "questionNumber": 9
+      }
+    },
+    {
+      "stableKey": "topic-16-010",
+      "partKey": "topic-16",
+      "position": 10,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Hotel",
+        "meaningVi": "khách sạn",
+        "ipa": "/həʊˈtel/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 45,
+        "questionNumber": 10
+      }
+    },
+    {
+      "stableKey": "topic-16-011",
+      "partKey": "topic-16",
+      "position": 11,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Library",
+        "meaningVi": "thư viện",
+        "ipa": "/ˈlaɪ.brər.i/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 45,
+        "questionNumber": 11
+      }
+    },
+    {
+      "stableKey": "topic-16-012",
+      "partKey": "topic-16",
+      "position": 12,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Museum",
+        "meaningVi": "viện bảo tàng",
+        "ipa": "/mjuːˈziː.əm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 45,
+        "questionNumber": 12
+      }
+    },
+    {
+      "stableKey": "topic-16-013",
+      "partKey": "topic-16",
+      "position": 13,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Post office",
+        "meaningVi": "bưu điện",
+        "ipa": "/ˈpəʊst ˌɒf.ɪs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 45,
+        "questionNumber": 13
+      }
+    },
+    {
+      "stableKey": "topic-16-014",
+      "partKey": "topic-16",
+      "position": 14,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Restaurant",
+        "meaningVi": "nhà hàng",
+        "ipa": "/ˈres.tər.ɒnt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 45,
+        "questionNumber": 14
+      }
+    },
+    {
+      "stableKey": "topic-16-015",
+      "partKey": "topic-16",
+      "position": 15,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Sports centre",
+        "meaningVi": "trung tâm thể thao",
+        "ipa": "/ˈspɔːts ˌsen.tər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 45,
+        "questionNumber": 15
+      }
+    },
+    {
+      "stableKey": "topic-16-016",
+      "partKey": "topic-16",
+      "position": 16,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Swimming pool",
+        "meaningVi": "hồ bơi",
+        "ipa": "/ˈswɪm.ɪŋ ˌpuːl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 45,
+        "questionNumber": 16
+      }
+    },
+    {
+      "stableKey": "topic-16-017",
+      "partKey": "topic-16",
+      "position": 17,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Theatre",
+        "meaningVi": "rạp chiếu phim",
+        "ipa": "/ˈθɪə.tər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 45,
+        "questionNumber": 17
+      }
+    },
+    {
+      "stableKey": "topic-16-018",
+      "partKey": "topic-16",
+      "position": 18,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "tourist information centre",
+        "meaningVi": "trung tâm thông tin du lịch",
+        "variants": [
+          "tourist information center"
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 45,
+        "questionNumber": 18
+      }
+    }
+  ]
+}

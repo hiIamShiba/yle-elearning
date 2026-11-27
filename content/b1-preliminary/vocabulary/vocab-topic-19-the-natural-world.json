@@ -1,0 +1,1675 @@
+{
+  "courseSlug": "b1-preliminary",
+  "skillCode": "VOCABULARY",
+  "exerciseType": "vocab_deck",
+  "slug": "vocab-topic-19-the-natural-world",
+  "title": "Topic 19: The natural world",
+  "instructions": "Study the topic cards in short batches, then test yourself with Choose the meaning or Type the word.",
+  "difficulty": "B1",
+  "contentVersion": "1.0.0",
+  "source": {
+    "provider": "pet-vocab-v01",
+    "sourceUrl": null,
+    "permissionStatus": "permission-granted",
+    "attribution": "Supplied B1 PET vocabulary list (V01)"
+  },
+  "parts": [
+    {
+      "partKey": "topic-19",
+      "position": 1,
+      "title": "Topic 19: The natural world",
+      "instructions": "Review the English headword, reveal pronunciation and meaning, or launch a review game.",
+      "stimulus": {
+        "kind": "none"
+      },
+      "metadata": {
+        "topicNumber": 19
+      }
+    }
+  ],
+  "items": [
+    {
+      "stableKey": "topic-19-001",
+      "partKey": "topic-19",
+      "position": 1,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "air",
+        "meaningVi": "không khí",
+        "ipa": "/eər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 53,
+        "questionNumber": 1
+      }
+    },
+    {
+      "stableKey": "topic-19-002",
+      "partKey": "topic-19",
+      "position": 2,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "animal",
+        "meaningVi": "động vật",
+        "ipa": "/ˈæn.ɪ.məl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 53,
+        "questionNumber": 2
+      }
+    },
+    {
+      "stableKey": "topic-19-003",
+      "partKey": "topic-19",
+      "position": 3,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "autumn",
+        "meaningVi": "mùa thu",
+        "ipa": "/ˈɔː.təm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 53,
+        "questionNumber": 3
+      }
+    },
+    {
+      "stableKey": "topic-19-004",
+      "partKey": "topic-19",
+      "position": 4,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "beach",
+        "meaningVi": "bãi biển",
+        "ipa": "/biːtʃ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 53,
+        "questionNumber": 4
+      }
+    },
+    {
+      "stableKey": "topic-19-005",
+      "partKey": "topic-19",
+      "position": 5,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "bee",
+        "meaningVi": "con ong",
+        "ipa": "/biː/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 53,
+        "questionNumber": 5
+      }
+    },
+    {
+      "stableKey": "topic-19-006",
+      "partKey": "topic-19",
+      "position": 6,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "bird",
+        "meaningVi": "con chim",
+        "ipa": "/bɜːd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 53,
+        "questionNumber": 6
+      }
+    },
+    {
+      "stableKey": "topic-19-007",
+      "partKey": "topic-19",
+      "position": 7,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "branch",
+        "meaningVi": "cành cây",
+        "ipa": "/brɑːntʃ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 53,
+        "questionNumber": 7
+      }
+    },
+    {
+      "stableKey": "topic-19-008",
+      "partKey": "topic-19",
+      "position": 8,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "bush",
+        "meaningVi": "bụi rậm",
+        "ipa": "/bʊʃ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 53,
+        "questionNumber": 8
+      }
+    },
+    {
+      "stableKey": "topic-19-009",
+      "partKey": "topic-19",
+      "position": 9,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "butterfly",
+        "meaningVi": "con bướm",
+        "ipa": "/ˈbʌt.ə.flaɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 53,
+        "questionNumber": 9
+      }
+    },
+    {
+      "stableKey": "topic-19-010",
+      "partKey": "topic-19",
+      "position": 10,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "cave",
+        "meaningVi": "hang động",
+        "ipa": "/keɪv/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 53,
+        "questionNumber": 10
+      }
+    },
+    {
+      "stableKey": "topic-19-011",
+      "partKey": "topic-19",
+      "position": 11,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "cliff",
+        "meaningVi": "mỏm đá",
+        "ipa": "/klɪf/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 53,
+        "questionNumber": 11
+      }
+    },
+    {
+      "stableKey": "topic-19-012",
+      "partKey": "topic-19",
+      "position": 12,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "climate",
+        "meaningVi": "khí hậu",
+        "ipa": "/ˈklaɪ.mət/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 53,
+        "questionNumber": 12
+      }
+    },
+    {
+      "stableKey": "topic-19-013",
+      "partKey": "topic-19",
+      "position": 13,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "coast",
+        "meaningVi": "bờ biển",
+        "ipa": "/kəʊst/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 53,
+        "questionNumber": 13
+      }
+    },
+    {
+      "stableKey": "topic-19-014",
+      "partKey": "topic-19",
+      "position": 14,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "continent",
+        "meaningVi": "châu lục",
+        "ipa": "/ˈkɒn.tɪ.nənt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 53,
+        "questionNumber": 14
+      }
+    },
+    {
+      "stableKey": "topic-19-015",
+      "partKey": "topic-19",
+      "position": 15,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "country",
+        "meaningVi": "đất nước",
+        "ipa": "/ˈkʌn.tri/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 53,
+        "questionNumber": 15
+      }
+    },
+    {
+      "stableKey": "topic-19-016",
+      "partKey": "topic-19",
+      "position": 16,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "countryside",
+        "meaningVi": "vùng đồng quê",
+        "ipa": "/ˈkʌn.tri.saɪd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 53,
+        "questionNumber": 16
+      }
+    },
+    {
+      "stableKey": "topic-19-017",
+      "partKey": "topic-19",
+      "position": 17,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "desert",
+        "meaningVi": "sa mạc",
+        "ipa": "/ˈdez.ət/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 53,
+        "questionNumber": 17
+      }
+    },
+    {
+      "stableKey": "topic-19-018",
+      "partKey": "topic-19",
+      "position": 18,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "dolphin",
+        "meaningVi": "cá heo",
+        "ipa": "/ˈdɒl.fɪn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 53,
+        "questionNumber": 18
+      }
+    },
+    {
+      "stableKey": "topic-19-019",
+      "partKey": "topic-19",
+      "position": 19,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "donkey",
+        "meaningVi": "con lừa",
+        "ipa": "/ˈdɒŋ.ki/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 53,
+        "questionNumber": 19
+      }
+    },
+    {
+      "stableKey": "topic-19-020",
+      "partKey": "topic-19",
+      "position": 20,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "duck",
+        "meaningVi": "con vịt",
+        "ipa": "/dʌk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 53,
+        "questionNumber": 20
+      }
+    },
+    {
+      "stableKey": "topic-19-021",
+      "partKey": "topic-19",
+      "position": 21,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Earth",
+        "meaningVi": "Trái Đất",
+        "ipa": "/ɜːθ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 53,
+        "questionNumber": 21
+      }
+    },
+    {
+      "stableKey": "topic-19-022",
+      "partKey": "topic-19",
+      "position": 22,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "East",
+        "meaningVi": "hướng Đông",
+        "ipa": "/iːst/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 53,
+        "questionNumber": 22
+      }
+    },
+    {
+      "stableKey": "topic-19-023",
+      "partKey": "topic-19",
+      "position": 23,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "elephant",
+        "meaningVi": "con voi",
+        "ipa": "/ˈel.ɪ.fənt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 53,
+        "questionNumber": 23
+      }
+    },
+    {
+      "stableKey": "topic-19-024",
+      "partKey": "topic-19",
+      "position": 24,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "environment",
+        "meaningVi": "môi trường",
+        "ipa": "/ɪnˈvaɪ.rən.mənt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 54,
+        "questionNumber": 24
+      }
+    },
+    {
+      "stableKey": "topic-19-025",
+      "partKey": "topic-19",
+      "position": 25,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "environmental",
+        "meaningVi": "thuộc về môi trường",
+        "ipa": "/ɪnˌvaɪ.rənˈmen.təl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 54,
+        "questionNumber": 25
+      }
+    },
+    {
+      "stableKey": "topic-19-026",
+      "partKey": "topic-19",
+      "position": 26,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "explore(r)",
+        "meaningVi": "khám phá",
+        "variants": [
+          "explore",
+          "explorer"
+        ],
+        "ipa": "/ɪkˈsplɔːr/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 54,
+        "questionNumber": 26
+      }
+    },
+    {
+      "stableKey": "topic-19-027",
+      "partKey": "topic-19",
+      "position": 27,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "fall",
+        "meaningVi": "mùa thu",
+        "ipa": "/fɔːl/",
+        "partOfSpeech": "n"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 54,
+        "questionNumber": 27
+      }
+    },
+    {
+      "stableKey": "topic-19-028",
+      "partKey": "topic-19",
+      "position": 28,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "farmland",
+        "meaningVi": "đất nông nghiệp",
+        "ipa": "/ˈfɑːm.lænd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 54,
+        "questionNumber": 28
+      }
+    },
+    {
+      "stableKey": "topic-19-029",
+      "partKey": "topic-19",
+      "position": 29,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "field",
+        "meaningVi": "cánh đồng",
+        "ipa": "/fiːld/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 54,
+        "questionNumber": 29
+      }
+    },
+    {
+      "stableKey": "topic-19-030",
+      "partKey": "topic-19",
+      "position": 30,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "fire",
+        "meaningVi": "lửa",
+        "ipa": "/faɪər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 54,
+        "questionNumber": 30
+      }
+    },
+    {
+      "stableKey": "topic-19-031",
+      "partKey": "topic-19",
+      "position": 31,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "fish",
+        "meaningVi": "con cá",
+        "ipa": "/fɪʃ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 54,
+        "questionNumber": 31
+      }
+    },
+    {
+      "stableKey": "topic-19-032",
+      "partKey": "topic-19",
+      "position": 32,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "flood",
+        "meaningVi": "lũ lụt",
+        "ipa": "/flʌd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 54,
+        "questionNumber": 32
+      }
+    },
+    {
+      "stableKey": "topic-19-033",
+      "partKey": "topic-19",
+      "position": 33,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "flower",
+        "meaningVi": "hoa",
+        "ipa": "/flaʊər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 54,
+        "questionNumber": 33
+      }
+    },
+    {
+      "stableKey": "topic-19-034",
+      "partKey": "topic-19",
+      "position": 34,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "forest",
+        "meaningVi": "rừng",
+        "ipa": "/ˈfɒr.ɪst/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 54,
+        "questionNumber": 34
+      }
+    },
+    {
+      "stableKey": "topic-19-035",
+      "partKey": "topic-19",
+      "position": 35,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "freeze",
+        "meaningVi": "đóng băng",
+        "ipa": "/friːz/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 54,
+        "questionNumber": 35
+      }
+    },
+    {
+      "stableKey": "topic-19-036",
+      "partKey": "topic-19",
+      "position": 36,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "frog",
+        "meaningVi": "con ếch",
+        "ipa": "/frɒɡ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 54,
+        "questionNumber": 36
+      }
+    },
+    {
+      "stableKey": "topic-19-037",
+      "partKey": "topic-19",
+      "position": 37,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "fur",
+        "meaningVi": "lông thú",
+        "ipa": "/fɜːr/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 54,
+        "questionNumber": 37
+      }
+    },
+    {
+      "stableKey": "topic-19-038",
+      "partKey": "topic-19",
+      "position": 38,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "giraffe",
+        "meaningVi": "con hươu cao cổ",
+        "ipa": "/dʒɪˈrɑːf/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 54,
+        "questionNumber": 38
+      }
+    },
+    {
+      "stableKey": "topic-19-039",
+      "partKey": "topic-19",
+      "position": 39,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "grass",
+        "meaningVi": "cỏ",
+        "ipa": "/ɡrɑːs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 54,
+        "questionNumber": 39
+      }
+    },
+    {
+      "stableKey": "topic-19-040",
+      "partKey": "topic-19",
+      "position": 40,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "grow",
+        "meaningVi": "sinh trưởng",
+        "ipa": "/ɡrəʊ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 54,
+        "questionNumber": 40
+      }
+    },
+    {
+      "stableKey": "topic-19-041",
+      "partKey": "topic-19",
+      "position": 41,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "hill",
+        "meaningVi": "ngọn đồi",
+        "ipa": "/hɪl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 54,
+        "questionNumber": 41
+      }
+    },
+    {
+      "stableKey": "topic-19-042",
+      "partKey": "topic-19",
+      "position": 42,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "hot",
+        "meaningVi": "nóng",
+        "ipa": "/hɒt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 54,
+        "questionNumber": 42
+      }
+    },
+    {
+      "stableKey": "topic-19-043",
+      "partKey": "topic-19",
+      "position": 43,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "ice",
+        "meaningVi": "đá (lạnh)",
+        "ipa": "/aɪs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 54,
+        "questionNumber": 43
+      }
+    },
+    {
+      "stableKey": "topic-19-044",
+      "partKey": "topic-19",
+      "position": 44,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "island",
+        "meaningVi": "hòn đảo",
+        "ipa": "/ˈaɪ.lənd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 54,
+        "questionNumber": 44
+      }
+    },
+    {
+      "stableKey": "topic-19-045",
+      "partKey": "topic-19",
+      "position": 45,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "jungle",
+        "meaningVi": "rừng",
+        "ipa": "/ˈdʒʌŋ.ɡəl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 54,
+        "questionNumber": 45
+      }
+    },
+    {
+      "stableKey": "topic-19-046",
+      "partKey": "topic-19",
+      "position": 46,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "kangaroo",
+        "meaningVi": "chuột túi",
+        "ipa": "/ˌkæŋ.ɡərˈuː/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 54,
+        "questionNumber": 46
+      }
+    },
+    {
+      "stableKey": "topic-19-047",
+      "partKey": "topic-19",
+      "position": 47,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "lake",
+        "meaningVi": "hồ nước",
+        "ipa": "/leɪk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 54,
+        "questionNumber": 47
+      }
+    },
+    {
+      "stableKey": "topic-19-048",
+      "partKey": "topic-19",
+      "position": 48,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "land",
+        "meaningVi": "mặt đất",
+        "ipa": "/lænd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 54,
+        "questionNumber": 48
+      }
+    },
+    {
+      "stableKey": "topic-19-049",
+      "partKey": "topic-19",
+      "position": 49,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "leaf",
+        "meaningVi": "cái lá",
+        "ipa": "/liːf/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 54,
+        "questionNumber": 49
+      }
+    },
+    {
+      "stableKey": "topic-19-050",
+      "partKey": "topic-19",
+      "position": 50,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "lion",
+        "meaningVi": "con sư tử",
+        "ipa": "/ˈlaɪ.ən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 54,
+        "questionNumber": 50
+      }
+    },
+    {
+      "stableKey": "topic-19-051",
+      "partKey": "topic-19",
+      "position": 51,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "monkey",
+        "meaningVi": "con khỉ",
+        "ipa": "/ˈmʌŋ.ki/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 55,
+        "questionNumber": 51
+      }
+    },
+    {
+      "stableKey": "topic-19-052",
+      "partKey": "topic-19",
+      "position": 52,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "moon",
+        "meaningVi": "mặt trăng",
+        "ipa": "/muːn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 55,
+        "questionNumber": 52
+      }
+    },
+    {
+      "stableKey": "topic-19-053",
+      "partKey": "topic-19",
+      "position": 53,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "mosquito",
+        "meaningVi": "con muỗi",
+        "ipa": "/məˈskiː.təʊ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 55,
+        "questionNumber": 53
+      }
+    },
+    {
+      "stableKey": "topic-19-054",
+      "partKey": "topic-19",
+      "position": 54,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "mountain",
+        "meaningVi": "ngọc núi",
+        "ipa": "/ˈmaʊn.tɪn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 55,
+        "questionNumber": 54
+      }
+    },
+    {
+      "stableKey": "topic-19-055",
+      "partKey": "topic-19",
+      "position": 55,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "mouse / mice (plr)",
+        "meaningVi": "con chuột",
+        "variants": [
+          "mouse / mice",
+          "mouse / mice plr",
+          "mouse",
+          "mice (plr)"
+        ],
+        "ipa": "/maʊs/,/maɪs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 55,
+        "questionNumber": 55
+      }
+    },
+    {
+      "stableKey": "topic-19-056",
+      "partKey": "topic-19",
+      "position": 56,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "nature",
+        "meaningVi": "tự nhiên",
+        "ipa": "/ˈneɪ.tʃər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 55,
+        "questionNumber": 56
+      }
+    },
+    {
+      "stableKey": "topic-19-057",
+      "partKey": "topic-19",
+      "position": 57,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "North",
+        "meaningVi": "hướng Bắc",
+        "ipa": "/nɔːθ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 55,
+        "questionNumber": 57
+      }
+    },
+    {
+      "stableKey": "topic-19-058",
+      "partKey": "topic-19",
+      "position": 58,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "parrot",
+        "meaningVi": "con vẹt",
+        "ipa": "/ˈpær.ət/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 55,
+        "questionNumber": 58
+      }
+    },
+    {
+      "stableKey": "topic-19-059",
+      "partKey": "topic-19",
+      "position": 59,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "penguin",
+        "meaningVi": "chim cánh cụt",
+        "ipa": "/ˈpeŋ.ɡwɪn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 55,
+        "questionNumber": 59
+      }
+    },
+    {
+      "stableKey": "topic-19-060",
+      "partKey": "topic-19",
+      "position": 60,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "planet",
+        "meaningVi": "hành tinh",
+        "ipa": "/ˈplæn.ɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 55,
+        "questionNumber": 60
+      }
+    },
+    {
+      "stableKey": "topic-19-061",
+      "partKey": "topic-19",
+      "position": 61,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "plant",
+        "meaningVi": "thực vật",
+        "ipa": "/plɑːnt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 55,
+        "questionNumber": 61
+      }
+    },
+    {
+      "stableKey": "topic-19-062",
+      "partKey": "topic-19",
+      "position": 62,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "pollution",
+        "meaningVi": "ô nhiễm",
+        "ipa": "/pəˈluː.ʃən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 55,
+        "questionNumber": 62
+      }
+    },
+    {
+      "stableKey": "topic-19-063",
+      "partKey": "topic-19",
+      "position": 63,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "rabbit",
+        "meaningVi": "con thỏ",
+        "ipa": "/ˈræb.ɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 55,
+        "questionNumber": 63
+      }
+    },
+    {
+      "stableKey": "topic-19-064",
+      "partKey": "topic-19",
+      "position": 64,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "river",
+        "meaningVi": "con sông",
+        "ipa": "/ˈrɪv.ər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 55,
+        "questionNumber": 64
+      }
+    },
+    {
+      "stableKey": "topic-19-065",
+      "partKey": "topic-19",
+      "position": 65,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "rainforest",
+        "meaningVi": "rừng nhiệt đới",
+        "ipa": "/ˈreɪn.fɒr.ɪst/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 55,
+        "questionNumber": 65
+      }
+    },
+    {
+      "stableKey": "topic-19-066",
+      "partKey": "topic-19",
+      "position": 66,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "range",
+        "meaningVi": "dãy , hàng",
+        "ipa": "/reɪndʒ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 55,
+        "questionNumber": 66
+      }
+    },
+    {
+      "stableKey": "topic-19-067",
+      "partKey": "topic-19",
+      "position": 67,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "rock",
+        "meaningVi": "cục đá",
+        "ipa": "/rɒk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 55,
+        "questionNumber": 67
+      }
+    },
+    {
+      "stableKey": "topic-19-068",
+      "partKey": "topic-19",
+      "position": 68,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "sand",
+        "meaningVi": "cát",
+        "ipa": "/sænd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 55,
+        "questionNumber": 68
+      }
+    },
+    {
+      "stableKey": "topic-19-069",
+      "partKey": "topic-19",
+      "position": 69,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "scenery",
+        "meaningVi": "phong cảnh",
+        "ipa": "/ˈsiː.nər.i/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 55,
+        "questionNumber": 69
+      }
+    },
+    {
+      "stableKey": "topic-19-070",
+      "partKey": "topic-19",
+      "position": 70,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "sea",
+        "meaningVi": "biển",
+        "ipa": "/siː/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 55,
+        "questionNumber": 70
+      }
+    },
+    {
+      "stableKey": "topic-19-071",
+      "partKey": "topic-19",
+      "position": 71,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "shark",
+        "meaningVi": "cá mập",
+        "ipa": "/ʃɑːk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 55,
+        "questionNumber": 71
+      }
+    },
+    {
+      "stableKey": "topic-19-072",
+      "partKey": "topic-19",
+      "position": 72,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "sky",
+        "meaningVi": "bầu trời",
+        "ipa": "/skaɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 55,
+        "questionNumber": 72
+      }
+    },
+    {
+      "stableKey": "topic-19-073",
+      "partKey": "topic-19",
+      "position": 73,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "South",
+        "meaningVi": "hướng Nam",
+        "ipa": "/saʊθ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 55,
+        "questionNumber": 73
+      }
+    },
+    {
+      "stableKey": "topic-19-074",
+      "partKey": "topic-19",
+      "position": 74,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "space",
+        "meaningVi": "không gian",
+        "ipa": "/speɪs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 55,
+        "questionNumber": 74
+      }
+    },
+    {
+      "stableKey": "topic-19-075",
+      "partKey": "topic-19",
+      "position": 75,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "spring",
+        "meaningVi": "mùa xuân",
+        "ipa": "/sprɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 55,
+        "questionNumber": 75
+      }
+    },
+    {
+      "stableKey": "topic-19-076",
+      "partKey": "topic-19",
+      "position": 76,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "star",
+        "meaningVi": "ngôi sao",
+        "ipa": "/stɑːr/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 55,
+        "questionNumber": 76
+      }
+    },
+    {
+      "stableKey": "topic-19-077",
+      "partKey": "topic-19",
+      "position": 77,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "stone",
+        "meaningVi": "tảng đá",
+        "ipa": "/stəʊn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 55,
+        "questionNumber": 77
+      }
+    },
+    {
+      "stableKey": "topic-19-078",
+      "partKey": "topic-19",
+      "position": 78,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "summer",
+        "meaningVi": "mùa hè",
+        "ipa": "/ˈsʌm.ər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 56,
+        "questionNumber": 78
+      }
+    },
+    {
+      "stableKey": "topic-19-079",
+      "partKey": "topic-19",
+      "position": 79,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "sun",
+        "meaningVi": "mặt trời",
+        "ipa": "/sʌn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 56,
+        "questionNumber": 79
+      }
+    },
+    {
+      "stableKey": "topic-19-080",
+      "partKey": "topic-19",
+      "position": 80,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "sunrise",
+        "meaningVi": "bình minh",
+        "ipa": "/ˈsʌn.raɪz/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 56,
+        "questionNumber": 80
+      }
+    },
+    {
+      "stableKey": "topic-19-081",
+      "partKey": "topic-19",
+      "position": 81,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "sunset",
+        "meaningVi": "hoàng hôn",
+        "ipa": "/ˈsʌn.set/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 56,
+        "questionNumber": 81
+      }
+    },
+    {
+      "stableKey": "topic-19-082",
+      "partKey": "topic-19",
+      "position": 82,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "sunshine",
+        "meaningVi": "ánh nắng mặt trời",
+        "ipa": "/ˈsʌn.ʃaɪn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 56,
+        "questionNumber": 82
+      }
+    },
+    {
+      "stableKey": "topic-19-083",
+      "partKey": "topic-19",
+      "position": 83,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "tiger",
+        "meaningVi": "con hổ",
+        "ipa": "/ˈtaɪ.ɡər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 56,
+        "questionNumber": 83
+      }
+    },
+    {
+      "stableKey": "topic-19-084",
+      "partKey": "topic-19",
+      "position": 84,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "tree",
+        "meaningVi": "cái cây",
+        "ipa": "/triː/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 56,
+        "questionNumber": 84
+      }
+    },
+    {
+      "stableKey": "topic-19-085",
+      "partKey": "topic-19",
+      "position": 85,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "valley",
+        "meaningVi": "thung lũng",
+        "ipa": "/ˈvæl.i/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 56,
+        "questionNumber": 85
+      }
+    },
+    {
+      "stableKey": "topic-19-086",
+      "partKey": "topic-19",
+      "position": 86,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "water",
+        "meaningVi": "nước",
+        "ipa": "/ˈwɔː.tər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 56,
+        "questionNumber": 86
+      }
+    },
+    {
+      "stableKey": "topic-19-087",
+      "partKey": "topic-19",
+      "position": 87,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "waterfall",
+        "meaningVi": "thác nước",
+        "ipa": "/ˈwɔː.tə.fɔːl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 56,
+        "questionNumber": 87
+      }
+    },
+    {
+      "stableKey": "topic-19-088",
+      "partKey": "topic-19",
+      "position": 88,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "waves",
+        "meaningVi": "con sóng",
+        "ipa": "/weɪvz/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 56,
+        "questionNumber": 88
+      }
+    },
+    {
+      "stableKey": "topic-19-089",
+      "partKey": "topic-19",
+      "position": 89,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "West",
+        "meaningVi": "hướng Tây",
+        "ipa": "/west/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 56,
+        "questionNumber": 89
+      }
+    },
+    {
+      "stableKey": "topic-19-090",
+      "partKey": "topic-19",
+      "position": 90,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "wild",
+        "meaningVi": "hoang dã",
+        "ipa": "/waɪld/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 56,
+        "questionNumber": 90
+      }
+    },
+    {
+      "stableKey": "topic-19-091",
+      "partKey": "topic-19",
+      "position": 91,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "wildlife",
+        "meaningVi": "cuộc sống tự nhiên",
+        "ipa": "/ˈwaɪld.laɪf/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 56,
+        "questionNumber": 91
+      }
+    },
+    {
+      "stableKey": "topic-19-092",
+      "partKey": "topic-19",
+      "position": 92,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "winter",
+        "meaningVi": "mùa đông",
+        "ipa": "/ˈwɪn.tər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 56,
+        "questionNumber": 92
+      }
+    },
+    {
+      "stableKey": "topic-19-093",
+      "partKey": "topic-19",
+      "position": 93,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "wood",
+        "meaningVi": "gỗ",
+        "ipa": "/wʊd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 56,
+        "questionNumber": 93
+      }
+    },
+    {
+      "stableKey": "topic-19-094",
+      "partKey": "topic-19",
+      "position": 94,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "wool",
+        "meaningVi": "len",
+        "ipa": "/wʊl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 56,
+        "questionNumber": 94
+      }
+    },
+    {
+      "stableKey": "topic-19-095",
+      "partKey": "topic-19",
+      "position": 95,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "world",
+        "meaningVi": "thế giới",
+        "ipa": "/wɜːld/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 56,
+        "questionNumber": 95
+      }
+    },
+    {
+      "stableKey": "topic-19-096",
+      "partKey": "topic-19",
+      "position": 96,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "zebra",
+        "meaningVi": "ngựa vằn",
+        "ipa": "/ˈziː.brə/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 56,
+        "questionNumber": 96
+      }
+    }
+  ]
+}

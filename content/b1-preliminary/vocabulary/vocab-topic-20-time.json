@@ -1,0 +1,1083 @@
+{
+  "courseSlug": "b1-preliminary",
+  "skillCode": "VOCABULARY",
+  "exerciseType": "vocab_deck",
+  "slug": "vocab-topic-20-time",
+  "title": "Topic 20: Time",
+  "instructions": "Study the topic cards in short batches, then test yourself with Choose the meaning or Type the word.",
+  "difficulty": "B1",
+  "contentVersion": "1.0.0",
+  "source": {
+    "provider": "pet-vocab-v01",
+    "sourceUrl": null,
+    "permissionStatus": "permission-granted",
+    "attribution": "Supplied B1 PET vocabulary list (V01)"
+  },
+  "parts": [
+    {
+      "partKey": "topic-20",
+      "position": 1,
+      "title": "Topic 20: Time",
+      "instructions": "Review the English headword, reveal pronunciation and meaning, or launch a review game.",
+      "stimulus": {
+        "kind": "none"
+      },
+      "metadata": {
+        "topicNumber": 20
+      }
+    }
+  ],
+  "items": [
+    {
+      "stableKey": "topic-20-001",
+      "partKey": "topic-20",
+      "position": 1,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "afternoon",
+        "meaningVi": "buổi chiều",
+        "ipa": "/ˌɑːf.təˈnuːn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 56,
+        "questionNumber": 1
+      }
+    },
+    {
+      "stableKey": "topic-20-002",
+      "partKey": "topic-20",
+      "position": 2,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "a.m. / p.m.",
+        "meaningVi": "giờ sáng / giờ chiều",
+        "variants": [
+          "a.m.",
+          "p.m."
+        ],
+        "ipa": "/eɪ.em/ /piː.em/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 56,
+        "questionNumber": 2
+      }
+    },
+    {
+      "stableKey": "topic-20-003",
+      "partKey": "topic-20",
+      "position": 3,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "appointment",
+        "meaningVi": "buổi họp, cuộc hẹn",
+        "ipa": "/əˈpɔɪnt.mənt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 56,
+        "questionNumber": 3
+      }
+    },
+    {
+      "stableKey": "topic-20-004",
+      "partKey": "topic-20",
+      "position": 4,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "autumn",
+        "meaningVi": "mùa thu",
+        "ipa": "/ˈɔː.təm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 56,
+        "questionNumber": 4
+      }
+    },
+    {
+      "stableKey": "topic-20-005",
+      "partKey": "topic-20",
+      "position": 5,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "birthday",
+        "meaningVi": "ngày sinh nhật",
+        "ipa": "/ˈbɜːθ.deɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 56,
+        "questionNumber": 5
+      }
+    },
+    {
+      "stableKey": "topic-20-006",
+      "partKey": "topic-20",
+      "position": 6,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "century",
+        "meaningVi": "thế kỉ",
+        "ipa": "/ˈsen.tʃər.i/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 57,
+        "questionNumber": 6
+      }
+    },
+    {
+      "stableKey": "topic-20-007",
+      "partKey": "topic-20",
+      "position": 7,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "clock",
+        "meaningVi": "đồng hồ treo tường",
+        "ipa": "/klɒk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 57,
+        "questionNumber": 7
+      }
+    },
+    {
+      "stableKey": "topic-20-008",
+      "partKey": "topic-20",
+      "position": 8,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "daily",
+        "meaningVi": "hàng ngày",
+        "ipa": "/ˈdeɪ.li/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 57,
+        "questionNumber": 8
+      }
+    },
+    {
+      "stableKey": "topic-20-009",
+      "partKey": "topic-20",
+      "position": 9,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "date",
+        "meaningVi": "ngày tháng",
+        "ipa": "/deɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 57,
+        "questionNumber": 9
+      }
+    },
+    {
+      "stableKey": "topic-20-010",
+      "partKey": "topic-20",
+      "position": 10,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "day",
+        "meaningVi": "ngày",
+        "ipa": "/deɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 57,
+        "questionNumber": 10
+      }
+    },
+    {
+      "stableKey": "topic-20-011",
+      "partKey": "topic-20",
+      "position": 11,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "diary",
+        "meaningVi": "nhật kí",
+        "ipa": "/ˈdeə.ri/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 57,
+        "questionNumber": 11
+      }
+    },
+    {
+      "stableKey": "topic-20-012",
+      "partKey": "topic-20",
+      "position": 12,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "evening",
+        "meaningVi": "buổi tối",
+        "ipa": "/ˈiːv.nɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 57,
+        "questionNumber": 12
+      }
+    },
+    {
+      "stableKey": "topic-20-013",
+      "partKey": "topic-20",
+      "position": 13,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "half (past)",
+        "meaningVi": "nửa (1/2) giờ",
+        "variants": [
+          "half",
+          "half past"
+        ],
+        "ipa": "/hɑːf/ /pɑːst/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 57,
+        "questionNumber": 13
+      }
+    },
+    {
+      "stableKey": "topic-20-014",
+      "partKey": "topic-20",
+      "position": 14,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "holidays",
+        "meaningVi": "kì nghỉ",
+        "ipa": "/ˈhɒl.ə.deɪz/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 57,
+        "questionNumber": 14
+      }
+    },
+    {
+      "stableKey": "topic-20-015",
+      "partKey": "topic-20",
+      "position": 15,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "hour",
+        "meaningVi": "giờ",
+        "ipa": "/aʊər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 57,
+        "questionNumber": 15
+      }
+    },
+    {
+      "stableKey": "topic-20-016",
+      "partKey": "topic-20",
+      "position": 16,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "meeting",
+        "meaningVi": "cuộc gặp mặt",
+        "ipa": "/ˈmiː.tɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 57,
+        "questionNumber": 16
+      }
+    },
+    {
+      "stableKey": "topic-20-017",
+      "partKey": "topic-20",
+      "position": 17,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "midnight",
+        "meaningVi": "nửa đêm",
+        "ipa": "/ˈmɪd.naɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 57,
+        "questionNumber": 17
+      }
+    },
+    {
+      "stableKey": "topic-20-018",
+      "partKey": "topic-20",
+      "position": 18,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "minute",
+        "meaningVi": "phút",
+        "ipa": "/ˈmɪn.ɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 57,
+        "questionNumber": 18
+      }
+    },
+    {
+      "stableKey": "topic-20-019",
+      "partKey": "topic-20",
+      "position": 19,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "moment",
+        "meaningVi": "khoảnh khắc",
+        "ipa": "/ˈməʊ.mənt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 57,
+        "questionNumber": 19
+      }
+    },
+    {
+      "stableKey": "topic-20-020",
+      "partKey": "topic-20",
+      "position": 20,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "month",
+        "meaningVi": "tháng",
+        "ipa": "/mʌnθ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 57,
+        "questionNumber": 20
+      }
+    },
+    {
+      "stableKey": "topic-20-021",
+      "partKey": "topic-20",
+      "position": 21,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "monthly",
+        "meaningVi": "hàng tháng",
+        "ipa": "/ˈmʌn.θli/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 57,
+        "questionNumber": 21
+      }
+    },
+    {
+      "stableKey": "topic-20-022",
+      "partKey": "topic-20",
+      "position": 22,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "morning",
+        "meaningVi": "buổi sáng",
+        "ipa": "/ˈmɔː.nɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 57,
+        "questionNumber": 22
+      }
+    },
+    {
+      "stableKey": "topic-20-023",
+      "partKey": "topic-20",
+      "position": 23,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "night",
+        "meaningVi": "buổi đêm",
+        "ipa": "/naɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 57,
+        "questionNumber": 23
+      }
+    },
+    {
+      "stableKey": "topic-20-024",
+      "partKey": "topic-20",
+      "position": 24,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "noon",
+        "meaningVi": "buổi trưa",
+        "ipa": "/nuːn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 57,
+        "questionNumber": 24
+      }
+    },
+    {
+      "stableKey": "topic-20-025",
+      "partKey": "topic-20",
+      "position": 25,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "o'clock",
+        "meaningVi": "giờ đúng",
+        "ipa": "/əˈklɒk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 57,
+        "questionNumber": 25
+      }
+    },
+    {
+      "stableKey": "topic-20-026",
+      "partKey": "topic-20",
+      "position": 26,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "past",
+        "meaningVi": "hơn / qua",
+        "ipa": "/pɑːst/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 57,
+        "questionNumber": 26
+      }
+    },
+    {
+      "stableKey": "topic-20-027",
+      "partKey": "topic-20",
+      "position": 27,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "quarter (past / to)",
+        "meaningVi": "15p (1/4 giờ)",
+        "variants": [
+          "quarter",
+          "quarter past / to",
+          "quarter (past",
+          "to)"
+        ],
+        "ipa": "/ˈkwɔː.tər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 57,
+        "questionNumber": 27
+      }
+    },
+    {
+      "stableKey": "topic-20-028",
+      "partKey": "topic-20",
+      "position": 28,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "second",
+        "meaningVi": "giây",
+        "ipa": "/ˈsek.ənd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 57,
+        "questionNumber": 28
+      }
+    },
+    {
+      "stableKey": "topic-20-029",
+      "partKey": "topic-20",
+      "position": 29,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "spring",
+        "meaningVi": "mùa xuân",
+        "ipa": "/sprɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 57,
+        "questionNumber": 29
+      }
+    },
+    {
+      "stableKey": "topic-20-030",
+      "partKey": "topic-20",
+      "position": 30,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "summer",
+        "meaningVi": "mùa hè",
+        "ipa": "/ˈsʌm.ər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 57,
+        "questionNumber": 30
+      }
+    },
+    {
+      "stableKey": "topic-20-031",
+      "partKey": "topic-20",
+      "position": 31,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "time",
+        "meaningVi": "thời gian",
+        "ipa": "/taɪm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 57,
+        "questionNumber": 31
+      }
+    },
+    {
+      "stableKey": "topic-20-032",
+      "partKey": "topic-20",
+      "position": 32,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "today",
+        "meaningVi": "hôm nay",
+        "ipa": "/təˈdeɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 57,
+        "questionNumber": 32
+      }
+    },
+    {
+      "stableKey": "topic-20-033",
+      "partKey": "topic-20",
+      "position": 33,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "tomorrow",
+        "meaningVi": "ngày mai",
+        "ipa": "/təˈmɒr.əʊ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 58,
+        "questionNumber": 33
+      }
+    },
+    {
+      "stableKey": "topic-20-034",
+      "partKey": "topic-20",
+      "position": 34,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "tonight",
+        "meaningVi": "tối nay",
+        "ipa": "/təˈnaɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 58,
+        "questionNumber": 34
+      }
+    },
+    {
+      "stableKey": "topic-20-035",
+      "partKey": "topic-20",
+      "position": 35,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "week",
+        "meaningVi": "tuần",
+        "ipa": "/wiːk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 58,
+        "questionNumber": 35
+      }
+    },
+    {
+      "stableKey": "topic-20-036",
+      "partKey": "topic-20",
+      "position": 36,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "weekday",
+        "meaningVi": "ngày trong tuần",
+        "ipa": "/ˈwiːk.deɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 58,
+        "questionNumber": 36
+      }
+    },
+    {
+      "stableKey": "topic-20-037",
+      "partKey": "topic-20",
+      "position": 37,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "weekend",
+        "meaningVi": "cuối tuần",
+        "ipa": "/ˌwiːkˈend/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 58,
+        "questionNumber": 37
+      }
+    },
+    {
+      "stableKey": "topic-20-038",
+      "partKey": "topic-20",
+      "position": 38,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "weekly",
+        "meaningVi": "hàng tuần",
+        "ipa": "/ˈwiː.kli/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 58,
+        "questionNumber": 38
+      }
+    },
+    {
+      "stableKey": "topic-20-039",
+      "partKey": "topic-20",
+      "position": 39,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "winter",
+        "meaningVi": "mùa đông",
+        "ipa": "/ˈwɪn.tər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 58,
+        "questionNumber": 39
+      }
+    },
+    {
+      "stableKey": "topic-20-040",
+      "partKey": "topic-20",
+      "position": 40,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "working hours",
+        "meaningVi": "thời gian làm việc",
+        "ipa": "/ˈwɜː.kɪŋ//ˈaʊəz/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 58,
+        "questionNumber": 40
+      }
+    },
+    {
+      "stableKey": "topic-20-041",
+      "partKey": "topic-20",
+      "position": 41,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "year",
+        "meaningVi": "năm",
+        "ipa": "/jɪər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 58,
+        "questionNumber": 41
+      }
+    },
+    {
+      "stableKey": "topic-20-042",
+      "partKey": "topic-20",
+      "position": 42,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "yesterday",
+        "meaningVi": "hôm qua",
+        "ipa": "/ˈjes.tə.deɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 58,
+        "questionNumber": 42
+      }
+    },
+    {
+      "stableKey": "topic-20-043",
+      "partKey": "topic-20",
+      "position": 43,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Monday",
+        "meaningVi": "thứ Hai",
+        "ipa": "/ˈmʌn.deɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 58,
+        "questionNumber": 1
+      }
+    },
+    {
+      "stableKey": "topic-20-044",
+      "partKey": "topic-20",
+      "position": 44,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Tuesday",
+        "meaningVi": "thứ Ba",
+        "ipa": "/ˈtʃuːz.deɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 58,
+        "questionNumber": 2
+      }
+    },
+    {
+      "stableKey": "topic-20-045",
+      "partKey": "topic-20",
+      "position": 45,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Wednesday",
+        "meaningVi": "thứ Tư",
+        "ipa": "/ˈwenz.deɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 58,
+        "questionNumber": 3
+      }
+    },
+    {
+      "stableKey": "topic-20-046",
+      "partKey": "topic-20",
+      "position": 46,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Thursday",
+        "meaningVi": "thứ Năm",
+        "ipa": "/ˈθɜːz.deɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 58,
+        "questionNumber": 4
+      }
+    },
+    {
+      "stableKey": "topic-20-047",
+      "partKey": "topic-20",
+      "position": 47,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Friday",
+        "meaningVi": "thứ Sáu",
+        "ipa": "/ˈfraɪ.deɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 58,
+        "questionNumber": 5
+      }
+    },
+    {
+      "stableKey": "topic-20-048",
+      "partKey": "topic-20",
+      "position": 48,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Saturday",
+        "meaningVi": "thứ Bảy",
+        "ipa": "/ˈsæt.ə.deɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 58,
+        "questionNumber": 6
+      }
+    },
+    {
+      "stableKey": "topic-20-049",
+      "partKey": "topic-20",
+      "position": 49,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Sunday",
+        "meaningVi": "Chủ Nhật",
+        "ipa": "/ˈsʌn.deɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 58,
+        "questionNumber": 7
+      }
+    },
+    {
+      "stableKey": "topic-20-050",
+      "partKey": "topic-20",
+      "position": 50,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "January",
+        "meaningVi": "Tháng Một",
+        "ipa": "/ˈdʒæn.ju.ə.ri/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 58,
+        "questionNumber": 1
+      }
+    },
+    {
+      "stableKey": "topic-20-051",
+      "partKey": "topic-20",
+      "position": 51,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "February",
+        "meaningVi": "Tháng Hai",
+        "ipa": "/ ˈfeb.ru.ər.i/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 58,
+        "questionNumber": 2
+      }
+    },
+    {
+      "stableKey": "topic-20-052",
+      "partKey": "topic-20",
+      "position": 52,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "March",
+        "meaningVi": "Tháng Ba",
+        "ipa": "/mɑːtʃ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 58,
+        "questionNumber": 3
+      }
+    },
+    {
+      "stableKey": "topic-20-053",
+      "partKey": "topic-20",
+      "position": 53,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "April",
+        "meaningVi": "Tháng Tư",
+        "ipa": "/ˈeɪ.prəl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 58,
+        "questionNumber": 4
+      }
+    },
+    {
+      "stableKey": "topic-20-054",
+      "partKey": "topic-20",
+      "position": 54,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "May",
+        "meaningVi": "Tháng Năm",
+        "ipa": "/meɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 58,
+        "questionNumber": 5
+      }
+    },
+    {
+      "stableKey": "topic-20-055",
+      "partKey": "topic-20",
+      "position": 55,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "June",
+        "meaningVi": "Tháng Sáu",
+        "ipa": "/dʒuːn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 58,
+        "questionNumber": 6
+      }
+    },
+    {
+      "stableKey": "topic-20-056",
+      "partKey": "topic-20",
+      "position": 56,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "July",
+        "meaningVi": "Tháng Bảy",
+        "ipa": "/dʒuˈlaɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 58,
+        "questionNumber": 7
+      }
+    },
+    {
+      "stableKey": "topic-20-057",
+      "partKey": "topic-20",
+      "position": 57,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "August",
+        "meaningVi": "Tháng Tám",
+        "ipa": "/ˈɔː.ɡəst/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 59,
+        "questionNumber": 8
+      }
+    },
+    {
+      "stableKey": "topic-20-058",
+      "partKey": "topic-20",
+      "position": 58,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "September",
+        "meaningVi": "Tháng Chín",
+        "ipa": "/sepˈtem.bər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 59,
+        "questionNumber": 9
+      }
+    },
+    {
+      "stableKey": "topic-20-059",
+      "partKey": "topic-20",
+      "position": 59,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "October",
+        "meaningVi": "Tháng Mười",
+        "ipa": "/ɒkˈtəʊ.bər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 59,
+        "questionNumber": 10
+      }
+    },
+    {
+      "stableKey": "topic-20-060",
+      "partKey": "topic-20",
+      "position": 60,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "November",
+        "meaningVi": "Tháng Mười Một",
+        "ipa": "/nəʊˈvem.bər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 59,
+        "questionNumber": 11
+      }
+    },
+    {
+      "stableKey": "topic-20-061",
+      "partKey": "topic-20",
+      "position": 61,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "December",
+        "meaningVi": "Tháng Mười Hai",
+        "ipa": "/dɪˈsem.bər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 59,
+        "questionNumber": 12
+      }
+    }
+  ]
+}

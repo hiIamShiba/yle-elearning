@@ -1,0 +1,627 @@
+{
+  "courseSlug": "b1-preliminary",
+  "skillCode": "VOCABULARY",
+  "exerciseType": "vocab_deck",
+  "slug": "vocab-topic-15-places-town-and-city",
+  "title": "Topic 15: Places: town and city",
+  "instructions": "Study the topic cards in short batches, then test yourself with Choose the meaning or Type the word.",
+  "difficulty": "B1",
+  "contentVersion": "1.0.0",
+  "source": {
+    "provider": "pet-vocab-v01",
+    "sourceUrl": null,
+    "permissionStatus": "permission-granted",
+    "attribution": "Supplied B1 PET vocabulary list (V01)"
+  },
+  "parts": [
+    {
+      "partKey": "topic-15",
+      "position": 1,
+      "title": "Topic 15: Places: town and city",
+      "instructions": "Review the English headword, reveal pronunciation and meaning, or launch a review game.",
+      "stimulus": {
+        "kind": "none"
+      },
+      "metadata": {
+        "topicNumber": 15
+      }
+    }
+  ],
+  "items": [
+    {
+      "stableKey": "topic-15-001",
+      "partKey": "topic-15",
+      "position": 1,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Apartment building",
+        "meaningVi": "toà nhà",
+        "ipa": "/əˈpɑːt.mənt ˌbɪl.dɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 43,
+        "questionNumber": 1
+      }
+    },
+    {
+      "stableKey": "topic-15-002",
+      "partKey": "topic-15",
+      "position": 2,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Airport",
+        "meaningVi": "sân bay",
+        "ipa": "/ˈeə.pɔːt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 44,
+        "questionNumber": 2
+      }
+    },
+    {
+      "stableKey": "topic-15-003",
+      "partKey": "topic-15",
+      "position": 3,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Booking office",
+        "meaningVi": "văn phòng bán vé",
+        "ipa": "/ˈbʊk.ɪŋ ˌɒf.ɪs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 44,
+        "questionNumber": 3
+      }
+    },
+    {
+      "stableKey": "topic-15-004",
+      "partKey": "topic-15",
+      "position": 4,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Bridge",
+        "meaningVi": "cây cầu",
+        "ipa": "/brɪdʒ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 44,
+        "questionNumber": 4
+      }
+    },
+    {
+      "stableKey": "topic-15-005",
+      "partKey": "topic-15",
+      "position": 5,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Bus station",
+        "meaningVi": "trạm xe buýt",
+        "ipa": "/ˈbʌs ˌsteɪ.ʃən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 44,
+        "questionNumber": 5
+      }
+    },
+    {
+      "stableKey": "topic-15-006",
+      "partKey": "topic-15",
+      "position": 6,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Bus stop",
+        "meaningVi": "trạm dừng xe buýt",
+        "ipa": "/ˈbʌs ˌstɒp/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 44,
+        "questionNumber": 6
+      }
+    },
+    {
+      "stableKey": "topic-15-007",
+      "partKey": "topic-15",
+      "position": 7,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Car park",
+        "meaningVi": "bãi đỗ xe",
+        "ipa": "/ˈkɑː ˌpɑːk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 44,
+        "questionNumber": 7
+      }
+    },
+    {
+      "stableKey": "topic-15-008",
+      "partKey": "topic-15",
+      "position": 8,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Cash machine",
+        "meaningVi": "máy rút tiền",
+        "ipa": "/ˈkæʃ məˌʃiːn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 44,
+        "questionNumber": 8
+      }
+    },
+    {
+      "stableKey": "topic-15-009",
+      "partKey": "topic-15",
+      "position": 9,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Cashpoint",
+        "meaningVi": "máy rút tiền",
+        "ipa": "/ˈkæʃ.pɔɪnt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 44,
+        "questionNumber": 9
+      }
+    },
+    {
+      "stableKey": "topic-15-010",
+      "partKey": "topic-15",
+      "position": 10,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "City centre",
+        "meaningVi": "trung tâm thành phố",
+        "ipa": "/ˌsɪt.i ˈsen.tər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 44,
+        "questionNumber": 10
+      }
+    },
+    {
+      "stableKey": "topic-15-011",
+      "partKey": "topic-15",
+      "position": 11,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Corner",
+        "meaningVi": "góc (đường)",
+        "ipa": "/ˈkɔː.nər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 44,
+        "questionNumber": 11
+      }
+    },
+    {
+      "stableKey": "topic-15-012",
+      "partKey": "topic-15",
+      "position": 12,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Crossing",
+        "meaningVi": "vạch kẻ qua đường",
+        "ipa": "/ˈkrɒs.ɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 44,
+        "questionNumber": 12
+      }
+    },
+    {
+      "stableKey": "topic-15-013",
+      "partKey": "topic-15",
+      "position": 13,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Crossroads",
+        "meaningVi": "ngã tư",
+        "ipa": "/ˈkrɒs.rəʊdz/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 44,
+        "questionNumber": 13
+      }
+    },
+    {
+      "stableKey": "topic-15-014",
+      "partKey": "topic-15",
+      "position": 14,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Fountain",
+        "meaningVi": "đài phun nước",
+        "ipa": "/ˈfaʊn.tɪn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 44,
+        "questionNumber": 14
+      }
+    },
+    {
+      "stableKey": "topic-15-015",
+      "partKey": "topic-15",
+      "position": 15,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Market",
+        "meaningVi": "chợ",
+        "ipa": "/ˈmɑː.kɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 44,
+        "questionNumber": 15
+      }
+    },
+    {
+      "stableKey": "topic-15-016",
+      "partKey": "topic-15",
+      "position": 16,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Motorway",
+        "meaningVi": "xa lộ, đường cao tốc",
+        "ipa": "/ˈməʊ.tə.weɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 44,
+        "questionNumber": 16
+      }
+    },
+    {
+      "stableKey": "topic-15-017",
+      "partKey": "topic-15",
+      "position": 17,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Monument",
+        "meaningVi": "đài tưởng niệm",
+        "ipa": "/ˈmɒn.jə.mənt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 44,
+        "questionNumber": 17
+      }
+    },
+    {
+      "stableKey": "topic-15-018",
+      "partKey": "topic-15",
+      "position": 18,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Park",
+        "meaningVi": "công viên",
+        "ipa": "/pɑːk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 44,
+        "questionNumber": 18
+      }
+    },
+    {
+      "stableKey": "topic-15-019",
+      "partKey": "topic-15",
+      "position": 19,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Pavement",
+        "meaningVi": "lề đường",
+        "ipa": "/ˈpeɪv.mənt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 44,
+        "questionNumber": 19
+      }
+    },
+    {
+      "stableKey": "topic-15-020",
+      "partKey": "topic-15",
+      "position": 20,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Petrol station",
+        "meaningVi": "trạm xăng",
+        "ipa": "/ˈpet.rəl ˌsteɪ.ʃən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 44,
+        "questionNumber": 20
+      }
+    },
+    {
+      "stableKey": "topic-15-021",
+      "partKey": "topic-15",
+      "position": 21,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Playground",
+        "meaningVi": "sân chơi",
+        "ipa": "/ˈpleɪ.ɡraʊnd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 44,
+        "questionNumber": 21
+      }
+    },
+    {
+      "stableKey": "topic-15-022",
+      "partKey": "topic-15",
+      "position": 22,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Road",
+        "meaningVi": "con đường",
+        "ipa": "/rəʊd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 44,
+        "questionNumber": 22
+      }
+    },
+    {
+      "stableKey": "topic-15-023",
+      "partKey": "topic-15",
+      "position": 23,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Roundabout",
+        "meaningVi": "vòng xoay",
+        "ipa": "/ˈraʊnd.ə.baʊt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 44,
+        "questionNumber": 23
+      }
+    },
+    {
+      "stableKey": "topic-15-024",
+      "partKey": "topic-15",
+      "position": 24,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Route",
+        "meaningVi": "tuyến đường",
+        "ipa": "/ruːt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 44,
+        "questionNumber": 24
+      }
+    },
+    {
+      "stableKey": "topic-15-025",
+      "partKey": "topic-15",
+      "position": 25,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Shopping centre",
+        "meaningVi": "trung tâm mua sắm",
+        "ipa": "/ˈʃɒp.ɪŋ ˌsen.tər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 44,
+        "questionNumber": 25
+      }
+    },
+    {
+      "stableKey": "topic-15-026",
+      "partKey": "topic-15",
+      "position": 26,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Signpost",
+        "meaningVi": "biển báo",
+        "ipa": "/ˈsaɪn.pəʊst/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 44,
+        "questionNumber": 26
+      }
+    },
+    {
+      "stableKey": "topic-15-027",
+      "partKey": "topic-15",
+      "position": 27,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Square",
+        "meaningVi": "vuông góc",
+        "ipa": "/skweər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 44,
+        "questionNumber": 27
+      }
+    },
+    {
+      "stableKey": "topic-15-028",
+      "partKey": "topic-15",
+      "position": 28,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Station",
+        "meaningVi": "trạm",
+        "ipa": "/ˈsteɪ.ʃən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 44,
+        "questionNumber": 28
+      }
+    },
+    {
+      "stableKey": "topic-15-029",
+      "partKey": "topic-15",
+      "position": 29,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Street",
+        "meaningVi": "con đường",
+        "ipa": "/striːt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 45,
+        "questionNumber": 29
+      }
+    },
+    {
+      "stableKey": "topic-15-030",
+      "partKey": "topic-15",
+      "position": 30,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Subway",
+        "meaningVi": "đường hầm",
+        "ipa": "/ˈsʌb.weɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 45,
+        "questionNumber": 30
+      }
+    },
+    {
+      "stableKey": "topic-15-031",
+      "partKey": "topic-15",
+      "position": 31,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Town",
+        "meaningVi": "thị trấn",
+        "ipa": "/taʊn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 45,
+        "questionNumber": 31
+      }
+    },
+    {
+      "stableKey": "topic-15-032",
+      "partKey": "topic-15",
+      "position": 32,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Tunnel",
+        "meaningVi": "đường hầm",
+        "ipa": "/ˈtʌn.əl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 45,
+        "questionNumber": 32
+      }
+    },
+    {
+      "stableKey": "topic-15-033",
+      "partKey": "topic-15",
+      "position": 33,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Turning",
+        "meaningVi": "chỗ rẽ",
+        "ipa": "/ˈtɜː.nɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 45,
+        "questionNumber": 33
+      }
+    },
+    {
+      "stableKey": "topic-15-034",
+      "partKey": "topic-15",
+      "position": 34,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Underground",
+        "meaningVi": "dưới lòng đât",
+        "ipa": "/ˌʌn.dəˈɡraʊnd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 45,
+        "questionNumber": 34
+      }
+    },
+    {
+      "stableKey": "topic-15-035",
+      "partKey": "topic-15",
+      "position": 35,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Zoo",
+        "meaningVi": "sở thú",
+        "ipa": "/zuː/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 45,
+        "questionNumber": 35
+      }
+    }
+  ]
+}

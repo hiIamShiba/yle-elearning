@@ -1,0 +1,1041 @@
+{
+  "courseSlug": "b1-preliminary",
+  "skillCode": "VOCABULARY",
+  "exerciseType": "vocab_deck",
+  "slug": "vocab-topic-17-shopping",
+  "title": "Topic 17: Shopping",
+  "instructions": "Study the topic cards in short batches, then test yourself with Choose the meaning or Type the word.",
+  "difficulty": "B1",
+  "contentVersion": "1.0.0",
+  "source": {
+    "provider": "pet-vocab-v01",
+    "sourceUrl": null,
+    "permissionStatus": "permission-granted",
+    "attribution": "Supplied B1 PET vocabulary list (V01)"
+  },
+  "parts": [
+    {
+      "partKey": "topic-17",
+      "position": 1,
+      "title": "Topic 17: Shopping",
+      "instructions": "Review the English headword, reveal pronunciation and meaning, or launch a review game.",
+      "stimulus": {
+        "kind": "none"
+      },
+      "metadata": {
+        "topicNumber": 17
+      }
+    }
+  ],
+  "items": [
+    {
+      "stableKey": "topic-17-001",
+      "partKey": "topic-17",
+      "position": 1,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Ad",
+        "meaningVi": "quảng cáo",
+        "ipa": "/æd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 46,
+        "questionNumber": 1
+      }
+    },
+    {
+      "stableKey": "topic-17-002",
+      "partKey": "topic-17",
+      "position": 2,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Advert",
+        "meaningVi": "quảng cáo",
+        "ipa": "/ˈæd.vɜːt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 46,
+        "questionNumber": 2
+      }
+    },
+    {
+      "stableKey": "topic-17-003",
+      "partKey": "topic-17",
+      "position": 3,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Advertise",
+        "meaningVi": "quảng cáo",
+        "ipa": "/ˈæd.və.taɪz/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 46,
+        "questionNumber": 3
+      }
+    },
+    {
+      "stableKey": "topic-17-004",
+      "partKey": "topic-17",
+      "position": 4,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Advertisement",
+        "meaningVi": "sự quảng cáo",
+        "ipa": "/ədˈvɜː.tɪs.mənt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 46,
+        "questionNumber": 4
+      }
+    },
+    {
+      "stableKey": "topic-17-005",
+      "partKey": "topic-17",
+      "position": 5,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Assistant",
+        "meaningVi": "trợ lí",
+        "ipa": "/əˈsɪs.tənt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 46,
+        "questionNumber": 5
+      }
+    },
+    {
+      "stableKey": "topic-17-006",
+      "partKey": "topic-17",
+      "position": 6,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Bargain",
+        "meaningVi": "mặc cả",
+        "ipa": "/ˈbɑː.ɡɪn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 46,
+        "questionNumber": 6
+      }
+    },
+    {
+      "stableKey": "topic-17-007",
+      "partKey": "topic-17",
+      "position": 7,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Bill",
+        "meaningVi": "hoá đơn",
+        "ipa": "/bɪl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 46,
+        "questionNumber": 7
+      }
+    },
+    {
+      "stableKey": "topic-17-008",
+      "partKey": "topic-17",
+      "position": 8,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Book",
+        "meaningVi": "sách",
+        "ipa": "/bʊk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 46,
+        "questionNumber": 8
+      }
+    },
+    {
+      "stableKey": "topic-17-009",
+      "partKey": "topic-17",
+      "position": 9,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Buy",
+        "meaningVi": "mua",
+        "ipa": "/baɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 46,
+        "questionNumber": 9
+      }
+    },
+    {
+      "stableKey": "topic-17-010",
+      "partKey": "topic-17",
+      "position": 10,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Cash",
+        "meaningVi": "tiền mặt",
+        "ipa": "/kæʃ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 46,
+        "questionNumber": 10
+      }
+    },
+    {
+      "stableKey": "topic-17-011",
+      "partKey": "topic-17",
+      "position": 11,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Cent",
+        "meaningVi": "tiền xu",
+        "ipa": "/sent/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 46,
+        "questionNumber": 11
+      }
+    },
+    {
+      "stableKey": "topic-17-012",
+      "partKey": "topic-17",
+      "position": 12,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Change",
+        "meaningVi": "giao dịch",
+        "ipa": "/tʃeɪndʒ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 46,
+        "questionNumber": 12
+      }
+    },
+    {
+      "stableKey": "topic-17-013",
+      "partKey": "topic-17",
+      "position": 13,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Cheap",
+        "meaningVi": "rẻ",
+        "ipa": "/tʃiːp/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 46,
+        "questionNumber": 13
+      }
+    },
+    {
+      "stableKey": "topic-17-014",
+      "partKey": "topic-17",
+      "position": 14,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Cheque",
+        "meaningVi": "tấm séc",
+        "ipa": "/tʃek/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 46,
+        "questionNumber": 14
+      }
+    },
+    {
+      "stableKey": "topic-17-015",
+      "partKey": "topic-17",
+      "position": 15,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Choose",
+        "meaningVi": "chọn",
+        "ipa": "/tʃuːz/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 46,
+        "questionNumber": 15
+      }
+    },
+    {
+      "stableKey": "topic-17-016",
+      "partKey": "topic-17",
+      "position": 16,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Close",
+        "meaningVi": "đóng",
+        "ipa": "/kləʊz/",
+        "partOfSpeech": "v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 46,
+        "questionNumber": 16
+      }
+    },
+    {
+      "stableKey": "topic-17-017",
+      "partKey": "topic-17",
+      "position": 17,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Closed",
+        "meaningVi": "đóng cửa",
+        "ipa": "/kləʊzd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 46,
+        "questionNumber": 17
+      }
+    },
+    {
+      "stableKey": "topic-17-018",
+      "partKey": "topic-17",
+      "position": 18,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Collect",
+        "meaningVi": "sưu tầm",
+        "ipa": "/kəˈlekt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 46,
+        "questionNumber": 18
+      }
+    },
+    {
+      "stableKey": "topic-17-019",
+      "partKey": "topic-17",
+      "position": 19,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Complain",
+        "meaningVi": "phàn nàn",
+        "ipa": "/kəmˈpleɪn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 46,
+        "questionNumber": 19
+      }
+    },
+    {
+      "stableKey": "topic-17-020",
+      "partKey": "topic-17",
+      "position": 20,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Cost",
+        "meaningVi": "trị giá",
+        "ipa": "/kɒst/",
+        "partOfSpeech": "n & v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 46,
+        "questionNumber": 20
+      }
+    },
+    {
+      "stableKey": "topic-17-021",
+      "partKey": "topic-17",
+      "position": 21,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Credit card",
+        "meaningVi": "thẻ tín dụng",
+        "ipa": "/ˈkred.ɪt ˌkɑːd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 46,
+        "questionNumber": 21
+      }
+    },
+    {
+      "stableKey": "topic-17-022",
+      "partKey": "topic-17",
+      "position": 22,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Customer",
+        "meaningVi": "khách hàng",
+        "ipa": "/ˈkʌs.tə.mər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 46,
+        "questionNumber": 22
+      }
+    },
+    {
+      "stableKey": "topic-17-023",
+      "partKey": "topic-17",
+      "position": 23,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Damaged",
+        "meaningVi": "bị hư hại",
+        "ipa": "/ˈdæm.ɪdʒd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 46,
+        "questionNumber": 23
+      }
+    },
+    {
+      "stableKey": "topic-17-024",
+      "partKey": "topic-17",
+      "position": 24,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Dear",
+        "meaningVi": "mắc",
+        "ipa": "/dɪər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 46,
+        "questionNumber": 24
+      }
+    },
+    {
+      "stableKey": "topic-17-025",
+      "partKey": "topic-17",
+      "position": 25,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Department store",
+        "meaningVi": "cửa hàng bách hoá",
+        "ipa": "/dɪˈpɑːt.mənt ˌstɔːr/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 46,
+        "questionNumber": 25
+      }
+    },
+    {
+      "stableKey": "topic-17-026",
+      "partKey": "topic-17",
+      "position": 26,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Deposit",
+        "meaningVi": "tiền gửi",
+        "ipa": "/dɪˈpɒz.ɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 47,
+        "questionNumber": 26
+      }
+    },
+    {
+      "stableKey": "topic-17-027",
+      "partKey": "topic-17",
+      "position": 27,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Dollar",
+        "meaningVi": "tiền đô",
+        "ipa": "/ˈdɒl.ər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 47,
+        "questionNumber": 27
+      }
+    },
+    {
+      "stableKey": "topic-17-028",
+      "partKey": "topic-17",
+      "position": 28,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Euro",
+        "meaningVi": "tiền euro",
+        "ipa": "/ˈjʊə.rəʊ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 47,
+        "questionNumber": 28
+      }
+    },
+    {
+      "stableKey": "topic-17-029",
+      "partKey": "topic-17",
+      "position": 29,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Exchange",
+        "meaningVi": "trao đổi",
+        "ipa": "/ɪksˈtʃeɪndʒ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 47,
+        "questionNumber": 29
+      }
+    },
+    {
+      "stableKey": "topic-17-030",
+      "partKey": "topic-17",
+      "position": 30,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Expensive",
+        "meaningVi": "mắc",
+        "ipa": "/ɪkˈspen.sɪv/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 47,
+        "questionNumber": 30
+      }
+    },
+    {
+      "stableKey": "topic-17-031",
+      "partKey": "topic-17",
+      "position": 31,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "For sale",
+        "meaningVi": "rao bán",
+        "ipa": "/fɔːr seɪl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 47,
+        "questionNumber": 31
+      }
+    },
+    {
+      "stableKey": "topic-17-032",
+      "partKey": "topic-17",
+      "position": 32,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Hire",
+        "meaningVi": "thuê",
+        "ipa": "/haɪər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 47,
+        "questionNumber": 32
+      }
+    },
+    {
+      "stableKey": "topic-17-033",
+      "partKey": "topic-17",
+      "position": 33,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Inexpensive",
+        "meaningVi": "rẻ tiền",
+        "ipa": "/ˌɪn.ɪkˈspen.sɪv/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 47,
+        "questionNumber": 33
+      }
+    },
+    {
+      "stableKey": "topic-17-034",
+      "partKey": "topic-17",
+      "position": 34,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Label",
+        "meaningVi": "nhãn mác",
+        "ipa": "/ˈleɪ.bəl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 47,
+        "questionNumber": 34
+      }
+    },
+    {
+      "stableKey": "topic-17-035",
+      "partKey": "topic-17",
+      "position": 35,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Logo",
+        "meaningVi": "biểu tượng",
+        "ipa": "/ˈləʊ.ɡəʊ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 47,
+        "questionNumber": 35
+      }
+    },
+    {
+      "stableKey": "topic-17-036",
+      "partKey": "topic-17",
+      "position": 36,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Luxury",
+        "meaningVi": "sang trọng",
+        "ipa": "/ˈlʌk.ʃər.i/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 47,
+        "questionNumber": 36
+      }
+    },
+    {
+      "stableKey": "topic-17-037",
+      "partKey": "topic-17",
+      "position": 37,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Money",
+        "meaningVi": "tiền",
+        "ipa": "/ˈmʌn.i/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 47,
+        "questionNumber": 37
+      }
+    },
+    {
+      "stableKey": "topic-17-038",
+      "partKey": "topic-17",
+      "position": 38,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Order",
+        "meaningVi": "đặt hàng",
+        "ipa": "/ˈɔː.dər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 47,
+        "questionNumber": 38
+      }
+    },
+    {
+      "stableKey": "topic-17-039",
+      "partKey": "topic-17",
+      "position": 39,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Pay (for)",
+        "meaningVi": "thanh toán",
+        "variants": [
+          "Pay",
+          "Pay for"
+        ],
+        "ipa": "/peɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 47,
+        "questionNumber": 39
+      }
+    },
+    {
+      "stableKey": "topic-17-040",
+      "partKey": "topic-17",
+      "position": 40,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Penny",
+        "meaningVi": "đồng xu",
+        "ipa": "/ˈpen.i/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 47,
+        "questionNumber": 40
+      }
+    },
+    {
+      "stableKey": "topic-17-041",
+      "partKey": "topic-17",
+      "position": 41,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Pound",
+        "meaningVi": "đồng bảng Anh",
+        "ipa": "/paʊnd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 47,
+        "questionNumber": 41
+      }
+    },
+    {
+      "stableKey": "topic-17-042",
+      "partKey": "topic-17",
+      "position": 42,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Price",
+        "meaningVi": "giá tiền",
+        "ipa": "/praɪs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 47,
+        "questionNumber": 42
+      }
+    },
+    {
+      "stableKey": "topic-17-043",
+      "partKey": "topic-17",
+      "position": 43,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Reasonable",
+        "meaningVi": "hợp lí",
+        "ipa": "/ˈriː.zən.ə.bəl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 47,
+        "questionNumber": 43
+      }
+    },
+    {
+      "stableKey": "topic-17-044",
+      "partKey": "topic-17",
+      "position": 44,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Receipt",
+        "meaningVi": "biên lai",
+        "ipa": "/rɪˈsiːt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 47,
+        "questionNumber": 44
+      }
+    },
+    {
+      "stableKey": "topic-17-045",
+      "partKey": "topic-17",
+      "position": 45,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Reduce",
+        "meaningVi": "giảm bớt",
+        "ipa": "/rɪˈdjuːt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 47,
+        "questionNumber": 45
+      }
+    },
+    {
+      "stableKey": "topic-17-046",
+      "partKey": "topic-17",
+      "position": 46,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Reduced",
+        "meaningVi": "giảm",
+        "ipa": "/rɪˈdjuːst/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 47,
+        "questionNumber": 46
+      }
+    },
+    {
+      "stableKey": "topic-17-047",
+      "partKey": "topic-17",
+      "position": 47,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Rent",
+        "meaningVi": "thuê",
+        "ipa": "/rent/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 47,
+        "questionNumber": 47
+      }
+    },
+    {
+      "stableKey": "topic-17-048",
+      "partKey": "topic-17",
+      "position": 48,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Reserve",
+        "meaningVi": "dự trữ",
+        "ipa": "/rɪˈzɜːv/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 47,
+        "questionNumber": 48
+      }
+    },
+    {
+      "stableKey": "topic-17-049",
+      "partKey": "topic-17",
+      "position": 49,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Return",
+        "meaningVi": "trở lại",
+        "ipa": "/rɪˈtɜːn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 47,
+        "questionNumber": 49
+      }
+    },
+    {
+      "stableKey": "topic-17-050",
+      "partKey": "topic-17",
+      "position": 50,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Save",
+        "meaningVi": "lưu",
+        "ipa": "/seɪv/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 47,
+        "questionNumber": 50
+      }
+    },
+    {
+      "stableKey": "topic-17-051",
+      "partKey": "topic-17",
+      "position": 51,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Second-hand",
+        "meaningVi": "đồ cũ",
+        "ipa": "/ˈsek·əndˈhænd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 47,
+        "questionNumber": 51
+      }
+    },
+    {
+      "stableKey": "topic-17-052",
+      "partKey": "topic-17",
+      "position": 52,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Sell",
+        "meaningVi": "bán",
+        "ipa": "/sel/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 47,
+        "questionNumber": 52
+      }
+    },
+    {
+      "stableKey": "topic-17-053",
+      "partKey": "topic-17",
+      "position": 53,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Shop",
+        "meaningVi": "cửa hàng",
+        "ipa": "/ʃɒp/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 48,
+        "questionNumber": 53
+      }
+    },
+    {
+      "stableKey": "topic-17-054",
+      "partKey": "topic-17",
+      "position": 54,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Shop assistant",
+        "meaningVi": "nhân viên bán hàng",
+        "ipa": "/ˈʃɒp əˌsɪs.tənt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 48,
+        "questionNumber": 54
+      }
+    },
+    {
+      "stableKey": "topic-17-055",
+      "partKey": "topic-17",
+      "position": 55,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Shopper",
+        "meaningVi": "người mua sắm",
+        "ipa": "/ˈʃɒp.ər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 48,
+        "questionNumber": 55
+      }
+    },
+    {
+      "stableKey": "topic-17-056",
+      "partKey": "topic-17",
+      "position": 56,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Shopping",
+        "meaningVi": "mua sắm",
+        "ipa": "/ˈʃɒp.ɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 48,
+        "questionNumber": 56
+      }
+    },
+    {
+      "stableKey": "topic-17-057",
+      "partKey": "topic-17",
+      "position": 57,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Spend",
+        "meaningVi": "tiêu tốn",
+        "ipa": "/spend/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 48,
+        "questionNumber": 57
+      }
+    },
+    {
+      "stableKey": "topic-17-058",
+      "partKey": "topic-17",
+      "position": 58,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Supermarket",
+        "meaningVi": "siêu thị",
+        "ipa": "/ˈsuː.pəˌmɑː.kɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 48,
+        "questionNumber": 58
+      }
+    },
+    {
+      "stableKey": "topic-17-059",
+      "partKey": "topic-17",
+      "position": 59,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Try on",
+        "meaningVi": "mặc thử",
+        "ipa": "/traɪ ɒn /"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 48,
+        "questionNumber": 59
+      }
+    }
+  ]
+}
