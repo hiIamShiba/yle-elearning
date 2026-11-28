@@ -1,0 +1,1059 @@
+{
+  "courseSlug": "b1-preliminary",
+  "skillCode": "LISTENING",
+  "exerciseType": "listening_test",
+  "slug": "listening-test-04",
+  "title": "Listening Practice Test 4",
+  "instructions": "Listen to each recording carefully and answer questions 1–25. You can move between parts and control playback from the active part bar.",
+  "difficulty": "B1",
+  "contentVersion": "1.0.0",
+  "settings": {
+    "defaultDurationMinutes": 30,
+    "maxDurationMinutes": 60
+  },
+  "source": {
+    "provider": "Cambridge B1 Preliminary (PET Trainer)",
+    "sourceUrl": null,
+    "permissionStatus": "permission-granted",
+    "attribution": null
+  },
+  "parts": [
+    {
+      "partKey": "part-1",
+      "position": 1,
+      "title": "Part 1: Questions 1–7",
+      "instructions": "For each question, choose the correct picture (A, B, or C).",
+      "stimulus": {
+        "kind": "none"
+      },
+      "audioObjectKey": "courses/b1-preliminary/LISTENING/listening-test-04/audio/6cedede7-cc7b-5cf3-bab5-636144812ef3.mp3"
+    },
+    {
+      "partKey": "part-2",
+      "position": 2,
+      "title": "Part 2: Questions 8–13",
+      "instructions": "You will hear six short dialogues. For each question, choose the correct answer (A, B, or C).",
+      "stimulus": {
+        "kind": "none"
+      },
+      "audioObjectKey": "courses/b1-preliminary/LISTENING/listening-test-04/audio/2dad1d0b-adec-5c99-8d48-919ad0d23af3.mp3"
+    },
+    {
+      "partKey": "part-3",
+      "position": 3,
+      "title": "Part 3: Questions 14–19",
+      "instructions": "Listen and write one or two words or a number or a date or a time in each gap.",
+      "stimulus": {
+        "kind": "passage",
+        "title": "Science museum visit",
+        "paragraphs": [
+          "You will hear a student called Matilde giving a presentation to her class about a science museum she visited.",
+          "Matilde's favourite room contained displays about (14) ____",
+          "The (15) ____ exhibition is currently closed.",
+          "Matilde made a (16) ____ at the museum.",
+          "The shop had a really good range of (17) ____",
+          "The guided tour lasts for (18) ____ minutes.",
+          "Visitors must use the entrance on (19) ____ Road."
+        ]
+      },
+      "audioObjectKey": "courses/b1-preliminary/LISTENING/listening-test-04/audio/c8a2a21c-0689-535d-9f5f-0457e15ba95f.mp3"
+    },
+    {
+      "partKey": "part-4",
+      "position": 4,
+      "title": "Part 4: Questions 20–25",
+      "instructions": "For each question, choose the correct answer (A, B, or C).",
+      "stimulus": {
+        "kind": "passage",
+        "title": "Test 4 Interview",
+        "paragraphs": [
+          "You will hear an interview with a 17-year-old boy called Erik who went cycling across the USA with his dad."
+        ]
+      },
+      "audioObjectKey": "courses/b1-preliminary/LISTENING/listening-test-04/audio/4151d019-f7e4-55a9-b509-49e6339af596.mp3"
+    }
+  ],
+  "items": [
+    {
+      "stableKey": "l04-q01",
+      "partKey": "part-1",
+      "position": 1,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Which coat did the girl buy?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-04/images/c086ebc6-5a47-5487-a390-c359a4a3782e.png",
+            "imageAlt": "A long double-breasted belted trench coat with lapels"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-04/images/d21b6f77-87fe-5b2a-98bd-b3f8e19627c9.png",
+            "imageAlt": "A short jacket with a furry collar, wide lapels, and a waist belt"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-04/images/2f727bd0-48f4-585b-9d52-4612c0ccc0f5.png",
+            "imageAlt": "A short jacket with a furry collar, wide lapels, and two large front buttons without a belt"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L04",
+        "page": 1,
+        "questionNumber": 1,
+        "trackPart": "Part 1"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "b"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l04-q02",
+      "partKey": "part-1",
+      "position": 2,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Which musical instrument would the boy prefer to learn?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-04/images/abe85e97-5768-52f3-b14b-912455b61040.png",
+            "imageAlt": "A grand piano with its lid propped open"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-04/images/5dab88cc-aadc-5f6e-94a7-a05d3b1ea655.png",
+            "imageAlt": "A drum kit with bass drum, tom-toms, cymbals, and stool"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-04/images/adb8be3d-de45-55a2-8923-1bda7b77519c.png",
+            "imageAlt": "An acoustic guitar angled across the frame"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L04",
+        "page": 1,
+        "questionNumber": 2,
+        "trackPart": "Part 1"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "c"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l04-q03",
+      "partKey": "part-1",
+      "position": 3,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "What does the girl miss about her old apartment?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-04/images/c3ae9cc6-6e8e-524c-afda-d4134acd6fcd.png",
+            "imageAlt": "A wooden fireplace mantelpiece framing burning logs"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-04/images/9dca8c98-c5e1-51e2-9101-8720a9f0aeb0.png",
+            "imageAlt": "An apartment balcony with glass railings, a round table, and chairs overlooking a street"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-04/images/6241ba4e-7eaa-591f-b6d2-251a8afbbe24.png",
+            "imageAlt": "A furnished bedroom with a bed, a desk with a laptop, and a bookcase"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L04",
+        "page": 1,
+        "questionNumber": 3,
+        "trackPart": "Part 1"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "b"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l04-q04",
+      "partKey": "part-1",
+      "position": 4,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Which sport does the boy not do any more?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-04/images/08186d0f-9880-53b1-9e77-7beade377098.png",
+            "imageAlt": "Players playing basketball on an outdoor court under a hoop"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-04/images/11f3787b-71fd-5fdc-9626-aaa38312c12a.png",
+            "imageAlt": "Players wearing sports kit holding hockey sticks on a pitch"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-04/images/63f30d21-ce9d-51b5-a8fb-257941311185.png",
+            "imageAlt": "Two players holding paddles playing table tennis across a net"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L04",
+        "page": 2,
+        "questionNumber": 4,
+        "trackPart": "Part 1"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "a"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l04-q05",
+      "partKey": "part-1",
+      "position": 5,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Who has won the school poetry competition?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-04/images/effc3e2b-3e07-50ad-9f5c-4f02154e88e8.png",
+            "imageAlt": "A standing young man wearing a shirt, tie, and dark trousers with shoulder-length hair"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-04/images/a4ce4528-4f6a-56c7-8878-a1f32fa8f3cb.png",
+            "imageAlt": "A standing young man wearing a hooded sweatshirt and jeans with shoulder-length hair"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-04/images/8045739f-84e7-5deb-8c89-4886624c9680.png",
+            "imageAlt": "A standing young man wearing a shirt, tie, and dark trousers with short hair"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L04",
+        "page": 2,
+        "questionNumber": 5,
+        "trackPart": "Part 1"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "a"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l04-q06",
+      "partKey": "part-1",
+      "position": 6,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Which programme is on TV next?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-04/images/5d617203-64ce-5ce8-801b-2600d3c77cd7.png",
+            "imageAlt": "A television screen showing giraffes walking near flat-topped trees"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-04/images/12d85293-5573-5072-9bd1-495ca5ffc53d.png",
+            "imageAlt": "A television screen showing a presenter at a desk interviewing two guests"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-04/images/9198c7bb-a7a2-5e72-afe0-a967b4f9a107.png",
+            "imageAlt": "A television screen showing a conductor leading an orchestra"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L04",
+        "page": 2,
+        "questionNumber": 6,
+        "trackPart": "Part 1"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "b"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l04-q07",
+      "partKey": "part-1",
+      "position": 7,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "What present is the girl going to buy for her mum's birthday?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-04/images/af2267cf-5db6-58e0-8c52-84e0609dc0c5.png",
+            "imageAlt": "A wrapped bouquet of flowers tied with a ribbon"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-04/images/6227c4db-d698-5735-a167-d370564bedc0.png",
+            "imageAlt": "A beaded necklace with a round pendant"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-04/images/ee517f52-a62f-5790-a19f-f5c7253a6886.png",
+            "imageAlt": "A book cover showing a figure standing on a cliff beside the sea"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L04",
+        "page": 2,
+        "questionNumber": 7,
+        "trackPart": "Part 1"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "c"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l04-q08",
+      "partKey": "part-2",
+      "position": 8,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "You will hear two friends talking about travelling into the town centre. Why does the girl prefer taking the bus to the town centre?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "There's a bus stop near her home."
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "She meets someone she knows on it."
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "The service is very frequent."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L04",
+        "page": 3,
+        "questionNumber": 8,
+        "trackPart": "Part 2"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "b"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l04-q09",
+      "partKey": "part-2",
+      "position": 9,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "You will hear two friends talking about a music video they've seen. The friends agree that",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "the song is excellent."
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "the dancing is original."
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "the video is well made."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L04",
+        "page": 3,
+        "questionNumber": 9,
+        "trackPart": "Part 2"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "c"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l04-q10",
+      "partKey": "part-2",
+      "position": 10,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "You will hear two friends talking about buying a mobile phone. The boy thinks the girl should",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "get the newest model."
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "go to the phone shop."
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "look at lots of reviews."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L04",
+        "page": 3,
+        "questionNumber": 10,
+        "trackPart": "Part 2"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "c"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l04-q11",
+      "partKey": "part-2",
+      "position": 11,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "You will hear two friends talking about school. The girl is feeling pleased because she",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "was given a reward for her school work."
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "was chosen to play in a sports match."
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "got a high mark for her homework."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L04",
+        "page": 3,
+        "questionNumber": 11,
+        "trackPart": "Part 2"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "a"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l04-q12",
+      "partKey": "part-2",
+      "position": 12,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "You will hear a boy telling his friend about a family visit to some relatives. How did he feel about it?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "worried that he annoyed someone"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "upset that they stayed so long"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "sorry when they had to leave"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L04",
+        "page": 3,
+        "questionNumber": 12,
+        "trackPart": "Part 2"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "c"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l04-q13",
+      "partKey": "part-2",
+      "position": 13,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "You will hear two friends talking about a new swimming pool. What did the girl like best about it?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "The water is very warm."
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "There are fun things to do."
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "Lots of young people use it."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L04",
+        "page": 3,
+        "questionNumber": 13,
+        "trackPart": "Part 2"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "b"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l04-q14",
+      "partKey": "part-3",
+      "position": 14,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Matilde's favourite room contained displays about ____",
+        "maxWords": 2
+      },
+      "sourceRef": {
+        "sourceId": "L04",
+        "page": 4,
+        "questionNumber": 14,
+        "trackPart": "Part 3"
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "energy"
+          ]
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "l04-q15",
+      "partKey": "part-3",
+      "position": 15,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "The ____ exhibition is currently closed.",
+        "maxWords": 2
+      },
+      "sourceRef": {
+        "sourceId": "L04",
+        "page": 4,
+        "questionNumber": 15,
+        "trackPart": "Part 3"
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "health"
+          ]
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "l04-q16",
+      "partKey": "part-3",
+      "position": 16,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Matilde made a ____ at the museum.",
+        "maxWords": 2
+      },
+      "sourceRef": {
+        "sourceId": "L04",
+        "page": 4,
+        "questionNumber": 16,
+        "trackPart": "Part 3"
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "rocket"
+          ]
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "l04-q17",
+      "partKey": "part-3",
+      "position": 17,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "The shop had a really good range of ____",
+        "maxWords": 3
+      },
+      "sourceRef": {
+        "sourceId": "L04",
+        "page": 4,
+        "questionNumber": 17,
+        "trackPart": "Part 3"
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "chemistry sets"
+          ]
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "l04-q18",
+      "partKey": "part-3",
+      "position": 18,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "The guided tour lasts for ____ minutes.",
+        "maxWords": 2
+      },
+      "sourceRef": {
+        "sourceId": "L04",
+        "page": 4,
+        "questionNumber": 18,
+        "trackPart": "Part 3"
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "80",
+            "eighty"
+          ]
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "l04-q19",
+      "partKey": "part-3",
+      "position": 19,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Visitors must use the entrance on ____ Road.",
+        "maxWords": 2
+      },
+      "sourceRef": {
+        "sourceId": "L04",
+        "page": 4,
+        "questionNumber": 19,
+        "trackPart": "Part 3"
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "Lockhart"
+          ]
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "l04-q20",
+      "partKey": "part-4",
+      "position": 20,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Erik and his dad wanted to do a long cycle ride to",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "make money for charity."
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "break their usual routine."
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "spend lots of time together."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L04",
+        "page": 5,
+        "questionNumber": 20,
+        "trackPart": "Part 4"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "b"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l04-q21",
+      "partKey": "part-4",
+      "position": 21,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Why did they choose to cycle in the USA and not in other countries?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "To avoid difficulties with language."
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "They thought it would be safer."
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "It was easier to organise."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L04",
+        "page": 5,
+        "questionNumber": 21,
+        "trackPart": "Part 4"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "c"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l04-q22",
+      "partKey": "part-4",
+      "position": 22,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "How did Erik feel as they were setting off?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "surprised at how relaxed they were"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "excited about all the things they'd see"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "nervous they wouldn't succeed"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L04",
+        "page": 5,
+        "questionNumber": 22,
+        "trackPart": "Part 4"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "a"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l04-q23",
+      "partKey": "part-4",
+      "position": 23,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Erik's favourite days were those on which",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "they didn't cycle as far as usual."
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "the weather was warm and dry."
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "they had a chance to be sociable."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L04",
+        "page": 5,
+        "questionNumber": 23,
+        "trackPart": "Part 4"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "c"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l04-q24",
+      "partKey": "part-4",
+      "position": 24,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Erik says that during the ride, he and his dad",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "talked about many personal issues."
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "became comfortable with silence."
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "disagreed about many things."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L04",
+        "page": 5,
+        "questionNumber": 24,
+        "trackPart": "Part 4"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "b"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l04-q25",
+      "partKey": "part-4",
+      "position": 25,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "In the future, Erik plans to",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "start taking part in races."
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "go on another long ride."
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "only cycle during his free time."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L04",
+        "page": 5,
+        "questionNumber": 25,
+        "trackPart": "Part 4"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "a"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    }
+  ]
+}

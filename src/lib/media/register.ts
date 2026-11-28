@@ -180,6 +180,7 @@ export async function createPendingAsset(args: {
   objectKey: string;
   mimeType: string;
   createdBy: string;
+  assetKind?: "audio" | "image";
 }): Promise<string> {
   const admin = await getSupabaseAdminClient();
 
@@ -192,6 +193,7 @@ export async function createPendingAsset(args: {
         mime_type: args.mimeType,
         created_by: args.createdBy,
         upload_state: "pending",
+        asset_kind: args.assetKind ?? "audio",
       })
       .select("id")
       .single(),
@@ -610,3 +612,112 @@ export async function readObjectKeyAsService(mediaAssetId: string): Promise<stri
 
   return row?.object_key ?? null;
 }
+
+/**
+ * Links a ready audio or image asset to an owned draft exercise, part, or item.
+ */
+export async function linkMediaAssetToExercise(
+  args: {
+    mediaAssetId: string;
+    exerciseId: string;
+    partId?: string;
+    exerciseItemId?: string;
+    role: "part_audio" | "stimulus_image" | "option_image";
+    slotKey?: string;
+    altText?: string;
+  },
+  actor: MediaActor,
+): Promise<string> {
+  const admin = await getSupabaseAdminClient();
+
+  const asset = oneOrThrow(
+    await admin
+      .from("media_assets")
+      .select("id, upload_state, asset_kind, created_by")
+      .eq("id", args.mediaAssetId)
+      .maybeSingle(),
+  );
+  if (!asset) {
+    throw new MediaValidationError(`No media asset with id ${args.mediaAssetId}.`);
+  }
+  assertOwnedContent(actor, asset.created_by);
+  if (asset.upload_state !== "ready") {
+    throw new MediaValidationError(
+      `Media asset ${args.mediaAssetId} is still uploading. Finish the upload before attaching it.`,
+    );
+  }
+  const expectedKind = args.role === "part_audio" ? "audio" : "image";
+  if (asset.asset_kind !== expectedKind) {
+    throw new MediaValidationError(
+      `Media asset ${args.mediaAssetId} is ${asset.asset_kind}, expected ${expectedKind} for ${args.role}.`,
+    );
+  }
+
+  const exercise = oneOrThrow(
+    await admin
+      .from("exercises")
+      .select("id, created_by, is_published")
+      .eq("id", args.exerciseId)
+      .maybeSingle(),
+  );
+  if (!exercise) {
+    throw new MediaValidationError("The exercise is no longer available.");
+  }
+  assertOwnedContent(actor, exercise.created_by);
+  if (exercise.is_published) {
+    throw new MediaValidationError("Unpublish this exercise before changing its media.");
+  }
+
+  if (args.partId) {
+    const part = oneOrThrow(
+      await admin
+        .from("exercise_parts")
+        .select("id")
+        .eq("id", args.partId)
+        .eq("exercise_id", args.exerciseId)
+        .maybeSingle(),
+    );
+    if (!part) {
+      throw new MediaValidationError(`No exercise part with id ${args.partId} in this exercise.`);
+    }
+  }
+
+  if (args.exerciseItemId) {
+    const item = oneOrThrow(
+      await admin
+        .from("exercise_items")
+        .select("id")
+        .eq("id", args.exerciseItemId)
+        .eq("exercise_id", args.exerciseId)
+        .maybeSingle(),
+    );
+    if (!item) {
+      throw new MediaValidationError(`No exercise item with id ${args.exerciseItemId} in this exercise.`);
+    }
+  }
+
+  const slotKey = args.slotKey?.trim() || "main";
+  const saved = oneOrThrow(
+    await admin
+      .from("exercise_media_links")
+      .upsert(
+        {
+          exercise_id: args.exerciseId,
+          part_id: args.partId ?? null,
+          exercise_item_id: args.exerciseItemId ?? null,
+          media_asset_id: args.mediaAssetId,
+          role: args.role,
+          slot_key: slotKey,
+          alt_text: args.altText ?? null,
+        },
+        { onConflict: "exercise_id,role,slot_key,part_id,exercise_item_id" },
+      )
+      .select("id")
+      .single(),
+  );
+  if (!saved) {
+    throw new Error("The exercise media link was not returned.");
+  }
+  return saved.id;
+}
+

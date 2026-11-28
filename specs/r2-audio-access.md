@@ -2,8 +2,7 @@
 
 Status: **final**. Supersedes the draft of the same name.
 
-Scope source of truth: `phases/phase-02-r2-audio.md`, `docs/architecture.md` §3,
-`docs/security.md` Audio section, `docs/data-model.md`.
+See the [R2 access model](../docs/architecture.md#3-r2-access-model), [audio security](../docs/security.md#audio), and [data model](../docs/data-model.md).
 
 ## 0. Decisions taken during Phase 02 planning
 

@@ -1,0 +1,559 @@
+{
+  "courseSlug": "b1-preliminary",
+  "skillCode": "VOCABULARY",
+  "exerciseType": "vocab_deck",
+  "slug": "vocab-topic-11-language",
+  "title": "Topic 11: Language",
+  "instructions": "Study the topic cards in short batches, then test yourself with Choose the meaning or Type the word.",
+  "difficulty": "B1",
+  "contentVersion": "1.0.0",
+  "source": {
+    "provider": "pet-vocab-v01",
+    "sourceUrl": null,
+    "permissionStatus": "permission-granted",
+    "attribution": "Supplied B1 PET vocabulary list (V01)"
+  },
+  "parts": [
+    {
+      "partKey": "topic-11",
+      "position": 1,
+      "title": "Topic 11: Language",
+      "instructions": "Review the English headword, reveal pronunciation and meaning, or launch a review game.",
+      "stimulus": {
+        "kind": "none"
+      },
+      "metadata": {
+        "topicNumber": 11
+      }
+    }
+  ],
+  "items": [
+    {
+      "stableKey": "topic-11-001",
+      "partKey": "topic-11",
+      "position": 1,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Advanced",
+        "meaningVi": "tiên tiến, cao cấp",
+        "ipa": "/ədˈvɑːnst/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 34,
+        "questionNumber": 1
+      }
+    },
+    {
+      "stableKey": "topic-11-002",
+      "partKey": "topic-11",
+      "position": 2,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Answer",
+        "meaningVi": "trả lời",
+        "ipa": "/ˈɑːn.sər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 34,
+        "questionNumber": 2
+      }
+    },
+    {
+      "stableKey": "topic-11-003",
+      "partKey": "topic-11",
+      "position": 3,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Argue",
+        "meaningVi": "tranh luận",
+        "ipa": "/ˈɑːɡ.juː/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 34,
+        "questionNumber": 3
+      }
+    },
+    {
+      "stableKey": "topic-11-004",
+      "partKey": "topic-11",
+      "position": 4,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Ask",
+        "meaningVi": "hỏi",
+        "ipa": "/ɑːsk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 34,
+        "questionNumber": 4
+      }
+    },
+    {
+      "stableKey": "topic-11-005",
+      "partKey": "topic-11",
+      "position": 5,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Beginner",
+        "meaningVi": "người mới bắt đầu",
+        "ipa": "/bɪˈɡɪn.ər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 34,
+        "questionNumber": 5
+      }
+    },
+    {
+      "stableKey": "topic-11-006",
+      "partKey": "topic-11",
+      "position": 6,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Chat",
+        "meaningVi": "nói chuyện",
+        "ipa": "/tʃæt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 34,
+        "questionNumber": 6
+      }
+    },
+    {
+      "stableKey": "topic-11-007",
+      "partKey": "topic-11",
+      "position": 7,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Communicate",
+        "meaningVi": "giao tiếp",
+        "ipa": "/kəˈmjuː.nɪ.keɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 34,
+        "questionNumber": 7
+      }
+    },
+    {
+      "stableKey": "topic-11-008",
+      "partKey": "topic-11",
+      "position": 8,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Communication",
+        "meaningVi": "sự giao tiếp",
+        "ipa": "/kəˌmjuː.nɪˈkeɪ.ʃən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 34,
+        "questionNumber": 8
+      }
+    },
+    {
+      "stableKey": "topic-11-009",
+      "partKey": "topic-11",
+      "position": 9,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Elementary",
+        "meaningVi": "cơ bản",
+        "ipa": "/ˌel.ɪˈmen.tər.i/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 34,
+        "questionNumber": 9
+      }
+    },
+    {
+      "stableKey": "topic-11-010",
+      "partKey": "topic-11",
+      "position": 10,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Email",
+        "meaningVi": "thư điện tử",
+        "ipa": "/ˈiː.meɪl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 34,
+        "questionNumber": 10
+      }
+    },
+    {
+      "stableKey": "topic-11-011",
+      "partKey": "topic-11",
+      "position": 11,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Grammar",
+        "meaningVi": "ngữ pháp",
+        "ipa": "/ˈɡræm.ər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 34,
+        "questionNumber": 11
+      }
+    },
+    {
+      "stableKey": "topic-11-012",
+      "partKey": "topic-11",
+      "position": 12,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Intermediate",
+        "meaningVi": "trung cấp",
+        "ipa": "/ˌɪn.təˈmiː.di.ət/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 34,
+        "questionNumber": 12
+      }
+    },
+    {
+      "stableKey": "topic-11-013",
+      "partKey": "topic-11",
+      "position": 13,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Joke",
+        "meaningVi": "chuyện cười",
+        "ipa": "/dʒəʊk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 34,
+        "questionNumber": 13
+      }
+    },
+    {
+      "stableKey": "topic-11-014",
+      "partKey": "topic-11",
+      "position": 14,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Letter",
+        "meaningVi": "bức thư",
+        "ipa": "/ˈlet.ər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 34,
+        "questionNumber": 14
+      }
+    },
+    {
+      "stableKey": "topic-11-015",
+      "partKey": "topic-11",
+      "position": 15,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Mean",
+        "meaningVi": "nghĩa là",
+        "ipa": "/miːn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 34,
+        "questionNumber": 15
+      }
+    },
+    {
+      "stableKey": "topic-11-016",
+      "partKey": "topic-11",
+      "position": 16,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Meaning",
+        "meaningVi": "ý nghĩa",
+        "ipa": "/ˈmiː.nɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 34,
+        "questionNumber": 16
+      }
+    },
+    {
+      "stableKey": "topic-11-017",
+      "partKey": "topic-11",
+      "position": 17,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Mention",
+        "meaningVi": "đề cập",
+        "ipa": "/ˈmen.ʃən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 34,
+        "questionNumber": 17
+      }
+    },
+    {
+      "stableKey": "topic-11-018",
+      "partKey": "topic-11",
+      "position": 18,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Message",
+        "meaningVi": "tin nhắn",
+        "ipa": "/ˈmes.ɪdʒ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 34,
+        "questionNumber": 18
+      }
+    },
+    {
+      "stableKey": "topic-11-019",
+      "partKey": "topic-11",
+      "position": 19,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Pronounce",
+        "meaningVi": "phát âm",
+        "ipa": "/prəˈnaʊns/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 34,
+        "questionNumber": 19
+      }
+    },
+    {
+      "stableKey": "topic-11-020",
+      "partKey": "topic-11",
+      "position": 20,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Pronunciation",
+        "meaningVi": "cách phát âm",
+        "ipa": "/prəˌnʌn.siˈeɪ.ʃən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 35,
+        "questionNumber": 20
+      }
+    },
+    {
+      "stableKey": "topic-11-021",
+      "partKey": "topic-11",
+      "position": 21,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Question",
+        "meaningVi": "câu hỏi",
+        "ipa": "/ˈkwes.tʃən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 35,
+        "questionNumber": 21
+      }
+    },
+    {
+      "stableKey": "topic-11-022",
+      "partKey": "topic-11",
+      "position": 22,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Say",
+        "meaningVi": "nói",
+        "ipa": "/seɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 35,
+        "questionNumber": 22
+      }
+    },
+    {
+      "stableKey": "topic-11-023",
+      "partKey": "topic-11",
+      "position": 23,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Sentence",
+        "meaningVi": "câu",
+        "ipa": "/ˈsen.təns/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 35,
+        "questionNumber": 23
+      }
+    },
+    {
+      "stableKey": "topic-11-024",
+      "partKey": "topic-11",
+      "position": 24,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Shout",
+        "meaningVi": "la hét",
+        "ipa": "/ʃaʊt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 35,
+        "questionNumber": 24
+      }
+    },
+    {
+      "stableKey": "topic-11-025",
+      "partKey": "topic-11",
+      "position": 25,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Speak",
+        "meaningVi": "nói",
+        "ipa": "/spiːk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 35,
+        "questionNumber": 25
+      }
+    },
+    {
+      "stableKey": "topic-11-026",
+      "partKey": "topic-11",
+      "position": 26,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Talk",
+        "meaningVi": "nói",
+        "ipa": "/tɔːk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 35,
+        "questionNumber": 26
+      }
+    },
+    {
+      "stableKey": "topic-11-027",
+      "partKey": "topic-11",
+      "position": 27,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Tell",
+        "meaningVi": "kể",
+        "ipa": "/tel/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 35,
+        "questionNumber": 27
+      }
+    },
+    {
+      "stableKey": "topic-11-028",
+      "partKey": "topic-11",
+      "position": 28,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Translate",
+        "meaningVi": "dịch",
+        "ipa": "/trænzˈleɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 35,
+        "questionNumber": 28
+      }
+    },
+    {
+      "stableKey": "topic-11-029",
+      "partKey": "topic-11",
+      "position": 29,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Translation",
+        "meaningVi": "sự phiên dịch",
+        "ipa": "/trænzˈleɪ.ʃən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 35,
+        "questionNumber": 29
+      }
+    },
+    {
+      "stableKey": "topic-11-030",
+      "partKey": "topic-11",
+      "position": 30,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Vocabulary",
+        "meaningVi": "từ vựng",
+        "ipa": "/vəˈkæb.jə.lər.i/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 35,
+        "questionNumber": 30
+      }
+    },
+    {
+      "stableKey": "topic-11-031",
+      "partKey": "topic-11",
+      "position": 31,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Word",
+        "meaningVi": "từ",
+        "ipa": "/wɜːd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 35,
+        "questionNumber": 31
+      }
+    }
+  ]
+}

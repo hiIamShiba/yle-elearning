@@ -5,12 +5,12 @@
 1. Read mandatory docs.
 2. Inspect repository state.
 3. Determine what already exists.
-4. Identify the smallest implementation satisfying the current phase.
+4. Identify the smallest implementation that meets the request.
 5. Write or update tests alongside the implementation.
 
 ## During implementation
 
-Keep changes scoped to the active phase.
+Keep changes within the requested scope.
 
 For each logical change:
 
@@ -44,7 +44,7 @@ Never modify production schema manually as the only record of a change.
 
 ## Verification workflow
 
-At minimum before a phase is marked complete:
+Run these checks before reporting completion.
 
 ```text
 pnpm lint
@@ -53,11 +53,11 @@ pnpm test
 pnpm build
 ```
 
-Run Playwright for phases containing user-facing flows.
+Run Playwright for changes to user-facing flows.
 
-## Completion note
+## Completion report
 
-Create `notes/phase-XX-completion.md` with:
+Include the following in the completion report.
 
 - summary;
 - files changed;

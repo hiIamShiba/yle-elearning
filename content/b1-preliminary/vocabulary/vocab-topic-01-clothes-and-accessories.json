@@ -1,0 +1,1452 @@
+{
+  "courseSlug": "b1-preliminary",
+  "skillCode": "VOCABULARY",
+  "exerciseType": "vocab_deck",
+  "slug": "vocab-topic-01-clothes-and-accessories",
+  "title": "Topic 1: Clothes and accessories",
+  "instructions": "Study the topic cards in short batches, then test yourself with Choose the meaning or Type the word.",
+  "difficulty": "B1",
+  "contentVersion": "1.0.0",
+  "source": {
+    "provider": "pet-vocab-v01",
+    "sourceUrl": null,
+    "permissionStatus": "permission-granted",
+    "attribution": "Supplied B1 PET vocabulary list (V01)"
+  },
+  "parts": [
+    {
+      "partKey": "topic-01",
+      "position": 1,
+      "title": "Topic 1: Clothes and accessories",
+      "instructions": "Review the English headword, reveal pronunciation and meaning, or launch a review game.",
+      "stimulus": {
+        "kind": "none"
+      },
+      "metadata": {
+        "topicNumber": 1
+      }
+    }
+  ],
+  "items": [
+    {
+      "stableKey": "topic-01-001",
+      "partKey": "topic-01",
+      "position": 1,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "backpack",
+        "meaningVi": "ba lô",
+        "ipa": "/ˈbæk.pæk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 2,
+        "questionNumber": 1
+      }
+    },
+    {
+      "stableKey": "topic-01-002",
+      "partKey": "topic-01",
+      "position": 2,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "bag",
+        "meaningVi": "túi,cặp",
+        "ipa": "/bæɡ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 2,
+        "questionNumber": 2
+      }
+    },
+    {
+      "stableKey": "topic-01-003",
+      "partKey": "topic-01",
+      "position": 3,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "belt",
+        "meaningVi": "thắt lưng",
+        "ipa": "/belt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 2,
+        "questionNumber": 3
+      }
+    },
+    {
+      "stableKey": "topic-01-004",
+      "partKey": "topic-01",
+      "position": 4,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "blouse",
+        "meaningVi": "áo bác sĩ",
+        "ipa": "/blaʊz/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 2,
+        "questionNumber": 4
+      }
+    },
+    {
+      "stableKey": "topic-01-005",
+      "partKey": "topic-01",
+      "position": 5,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "boot",
+        "meaningVi": "giày ống",
+        "ipa": "/buːt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 2,
+        "questionNumber": 5
+      }
+    },
+    {
+      "stableKey": "topic-01-006",
+      "partKey": "topic-01",
+      "position": 6,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "bracelet",
+        "meaningVi": "vòng tay",
+        "ipa": "/ˈbreɪ.slət/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 2,
+        "questionNumber": 6
+      }
+    },
+    {
+      "stableKey": "topic-01-007",
+      "partKey": "topic-01",
+      "position": 7,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "button",
+        "meaningVi": "khuy áo",
+        "ipa": "/ˈbʌt.ən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 2,
+        "questionNumber": 7
+      }
+    },
+    {
+      "stableKey": "topic-01-008",
+      "partKey": "topic-01",
+      "position": 8,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "cap",
+        "meaningVi": "mũ lưỡi trai",
+        "ipa": "/kæp/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 2,
+        "questionNumber": 8
+      }
+    },
+    {
+      "stableKey": "topic-01-009",
+      "partKey": "topic-01",
+      "position": 9,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "chain",
+        "meaningVi": "dây chuyền",
+        "ipa": "/tʃeɪn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 2,
+        "questionNumber": 9
+      }
+    },
+    {
+      "stableKey": "topic-01-010",
+      "partKey": "topic-01",
+      "position": 10,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "clothes",
+        "meaningVi": "quần áo",
+        "ipa": "/kləʊðz/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 2,
+        "questionNumber": 10
+      }
+    },
+    {
+      "stableKey": "topic-01-011",
+      "partKey": "topic-01",
+      "position": 11,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "coat",
+        "meaningVi": "áo khoác",
+        "ipa": "/kəʊt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 2,
+        "questionNumber": 11
+      }
+    },
+    {
+      "stableKey": "topic-01-012",
+      "partKey": "topic-01",
+      "position": 12,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "collar",
+        "meaningVi": "cổ áo",
+        "ipa": "/ˈkɒl.ər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 2,
+        "questionNumber": 12
+      }
+    },
+    {
+      "stableKey": "topic-01-013",
+      "partKey": "topic-01",
+      "position": 13,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "cotton",
+        "meaningVi": "vải bông",
+        "ipa": "/ˈkɒt.ən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 2,
+        "questionNumber": 13
+      }
+    },
+    {
+      "stableKey": "topic-01-014",
+      "partKey": "topic-01",
+      "position": 14,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "dress",
+        "meaningVi": "đầm",
+        "ipa": "/dres/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 2,
+        "questionNumber": 14
+      }
+    },
+    {
+      "stableKey": "topic-01-015",
+      "partKey": "topic-01",
+      "position": 15,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "earring",
+        "meaningVi": "khuyên tay",
+        "ipa": "/ˈɪə.rɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 2,
+        "questionNumber": 15
+      }
+    },
+    {
+      "stableKey": "topic-01-016",
+      "partKey": "topic-01",
+      "position": 16,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "fashion",
+        "meaningVi": "thời trang",
+        "ipa": "/ˈfæʃ.ən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 2,
+        "questionNumber": 16
+      }
+    },
+    {
+      "stableKey": "topic-01-017",
+      "partKey": "topic-01",
+      "position": 17,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "fasten",
+        "meaningVi": "buộc, thắt",
+        "ipa": "/ˈfɑː.sən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 2,
+        "questionNumber": 17
+      }
+    },
+    {
+      "stableKey": "topic-01-018",
+      "partKey": "topic-01",
+      "position": 18,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "fit",
+        "meaningVi": "vừa vặn",
+        "ipa": "/fɪt/",
+        "partOfSpeech": "v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 2,
+        "questionNumber": 18
+      }
+    },
+    {
+      "stableKey": "topic-01-019",
+      "partKey": "topic-01",
+      "position": 19,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "fold",
+        "meaningVi": "gấp lại",
+        "ipa": "/fəʊld/",
+        "partOfSpeech": "v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 2,
+        "questionNumber": 19
+      }
+    },
+    {
+      "stableKey": "topic-01-020",
+      "partKey": "topic-01",
+      "position": 20,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "glasses",
+        "meaningVi": "mắt kính",
+        "ipa": "/ˈɡlæs·əz/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 2,
+        "questionNumber": 20
+      }
+    },
+    {
+      "stableKey": "topic-01-021",
+      "partKey": "topic-01",
+      "position": 21,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "glove",
+        "meaningVi": "găng tay",
+        "ipa": "/ɡlʌv/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 2,
+        "questionNumber": 21
+      }
+    },
+    {
+      "stableKey": "topic-01-022",
+      "partKey": "topic-01",
+      "position": 22,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "go (with/together)",
+        "meaningVi": "thích hợp",
+        "variants": [
+          "go",
+          "go with/together"
+        ],
+        "ipa": "/ɡəʊ/",
+        "partOfSpeech": "phr v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 2,
+        "questionNumber": 22
+      }
+    },
+    {
+      "stableKey": "topic-01-023",
+      "partKey": "topic-01",
+      "position": 23,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "handbag",
+        "meaningVi": "ví cầm tay",
+        "ipa": "/ˈhænd.bæɡ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 2,
+        "questionNumber": 23
+      }
+    },
+    {
+      "stableKey": "topic-01-024",
+      "partKey": "topic-01",
+      "position": 24,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "handkerchief",
+        "meaningVi": "khăn tay",
+        "ipa": "/ˈhæŋ.kə.tʃiːf/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 2,
+        "questionNumber": 24
+      }
+    },
+    {
+      "stableKey": "topic-01-025",
+      "partKey": "topic-01",
+      "position": 25,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "hat",
+        "meaningVi": "nón,mũ",
+        "ipa": "/hæt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 2,
+        "questionNumber": 25
+      }
+    },
+    {
+      "stableKey": "topic-01-026",
+      "partKey": "topic-01",
+      "position": 26,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "jacket",
+        "meaningVi": "áo khoác",
+        "ipa": "/ˈdʒæk.ɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 2,
+        "questionNumber": 26
+      }
+    },
+    {
+      "stableKey": "topic-01-027",
+      "partKey": "topic-01",
+      "position": 27,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "jeans",
+        "meaningVi": "quần jean",
+        "ipa": "/dʒiːnz/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 3,
+        "questionNumber": 27
+      }
+    },
+    {
+      "stableKey": "topic-01-028",
+      "partKey": "topic-01",
+      "position": 28,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "jewellery / jewelry",
+        "meaningVi": "trang sức",
+        "variants": [
+          "jewellery",
+          "jewelry"
+        ],
+        "ipa": "/ˈdʒuː.əl.ri/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 3,
+        "questionNumber": 28
+      }
+    },
+    {
+      "stableKey": "topic-01-029",
+      "partKey": "topic-01",
+      "position": 29,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "jumper",
+        "meaningVi": "áo len",
+        "ipa": "/ˈdʒʌm.pər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 3,
+        "questionNumber": 29
+      }
+    },
+    {
+      "stableKey": "topic-01-030",
+      "partKey": "topic-01",
+      "position": 30,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "kit",
+        "meaningVi": "đồ chuyên dụng",
+        "ipa": "/kɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 3,
+        "questionNumber": 30
+      }
+    },
+    {
+      "stableKey": "topic-01-031",
+      "partKey": "topic-01",
+      "position": 31,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "knit",
+        "meaningVi": "đan",
+        "ipa": "/nɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 3,
+        "questionNumber": 31
+      }
+    },
+    {
+      "stableKey": "topic-01-032",
+      "partKey": "topic-01",
+      "position": 32,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "label",
+        "meaningVi": "nhãn hiệu",
+        "ipa": "/ˈleɪ.bəl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 3,
+        "questionNumber": 32
+      }
+    },
+    {
+      "stableKey": "topic-01-033",
+      "partKey": "topic-01",
+      "position": 33,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "laundry",
+        "meaningVi": "đồ giặt ủi",
+        "ipa": "/ˈlɔːn.dri/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 3,
+        "questionNumber": 33
+      }
+    },
+    {
+      "stableKey": "topic-01-034",
+      "partKey": "topic-01",
+      "position": 34,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "leather",
+        "meaningVi": "long, da thú",
+        "ipa": "/ˈleð.ər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 3,
+        "questionNumber": 34
+      }
+    },
+    {
+      "stableKey": "topic-01-035",
+      "partKey": "topic-01",
+      "position": 35,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "make-up",
+        "meaningVi": "đồ trang điểm",
+        "ipa": "/meɪk. ʌp/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 3,
+        "questionNumber": 35
+      }
+    },
+    {
+      "stableKey": "topic-01-036",
+      "partKey": "topic-01",
+      "position": 36,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "match",
+        "meaningVi": "phù hợp",
+        "ipa": "/mætʃ/",
+        "partOfSpeech": "v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 3,
+        "questionNumber": 36
+      }
+    },
+    {
+      "stableKey": "topic-01-037",
+      "partKey": "topic-01",
+      "position": 37,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "material",
+        "meaningVi": "chất liệu",
+        "ipa": "/məˈtɪə.ri.əl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 3,
+        "questionNumber": 37
+      }
+    },
+    {
+      "stableKey": "topic-01-038",
+      "partKey": "topic-01",
+      "position": 38,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "necklace",
+        "meaningVi": "vòng cổ",
+        "ipa": "/ˈnek.ləs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 3,
+        "questionNumber": 38
+      }
+    },
+    {
+      "stableKey": "topic-01-039",
+      "partKey": "topic-01",
+      "position": 39,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "old-fashioned",
+        "meaningVi": "lỗi thời",
+        "ipa": "/ˌəʊldˈfæʃ.ənd/",
+        "partOfSpeech": "adj"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 3,
+        "questionNumber": 39
+      }
+    },
+    {
+      "stableKey": "topic-01-040",
+      "partKey": "topic-01",
+      "position": 40,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "pants",
+        "meaningVi": "quần dài",
+        "ipa": "/pænts/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 3,
+        "questionNumber": 40
+      }
+    },
+    {
+      "stableKey": "topic-01-041",
+      "partKey": "topic-01",
+      "position": 41,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "pattern",
+        "meaningVi": "họa tiết",
+        "ipa": "/ˈpæt.ən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 3,
+        "questionNumber": 41
+      }
+    },
+    {
+      "stableKey": "topic-01-042",
+      "partKey": "topic-01",
+      "position": 42,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "perfume",
+        "meaningVi": "nước hoa",
+        "ipa": "/ˈpɜː.fjuːm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 3,
+        "questionNumber": 42
+      }
+    },
+    {
+      "stableKey": "topic-01-043",
+      "partKey": "topic-01",
+      "position": 43,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "plastic",
+        "meaningVi": "nhựa",
+        "ipa": "/ˈplæs.tɪk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 3,
+        "questionNumber": 43
+      }
+    },
+    {
+      "stableKey": "topic-01-044",
+      "partKey": "topic-01",
+      "position": 44,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "pocket",
+        "meaningVi": "túi",
+        "ipa": "/ˈpɒk.ɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 3,
+        "questionNumber": 44
+      }
+    },
+    {
+      "stableKey": "topic-01-045",
+      "partKey": "topic-01",
+      "position": 45,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "pullover",
+        "meaningVi": "áo len cổ tròn",
+        "ipa": "/ˈpʊlˌəʊ.vər"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 3,
+        "questionNumber": 45
+      }
+    },
+    {
+      "stableKey": "topic-01-046",
+      "partKey": "topic-01",
+      "position": 46,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "purse",
+        "meaningVi": "ví nữ",
+        "ipa": "/pɜːs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 3,
+        "questionNumber": 46
+      }
+    },
+    {
+      "stableKey": "topic-01-047",
+      "partKey": "topic-01",
+      "position": 47,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "put on",
+        "meaningVi": "mặc vào",
+        "ipa": "/pʊt. ɒn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 3,
+        "questionNumber": 47
+      }
+    },
+    {
+      "stableKey": "topic-01-048",
+      "partKey": "topic-01",
+      "position": 48,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "raincoat",
+        "meaningVi": "áo mưa",
+        "ipa": "/ˈreɪŋ.kəʊt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 3,
+        "questionNumber": 48
+      }
+    },
+    {
+      "stableKey": "topic-01-049",
+      "partKey": "topic-01",
+      "position": 49,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "ring",
+        "meaningVi": "nhẫn",
+        "ipa": "/rɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 3,
+        "questionNumber": 49
+      }
+    },
+    {
+      "stableKey": "topic-01-050",
+      "partKey": "topic-01",
+      "position": 50,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "sandal",
+        "meaningVi": "giày quai hậu",
+        "ipa": "/ˈsæn.dəl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 3,
+        "questionNumber": 50
+      }
+    },
+    {
+      "stableKey": "topic-01-051",
+      "partKey": "topic-01",
+      "position": 51,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "scarf",
+        "meaningVi": "khăn choàng",
+        "ipa": "/skɑːf/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 3,
+        "questionNumber": 51
+      }
+    },
+    {
+      "stableKey": "topic-01-052",
+      "partKey": "topic-01",
+      "position": 52,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "shirt",
+        "meaningVi": "áo sơ mi",
+        "ipa": "/ʃɜːt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 3,
+        "questionNumber": 52
+      }
+    },
+    {
+      "stableKey": "topic-01-053",
+      "partKey": "topic-01",
+      "position": 53,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "shoe",
+        "meaningVi": "giày",
+        "ipa": "/ʃuː/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 3,
+        "questionNumber": 53
+      }
+    },
+    {
+      "stableKey": "topic-01-054",
+      "partKey": "topic-01",
+      "position": 54,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "shorts",
+        "meaningVi": "quần đùi",
+        "ipa": "/ʃɔːts/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 4,
+        "questionNumber": 54
+      }
+    },
+    {
+      "stableKey": "topic-01-055",
+      "partKey": "topic-01",
+      "position": 55,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "silk",
+        "meaningVi": "lụa",
+        "ipa": "/sɪlk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 4,
+        "questionNumber": 55
+      }
+    },
+    {
+      "stableKey": "topic-01-056",
+      "partKey": "topic-01",
+      "position": 56,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "size",
+        "meaningVi": "kích cỡ",
+        "ipa": "/saɪz/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 4,
+        "questionNumber": 56
+      }
+    },
+    {
+      "stableKey": "topic-01-057",
+      "partKey": "topic-01",
+      "position": 57,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "skirt",
+        "meaningVi": "chân váy",
+        "ipa": "/skɜːt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 4,
+        "questionNumber": 57
+      }
+    },
+    {
+      "stableKey": "topic-01-058",
+      "partKey": "topic-01",
+      "position": 58,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "sleeve(less)",
+        "meaningVi": "áo có tay (không tay)",
+        "variants": [
+          "sleeve",
+          "sleeveless"
+        ],
+        "ipa": "/sliːv/ /ˈsliːv.ləs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 4,
+        "questionNumber": 58
+      }
+    },
+    {
+      "stableKey": "topic-01-059",
+      "partKey": "topic-01",
+      "position": 59,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "socks",
+        "meaningVi": "vớ,tất",
+        "ipa": "/sɒk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 4,
+        "questionNumber": 59
+      }
+    },
+    {
+      "stableKey": "topic-01-060",
+      "partKey": "topic-01",
+      "position": 60,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "stripe",
+        "meaningVi": "vạch sọc",
+        "ipa": "/straɪp/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 4,
+        "questionNumber": 60
+      }
+    },
+    {
+      "stableKey": "topic-01-061",
+      "partKey": "topic-01",
+      "position": 61,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "suit",
+        "meaningVi": "bộ com lê",
+        "ipa": "/suːt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 4,
+        "questionNumber": 61
+      }
+    },
+    {
+      "stableKey": "topic-01-062",
+      "partKey": "topic-01",
+      "position": 62,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "sunglasses",
+        "meaningVi": "kính râm",
+        "ipa": "/ˈsʌŋˌɡlɑː.sɪz/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 4,
+        "questionNumber": 62
+      }
+    },
+    {
+      "stableKey": "topic-01-063",
+      "partKey": "topic-01",
+      "position": 63,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "sweater",
+        "meaningVi": "áo len",
+        "ipa": "/ˈswet.ər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 4,
+        "questionNumber": 63
+      }
+    },
+    {
+      "stableKey": "topic-01-064",
+      "partKey": "topic-01",
+      "position": 64,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "sweatshirt",
+        "meaningVi": "áo nỉ",
+        "ipa": "/ˈswet.ʃɜːt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 4,
+        "questionNumber": 64
+      }
+    },
+    {
+      "stableKey": "topic-01-065",
+      "partKey": "topic-01",
+      "position": 65,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "swimming costume",
+        "meaningVi": "quần áo tắm",
+        "ipa": "/ˈswɪm.ɪŋ ˌkɒs.tjuːm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 4,
+        "questionNumber": 65
+      }
+    },
+    {
+      "stableKey": "topic-01-066",
+      "partKey": "topic-01",
+      "position": 66,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "swimsuit",
+        "meaningVi": "đồ bơi",
+        "ipa": "/ˈswɪm.suːt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 4,
+        "questionNumber": 66
+      }
+    },
+    {
+      "stableKey": "topic-01-067",
+      "partKey": "topic-01",
+      "position": 67,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "take off",
+        "meaningVi": "cởi quần áo",
+        "ipa": "/teɪk. ɒf/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 4,
+        "questionNumber": 67
+      }
+    },
+    {
+      "stableKey": "topic-01-068",
+      "partKey": "topic-01",
+      "position": 68,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "tie tights",
+        "meaningVi": "tất chân",
+        "ipa": "/ taɪ. taɪts/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 4,
+        "questionNumber": 68
+      }
+    },
+    {
+      "stableKey": "topic-01-069",
+      "partKey": "topic-01",
+      "position": 69,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "tracksuit",
+        "meaningVi": "đồ thể thao",
+        "ipa": "/ˈtræk.suːt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 4,
+        "questionNumber": 69
+      }
+    },
+    {
+      "stableKey": "topic-01-070",
+      "partKey": "topic-01",
+      "position": 70,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "trainers",
+        "meaningVi": "giày thể thao",
+        "ipa": "/ˈtreɪ.nərz/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 4,
+        "questionNumber": 70
+      }
+    },
+    {
+      "stableKey": "topic-01-071",
+      "partKey": "topic-01",
+      "position": 71,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "trousers",
+        "meaningVi": "quần dài",
+        "ipa": "/ˈtraʊ.zəz/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 4,
+        "questionNumber": 71
+      }
+    },
+    {
+      "stableKey": "topic-01-072",
+      "partKey": "topic-01",
+      "position": 72,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "try on",
+        "meaningVi": "thử, mặc vào",
+        "ipa": "/traɪ. ɒn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 4,
+        "questionNumber": 72
+      }
+    },
+    {
+      "stableKey": "topic-01-073",
+      "partKey": "topic-01",
+      "position": 73,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "T-shirt",
+        "meaningVi": "áo thun",
+        "ipa": "/ˈtiː.ʃɜːt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 4,
+        "questionNumber": 73
+      }
+    },
+    {
+      "stableKey": "topic-01-074",
+      "partKey": "topic-01",
+      "position": 74,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "umbrella",
+        "meaningVi": "cái dù, ô",
+        "ipa": "/ʌmˈbrel.ə/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 4,
+        "questionNumber": 74
+      }
+    },
+    {
+      "stableKey": "topic-01-075",
+      "partKey": "topic-01",
+      "position": 75,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "underpants",
+        "meaningVi": "quần lót",
+        "ipa": "/ˈʌn.də.pænts/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 4,
+        "questionNumber": 75
+      }
+    },
+    {
+      "stableKey": "topic-01-076",
+      "partKey": "topic-01",
+      "position": 76,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "underwear",
+        "meaningVi": "đồ lót",
+        "ipa": "/ˈʌn.də.weər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 4,
+        "questionNumber": 76
+      }
+    },
+    {
+      "stableKey": "topic-01-077",
+      "partKey": "topic-01",
+      "position": 77,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "undress",
+        "meaningVi": "cởi quần áo",
+        "ipa": "/ʌnˈdres/",
+        "partOfSpeech": "v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 4,
+        "questionNumber": 77
+      }
+    },
+    {
+      "stableKey": "topic-01-078",
+      "partKey": "topic-01",
+      "position": 78,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "uniform",
+        "meaningVi": "đồng phục",
+        "ipa": "/ˈjuːnɪfɔːm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 4,
+        "questionNumber": 78
+      }
+    },
+    {
+      "stableKey": "topic-01-079",
+      "partKey": "topic-01",
+      "position": 79,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "wallet",
+        "meaningVi": "ví nam",
+        "ipa": "/ˈwɒlɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 4,
+        "questionNumber": 79
+      }
+    },
+    {
+      "stableKey": "topic-01-080",
+      "partKey": "topic-01",
+      "position": 80,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "watch",
+        "meaningVi": "đồng hồ đeo tay",
+        "ipa": "/wɒtʃ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 4,
+        "questionNumber": 80
+      }
+    },
+    {
+      "stableKey": "topic-01-081",
+      "partKey": "topic-01",
+      "position": 81,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "wear (out)",
+        "meaningVi": "sờn, cũ",
+        "variants": [
+          "wear",
+          "wear out"
+        ],
+        "ipa": "/ weə(r). aʊt /"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 5,
+        "questionNumber": 81
+      }
+    },
+    {
+      "stableKey": "topic-01-082",
+      "partKey": "topic-01",
+      "position": 82,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "wool(len)",
+        "meaningVi": "len",
+        "variants": [
+          "wool",
+          "woollen"
+        ],
+        "ipa": "/wʊl/- /ˈwʊlən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 5,
+        "questionNumber": 82
+      }
+    }
+  ]
+}

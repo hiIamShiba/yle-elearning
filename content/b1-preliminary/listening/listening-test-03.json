@@ -1,0 +1,1064 @@
+{
+  "courseSlug": "b1-preliminary",
+  "skillCode": "LISTENING",
+  "exerciseType": "listening_test",
+  "slug": "listening-test-03",
+  "title": "Listening Practice Test 3",
+  "instructions": "Listen to each recording carefully and answer questions 1–25. You can move between parts and control playback from the active part bar.",
+  "difficulty": "B1",
+  "contentVersion": "1.0.0",
+  "settings": {
+    "defaultDurationMinutes": 30,
+    "maxDurationMinutes": 60
+  },
+  "source": {
+    "provider": "Cambridge B1 Preliminary (PET Trainer)",
+    "sourceUrl": null,
+    "permissionStatus": "permission-granted",
+    "attribution": null
+  },
+  "parts": [
+    {
+      "partKey": "part-1",
+      "position": 1,
+      "title": "Part 1: Questions 1–7",
+      "instructions": "For each question, choose the correct picture (A, B, or C).",
+      "stimulus": {
+        "kind": "none"
+      },
+      "audioObjectKey": "courses/b1-preliminary/LISTENING/listening-test-03/audio/24c46f4d-89d8-5542-a414-d36ca0850f21.mp3"
+    },
+    {
+      "partKey": "part-2",
+      "position": 2,
+      "title": "Part 2: Questions 8–13",
+      "instructions": "You will hear six short dialogues. For each question, choose the correct answer (A, B, or C).",
+      "stimulus": {
+        "kind": "none"
+      },
+      "audioObjectKey": "courses/b1-preliminary/LISTENING/listening-test-03/audio/3647937b-ca9d-5cd9-81b0-905c0bd515a7.mp3"
+    },
+    {
+      "partKey": "part-3",
+      "position": 3,
+      "title": "Part 3: Questions 14–19",
+      "instructions": "Listen and write one or two words or a number or a date or a time in each gap.",
+      "stimulus": {
+        "kind": "passage",
+        "title": "My acting club",
+        "paragraphs": [
+          "You will hear a student giving some information to his class about an acting club he's a member of.",
+          "Teacher: Appeared on TV as a (14) ____",
+          "Has mostly appeared in (15) ____ shows",
+          "Sessions: First part - using your (16) ____ well",
+          "Second part - practising performance skills",
+          "Take place at the (17) ____",
+          "Acting Club play: Called '(18) ____'",
+          "First performance - on (19) ____"
+        ]
+      },
+      "audioObjectKey": "courses/b1-preliminary/LISTENING/listening-test-03/audio/136d148b-066c-564e-8452-7879a8880d5a.mp3"
+    },
+    {
+      "partKey": "part-4",
+      "position": 4,
+      "title": "Part 4: Questions 20–25",
+      "instructions": "For each question, choose the correct answer (A, B, or C).",
+      "stimulus": {
+        "kind": "passage",
+        "title": "Test 3 Interview",
+        "paragraphs": [
+          "You will hear an interview with a girl called Jasmine, talking about her experiences of flying a plane."
+        ]
+      },
+      "audioObjectKey": "courses/b1-preliminary/LISTENING/listening-test-03/audio/b2e49943-e3c5-52d8-b8cc-575eb72e9117.mp3"
+    }
+  ],
+  "items": [
+    {
+      "stableKey": "l03-q01",
+      "partKey": "part-1",
+      "position": 1,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Which was the girl's favourite film?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-03/images/f027828c-1a4c-557f-95ec-5d7be8b29fce.png",
+            "imageAlt": "A television screen showing a vampire figure with raised arms"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-03/images/86a9e4da-c8b9-5221-a3f0-de9592ffc2aa.png",
+            "imageAlt": "A television screen showing a couple holding hands indoors"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-03/images/7324fb65-96d6-5f13-a14f-b25671da56bf.png",
+            "imageAlt": "A television screen showing a person running along the roof of a moving train"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L03",
+        "page": 1,
+        "questionNumber": 1,
+        "trackPart": "Part 1"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "c"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l03-q02",
+      "partKey": "part-1",
+      "position": 2,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "What did the boy see at the transport museum?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-03/images/38a434f3-4443-5f61-bfb3-56454d72c826.png",
+            "imageAlt": "An old steam locomotive pulling passenger carriages"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-03/images/7ee7b8f7-207b-5a1d-b779-814aace352fa.png",
+            "imageAlt": "A vintage boxy car from the early twentieth century"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-03/images/6c6e8db6-f776-52ac-93eb-236c7b34514c.png",
+            "imageAlt": "An early biplane aircraft with two stacked wings and a front propeller"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L03",
+        "page": 1,
+        "questionNumber": 2,
+        "trackPart": "Part 1"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "b"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l03-q03",
+      "partKey": "part-1",
+      "position": 3,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Where does the girl hope her family will go on holiday?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-03/images/b1aa1b2d-0872-56a4-9013-7ee7cd366ae5.png",
+            "imageAlt": "Tall city office buildings overlooking modern sports cars and a bus stop"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-03/images/d6ede317-bb62-555a-8f20-71309f857e05.png",
+            "imageAlt": "Houses along the shore of a calm lake surrounded by pine hills"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-03/images/576d55a7-04a3-5b53-951b-3ee9d9f86365.png",
+            "imageAlt": "Two beach loungers under a parasol beside ocean waves and a bright sun"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L03",
+        "page": 1,
+        "questionNumber": 3,
+        "trackPart": "Part 1"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "c"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l03-q04",
+      "partKey": "part-1",
+      "position": 4,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "What did the girl lose at the show?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-03/images/97af35ae-0c85-5f32-9247-72167a77f24c.png",
+            "imageAlt": "A wooden-backed hairbrush with thick bristles"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-03/images/df2f49d7-abcd-5e3e-84a6-2d4ac8dfb6a6.png",
+            "imageAlt": "A backpack with a zipped front pocket and shoulder straps"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-03/images/8517ab07-957b-544b-8f91-b58b3d9b70cd.png",
+            "imageAlt": "A peaked baseball cap with a small flower emblem on the front"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L03",
+        "page": 2,
+        "questionNumber": 4,
+        "trackPart": "Part 1"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "a"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l03-q05",
+      "partKey": "part-1",
+      "position": 5,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Which appointment did the boy have today?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-03/images/beb369bf-a3c9-5a8f-8f1e-50a5509b798d.png",
+            "imageAlt": "A boy looking at an eye test chart with letters on a wall"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-03/images/98d684fe-07b4-58a8-8020-1eab97710940.png",
+            "imageAlt": "A dentist wearing a mask examining a boy lying in a dental chair"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-03/images/c67f05f4-410f-5054-889b-977286d49f89.png",
+            "imageAlt": "A boy sitting in a consultation room talking with a doctor seated beside a desk"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L03",
+        "page": 2,
+        "questionNumber": 5,
+        "trackPart": "Part 1"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "b"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l03-q06",
+      "partKey": "part-1",
+      "position": 6,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Which book can the girl collect today?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-03/images/5178ede3-eb7c-598f-9966-b50cbce02a87.png",
+            "imageAlt": "A book cover featuring an illustration of a castle with towers"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-03/images/21c00989-b46a-5243-a688-4bbb7467675a.png",
+            "imageAlt": "A book cover featuring an illustration of a striped tiger"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-03/images/f0e1e958-90bd-5ae0-81f2-15cdb26aedbe.png",
+            "imageAlt": "A book cover featuring an illustration of a dress with scissors and a measuring tape"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L03",
+        "page": 2,
+        "questionNumber": 6,
+        "trackPart": "Part 1"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "a"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l03-q07",
+      "partKey": "part-1",
+      "position": 7,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Which sport is the boy going to try?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-03/images/c69999a4-90a4-51c8-814e-1ac64b8cdc53.png",
+            "imageAlt": "A person swinging a golf club on an open course"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-03/images/9c998de8-3eb1-591a-82ce-f010b0446c8c.png",
+            "imageAlt": "Players wearing striped shirts playing rugby on a field"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-03/images/cbb9983e-4da5-5fbc-83c0-860b95fcee84.png",
+            "imageAlt": "Players wearing helmets and pads playing ice hockey on a rink"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L03",
+        "page": 2,
+        "questionNumber": 7,
+        "trackPart": "Part 1"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "c"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l03-q08",
+      "partKey": "part-2",
+      "position": 8,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "You will hear two friends talking about a play. Why did the girl leave the theatre early?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "She felt unwell."
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "She hated the play."
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "She had an appointment."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L03",
+        "page": 3,
+        "questionNumber": 8,
+        "trackPart": "Part 2"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "a"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l03-q09",
+      "partKey": "part-2",
+      "position": 9,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "You will hear two friends talking about the food at a school party. They agree that",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "there was lots of variety."
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "everything there was tasty."
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "the food they took was popular."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L03",
+        "page": 3,
+        "questionNumber": 9,
+        "trackPart": "Part 2"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "b"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l03-q10",
+      "partKey": "part-2",
+      "position": 10,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "You will hear two friends talking about a soccer match they both watched on TV. Why was the boy disappointed?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "The team he supports lost."
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "His favourite player was injured."
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "The quality of the match was bad."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L03",
+        "page": 3,
+        "questionNumber": 10,
+        "trackPart": "Part 2"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "c"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l03-q11",
+      "partKey": "part-2",
+      "position": 11,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "You will hear two friends talking about a new science building at their school. They agree that",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "it looks great from the outside."
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "the equipment is very good."
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "it is very well decorated."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L03",
+        "page": 3,
+        "questionNumber": 11,
+        "trackPart": "Part 2"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "a"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l03-q12",
+      "partKey": "part-2",
+      "position": 12,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "You will hear a girl talking about a blog she has started writing. How does she feel about it?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "delighted that other people like it"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "surprised it was so easy to set up"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "satisfied with its appearance"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L03",
+        "page": 3,
+        "questionNumber": 12,
+        "trackPart": "Part 2"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "a"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l03-q13",
+      "partKey": "part-2",
+      "position": 13,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "You will hear a girl telling her friend about learning Chinese. The boy suggests that the girl should",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "use websites to help her."
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "find a conversation class."
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "buy a good textbook."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L03",
+        "page": 3,
+        "questionNumber": 13,
+        "trackPart": "Part 2"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "b"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l03-q14",
+      "partKey": "part-3",
+      "position": 14,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Teacher: Appeared on TV as a ____",
+        "maxWords": 2
+      },
+      "sourceRef": {
+        "sourceId": "L03",
+        "page": 4,
+        "questionNumber": 14,
+        "trackPart": "Part 3"
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "farmer"
+          ]
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "l03-q15",
+      "partKey": "part-3",
+      "position": 15,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Has mostly appeared in ____ shows",
+        "maxWords": 2
+      },
+      "sourceRef": {
+        "sourceId": "L03",
+        "page": 4,
+        "questionNumber": 15,
+        "trackPart": "Part 3"
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "comedy"
+          ]
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "l03-q16",
+      "partKey": "part-3",
+      "position": 16,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Sessions: First part - using your ____ well",
+        "maxWords": 2
+      },
+      "sourceRef": {
+        "sourceId": "L03",
+        "page": 4,
+        "questionNumber": 16,
+        "trackPart": "Part 3"
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "voice"
+          ]
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "l03-q17",
+      "partKey": "part-3",
+      "position": 17,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Take place at the ____",
+        "maxWords": 2
+      },
+      "sourceRef": {
+        "sourceId": "L03",
+        "page": 4,
+        "questionNumber": 17,
+        "trackPart": "Part 3"
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "university"
+          ]
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "l03-q18",
+      "partKey": "part-3",
+      "position": 18,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Acting Club play: Called '____'",
+        "maxWords": 3
+      },
+      "sourceRef": {
+        "sourceId": "L03",
+        "page": 4,
+        "questionNumber": 18,
+        "trackPart": "Part 3"
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "The Passenger",
+            "Passenger"
+          ]
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "l03-q19",
+      "partKey": "part-3",
+      "position": 19,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "First performance - on ____",
+        "maxWords": 4
+      },
+      "sourceRef": {
+        "sourceId": "L03",
+        "page": 4,
+        "questionNumber": 19,
+        "trackPart": "Part 3"
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "20 July",
+            "20th July",
+            "July 20",
+            "July 20th",
+            "20th of July"
+          ]
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "l03-q20",
+      "partKey": "part-4",
+      "position": 20,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Why did Jasmine decide to try a flying experience day?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "Someone recommended it."
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "She wants to become a pilot."
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "To see her area from high up."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L03",
+        "page": 5,
+        "questionNumber": 20,
+        "trackPart": "Part 4"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "c"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l03-q21",
+      "partKey": "part-4",
+      "position": 21,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "How did Jasmine feel at the beginning of the flying experience day?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "nervous about making mistakes"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "worried about how small the plane was"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "disappointed with the arrangements"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L03",
+        "page": 5,
+        "questionNumber": 21,
+        "trackPart": "Part 4"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "b"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l03-q22",
+      "partKey": "part-4",
+      "position": 22,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "What did Jasmine think about the training she did before the flight?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "It was badly presented."
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "It was done too quickly."
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "Some of it wasn't useful."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L03",
+        "page": 5,
+        "questionNumber": 22,
+        "trackPart": "Part 4"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "a"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l03-q23",
+      "partKey": "part-4",
+      "position": 23,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Jasmine says that during the flight her instructor",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "said very little."
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "stayed very calm."
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "joked with her a lot."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L03",
+        "page": 5,
+        "questionNumber": 23,
+        "trackPart": "Part 4"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "c"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l03-q24",
+      "partKey": "part-4",
+      "position": 24,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Jasmine says that the flight",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "made her feel tired."
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "seemed to last a long time."
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "was better than she had hoped."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L03",
+        "page": 5,
+        "questionNumber": 24,
+        "trackPart": "Part 4"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "b"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l03-q25",
+      "partKey": "part-4",
+      "position": 25,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Which experience day would Jasmine like to try most?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "horse riding"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "deep-sea fishing"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "sports car driving"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L03",
+        "page": 5,
+        "questionNumber": 25,
+        "trackPart": "Part 4"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "c"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    }
+  ]
+}

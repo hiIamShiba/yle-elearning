@@ -1,0 +1,1000 @@
+{
+  "courseSlug": "b1-preliminary",
+  "skillCode": "VOCABULARY",
+  "exerciseType": "vocab_deck",
+  "slug": "vocab-topic-09-hobbies-and-leisure",
+  "title": "Topic 9: Hobbies and leisure",
+  "instructions": "Study the topic cards in short batches, then test yourself with Choose the meaning or Type the word.",
+  "difficulty": "B1",
+  "contentVersion": "1.0.0",
+  "source": {
+    "provider": "pet-vocab-v01",
+    "sourceUrl": null,
+    "permissionStatus": "permission-granted",
+    "attribution": "Supplied B1 PET vocabulary list (V01)"
+  },
+  "parts": [
+    {
+      "partKey": "topic-09",
+      "position": 1,
+      "title": "Topic 9: Hobbies and leisure",
+      "instructions": "Review the English headword, reveal pronunciation and meaning, or launch a review game.",
+      "stimulus": {
+        "kind": "none"
+      },
+      "metadata": {
+        "topicNumber": 9
+      }
+    }
+  ],
+  "items": [
+    {
+      "stableKey": "topic-09-001",
+      "partKey": "topic-09",
+      "position": 1,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Barbecue",
+        "meaningVi": "tiệc nướng",
+        "ipa": "/ˈbɑː.bɪ.kjuː/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 26,
+        "questionNumber": 1
+      }
+    },
+    {
+      "stableKey": "topic-09-002",
+      "partKey": "topic-09",
+      "position": 2,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Beach",
+        "meaningVi": "biển",
+        "ipa": "/biːtʃ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 26,
+        "questionNumber": 2
+      }
+    },
+    {
+      "stableKey": "topic-09-003",
+      "partKey": "topic-09",
+      "position": 3,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Bicycle",
+        "meaningVi": "xe đạp",
+        "ipa": "/ˈbaɪ.sɪ.kəl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 26,
+        "questionNumber": 3
+      }
+    },
+    {
+      "stableKey": "topic-09-004",
+      "partKey": "topic-09",
+      "position": 4,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Bike",
+        "meaningVi": "xe đạp",
+        "ipa": "/baɪk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 26,
+        "questionNumber": 4
+      }
+    },
+    {
+      "stableKey": "topic-09-005",
+      "partKey": "topic-09",
+      "position": 5,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Camera",
+        "meaningVi": "máy chụp ảnh",
+        "ipa": "/ˈkæm.rə/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 26,
+        "questionNumber": 5
+      }
+    },
+    {
+      "stableKey": "topic-09-006",
+      "partKey": "topic-09",
+      "position": 6,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Camp",
+        "meaningVi": "chỗ cắm trại",
+        "ipa": "/kæmp/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 26,
+        "questionNumber": 6
+      }
+    },
+    {
+      "stableKey": "topic-09-007",
+      "partKey": "topic-09",
+      "position": 7,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Camping",
+        "meaningVi": "hội trại",
+        "ipa": "/ˈkæm.pɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 26,
+        "questionNumber": 7
+      }
+    },
+    {
+      "stableKey": "topic-09-008",
+      "partKey": "topic-09",
+      "position": 8,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Campsite",
+        "meaningVi": "địa điểm cắm trại",
+        "ipa": "/ˈkæmp.saɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 26,
+        "questionNumber": 8
+      }
+    },
+    {
+      "stableKey": "topic-09-009",
+      "partKey": "topic-09",
+      "position": 9,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "CD (player)",
+        "meaningVi": "đĩa CD / máy phát CD",
+        "variants": [
+          "CD",
+          "CD player"
+        ],
+        "ipa": "/ˌsiːˈdiːˌpleɪ.ər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 27,
+        "questionNumber": 9
+      }
+    },
+    {
+      "stableKey": "topic-09-010",
+      "partKey": "topic-09",
+      "position": 10,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Chess",
+        "meaningVi": "cờ",
+        "ipa": "/tʃes/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 27,
+        "questionNumber": 10
+      }
+    },
+    {
+      "stableKey": "topic-09-011",
+      "partKey": "topic-09",
+      "position": 11,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Club",
+        "meaningVi": "câu lạc bộ",
+        "ipa": "/klʌb/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 27,
+        "questionNumber": 11
+      }
+    },
+    {
+      "stableKey": "topic-09-012",
+      "partKey": "topic-09",
+      "position": 12,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Collect(or)",
+        "meaningVi": "sưu tập",
+        "variants": [
+          "Collect",
+          "Collector"
+        ],
+        "ipa": "/kəˈlek.t(ər)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 27,
+        "questionNumber": 12
+      }
+    },
+    {
+      "stableKey": "topic-09-013",
+      "partKey": "topic-09",
+      "position": 13,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Collection",
+        "meaningVi": "bộ sưu tập",
+        "ipa": "/kəˈlek.ʃən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 27,
+        "questionNumber": 13
+      }
+    },
+    {
+      "stableKey": "topic-09-014",
+      "partKey": "topic-09",
+      "position": 14,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Computer",
+        "meaningVi": "máy tính",
+        "ipa": "/kəmˈpjuː.tər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 27,
+        "questionNumber": 14
+      }
+    },
+    {
+      "stableKey": "topic-09-015",
+      "partKey": "topic-09",
+      "position": 15,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Cruise",
+        "meaningVi": "du thuyền",
+        "ipa": "/kruːz/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 27,
+        "questionNumber": 15
+      }
+    },
+    {
+      "stableKey": "topic-09-016",
+      "partKey": "topic-09",
+      "position": 16,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Dance",
+        "meaningVi": "nhảy múa",
+        "ipa": "/dɑːns/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 27,
+        "questionNumber": 16
+      }
+    },
+    {
+      "stableKey": "topic-09-017",
+      "partKey": "topic-09",
+      "position": 17,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Dancing",
+        "meaningVi": "nhảy múa",
+        "ipa": "/ˈdɑːn.sɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 27,
+        "questionNumber": 17
+      }
+    },
+    {
+      "stableKey": "topic-09-018",
+      "partKey": "topic-09",
+      "position": 18,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Draw",
+        "meaningVi": "vẽ",
+        "ipa": "/drɔː/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 27,
+        "questionNumber": 18
+      }
+    },
+    {
+      "stableKey": "topic-09-019",
+      "partKey": "topic-09",
+      "position": 19,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Drawing",
+        "meaningVi": "vẽ",
+        "ipa": "/ˈdrɔː.ɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 27,
+        "questionNumber": 19
+      }
+    },
+    {
+      "stableKey": "topic-09-020",
+      "partKey": "topic-09",
+      "position": 20,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "DVD (player)",
+        "meaningVi": "đĩa DVD / máy phát DVD",
+        "variants": [
+          "DVD",
+          "DVD player"
+        ],
+        "ipa": "/ˌdiː.viːˈdiː,pleɪ.ər /"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 27,
+        "questionNumber": 20
+      }
+    },
+    {
+      "stableKey": "topic-09-021",
+      "partKey": "topic-09",
+      "position": 21,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Facilities",
+        "meaningVi": "thiết bị",
+        "ipa": "/fəˈsɪl.ə.ti.s/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 27,
+        "questionNumber": 21
+      }
+    },
+    {
+      "stableKey": "topic-09-022",
+      "partKey": "topic-09",
+      "position": 22,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Fan",
+        "meaningVi": "quạt",
+        "ipa": "/fæn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 27,
+        "questionNumber": 22
+      }
+    },
+    {
+      "stableKey": "topic-09-023",
+      "partKey": "topic-09",
+      "position": 23,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Festival",
+        "meaningVi": "lễ hội",
+        "ipa": "/ˈfes.tɪ.vəl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 27,
+        "questionNumber": 23
+      }
+    },
+    {
+      "stableKey": "topic-09-024",
+      "partKey": "topic-09",
+      "position": 24,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Fiction",
+        "meaningVi": "viễn tưởng",
+        "ipa": "/ˈfɪk.ʃən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 27,
+        "questionNumber": 24
+      }
+    },
+    {
+      "stableKey": "topic-09-025",
+      "partKey": "topic-09",
+      "position": 25,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Gallery",
+        "meaningVi": "phòng trưng bày",
+        "ipa": "/ˈɡæl.ər.i/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 27,
+        "questionNumber": 25
+      }
+    },
+    {
+      "stableKey": "topic-09-026",
+      "partKey": "topic-09",
+      "position": 26,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Go out",
+        "meaningVi": "hẹn hò",
+        "ipa": "/ɡəʊ/ /aʊt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 27,
+        "questionNumber": 26
+      }
+    },
+    {
+      "stableKey": "topic-09-027",
+      "partKey": "topic-09",
+      "position": 27,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Guitar",
+        "meaningVi": "đàn ghi ta",
+        "ipa": "/ɡɪˈtɑːr/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 27,
+        "questionNumber": 27
+      }
+    },
+    {
+      "stableKey": "topic-09-028",
+      "partKey": "topic-09",
+      "position": 28,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Hang out",
+        "meaningVi": "đi chơi",
+        "ipa": "/hæŋ/ /aʊt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 27,
+        "questionNumber": 28
+      }
+    },
+    {
+      "stableKey": "topic-09-029",
+      "partKey": "topic-09",
+      "position": 29,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Hire",
+        "meaningVi": "thuê, mướn",
+        "ipa": "/haɪər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 27,
+        "questionNumber": 29
+      }
+    },
+    {
+      "stableKey": "topic-09-030",
+      "partKey": "topic-09",
+      "position": 30,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Hobby",
+        "meaningVi": "sở thích",
+        "ipa": "/ˈhɒb.i/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 27,
+        "questionNumber": 30
+      }
+    },
+    {
+      "stableKey": "topic-09-031",
+      "partKey": "topic-09",
+      "position": 31,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Holiday",
+        "meaningVi": "kì nghỉ",
+        "ipa": "/ˈhɒl.ə.deɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 27,
+        "questionNumber": 31
+      }
+    },
+    {
+      "stableKey": "topic-09-032",
+      "partKey": "topic-09",
+      "position": 32,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Jogging",
+        "meaningVi": "đi bộ thể thao",
+        "ipa": "/ˈdʒɒɡ.ɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 27,
+        "questionNumber": 32
+      }
+    },
+    {
+      "stableKey": "topic-09-033",
+      "partKey": "topic-09",
+      "position": 33,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Join in",
+        "meaningVi": "tham gia",
+        "ipa": "/dʒɔɪn/ /ɪn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 27,
+        "questionNumber": 33
+      }
+    },
+    {
+      "stableKey": "topic-09-034",
+      "partKey": "topic-09",
+      "position": 34,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Keen on",
+        "meaningVi": "thích",
+        "ipa": "/kiːn/ /ɒn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 27,
+        "questionNumber": 34
+      }
+    },
+    {
+      "stableKey": "topic-09-035",
+      "partKey": "topic-09",
+      "position": 35,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Keep fit",
+        "meaningVi": "giữ cơ thể khoẻ mạnh",
+        "ipa": "/kiːp/ /fɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 27,
+        "questionNumber": 35
+      }
+    },
+    {
+      "stableKey": "topic-09-036",
+      "partKey": "topic-09",
+      "position": 36,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Magazine",
+        "meaningVi": "tạp chí",
+        "ipa": "/ˌmæɡ.əˈziːn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 28,
+        "questionNumber": 36
+      }
+    },
+    {
+      "stableKey": "topic-09-037",
+      "partKey": "topic-09",
+      "position": 37,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Member(ship)",
+        "meaningVi": "thành viên",
+        "variants": [
+          "Member",
+          "Membership"
+        ],
+        "ipa": "/ˈmem.bə.(ʃɪp)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 28,
+        "questionNumber": 37
+      }
+    },
+    {
+      "stableKey": "topic-09-038",
+      "partKey": "topic-09",
+      "position": 38,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Model",
+        "meaningVi": "mẫu",
+        "ipa": "/ˈmɒd.əl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 28,
+        "questionNumber": 38
+      }
+    },
+    {
+      "stableKey": "topic-09-039",
+      "partKey": "topic-09",
+      "position": 39,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Museum",
+        "meaningVi": "bảo tàng",
+        "ipa": "/mjuːˈziː.əm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 28,
+        "questionNumber": 39
+      }
+    },
+    {
+      "stableKey": "topic-09-040",
+      "partKey": "topic-09",
+      "position": 40,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Music",
+        "meaningVi": "âm nhạc",
+        "ipa": "/ˈmjuː.zɪk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 28,
+        "questionNumber": 40
+      }
+    },
+    {
+      "stableKey": "topic-09-041",
+      "partKey": "topic-09",
+      "position": 41,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Musician",
+        "meaningVi": "nhạc sĩ",
+        "ipa": "/mjuːˈzɪʃ.ən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 28,
+        "questionNumber": 41
+      }
+    },
+    {
+      "stableKey": "topic-09-042",
+      "partKey": "topic-09",
+      "position": 42,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Nightlife",
+        "meaningVi": "cuộc sống về đêm",
+        "ipa": "/ˈnaɪt.laɪf/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 28,
+        "questionNumber": 42
+      }
+    },
+    {
+      "stableKey": "topic-09-043",
+      "partKey": "topic-09",
+      "position": 43,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Opening hours",
+        "meaningVi": "thòi gian mở cửa",
+        "ipa": "/ˈəʊ.pən.ɪŋ/ /ˈaʊəz/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 28,
+        "questionNumber": 43
+      }
+    },
+    {
+      "stableKey": "topic-09-044",
+      "partKey": "topic-09",
+      "position": 44,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Paint",
+        "meaningVi": "tô màu",
+        "ipa": "/peɪnt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 28,
+        "questionNumber": 44
+      }
+    },
+    {
+      "stableKey": "topic-09-045",
+      "partKey": "topic-09",
+      "position": 45,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Painting",
+        "meaningVi": "bức tranh",
+        "ipa": "/ˈpeɪn.tɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 28,
+        "questionNumber": 45
+      }
+    },
+    {
+      "stableKey": "topic-09-046",
+      "partKey": "topic-09",
+      "position": 46,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Park",
+        "meaningVi": "công viên",
+        "ipa": "/pɑːk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 28,
+        "questionNumber": 46
+      }
+    },
+    {
+      "stableKey": "topic-09-047",
+      "partKey": "topic-09",
+      "position": 47,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Party",
+        "meaningVi": "bữa tiệc",
+        "ipa": "/ˈpɑː.ti/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 28,
+        "questionNumber": 47
+      }
+    },
+    {
+      "stableKey": "topic-09-048",
+      "partKey": "topic-09",
+      "position": 48,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Photograph",
+        "meaningVi": "bức ảnh",
+        "ipa": "/ˈfəʊ.tə.ɡrɑːf/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 28,
+        "questionNumber": 48
+      }
+    },
+    {
+      "stableKey": "topic-09-049",
+      "partKey": "topic-09",
+      "position": 49,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Picnic",
+        "meaningVi": "dã ngoại",
+        "ipa": "/ˈpɪk.nɪk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 28,
+        "questionNumber": 49
+      }
+    },
+    {
+      "stableKey": "topic-09-050",
+      "partKey": "topic-09",
+      "position": 50,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Playground",
+        "meaningVi": "sân chơi",
+        "ipa": "/ˈpleɪ.ɡraʊnd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 28,
+        "questionNumber": 50
+      }
+    },
+    {
+      "stableKey": "topic-09-051",
+      "partKey": "topic-09",
+      "position": 51,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Quiz",
+        "meaningVi": "câu đố",
+        "ipa": "/kwɪz/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 28,
+        "questionNumber": 51
+      }
+    },
+    {
+      "stableKey": "topic-09-052",
+      "partKey": "topic-09",
+      "position": 52,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Sculpture",
+        "meaningVi": "điêu khắc",
+        "ipa": "/ˈskʌlp.tʃər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 28,
+        "questionNumber": 52
+      }
+    },
+    {
+      "stableKey": "topic-09-053",
+      "partKey": "topic-09",
+      "position": 53,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Sightseeing",
+        "meaningVi": "ngắm cảnh",
+        "ipa": "/ˈsaɪtˌsiː.ɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 28,
+        "questionNumber": 53
+      }
+    },
+    {
+      "stableKey": "topic-09-054",
+      "partKey": "topic-09",
+      "position": 54,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Slide",
+        "meaningVi": "trượt",
+        "ipa": "/slaɪd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 28,
+        "questionNumber": 54
+      }
+    },
+    {
+      "stableKey": "topic-09-055",
+      "partKey": "topic-09",
+      "position": 55,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Sunbathe",
+        "meaningVi": "tắm nắng",
+        "ipa": "/ˈsʌn.beɪð/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 28,
+        "questionNumber": 55
+      }
+    },
+    {
+      "stableKey": "topic-09-056",
+      "partKey": "topic-09",
+      "position": 56,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Tent",
+        "meaningVi": "cái lều",
+        "ipa": "/tent/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 28,
+        "questionNumber": 56
+      }
+    }
+  ]
+}

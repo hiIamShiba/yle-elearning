@@ -1,0 +1,60 @@
+{
+  "courseSlug": "b1-preliminary",
+  "skillCode": "VOCABULARY",
+  "exerciseType": "vocab_deck",
+  "slug": "example-daily-travel-deck",
+  "title": "Example Vocabulary Deck: Daily Travel",
+  "instructions": "Review each card, reveal the pronunciation and meaning, then test yourself.",
+  "difficulty": "B1",
+  "contentVersion": "1.0.0",
+  "source": {
+    "provider": "original",
+    "sourceUrl": null,
+    "permissionStatus": "owned",
+    "attribution": null
+  },
+  "parts": [
+    {
+      "partKey": "core-cards",
+      "position": 1,
+      "title": "Core travel words",
+      "instructions": "Study each word and its Vietnamese meaning.",
+      "stimulus": { "kind": "none" },
+      "metadata": { "topicNumber": 0 }
+    }
+  ],
+  "items": [
+    {
+      "stableKey": "card-commute",
+      "partKey": "core-cards",
+      "position": 1,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "commute",
+        "variants": ["commute to work"],
+        "ipa": "/kəˈmjuːt/",
+        "meaningVi": "đi làm hằng ngày (bằng xe buýt, tàu, xe máy)",
+        "partOfSpeech": "verb",
+        "example": "Many people commute by train every morning."
+      },
+      "sourceRef": { "sourceId": "ORIG-VOCAB", "page": 1 }
+    },
+    {
+      "stableKey": "card-luggage",
+      "partKey": "core-cards",
+      "position": 2,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "luggage",
+        "variants": ["baggage"],
+        "ipa": "/ˈlʌɡ.ɪdʒ/",
+        "meaningVi": "hành lý",
+        "partOfSpeech": "noun",
+        "example": "Please keep your hand luggage under the seat."
+      },
+      "sourceRef": { "sourceId": "ORIG-VOCAB", "page": 1 }
+    }
+  ]
+}

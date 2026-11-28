@@ -1,0 +1,2602 @@
+{
+  "courseSlug": "b1-preliminary",
+  "skillCode": "VOCABULARY",
+  "exerciseType": "vocab_deck",
+  "slug": "vocab-irregular-verbs",
+  "title": "Irregular Verbs Appendix",
+  "instructions": "Review base, past simple, past participle, and Vietnamese meaning for common irregular verbs.",
+  "difficulty": "B1",
+  "contentVersion": "1.0.0",
+  "source": {
+    "provider": "pet-vocab-v01",
+    "sourceUrl": null,
+    "permissionStatus": "permission-granted",
+    "attribution": "Supplied B1 PET vocabulary list (V01)"
+  },
+  "parts": [
+    {
+      "partKey": "irregular-verbs",
+      "position": 1,
+      "title": "Irregular Verbs (V1 · V2 · V3)",
+      "instructions": "Review the English headword, reveal pronunciation and meaning, or launch a review game.",
+      "stimulus": {
+        "kind": "none"
+      },
+      "metadata": {
+        "appendix": "irregular-verbs"
+      }
+    }
+  ],
+  "items": [
+    {
+      "stableKey": "irregular-verbs-001",
+      "partKey": "irregular-verbs",
+      "position": 1,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "arise",
+        "variants": [
+          "arose",
+          "arisen"
+        ],
+        "meaningVi": "nổi lên",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "arise",
+          "past": "arose",
+          "pastParticiple": "arisen"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 73,
+        "questionNumber": 1
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-002",
+      "partKey": "irregular-verbs",
+      "position": 2,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "awake",
+        "variants": [
+          "awoke",
+          "awoken"
+        ],
+        "meaningVi": "tỉnh dậy",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "awake",
+          "past": "awoke",
+          "pastParticiple": "awoken"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 73,
+        "questionNumber": 2
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-003",
+      "partKey": "irregular-verbs",
+      "position": 3,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "be",
+        "variants": [
+          "was, were",
+          "been"
+        ],
+        "meaningVi": "thì, là, ở",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "be",
+          "past": "was, were",
+          "pastParticiple": "been"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 73,
+        "questionNumber": 3
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-004",
+      "partKey": "irregular-verbs",
+      "position": 4,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "bear",
+        "variants": [
+          "bore",
+          "born"
+        ],
+        "meaningVi": "sinh ra",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "bear",
+          "past": "bore",
+          "pastParticiple": "born"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 73,
+        "questionNumber": 4
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-005",
+      "partKey": "irregular-verbs",
+      "position": 5,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "beat",
+        "variants": [
+          "beaten"
+        ],
+        "meaningVi": "đánh, đập",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "beat",
+          "past": "beat",
+          "pastParticiple": "beaten"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 73,
+        "questionNumber": 5
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-006",
+      "partKey": "irregular-verbs",
+      "position": 6,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "become",
+        "variants": [
+          "became"
+        ],
+        "meaningVi": "trở thành",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "become",
+          "past": "became",
+          "pastParticiple": "become"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 73,
+        "questionNumber": 6
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-007",
+      "partKey": "irregular-verbs",
+      "position": 7,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "begin",
+        "variants": [
+          "began",
+          "begun"
+        ],
+        "meaningVi": "bắt đầu",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "begin",
+          "past": "began",
+          "pastParticiple": "begun"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 73,
+        "questionNumber": 7
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-008",
+      "partKey": "irregular-verbs",
+      "position": 8,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "bend",
+        "variants": [
+          "bent"
+        ],
+        "meaningVi": "uốn cong",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "bend",
+          "past": "bent",
+          "pastParticiple": "bent"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 73,
+        "questionNumber": 8
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-009",
+      "partKey": "irregular-verbs",
+      "position": 9,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "bite",
+        "variants": [
+          "bit",
+          "bitten"
+        ],
+        "meaningVi": "cắn, chích",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "bite",
+          "past": "bit",
+          "pastParticiple": "bitten"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 73,
+        "questionNumber": 9
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-010",
+      "partKey": "irregular-verbs",
+      "position": 10,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "bleed",
+        "variants": [
+          "bled"
+        ],
+        "meaningVi": "chảy máu",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "bleed",
+          "past": "bled",
+          "pastParticiple": "bled"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 73,
+        "questionNumber": 10
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-011",
+      "partKey": "irregular-verbs",
+      "position": 11,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "blow",
+        "variants": [
+          "blew",
+          "blown"
+        ],
+        "meaningVi": "thổi",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "blow",
+          "past": "blew",
+          "pastParticiple": "blown"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 73,
+        "questionNumber": 11
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-012",
+      "partKey": "irregular-verbs",
+      "position": 12,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "break",
+        "variants": [
+          "broke",
+          "broken"
+        ],
+        "meaningVi": "vỡ, gãy",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "break",
+          "past": "broke",
+          "pastParticiple": "broken"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 73,
+        "questionNumber": 12
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-013",
+      "partKey": "irregular-verbs",
+      "position": 13,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "bring",
+        "variants": [
+          "brought"
+        ],
+        "meaningVi": "mang lại",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "bring",
+          "past": "brought",
+          "pastParticiple": "brought"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 73,
+        "questionNumber": 13
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-014",
+      "partKey": "irregular-verbs",
+      "position": 14,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "build",
+        "variants": [
+          "built"
+        ],
+        "meaningVi": "xây dựng",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "build",
+          "past": "built",
+          "pastParticiple": "built"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 73,
+        "questionNumber": 14
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-015",
+      "partKey": "irregular-verbs",
+      "position": 15,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "burn",
+        "variants": [
+          "burnt / burned"
+        ],
+        "meaningVi": "đốt, thắp",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "burn",
+          "past": "burnt / burned",
+          "pastParticiple": "burnt / burned"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 73,
+        "questionNumber": 15
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-016",
+      "partKey": "irregular-verbs",
+      "position": 16,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "buy",
+        "variants": [
+          "bought"
+        ],
+        "meaningVi": "mua",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "buy",
+          "past": "bought",
+          "pastParticiple": "bought"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 73,
+        "questionNumber": 16
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-017",
+      "partKey": "irregular-verbs",
+      "position": 17,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "catch",
+        "variants": [
+          "caught"
+        ],
+        "meaningVi": "bắt, chụp",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "catch",
+          "past": "caught",
+          "pastParticiple": "caught"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 73,
+        "questionNumber": 17
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-018",
+      "partKey": "irregular-verbs",
+      "position": 18,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "choose",
+        "variants": [
+          "chose",
+          "chosen"
+        ],
+        "meaningVi": "chọn, lựa",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "choose",
+          "past": "chose",
+          "pastParticiple": "chosen"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 73,
+        "questionNumber": 18
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-019",
+      "partKey": "irregular-verbs",
+      "position": 19,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "cling",
+        "variants": [
+          "clung"
+        ],
+        "meaningVi": "bám, giữ",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "cling",
+          "past": "clung",
+          "pastParticiple": "clung"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 73,
+        "questionNumber": 19
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-020",
+      "partKey": "irregular-verbs",
+      "position": 20,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "come",
+        "variants": [
+          "came"
+        ],
+        "meaningVi": "đến, tới",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "come",
+          "past": "came",
+          "pastParticiple": "come"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 73,
+        "questionNumber": 20
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-021",
+      "partKey": "irregular-verbs",
+      "position": 21,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "cost",
+        "variants": [],
+        "meaningVi": "trị giá",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "cost",
+          "past": "cost",
+          "pastParticiple": "cost"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 73,
+        "questionNumber": 21
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-022",
+      "partKey": "irregular-verbs",
+      "position": 22,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "cut",
+        "variants": [],
+        "meaningVi": "cắt",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "cut",
+          "past": "cut",
+          "pastParticiple": "cut"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 73,
+        "questionNumber": 22
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-023",
+      "partKey": "irregular-verbs",
+      "position": 23,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "dig",
+        "variants": [
+          "dug"
+        ],
+        "meaningVi": "đào, xới",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "dig",
+          "past": "dug",
+          "pastParticiple": "dug"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 73,
+        "questionNumber": 23
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-024",
+      "partKey": "irregular-verbs",
+      "position": 24,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "do",
+        "variants": [
+          "did",
+          "done"
+        ],
+        "meaningVi": "làm",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "do",
+          "past": "did",
+          "pastParticiple": "done"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 73,
+        "questionNumber": 24
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-025",
+      "partKey": "irregular-verbs",
+      "position": 25,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "draw",
+        "variants": [
+          "drew",
+          "drawn"
+        ],
+        "meaningVi": "vẽ, kẻ",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "draw",
+          "past": "drew",
+          "pastParticiple": "drawn"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 74,
+        "questionNumber": 25
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-026",
+      "partKey": "irregular-verbs",
+      "position": 26,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "dream",
+        "variants": [
+          "dreamt / dreamed"
+        ],
+        "meaningVi": "mơ",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "dream",
+          "past": "dreamt / dreamed",
+          "pastParticiple": "dreamt / dreamed"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 74,
+        "questionNumber": 26
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-027",
+      "partKey": "irregular-verbs",
+      "position": 27,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "drink",
+        "variants": [
+          "drank",
+          "drunk"
+        ],
+        "meaningVi": "uống",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "drink",
+          "past": "drank",
+          "pastParticiple": "drunk"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 74,
+        "questionNumber": 27
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-028",
+      "partKey": "irregular-verbs",
+      "position": 28,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "drive",
+        "variants": [
+          "drove",
+          "driven"
+        ],
+        "meaningVi": "lái (xe)",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "drive",
+          "past": "drove",
+          "pastParticiple": "driven"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 74,
+        "questionNumber": 28
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-029",
+      "partKey": "irregular-verbs",
+      "position": 29,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "eat",
+        "variants": [
+          "ate",
+          "eaten"
+        ],
+        "meaningVi": "ăn",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "eat",
+          "past": "ate",
+          "pastParticiple": "eaten"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 74,
+        "questionNumber": 29
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-030",
+      "partKey": "irregular-verbs",
+      "position": 30,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "fall",
+        "variants": [
+          "fell",
+          "fallen"
+        ],
+        "meaningVi": "ngã, rơi, té",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "fall",
+          "past": "fell",
+          "pastParticiple": "fallen"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 74,
+        "questionNumber": 30
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-031",
+      "partKey": "irregular-verbs",
+      "position": 31,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "feed",
+        "variants": [
+          "fed"
+        ],
+        "meaningVi": "cho ăn",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "feed",
+          "past": "fed",
+          "pastParticiple": "fed"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 74,
+        "questionNumber": 31
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-032",
+      "partKey": "irregular-verbs",
+      "position": 32,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "feel",
+        "variants": [
+          "felt"
+        ],
+        "meaningVi": "cảm thấy",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "feel",
+          "past": "felt",
+          "pastParticiple": "felt"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 74,
+        "questionNumber": 32
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-033",
+      "partKey": "irregular-verbs",
+      "position": 33,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "fight",
+        "variants": [
+          "fought"
+        ],
+        "meaningVi": "đánh nhau, chiến đấu",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "fight",
+          "past": "fought",
+          "pastParticiple": "fought"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 74,
+        "questionNumber": 33
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-034",
+      "partKey": "irregular-verbs",
+      "position": 34,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "find",
+        "variants": [
+          "found"
+        ],
+        "meaningVi": "tìm thấy",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "find",
+          "past": "found",
+          "pastParticiple": "found"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 74,
+        "questionNumber": 34
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-035",
+      "partKey": "irregular-verbs",
+      "position": 35,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "fit",
+        "variants": [],
+        "meaningVi": "vừa, hợp",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "fit",
+          "past": "fit",
+          "pastParticiple": "fit"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 74,
+        "questionNumber": 35
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-036",
+      "partKey": "irregular-verbs",
+      "position": 36,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "fly",
+        "variants": [
+          "flew",
+          "flown"
+        ],
+        "meaningVi": "bay",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "fly",
+          "past": "flew",
+          "pastParticiple": "flown"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 74,
+        "questionNumber": 36
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-037",
+      "partKey": "irregular-verbs",
+      "position": 37,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "forget",
+        "variants": [
+          "forgot",
+          "forgot(ten)"
+        ],
+        "meaningVi": "quên",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "forget",
+          "past": "forgot",
+          "pastParticiple": "forgot(ten)"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 74,
+        "questionNumber": 37
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-038",
+      "partKey": "irregular-verbs",
+      "position": 38,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "forgive",
+        "variants": [
+          "forgave",
+          "forgiven"
+        ],
+        "meaningVi": "tha thứ",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "forgive",
+          "past": "forgave",
+          "pastParticiple": "forgiven"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 74,
+        "questionNumber": 38
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-039",
+      "partKey": "irregular-verbs",
+      "position": 39,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "freeze",
+        "variants": [
+          "froze",
+          "frozen"
+        ],
+        "meaningVi": "đóng băng",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "freeze",
+          "past": "froze",
+          "pastParticiple": "frozen"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 74,
+        "questionNumber": 39
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-040",
+      "partKey": "irregular-verbs",
+      "position": 40,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "get",
+        "variants": [
+          "got",
+          "got(ten)"
+        ],
+        "meaningVi": "đạt được",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "get",
+          "past": "got",
+          "pastParticiple": "got(ten)"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 74,
+        "questionNumber": 40
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-041",
+      "partKey": "irregular-verbs",
+      "position": 41,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "give",
+        "variants": [
+          "gave",
+          "given"
+        ],
+        "meaningVi": "cho",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "give",
+          "past": "gave",
+          "pastParticiple": "given"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 74,
+        "questionNumber": 41
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-042",
+      "partKey": "irregular-verbs",
+      "position": 42,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "go",
+        "variants": [
+          "went",
+          "gone"
+        ],
+        "meaningVi": "đi",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "go",
+          "past": "went",
+          "pastParticiple": "gone"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 74,
+        "questionNumber": 42
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-043",
+      "partKey": "irregular-verbs",
+      "position": 43,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "grow",
+        "variants": [
+          "grew",
+          "grown"
+        ],
+        "meaningVi": "phát triển",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "grow",
+          "past": "grew",
+          "pastParticiple": "grown"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 74,
+        "questionNumber": 43
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-044",
+      "partKey": "irregular-verbs",
+      "position": 44,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "hang",
+        "variants": [
+          "hung"
+        ],
+        "meaningVi": "treo, mắc",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "hang",
+          "past": "hung",
+          "pastParticiple": "hung"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 74,
+        "questionNumber": 44
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-045",
+      "partKey": "irregular-verbs",
+      "position": 45,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "have",
+        "variants": [
+          "had"
+        ],
+        "meaningVi": "có",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "have",
+          "past": "had",
+          "pastParticiple": "had"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 74,
+        "questionNumber": 45
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-046",
+      "partKey": "irregular-verbs",
+      "position": 46,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "hear",
+        "variants": [
+          "heard"
+        ],
+        "meaningVi": "nghe",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "hear",
+          "past": "heard",
+          "pastParticiple": "heard"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 74,
+        "questionNumber": 46
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-047",
+      "partKey": "irregular-verbs",
+      "position": 47,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "hide",
+        "variants": [
+          "hid",
+          "hidden"
+        ],
+        "meaningVi": "trốn, giấu",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "hide",
+          "past": "hid",
+          "pastParticiple": "hidden"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 74,
+        "questionNumber": 47
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-048",
+      "partKey": "irregular-verbs",
+      "position": 48,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "hit",
+        "variants": [],
+        "meaningVi": "đụng, va",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "hit",
+          "past": "hit",
+          "pastParticiple": "hit"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 74,
+        "questionNumber": 48
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-049",
+      "partKey": "irregular-verbs",
+      "position": 49,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "hold",
+        "variants": [
+          "held"
+        ],
+        "meaningVi": "cầm, nắm",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "hold",
+          "past": "held",
+          "pastParticiple": "held"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 74,
+        "questionNumber": 49
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-050",
+      "partKey": "irregular-verbs",
+      "position": 50,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "hurt",
+        "variants": [],
+        "meaningVi": "làm đau",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "hurt",
+          "past": "hurt",
+          "pastParticiple": "hurt"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 74,
+        "questionNumber": 50
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-051",
+      "partKey": "irregular-verbs",
+      "position": 51,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "keep",
+        "variants": [
+          "kept"
+        ],
+        "meaningVi": "cầm, giữ",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "keep",
+          "past": "kept",
+          "pastParticiple": "kept"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 75,
+        "questionNumber": 51
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-052",
+      "partKey": "irregular-verbs",
+      "position": 52,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "know",
+        "variants": [
+          "knew",
+          "known"
+        ],
+        "meaningVi": "biết",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "know",
+          "past": "knew",
+          "pastParticiple": "known"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 75,
+        "questionNumber": 52
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-053",
+      "partKey": "irregular-verbs",
+      "position": 53,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "lay",
+        "variants": [
+          "laid"
+        ],
+        "meaningVi": "đặt, để",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "lay",
+          "past": "laid",
+          "pastParticiple": "laid"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 75,
+        "questionNumber": 53
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-054",
+      "partKey": "irregular-verbs",
+      "position": 54,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "lead",
+        "variants": [
+          "led"
+        ],
+        "meaningVi": "dẫn dắt",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "lead",
+          "past": "led",
+          "pastParticiple": "led"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 75,
+        "questionNumber": 54
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-055",
+      "partKey": "irregular-verbs",
+      "position": 55,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "learn",
+        "variants": [
+          "learnt / learned"
+        ],
+        "meaningVi": "học",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "learn",
+          "past": "learnt / learned",
+          "pastParticiple": "learnt / learned"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 75,
+        "questionNumber": 55
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-056",
+      "partKey": "irregular-verbs",
+      "position": 56,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "leave",
+        "variants": [
+          "left"
+        ],
+        "meaningVi": "rời khỏi",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "leave",
+          "past": "left",
+          "pastParticiple": "left"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 75,
+        "questionNumber": 56
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-057",
+      "partKey": "irregular-verbs",
+      "position": 57,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "lend",
+        "variants": [
+          "lent"
+        ],
+        "meaningVi": "cho mượn",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "lend",
+          "past": "lent",
+          "pastParticiple": "lent"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 75,
+        "questionNumber": 57
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-058",
+      "partKey": "irregular-verbs",
+      "position": 58,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "let",
+        "variants": [],
+        "meaningVi": "để, cho phép",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "let",
+          "past": "let",
+          "pastParticiple": "let"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 75,
+        "questionNumber": 58
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-059",
+      "partKey": "irregular-verbs",
+      "position": 59,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "lie",
+        "variants": [
+          "lay",
+          "lain"
+        ],
+        "meaningVi": "nằm",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "lie",
+          "past": "lay",
+          "pastParticiple": "lain"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 75,
+        "questionNumber": 59
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-060",
+      "partKey": "irregular-verbs",
+      "position": 60,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "lose",
+        "variants": [
+          "lost"
+        ],
+        "meaningVi": "mất, lạc",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "lose",
+          "past": "lost",
+          "pastParticiple": "lost"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 75,
+        "questionNumber": 60
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-061",
+      "partKey": "irregular-verbs",
+      "position": 61,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "make",
+        "variants": [
+          "made"
+        ],
+        "meaningVi": "làm, chế tạo",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "make",
+          "past": "made",
+          "pastParticiple": "made"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 75,
+        "questionNumber": 61
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-062",
+      "partKey": "irregular-verbs",
+      "position": 62,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "mean",
+        "variants": [
+          "meant"
+        ],
+        "meaningVi": "có nghĩa",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "mean",
+          "past": "meant",
+          "pastParticiple": "meant"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 75,
+        "questionNumber": 62
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-063",
+      "partKey": "irregular-verbs",
+      "position": 63,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "meet",
+        "variants": [
+          "met"
+        ],
+        "meaningVi": "gặp",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "meet",
+          "past": "met",
+          "pastParticiple": "met"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 75,
+        "questionNumber": 63
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-064",
+      "partKey": "irregular-verbs",
+      "position": 64,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "mistake",
+        "variants": [
+          "mistook",
+          "mistaken"
+        ],
+        "meaningVi": "nhầm lẫn",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "mistake",
+          "past": "mistook",
+          "pastParticiple": "mistaken"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 75,
+        "questionNumber": 64
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-065",
+      "partKey": "irregular-verbs",
+      "position": 65,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "pay",
+        "variants": [
+          "paid"
+        ],
+        "meaningVi": "trả, thanh toán",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "pay",
+          "past": "paid",
+          "pastParticiple": "paid"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 75,
+        "questionNumber": 65
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-066",
+      "partKey": "irregular-verbs",
+      "position": 66,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "prove",
+        "variants": [
+          "proved",
+          "proved / proven"
+        ],
+        "meaningVi": "chứng minh",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "prove",
+          "past": "proved",
+          "pastParticiple": "proved / proven"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 75,
+        "questionNumber": 66
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-067",
+      "partKey": "irregular-verbs",
+      "position": 67,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "put",
+        "variants": [],
+        "meaningVi": "đặt, để",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "put",
+          "past": "put",
+          "pastParticiple": "put"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 75,
+        "questionNumber": 67
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-068",
+      "partKey": "irregular-verbs",
+      "position": 68,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "read",
+        "variants": [],
+        "meaningVi": "đọc",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "read",
+          "past": "read",
+          "pastParticiple": "read"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 75,
+        "questionNumber": 68
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-069",
+      "partKey": "irregular-verbs",
+      "position": 69,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "ride",
+        "variants": [
+          "rode",
+          "ridden"
+        ],
+        "meaningVi": "lái, cưỡi",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "ride",
+          "past": "rode",
+          "pastParticiple": "ridden"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 75,
+        "questionNumber": 69
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-070",
+      "partKey": "irregular-verbs",
+      "position": 70,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "ring",
+        "variants": [
+          "rang",
+          "rung"
+        ],
+        "meaningVi": "rung chuông",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "ring",
+          "past": "rang",
+          "pastParticiple": "rung"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 75,
+        "questionNumber": 70
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-071",
+      "partKey": "irregular-verbs",
+      "position": 71,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "rise",
+        "variants": [
+          "rose",
+          "risen"
+        ],
+        "meaningVi": "nổi lên",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "rise",
+          "past": "rose",
+          "pastParticiple": "risen"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 75,
+        "questionNumber": 71
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-072",
+      "partKey": "irregular-verbs",
+      "position": 72,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "run",
+        "variants": [],
+        "meaningVi": "chạy, vận hành",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "run",
+          "past": "run",
+          "pastParticiple": "run"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 75,
+        "questionNumber": 72
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-073",
+      "partKey": "irregular-verbs",
+      "position": 73,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "say",
+        "variants": [
+          "said"
+        ],
+        "meaningVi": "nói",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "say",
+          "past": "said",
+          "pastParticiple": "said"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 75,
+        "questionNumber": 73
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-074",
+      "partKey": "irregular-verbs",
+      "position": 74,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "see",
+        "variants": [
+          "saw",
+          "seen"
+        ],
+        "meaningVi": "thấy",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "see",
+          "past": "saw",
+          "pastParticiple": "seen"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 75,
+        "questionNumber": 74
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-075",
+      "partKey": "irregular-verbs",
+      "position": 75,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "seek",
+        "variants": [
+          "sought"
+        ],
+        "meaningVi": "tìm, kiếm",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "seek",
+          "past": "sought",
+          "pastParticiple": "sought"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 75,
+        "questionNumber": 75
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-076",
+      "partKey": "irregular-verbs",
+      "position": 76,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "sell",
+        "variants": [
+          "sold"
+        ],
+        "meaningVi": "bán",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "sell",
+          "past": "sold",
+          "pastParticiple": "sold"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 75,
+        "questionNumber": 76
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-077",
+      "partKey": "irregular-verbs",
+      "position": 77,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "send",
+        "variants": [
+          "sent"
+        ],
+        "meaningVi": "gửi",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "send",
+          "past": "sent",
+          "pastParticiple": "sent"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 76,
+        "questionNumber": 77
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-078",
+      "partKey": "irregular-verbs",
+      "position": 78,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "set",
+        "variants": [],
+        "meaningVi": "đặt, để, lặn (mặt trời)",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "set",
+          "past": "set",
+          "pastParticiple": "set"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 76,
+        "questionNumber": 78
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-079",
+      "partKey": "irregular-verbs",
+      "position": 79,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "shake",
+        "variants": [
+          "shook",
+          "shaken"
+        ],
+        "meaningVi": "bắt tay, lắc",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "shake",
+          "past": "shook",
+          "pastParticiple": "shaken"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 76,
+        "questionNumber": 79
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-080",
+      "partKey": "irregular-verbs",
+      "position": 80,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "shoot",
+        "variants": [
+          "shot"
+        ],
+        "meaningVi": "bắn, phóng",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "shoot",
+          "past": "shot",
+          "pastParticiple": "shot"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 76,
+        "questionNumber": 80
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-081",
+      "partKey": "irregular-verbs",
+      "position": 81,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "show",
+        "variants": [
+          "showed",
+          "showed / shown"
+        ],
+        "meaningVi": "chỉ",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "show",
+          "past": "showed",
+          "pastParticiple": "showed / shown"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 76,
+        "questionNumber": 81
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-082",
+      "partKey": "irregular-verbs",
+      "position": 82,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "shut",
+        "variants": [],
+        "meaningVi": "đóng, khép",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "shut",
+          "past": "shut",
+          "pastParticiple": "shut"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 76,
+        "questionNumber": 82
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-083",
+      "partKey": "irregular-verbs",
+      "position": 83,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "sing",
+        "variants": [
+          "sang",
+          "sung"
+        ],
+        "meaningVi": "ca, hát",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "sing",
+          "past": "sang",
+          "pastParticiple": "sung"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 76,
+        "questionNumber": 83
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-084",
+      "partKey": "irregular-verbs",
+      "position": 84,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "sit",
+        "variants": [
+          "sat"
+        ],
+        "meaningVi": "ngồi",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "sit",
+          "past": "sat",
+          "pastParticiple": "sat"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 76,
+        "questionNumber": 84
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-085",
+      "partKey": "irregular-verbs",
+      "position": 85,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "sleep",
+        "variants": [
+          "slept"
+        ],
+        "meaningVi": "ngủ",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "sleep",
+          "past": "slept",
+          "pastParticiple": "slept"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 76,
+        "questionNumber": 85
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-086",
+      "partKey": "irregular-verbs",
+      "position": 86,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "smell",
+        "variants": [
+          "smelt smelled",
+          "smelt / smelled"
+        ],
+        "meaningVi": "ngửi",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "smell",
+          "past": "smelt smelled",
+          "pastParticiple": "smelt / smelled"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 76,
+        "questionNumber": 86
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-087",
+      "partKey": "irregular-verbs",
+      "position": 87,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "speak",
+        "variants": [
+          "spoke",
+          "spoken"
+        ],
+        "meaningVi": "nói",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "speak",
+          "past": "spoke",
+          "pastParticiple": "spoken"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 76,
+        "questionNumber": 87
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-088",
+      "partKey": "irregular-verbs",
+      "position": 88,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "spend",
+        "variants": [
+          "spent"
+        ],
+        "meaningVi": "tiêu, dành",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "spend",
+          "past": "spent",
+          "pastParticiple": "spent"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 76,
+        "questionNumber": 88
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-089",
+      "partKey": "irregular-verbs",
+      "position": 89,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "stand",
+        "variants": [
+          "stood"
+        ],
+        "meaningVi": "đứng",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "stand",
+          "past": "stood",
+          "pastParticiple": "stood"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 76,
+        "questionNumber": 89
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-090",
+      "partKey": "irregular-verbs",
+      "position": 90,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "steal",
+        "variants": [
+          "stole",
+          "stolen"
+        ],
+        "meaningVi": "cắp, trộm",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "steal",
+          "past": "stole",
+          "pastParticiple": "stolen"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 76,
+        "questionNumber": 90
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-091",
+      "partKey": "irregular-verbs",
+      "position": 91,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "swim",
+        "variants": [
+          "swam",
+          "swum"
+        ],
+        "meaningVi": "bơi",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "swim",
+          "past": "swam",
+          "pastParticiple": "swum"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 76,
+        "questionNumber": 91
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-092",
+      "partKey": "irregular-verbs",
+      "position": 92,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "take",
+        "variants": [
+          "took",
+          "taken"
+        ],
+        "meaningVi": "lấy, cầm",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "take",
+          "past": "took",
+          "pastParticiple": "taken"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 76,
+        "questionNumber": 92
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-093",
+      "partKey": "irregular-verbs",
+      "position": 93,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "teach",
+        "variants": [
+          "taught"
+        ],
+        "meaningVi": "dạy học",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "teach",
+          "past": "taught",
+          "pastParticiple": "taught"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 76,
+        "questionNumber": 93
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-094",
+      "partKey": "irregular-verbs",
+      "position": 94,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "tell",
+        "variants": [
+          "told"
+        ],
+        "meaningVi": "nói, kể",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "tell",
+          "past": "told",
+          "pastParticiple": "told"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 76,
+        "questionNumber": 94
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-095",
+      "partKey": "irregular-verbs",
+      "position": 95,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "think",
+        "variants": [
+          "thought"
+        ],
+        "meaningVi": "suy nghĩ",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "think",
+          "past": "thought",
+          "pastParticiple": "thought"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 76,
+        "questionNumber": 95
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-096",
+      "partKey": "irregular-verbs",
+      "position": 96,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "throw",
+        "variants": [
+          "threw",
+          "thrown"
+        ],
+        "meaningVi": "vứt, ném",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "throw",
+          "past": "threw",
+          "pastParticiple": "thrown"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 76,
+        "questionNumber": 96
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-097",
+      "partKey": "irregular-verbs",
+      "position": 97,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "understand",
+        "variants": [
+          "understood"
+        ],
+        "meaningVi": "hiểu",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "understand",
+          "past": "understood",
+          "pastParticiple": "understood"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 76,
+        "questionNumber": 97
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-098",
+      "partKey": "irregular-verbs",
+      "position": 98,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "wake",
+        "variants": [
+          "woke",
+          "woken"
+        ],
+        "meaningVi": "thức giấc",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "wake",
+          "past": "woke",
+          "pastParticiple": "woken"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 76,
+        "questionNumber": 98
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-099",
+      "partKey": "irregular-verbs",
+      "position": 99,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "wear",
+        "variants": [
+          "wore",
+          "worn"
+        ],
+        "meaningVi": "mặc, đội, mang",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "wear",
+          "past": "wore",
+          "pastParticiple": "worn"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 76,
+        "questionNumber": 99
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-100",
+      "partKey": "irregular-verbs",
+      "position": 100,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "wet",
+        "variants": [],
+        "meaningVi": "làm ướt",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "wet",
+          "past": "wet",
+          "pastParticiple": "wet"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 76,
+        "questionNumber": 100
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-101",
+      "partKey": "irregular-verbs",
+      "position": 101,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "win",
+        "variants": [
+          "won"
+        ],
+        "meaningVi": "thắng",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "win",
+          "past": "won",
+          "pastParticiple": "won"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 76,
+        "questionNumber": 101
+      }
+    },
+    {
+      "stableKey": "irregular-verbs-102",
+      "partKey": "irregular-verbs",
+      "position": 102,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "write",
+        "variants": [
+          "wrote",
+          "written"
+        ],
+        "meaningVi": "viết",
+        "partOfSpeech": "irregular verb",
+        "irregularForms": {
+          "base": "write",
+          "past": "wrote",
+          "pastParticiple": "written"
+        }
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 76,
+        "questionNumber": 102
+      }
+    }
+  ]
+}

@@ -1,0 +1,2395 @@
+{
+  "courseSlug": "b1-preliminary",
+  "skillCode": "VOCABULARY",
+  "exerciseType": "vocab_deck",
+  "slug": "vocab-topic-12-personal-feelings-opinions-and-experiences",
+  "title": "Topic 12: Personal feelings, opinions and experiences (adjectives)",
+  "instructions": "Study the topic cards in short batches, then test yourself with Choose the meaning or Type the word.",
+  "difficulty": "B1",
+  "contentVersion": "1.0.0",
+  "source": {
+    "provider": "pet-vocab-v01",
+    "sourceUrl": null,
+    "permissionStatus": "permission-granted",
+    "attribution": "Supplied B1 PET vocabulary list (V01)"
+  },
+  "parts": [
+    {
+      "partKey": "topic-12",
+      "position": 1,
+      "title": "Topic 12: Personal feelings, opinions and experiences (adjectives)",
+      "instructions": "Review the English headword, reveal pronunciation and meaning, or launch a review game.",
+      "stimulus": {
+        "kind": "none"
+      },
+      "metadata": {
+        "topicNumber": 12
+      }
+    }
+  ],
+  "items": [
+    {
+      "stableKey": "topic-12-001",
+      "partKey": "topic-12",
+      "position": 1,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Able",
+        "meaningVi": "có thể",
+        "ipa": "/ˈeɪ.bəl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 35,
+        "questionNumber": 1
+      }
+    },
+    {
+      "stableKey": "topic-12-002",
+      "partKey": "topic-12",
+      "position": 2,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Afraid",
+        "meaningVi": "sợ hãi",
+        "ipa": "/əˈfreɪd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 35,
+        "questionNumber": 2
+      }
+    },
+    {
+      "stableKey": "topic-12-003",
+      "partKey": "topic-12",
+      "position": 3,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Alone",
+        "meaningVi": "một mình",
+        "ipa": "/əˈləʊn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 35,
+        "questionNumber": 3
+      }
+    },
+    {
+      "stableKey": "topic-12-004",
+      "partKey": "topic-12",
+      "position": 4,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Amazed",
+        "meaningVi": "ngạc nhiên",
+        "ipa": "/əˈmeɪzd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 35,
+        "questionNumber": 4
+      }
+    },
+    {
+      "stableKey": "topic-12-005",
+      "partKey": "topic-12",
+      "position": 5,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Amazing",
+        "meaningVi": "tuyệt vời",
+        "ipa": "/əˈmeɪ.zɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 35,
+        "questionNumber": 5
+      }
+    },
+    {
+      "stableKey": "topic-12-006",
+      "partKey": "topic-12",
+      "position": 6,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Amusing",
+        "meaningVi": "vui vẻ và thú vị",
+        "ipa": "/əˈmjuː.zɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 35,
+        "questionNumber": 6
+      }
+    },
+    {
+      "stableKey": "topic-12-007",
+      "partKey": "topic-12",
+      "position": 7,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Angry",
+        "meaningVi": "tức giận",
+        "ipa": "/ˈæŋ.ɡri/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 35,
+        "questionNumber": 7
+      }
+    },
+    {
+      "stableKey": "topic-12-008",
+      "partKey": "topic-12",
+      "position": 8,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Annoyed",
+        "meaningVi": "bực mình",
+        "ipa": "/əˈnɔɪd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 35,
+        "questionNumber": 8
+      }
+    },
+    {
+      "stableKey": "topic-12-009",
+      "partKey": "topic-12",
+      "position": 9,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Anxious",
+        "meaningVi": "lo lắng",
+        "ipa": "/ˈæŋk.ʃəs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 35,
+        "questionNumber": 9
+      }
+    },
+    {
+      "stableKey": "topic-12-010",
+      "partKey": "topic-12",
+      "position": 10,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Ashamed",
+        "meaningVi": "xấu hổ",
+        "ipa": "/əˈʃeɪmd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 35,
+        "questionNumber": 10
+      }
+    },
+    {
+      "stableKey": "topic-12-011",
+      "partKey": "topic-12",
+      "position": 11,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Awful",
+        "meaningVi": "tồi tệ",
+        "ipa": "/ˈɔː.fəl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 35,
+        "questionNumber": 11
+      }
+    },
+    {
+      "stableKey": "topic-12-012",
+      "partKey": "topic-12",
+      "position": 12,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Bad",
+        "meaningVi": "xấu",
+        "ipa": "/bæd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 35,
+        "questionNumber": 12
+      }
+    },
+    {
+      "stableKey": "topic-12-013",
+      "partKey": "topic-12",
+      "position": 13,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Beautiful",
+        "meaningVi": "xinh đẹp",
+        "ipa": "/ˈbjuː.tɪ.fəl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 35,
+        "questionNumber": 13
+      }
+    },
+    {
+      "stableKey": "topic-12-014",
+      "partKey": "topic-12",
+      "position": 14,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Better",
+        "meaningVi": "tốt hơn",
+        "ipa": "/ˈbet.ər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 36,
+        "questionNumber": 14
+      }
+    },
+    {
+      "stableKey": "topic-12-015",
+      "partKey": "topic-12",
+      "position": 15,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Bored",
+        "meaningVi": "buồn chán",
+        "ipa": "/bɔːd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 36,
+        "questionNumber": 15
+      }
+    },
+    {
+      "stableKey": "topic-12-016",
+      "partKey": "topic-12",
+      "position": 16,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Boring",
+        "meaningVi": "chán",
+        "ipa": "/ˈbɔː.rɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 36,
+        "questionNumber": 16
+      }
+    },
+    {
+      "stableKey": "topic-12-017",
+      "partKey": "topic-12",
+      "position": 17,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Bossy",
+        "meaningVi": "hống hách",
+        "ipa": "/ˈbɒs.i/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 36,
+        "questionNumber": 17
+      }
+    },
+    {
+      "stableKey": "topic-12-018",
+      "partKey": "topic-12",
+      "position": 18,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Brave",
+        "meaningVi": "can đảm",
+        "ipa": "/breɪv/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 36,
+        "questionNumber": 18
+      }
+    },
+    {
+      "stableKey": "topic-12-019",
+      "partKey": "topic-12",
+      "position": 19,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Brilliant",
+        "meaningVi": "thông minh",
+        "ipa": "/ˈbrɪl.jənt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 36,
+        "questionNumber": 19
+      }
+    },
+    {
+      "stableKey": "topic-12-020",
+      "partKey": "topic-12",
+      "position": 20,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Busy",
+        "meaningVi": "bận rộn",
+        "ipa": "/ˈbɪz.i/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 36,
+        "questionNumber": 20
+      }
+    },
+    {
+      "stableKey": "topic-12-021",
+      "partKey": "topic-12",
+      "position": 21,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Calm",
+        "meaningVi": "bình tĩnh",
+        "ipa": "/kɑːm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 36,
+        "questionNumber": 21
+      }
+    },
+    {
+      "stableKey": "topic-12-022",
+      "partKey": "topic-12",
+      "position": 22,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Careful",
+        "meaningVi": "cẩn thận",
+        "ipa": "/ˈkeə.fəl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 36,
+        "questionNumber": 22
+      }
+    },
+    {
+      "stableKey": "topic-12-023",
+      "partKey": "topic-12",
+      "position": 23,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Challenging",
+        "meaningVi": "thách thức",
+        "ipa": "/ˈtʃæl.ɪn.dʒɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 36,
+        "questionNumber": 23
+      }
+    },
+    {
+      "stableKey": "topic-12-024",
+      "partKey": "topic-12",
+      "position": 24,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Charming",
+        "meaningVi": "quyến rũ",
+        "ipa": "/ˈtʃɑː.mɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 36,
+        "questionNumber": 24
+      }
+    },
+    {
+      "stableKey": "topic-12-025",
+      "partKey": "topic-12",
+      "position": 25,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Cheerful",
+        "meaningVi": "vui vẻ",
+        "ipa": "/ˈtʃɪə.fəl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 36,
+        "questionNumber": 25
+      }
+    },
+    {
+      "stableKey": "topic-12-026",
+      "partKey": "topic-12",
+      "position": 26,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Clear",
+        "meaningVi": "rõ ràng",
+        "ipa": "/klɪər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 36,
+        "questionNumber": 26
+      }
+    },
+    {
+      "stableKey": "topic-12-027",
+      "partKey": "topic-12",
+      "position": 27,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Clever",
+        "meaningVi": "thông mình",
+        "ipa": "/ˈklev.ər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 36,
+        "questionNumber": 27
+      }
+    },
+    {
+      "stableKey": "topic-12-028",
+      "partKey": "topic-12",
+      "position": 28,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Confident",
+        "meaningVi": "tự tin",
+        "ipa": "/ˈkɒn.fɪ.dənt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 36,
+        "questionNumber": 28
+      }
+    },
+    {
+      "stableKey": "topic-12-029",
+      "partKey": "topic-12",
+      "position": 29,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Confused",
+        "meaningVi": "bối rối",
+        "ipa": "/kənˈfjuːzd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 36,
+        "questionNumber": 29
+      }
+    },
+    {
+      "stableKey": "topic-12-030",
+      "partKey": "topic-12",
+      "position": 30,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Confusing",
+        "meaningVi": "gây nhầm lẫn",
+        "ipa": "/kənˈfjuː.zɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 36,
+        "questionNumber": 30
+      }
+    },
+    {
+      "stableKey": "topic-12-031",
+      "partKey": "topic-12",
+      "position": 31,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Cool",
+        "meaningVi": "mát",
+        "ipa": "/kuːl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 36,
+        "questionNumber": 31
+      }
+    },
+    {
+      "stableKey": "topic-12-032",
+      "partKey": "topic-12",
+      "position": 32,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Crazy",
+        "meaningVi": "điên khùng",
+        "ipa": "/ˈkreɪ.zi/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 36,
+        "questionNumber": 32
+      }
+    },
+    {
+      "stableKey": "topic-12-033",
+      "partKey": "topic-12",
+      "position": 33,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Cruel",
+        "meaningVi": "độc ác",
+        "ipa": "/ˈkruː.əl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 36,
+        "questionNumber": 33
+      }
+    },
+    {
+      "stableKey": "topic-12-034",
+      "partKey": "topic-12",
+      "position": 34,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Curious",
+        "meaningVi": "tò mò",
+        "ipa": "/ˈkjʊə.ri.əs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 36,
+        "questionNumber": 34
+      }
+    },
+    {
+      "stableKey": "topic-12-035",
+      "partKey": "topic-12",
+      "position": 35,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Cute",
+        "meaningVi": "dễ thương",
+        "ipa": "/kjuːt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 36,
+        "questionNumber": 35
+      }
+    },
+    {
+      "stableKey": "topic-12-036",
+      "partKey": "topic-12",
+      "position": 36,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Delighted",
+        "meaningVi": "hài lòng",
+        "ipa": "/dɪˈlaɪ.tɪd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 36,
+        "questionNumber": 36
+      }
+    },
+    {
+      "stableKey": "topic-12-037",
+      "partKey": "topic-12",
+      "position": 37,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Depressed",
+        "meaningVi": "trầm cảm",
+        "ipa": "/dɪˈprest/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 36,
+        "questionNumber": 37
+      }
+    },
+    {
+      "stableKey": "topic-12-038",
+      "partKey": "topic-12",
+      "position": 38,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Different",
+        "meaningVi": "khác biệt",
+        "ipa": "/ˈdɪf.ər.ənt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 36,
+        "questionNumber": 38
+      }
+    },
+    {
+      "stableKey": "topic-12-039",
+      "partKey": "topic-12",
+      "position": 39,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Difficult",
+        "meaningVi": "khó khăn",
+        "ipa": "/ˈdɪf.ɪ.kəlt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 36,
+        "questionNumber": 39
+      }
+    },
+    {
+      "stableKey": "topic-12-040",
+      "partKey": "topic-12",
+      "position": 40,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Disappointed",
+        "meaningVi": "thất vọng",
+        "ipa": "/ˌdɪs.əˈpɔɪn.tɪd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 36,
+        "questionNumber": 40
+      }
+    },
+    {
+      "stableKey": "topic-12-041",
+      "partKey": "topic-12",
+      "position": 41,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Disappointing",
+        "meaningVi": "chán nản",
+        "ipa": "/ˌdɪs.əˈpɔɪn.tɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 37,
+        "questionNumber": 41
+      }
+    },
+    {
+      "stableKey": "topic-12-042",
+      "partKey": "topic-12",
+      "position": 42,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Easy",
+        "meaningVi": "dễ dàng",
+        "ipa": "/ˈiː.zi/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 37,
+        "questionNumber": 42
+      }
+    },
+    {
+      "stableKey": "topic-12-043",
+      "partKey": "topic-12",
+      "position": 43,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Embarassed",
+        "meaningVi": "xấu hổ",
+        "ipa": "/ɪmˈbær.əst/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 37,
+        "questionNumber": 43
+      }
+    },
+    {
+      "stableKey": "topic-12-044",
+      "partKey": "topic-12",
+      "position": 44,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Embarassing",
+        "meaningVi": "xấu hổ",
+        "ipa": "/ɪmˈbær.ə.sɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 37,
+        "questionNumber": 44
+      }
+    },
+    {
+      "stableKey": "topic-12-045",
+      "partKey": "topic-12",
+      "position": 45,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Excellent",
+        "meaningVi": "xuất sắc",
+        "ipa": "/ˈek.səl.ənt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 37,
+        "questionNumber": 45
+      }
+    },
+    {
+      "stableKey": "topic-12-046",
+      "partKey": "topic-12",
+      "position": 46,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Excited",
+        "meaningVi": "thú vị, thích thú",
+        "ipa": "/ɪkˈsaɪ.tɪd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 37,
+        "questionNumber": 46
+      }
+    },
+    {
+      "stableKey": "topic-12-047",
+      "partKey": "topic-12",
+      "position": 47,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Exciting",
+        "meaningVi": "thú vị",
+        "ipa": "/ɪkˈsaɪ.tɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 37,
+        "questionNumber": 47
+      }
+    },
+    {
+      "stableKey": "topic-12-048",
+      "partKey": "topic-12",
+      "position": 48,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Famous",
+        "meaningVi": "nổi tiếng",
+        "ipa": "/ˈfeɪ.məs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 37,
+        "questionNumber": 48
+      }
+    },
+    {
+      "stableKey": "topic-12-049",
+      "partKey": "topic-12",
+      "position": 49,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Fantastic",
+        "meaningVi": "tuyệt vời",
+        "ipa": "/fænˈtæs.tɪk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 37,
+        "questionNumber": 49
+      }
+    },
+    {
+      "stableKey": "topic-12-050",
+      "partKey": "topic-12",
+      "position": 50,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Favourite",
+        "meaningVi": "yêu thích",
+        "ipa": "/ˈfeɪ.vər.ɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 37,
+        "questionNumber": 50
+      }
+    },
+    {
+      "stableKey": "topic-12-051",
+      "partKey": "topic-12",
+      "position": 51,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Fine",
+        "meaningVi": "ổn, tốt",
+        "ipa": "/faɪn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 37,
+        "questionNumber": 51
+      }
+    },
+    {
+      "stableKey": "topic-12-052",
+      "partKey": "topic-12",
+      "position": 52,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Fit",
+        "meaningVi": "khoẻ mạnh",
+        "ipa": "/fɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 37,
+        "questionNumber": 52
+      }
+    },
+    {
+      "stableKey": "topic-12-053",
+      "partKey": "topic-12",
+      "position": 53,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Fond",
+        "meaningVi": "yêu mến",
+        "ipa": "/fɒnd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 37,
+        "questionNumber": 53
+      }
+    },
+    {
+      "stableKey": "topic-12-054",
+      "partKey": "topic-12",
+      "position": 54,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Free",
+        "meaningVi": "tự do",
+        "ipa": "/friː/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 37,
+        "questionNumber": 54
+      }
+    },
+    {
+      "stableKey": "topic-12-055",
+      "partKey": "topic-12",
+      "position": 55,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Frightened",
+        "meaningVi": "sợ hãi",
+        "ipa": "/ˈfraɪ.tənd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 37,
+        "questionNumber": 55
+      }
+    },
+    {
+      "stableKey": "topic-12-056",
+      "partKey": "topic-12",
+      "position": 56,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Friendly",
+        "meaningVi": "thân thiện",
+        "ipa": "/ˈfrend.li/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 37,
+        "questionNumber": 56
+      }
+    },
+    {
+      "stableKey": "topic-12-057",
+      "partKey": "topic-12",
+      "position": 57,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Funny",
+        "meaningVi": "vui vẻ",
+        "ipa": "/ˈfʌn.i/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 37,
+        "questionNumber": 57
+      }
+    },
+    {
+      "stableKey": "topic-12-058",
+      "partKey": "topic-12",
+      "position": 58,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Generous",
+        "meaningVi": "hào phóng",
+        "ipa": "/ˈdʒen.ər.əs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 37,
+        "questionNumber": 58
+      }
+    },
+    {
+      "stableKey": "topic-12-059",
+      "partKey": "topic-12",
+      "position": 59,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Gentle",
+        "meaningVi": "lịch thiệp",
+        "ipa": "/ˈdʒen.təl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 37,
+        "questionNumber": 59
+      }
+    },
+    {
+      "stableKey": "topic-12-060",
+      "partKey": "topic-12",
+      "position": 60,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Glad",
+        "meaningVi": "vui mừng",
+        "ipa": "/ɡlæd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 37,
+        "questionNumber": 60
+      }
+    },
+    {
+      "stableKey": "topic-12-061",
+      "partKey": "topic-12",
+      "position": 61,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Good",
+        "meaningVi": "tốt",
+        "ipa": "/ɡʊd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 37,
+        "questionNumber": 61
+      }
+    },
+    {
+      "stableKey": "topic-12-062",
+      "partKey": "topic-12",
+      "position": 62,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Great",
+        "meaningVi": "tuyệt vời",
+        "ipa": "/ɡreɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 37,
+        "questionNumber": 62
+      }
+    },
+    {
+      "stableKey": "topic-12-063",
+      "partKey": "topic-12",
+      "position": 63,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Guilty",
+        "meaningVi": "cảm thấy tội lỗi",
+        "ipa": "/ˈɡɪl.ti/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 37,
+        "questionNumber": 63
+      }
+    },
+    {
+      "stableKey": "topic-12-064",
+      "partKey": "topic-12",
+      "position": 64,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Happy",
+        "meaningVi": "vui vẻ",
+        "ipa": "/ˈhæp.i/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 37,
+        "questionNumber": 64
+      }
+    },
+    {
+      "stableKey": "topic-12-065",
+      "partKey": "topic-12",
+      "position": 65,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Hard",
+        "meaningVi": "chăm chỉ",
+        "ipa": "/hɑːd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 37,
+        "questionNumber": 65
+      }
+    },
+    {
+      "stableKey": "topic-12-066",
+      "partKey": "topic-12",
+      "position": 66,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Healthy",
+        "meaningVi": "khoẻ mạnh",
+        "ipa": "/ˈhel.θi/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 37,
+        "questionNumber": 66
+      }
+    },
+    {
+      "stableKey": "topic-12-067",
+      "partKey": "topic-12",
+      "position": 67,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Heavy",
+        "meaningVi": "nặng",
+        "ipa": "/ˈhev.i/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 37,
+        "questionNumber": 67
+      }
+    },
+    {
+      "stableKey": "topic-12-068",
+      "partKey": "topic-12",
+      "position": 68,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "High",
+        "meaningVi": "cao",
+        "ipa": "/haɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 38,
+        "questionNumber": 68
+      }
+    },
+    {
+      "stableKey": "topic-12-069",
+      "partKey": "topic-12",
+      "position": 69,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Hungry",
+        "meaningVi": "đói bụng",
+        "ipa": "/ˈhʌŋ.ɡri/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 38,
+        "questionNumber": 69
+      }
+    },
+    {
+      "stableKey": "topic-12-070",
+      "partKey": "topic-12",
+      "position": 70,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Important",
+        "meaningVi": "quan trọng",
+        "ipa": "/ɪmˈpɔː.tənt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 38,
+        "questionNumber": 70
+      }
+    },
+    {
+      "stableKey": "topic-12-071",
+      "partKey": "topic-12",
+      "position": 71,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Intelligent",
+        "meaningVi": "thông minh",
+        "ipa": "/ɪnˈtel.ɪ.dʒənt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 38,
+        "questionNumber": 71
+      }
+    },
+    {
+      "stableKey": "topic-12-072",
+      "partKey": "topic-12",
+      "position": 72,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Interested",
+        "meaningVi": "ấn tượng",
+        "ipa": "/ˈɪn.tres.tɪd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 38,
+        "questionNumber": 72
+      }
+    },
+    {
+      "stableKey": "topic-12-073",
+      "partKey": "topic-12",
+      "position": 73,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Interesting",
+        "meaningVi": "thú vị",
+        "ipa": "/ˈɪn.tres.tɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 38,
+        "questionNumber": 73
+      }
+    },
+    {
+      "stableKey": "topic-12-074",
+      "partKey": "topic-12",
+      "position": 74,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Jealous",
+        "meaningVi": "ghen tị",
+        "ipa": "/ˈdʒel.əs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 38,
+        "questionNumber": 74
+      }
+    },
+    {
+      "stableKey": "topic-12-075",
+      "partKey": "topic-12",
+      "position": 75,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Keen",
+        "meaningVi": "thích",
+        "ipa": "/kiːn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 38,
+        "questionNumber": 75
+      }
+    },
+    {
+      "stableKey": "topic-12-076",
+      "partKey": "topic-12",
+      "position": 76,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Kind",
+        "meaningVi": "tử tế",
+        "ipa": "/kaɪnd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 38,
+        "questionNumber": 76
+      }
+    },
+    {
+      "stableKey": "topic-12-077",
+      "partKey": "topic-12",
+      "position": 77,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Lazy",
+        "meaningVi": "lười biếng",
+        "ipa": "/ˈleɪ.zi/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 38,
+        "questionNumber": 77
+      }
+    },
+    {
+      "stableKey": "topic-12-078",
+      "partKey": "topic-12",
+      "position": 78,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Lovely",
+        "meaningVi": "đáng yêu",
+        "ipa": "/ˈlʌv.li/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 38,
+        "questionNumber": 78
+      }
+    },
+    {
+      "stableKey": "topic-12-079",
+      "partKey": "topic-12",
+      "position": 79,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Lucky",
+        "meaningVi": "may mắn",
+        "ipa": "/ˈlʌk.i/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 38,
+        "questionNumber": 79
+      }
+    },
+    {
+      "stableKey": "topic-12-080",
+      "partKey": "topic-12",
+      "position": 80,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Mad",
+        "meaningVi": "điên",
+        "ipa": "/mæd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 38,
+        "questionNumber": 80
+      }
+    },
+    {
+      "stableKey": "topic-12-081",
+      "partKey": "topic-12",
+      "position": 81,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Married",
+        "meaningVi": "cưới",
+        "ipa": "/ˈmær.id/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 38,
+        "questionNumber": 81
+      }
+    },
+    {
+      "stableKey": "topic-12-082",
+      "partKey": "topic-12",
+      "position": 82,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Miserable",
+        "meaningVi": "khốn khổ",
+        "ipa": "/ˈmɪz.ər.ə.bəl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 38,
+        "questionNumber": 82
+      }
+    },
+    {
+      "stableKey": "topic-12-083",
+      "partKey": "topic-12",
+      "position": 83,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Modern",
+        "meaningVi": "hiện đại",
+        "ipa": "/ˈmɒd.ən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 38,
+        "questionNumber": 83
+      }
+    },
+    {
+      "stableKey": "topic-12-084",
+      "partKey": "topic-12",
+      "position": 84,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Negative",
+        "meaningVi": "tiêu cực",
+        "ipa": "/ˈneɡ.ə.tɪv/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 38,
+        "questionNumber": 84
+      }
+    },
+    {
+      "stableKey": "topic-12-085",
+      "partKey": "topic-12",
+      "position": 85,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Nervous",
+        "meaningVi": "lo lắng",
+        "ipa": "/ˈnɜː.vəs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 38,
+        "questionNumber": 85
+      }
+    },
+    {
+      "stableKey": "topic-12-086",
+      "partKey": "topic-12",
+      "position": 86,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Nice",
+        "meaningVi": "tốt",
+        "ipa": "/naɪs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 38,
+        "questionNumber": 86
+      }
+    },
+    {
+      "stableKey": "topic-12-087",
+      "partKey": "topic-12",
+      "position": 87,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Noisy",
+        "meaningVi": "ồn ào",
+        "ipa": "/ˈnɔɪ.zi/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 38,
+        "questionNumber": 87
+      }
+    },
+    {
+      "stableKey": "topic-12-088",
+      "partKey": "topic-12",
+      "position": 88,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Normal",
+        "meaningVi": "bình thường",
+        "ipa": "/ˈnɔː.məl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 38,
+        "questionNumber": 88
+      }
+    },
+    {
+      "stableKey": "topic-12-089",
+      "partKey": "topic-12",
+      "position": 89,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Old",
+        "meaningVi": "cũ, già",
+        "ipa": "/əʊld/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 38,
+        "questionNumber": 89
+      }
+    },
+    {
+      "stableKey": "topic-12-090",
+      "partKey": "topic-12",
+      "position": 90,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Old-fashioned",
+        "meaningVi": "lỗi thời",
+        "ipa": "/ˌəʊldˈfæʃ.ənd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 38,
+        "questionNumber": 90
+      }
+    },
+    {
+      "stableKey": "topic-12-091",
+      "partKey": "topic-12",
+      "position": 91,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Ordinary",
+        "meaningVi": "thông thường",
+        "ipa": "/ˈɔː.dən.əri/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 38,
+        "questionNumber": 91
+      }
+    },
+    {
+      "stableKey": "topic-12-092",
+      "partKey": "topic-12",
+      "position": 92,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Original",
+        "meaningVi": "nguyên bản",
+        "ipa": "/əˈrɪdʒ.ən.əl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 38,
+        "questionNumber": 92
+      }
+    },
+    {
+      "stableKey": "topic-12-093",
+      "partKey": "topic-12",
+      "position": 93,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Patient",
+        "meaningVi": "kiên nhẫn",
+        "ipa": "/ˈpeɪ.ʃənt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 38,
+        "questionNumber": 93
+      }
+    },
+    {
+      "stableKey": "topic-12-094",
+      "partKey": "topic-12",
+      "position": 94,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Personal",
+        "meaningVi": "cá nhân",
+        "ipa": "/ˈpɜː.sən.əl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 38,
+        "questionNumber": 94
+      }
+    },
+    {
+      "stableKey": "topic-12-095",
+      "partKey": "topic-12",
+      "position": 95,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Pleasant",
+        "meaningVi": "dễ chịu",
+        "ipa": "/ˈplez.ənt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 39,
+        "questionNumber": 95
+      }
+    },
+    {
+      "stableKey": "topic-12-096",
+      "partKey": "topic-12",
+      "position": 96,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Poor",
+        "meaningVi": "nghèo",
+        "ipa": "/pɔːr/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 39,
+        "questionNumber": 96
+      }
+    },
+    {
+      "stableKey": "topic-12-097",
+      "partKey": "topic-12",
+      "position": 97,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Positive",
+        "meaningVi": "tích cực",
+        "ipa": "/ˈpɒz.ə.tɪv/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 39,
+        "questionNumber": 97
+      }
+    },
+    {
+      "stableKey": "topic-12-098",
+      "partKey": "topic-12",
+      "position": 98,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Pretty",
+        "meaningVi": "xinh đẹp",
+        "ipa": "/ˈprɪt.i/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 39,
+        "questionNumber": 98
+      }
+    },
+    {
+      "stableKey": "topic-12-099",
+      "partKey": "topic-12",
+      "position": 99,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Quick",
+        "meaningVi": "nhanh",
+        "ipa": "/kwɪk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 39,
+        "questionNumber": 99
+      }
+    },
+    {
+      "stableKey": "topic-12-100",
+      "partKey": "topic-12",
+      "position": 100,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Quiet",
+        "meaningVi": "im lặng",
+        "ipa": "/ˈkwaɪ.ət/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 39,
+        "questionNumber": 100
+      }
+    },
+    {
+      "stableKey": "topic-12-101",
+      "partKey": "topic-12",
+      "position": 101,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Ready",
+        "meaningVi": "sẵn sàng",
+        "ipa": "/ˈred.i/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 39,
+        "questionNumber": 101
+      }
+    },
+    {
+      "stableKey": "topic-12-102",
+      "partKey": "topic-12",
+      "position": 102,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Real",
+        "meaningVi": "thật",
+        "ipa": "/rɪəl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 39,
+        "questionNumber": 102
+      }
+    },
+    {
+      "stableKey": "topic-12-103",
+      "partKey": "topic-12",
+      "position": 103,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Realistic",
+        "meaningVi": "hiện thực",
+        "ipa": "/ˌrɪəˈlɪs.tɪk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 39,
+        "questionNumber": 103
+      }
+    },
+    {
+      "stableKey": "topic-12-104",
+      "partKey": "topic-12",
+      "position": 104,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Reasonable",
+        "meaningVi": "hợp lí",
+        "ipa": "/ˈriː.zən.ə.bəl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 39,
+        "questionNumber": 104
+      }
+    },
+    {
+      "stableKey": "topic-12-105",
+      "partKey": "topic-12",
+      "position": 105,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Relaxed",
+        "meaningVi": "thư giãn",
+        "ipa": "/rɪˈlæks/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 39,
+        "questionNumber": 105
+      }
+    },
+    {
+      "stableKey": "topic-12-106",
+      "partKey": "topic-12",
+      "position": 106,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Reliable",
+        "meaningVi": "đáng tin",
+        "ipa": "/rɪˈlaɪ.ə.bəl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 39,
+        "questionNumber": 106
+      }
+    },
+    {
+      "stableKey": "topic-12-107",
+      "partKey": "topic-12",
+      "position": 107,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Rich",
+        "meaningVi": "giàu có",
+        "ipa": "/rɪtʃ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 39,
+        "questionNumber": 107
+      }
+    },
+    {
+      "stableKey": "topic-12-108",
+      "partKey": "topic-12",
+      "position": 108,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Right",
+        "meaningVi": "đúng",
+        "ipa": "/raɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 39,
+        "questionNumber": 108
+      }
+    },
+    {
+      "stableKey": "topic-12-109",
+      "partKey": "topic-12",
+      "position": 109,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Rude",
+        "meaningVi": "thô lỗ",
+        "ipa": "/ruːd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 39,
+        "questionNumber": 109
+      }
+    },
+    {
+      "stableKey": "topic-12-110",
+      "partKey": "topic-12",
+      "position": 110,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Sad",
+        "meaningVi": "buồn",
+        "ipa": "/sæd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 39,
+        "questionNumber": 110
+      }
+    },
+    {
+      "stableKey": "topic-12-111",
+      "partKey": "topic-12",
+      "position": 111,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Satisfied",
+        "meaningVi": "thoả mãn",
+        "ipa": "/ˈsæt.ɪs.faɪd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 39,
+        "questionNumber": 111
+      }
+    },
+    {
+      "stableKey": "topic-12-112",
+      "partKey": "topic-12",
+      "position": 112,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Serious",
+        "meaningVi": "nghiệm trọng",
+        "ipa": "/ˈsɪə.ri.əs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 39,
+        "questionNumber": 112
+      }
+    },
+    {
+      "stableKey": "topic-12-113",
+      "partKey": "topic-12",
+      "position": 113,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Slim",
+        "meaningVi": "mảnh mai",
+        "ipa": "/slɪm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 39,
+        "questionNumber": 113
+      }
+    },
+    {
+      "stableKey": "topic-12-114",
+      "partKey": "topic-12",
+      "position": 114,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Slow",
+        "meaningVi": "chậm chạp",
+        "ipa": "/sləʊ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 39,
+        "questionNumber": 114
+      }
+    },
+    {
+      "stableKey": "topic-12-115",
+      "partKey": "topic-12",
+      "position": 115,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Small",
+        "meaningVi": "nhỏ",
+        "ipa": "/smɔːl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 39,
+        "questionNumber": 115
+      }
+    },
+    {
+      "stableKey": "topic-12-116",
+      "partKey": "topic-12",
+      "position": 116,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Smart",
+        "meaningVi": "thông minh",
+        "ipa": "/smɑːt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 39,
+        "questionNumber": 116
+      }
+    },
+    {
+      "stableKey": "topic-12-117",
+      "partKey": "topic-12",
+      "position": 117,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Sorry",
+        "meaningVi": "xin lỗi",
+        "ipa": "/ˈsɒr.i/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 39,
+        "questionNumber": 117
+      }
+    },
+    {
+      "stableKey": "topic-12-118",
+      "partKey": "topic-12",
+      "position": 118,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Soft",
+        "meaningVi": "mềm mại",
+        "ipa": "/sɒft/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 39,
+        "questionNumber": 118
+      }
+    },
+    {
+      "stableKey": "topic-12-119",
+      "partKey": "topic-12",
+      "position": 119,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Special",
+        "meaningVi": "đặc biệt",
+        "ipa": "/ˈspeʃ.əl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 39,
+        "questionNumber": 119
+      }
+    },
+    {
+      "stableKey": "topic-12-120",
+      "partKey": "topic-12",
+      "position": 120,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Strange",
+        "meaningVi": "lạ",
+        "ipa": "/streɪndʒ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 39,
+        "questionNumber": 120
+      }
+    },
+    {
+      "stableKey": "topic-12-121",
+      "partKey": "topic-12",
+      "position": 121,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Strong",
+        "meaningVi": "mạnh mẽ",
+        "ipa": "/strɒŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 39,
+        "questionNumber": 121
+      }
+    },
+    {
+      "stableKey": "topic-12-122",
+      "partKey": "topic-12",
+      "position": 122,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Stupid",
+        "meaningVi": "ngu ngốc",
+        "ipa": "/ˈstjuː.pɪd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 40,
+        "questionNumber": 122
+      }
+    },
+    {
+      "stableKey": "topic-12-123",
+      "partKey": "topic-12",
+      "position": 123,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Sure",
+        "meaningVi": "chắc chắn",
+        "ipa": "/ʃɔːr/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 40,
+        "questionNumber": 123
+      }
+    },
+    {
+      "stableKey": "topic-12-124",
+      "partKey": "topic-12",
+      "position": 124,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Surprised",
+        "meaningVi": "bất ngờ",
+        "ipa": "/səˈpraɪzd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 40,
+        "questionNumber": 124
+      }
+    },
+    {
+      "stableKey": "topic-12-125",
+      "partKey": "topic-12",
+      "position": 125,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Sweet",
+        "meaningVi": "ngọt ngào",
+        "ipa": "/swiːt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 40,
+        "questionNumber": 125
+      }
+    },
+    {
+      "stableKey": "topic-12-126",
+      "partKey": "topic-12",
+      "position": 126,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Tall",
+        "meaningVi": "cao",
+        "ipa": "/tɔːl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 40,
+        "questionNumber": 126
+      }
+    },
+    {
+      "stableKey": "topic-12-127",
+      "partKey": "topic-12",
+      "position": 127,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Terrible",
+        "meaningVi": "kinh khủng",
+        "ipa": "/ˈter.ə.bəl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 40,
+        "questionNumber": 127
+      }
+    },
+    {
+      "stableKey": "topic-12-128",
+      "partKey": "topic-12",
+      "position": 128,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Tired",
+        "meaningVi": "mệt mỏi",
+        "ipa": "/taɪəd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 40,
+        "questionNumber": 128
+      }
+    },
+    {
+      "stableKey": "topic-12-129",
+      "partKey": "topic-12",
+      "position": 129,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "True",
+        "meaningVi": "đúng",
+        "ipa": "/truː/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 40,
+        "questionNumber": 129
+      }
+    },
+    {
+      "stableKey": "topic-12-130",
+      "partKey": "topic-12",
+      "position": 130,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Typical",
+        "meaningVi": "điển hình",
+        "ipa": "/ˈtɪp.ɪ.kəl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 40,
+        "questionNumber": 130
+      }
+    },
+    {
+      "stableKey": "topic-12-131",
+      "partKey": "topic-12",
+      "position": 131,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Unable",
+        "meaningVi": "không thể",
+        "ipa": "/ʌnˈeɪ.bəl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 40,
+        "questionNumber": 131
+      }
+    },
+    {
+      "stableKey": "topic-12-132",
+      "partKey": "topic-12",
+      "position": 132,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Unhappy",
+        "meaningVi": "không vui",
+        "ipa": "/ʌnˈhæp.i/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 40,
+        "questionNumber": 132
+      }
+    },
+    {
+      "stableKey": "topic-12-133",
+      "partKey": "topic-12",
+      "position": 133,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Unusual",
+        "meaningVi": "không bình thường",
+        "ipa": "/ʌnˈjuː.ʒu.əl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 40,
+        "questionNumber": 133
+      }
+    },
+    {
+      "stableKey": "topic-12-134",
+      "partKey": "topic-12",
+      "position": 134,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Useful",
+        "meaningVi": "có ích",
+        "ipa": "/ˈjuːs.fəl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 40,
+        "questionNumber": 134
+      }
+    },
+    {
+      "stableKey": "topic-12-135",
+      "partKey": "topic-12",
+      "position": 135,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Well",
+        "meaningVi": "tốt",
+        "ipa": "/wel/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 40,
+        "questionNumber": 135
+      }
+    },
+    {
+      "stableKey": "topic-12-136",
+      "partKey": "topic-12",
+      "position": 136,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Wonderful",
+        "meaningVi": "tuyệt vời",
+        "ipa": "/ˈwʌn.də.fəl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 40,
+        "questionNumber": 136
+      }
+    },
+    {
+      "stableKey": "topic-12-137",
+      "partKey": "topic-12",
+      "position": 137,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Worried",
+        "meaningVi": "lo lắng",
+        "ipa": "/ˈwʌr.id/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 40,
+        "questionNumber": 137
+      }
+    },
+    {
+      "stableKey": "topic-12-138",
+      "partKey": "topic-12",
+      "position": 138,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Wrong",
+        "meaningVi": "sai",
+        "ipa": "/rɒŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 40,
+        "questionNumber": 138
+      }
+    },
+    {
+      "stableKey": "topic-12-139",
+      "partKey": "topic-12",
+      "position": 139,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Young",
+        "meaningVi": "trẻ",
+        "ipa": "/jʌŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 40,
+        "questionNumber": 139
+      }
+    }
+  ]
+}

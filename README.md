@@ -1,6 +1,6 @@
-# English Learning Platform — Implementation Plan
+# English Learning Platform
 
-This repository is the implementation specification for an English e-learning platform whose first course is B1 Preliminary (PET), with Dictation as the first exercise type.
+This repository contains an English e-learning platform whose first course is B1 Preliminary (PET), with Dictation as the first exercise type.
 
 ## Product principle
 
@@ -37,37 +37,11 @@ Audio is deliberately stored in Cloudflare R2 instead of Supabase Storage. R2 ex
 3. `docs/data-model.md`
 4. `docs/security.md`
 5. `docs/content-spec.md`
-6. The current phase document only
-7. Existing repository code and tests
+6. Existing repository code and tests
 
-Do not start implementation from a phase document alone.
+## Project records
 
-## Phases
-
-| Phase | Goal | Main output | Status |
-|---|---|---|---|
-| 0 | Project foundation | Runnable Next.js/Supabase/R2-ready repository | Complete |
-| 1 | Auth + database | Secure user/session/role/data layer | Complete |
-| 2 | R2 audio | Secure audio upload/access pipeline | Complete |
-| 3 | Dictation engine | Student dictation, grading and persisted results | [Complete](notes/phase-03-completion.md) |
-| 4 | Content management | Teacher/admin content workflow | [Complete](notes/phase-04-completion.md) |
-| 5 | Student learning/progress | Dashboard, attempts, progress | [Complete](notes/phase-05-completion.md) |
-| 6 | Classroom pilot + deployment | Teacher groups, Dictation assignments, production deployment | [Delivered](notes/phase-06-completion.md) |
-| 7 | Expansion preparation | Reusable exercise architecture + future skill/course hooks | Planned |
-
-Per-phase outcomes live in `notes/phase-XX-completion.md`; outstanding work is tracked in
-`notes/future-work.md`.
-
-## Phase rule
-
-A phase is complete only when:
-
-- its acceptance criteria are met;
-- its tests pass;
-- no existing functionality regresses;
-- database changes have migrations;
-- security-sensitive behavior has been verified;
-- the agent records any intentional deviations in a short implementation note.
+The [completion reports](notes/) document previous work. [Future work](notes/future-work.md) records follow-up items.
 
 ## Important product constraint
 

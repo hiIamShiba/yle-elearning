@@ -1,0 +1,297 @@
+{
+  "courseSlug": "b1-preliminary",
+  "skillCode": "VOCABULARY",
+  "exerciseType": "vocab_deck",
+  "slug": "vocab-topic-02-colours",
+  "title": "Topic 2: Colours",
+  "instructions": "Study the topic cards in short batches, then test yourself with Choose the meaning or Type the word.",
+  "difficulty": "B1",
+  "contentVersion": "1.0.0",
+  "source": {
+    "provider": "pet-vocab-v01",
+    "sourceUrl": null,
+    "permissionStatus": "permission-granted",
+    "attribution": "Supplied B1 PET vocabulary list (V01)"
+  },
+  "parts": [
+    {
+      "partKey": "topic-02",
+      "position": 1,
+      "title": "Topic 2: Colours",
+      "instructions": "Review the English headword, reveal pronunciation and meaning, or launch a review game.",
+      "stimulus": {
+        "kind": "none"
+      },
+      "metadata": {
+        "topicNumber": 2
+      }
+    }
+  ],
+  "items": [
+    {
+      "stableKey": "topic-02-001",
+      "partKey": "topic-02",
+      "position": 1,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "(dark/light/pale)",
+        "meaningVi": "tối/ sáng/ nhạt",
+        "variants": [
+          "dark/light/pale",
+          "dark",
+          "light",
+          "pale"
+        ],
+        "ipa": "/dɑːk/ /laɪt/ /peɪl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 5,
+        "questionNumber": 1
+      }
+    },
+    {
+      "stableKey": "topic-02-002",
+      "partKey": "topic-02",
+      "position": 2,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "black",
+        "meaningVi": "đen",
+        "ipa": "/blæk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 5,
+        "questionNumber": 2
+      }
+    },
+    {
+      "stableKey": "topic-02-003",
+      "partKey": "topic-02",
+      "position": 3,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "blue",
+        "meaningVi": "xanh dương",
+        "ipa": "/bluː/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 5,
+        "questionNumber": 3
+      }
+    },
+    {
+      "stableKey": "topic-02-004",
+      "partKey": "topic-02",
+      "position": 4,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "at (@)",
+        "meaningVi": "a còng (@)",
+        "variants": [
+          "at",
+          "@"
+        ],
+        "ipa": "/braʊn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 5,
+        "questionNumber": 4
+      }
+    },
+    {
+      "stableKey": "topic-02-005",
+      "partKey": "topic-02",
+      "position": 5,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "gold",
+        "meaningVi": "nhật ký điện tử",
+        "ipa": "/ɡəʊld/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 5,
+        "questionNumber": 5
+      }
+    },
+    {
+      "stableKey": "topic-02-006",
+      "partKey": "topic-02",
+      "position": 6,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "golden",
+        "meaningVi": "vàng đồng",
+        "ipa": "/ˈɡəʊldən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 5,
+        "questionNumber": 6
+      }
+    },
+    {
+      "stableKey": "topic-02-007",
+      "partKey": "topic-02",
+      "position": 7,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "green",
+        "meaningVi": "xanh lá",
+        "ipa": "/ɡriːn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 5,
+        "questionNumber": 7
+      }
+    },
+    {
+      "stableKey": "topic-02-008",
+      "partKey": "topic-02",
+      "position": 8,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "grey",
+        "meaningVi": "xám",
+        "ipa": "/ɡreɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 5,
+        "questionNumber": 8
+      }
+    },
+    {
+      "stableKey": "topic-02-009",
+      "partKey": "topic-02",
+      "position": 9,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "orange",
+        "meaningVi": "cam",
+        "ipa": "/ˈɒrɪndʒ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 5,
+        "questionNumber": 9
+      }
+    },
+    {
+      "stableKey": "topic-02-010",
+      "partKey": "topic-02",
+      "position": 10,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "pink",
+        "meaningVi": "hồng",
+        "ipa": "/pɪŋk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 5,
+        "questionNumber": 10
+      }
+    },
+    {
+      "stableKey": "topic-02-011",
+      "partKey": "topic-02",
+      "position": 11,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "purple",
+        "meaningVi": "tím",
+        "ipa": "/ˈpɜːpl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 5,
+        "questionNumber": 11
+      }
+    },
+    {
+      "stableKey": "topic-02-012",
+      "partKey": "topic-02",
+      "position": 12,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "red",
+        "meaningVi": "đỏ",
+        "ipa": "/red/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 5,
+        "questionNumber": 12
+      }
+    },
+    {
+      "stableKey": "topic-02-013",
+      "partKey": "topic-02",
+      "position": 13,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "silver",
+        "meaningVi": "bạc",
+        "ipa": "/ˈsɪlvə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 5,
+        "questionNumber": 13
+      }
+    },
+    {
+      "stableKey": "topic-02-014",
+      "partKey": "topic-02",
+      "position": 14,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "white",
+        "meaningVi": "trắng",
+        "ipa": "/waɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 5,
+        "questionNumber": 14
+      }
+    },
+    {
+      "stableKey": "topic-02-015",
+      "partKey": "topic-02",
+      "position": 15,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "yellow",
+        "meaningVi": "vàng",
+        "ipa": "/ˈjeləʊ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 5,
+        "questionNumber": 15
+      }
+    }
+  ]
+}

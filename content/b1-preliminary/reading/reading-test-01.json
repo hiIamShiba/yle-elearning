@@ -1,0 +1,1541 @@
+{
+  "courseSlug": "b1-preliminary",
+  "skillCode": "READING",
+  "exerciseType": "reading_test",
+  "slug": "reading-test-01",
+  "title": "B1 Preliminary Reading — Test 1",
+  "instructions": "Complete all six parts of this B1 Preliminary Reading paper. You can set a custom time limit or practise untimed.",
+  "difficulty": "B1",
+  "contentVersion": "1.0.0",
+  "settings": {
+    "defaultDurationMinutes": 45,
+    "maxDurationMinutes": 90
+  },
+  "source": {
+    "provider": "pet-trainer-r01",
+    "sourceUrl": null,
+    "permissionStatus": "permission-granted",
+    "attribution": "B1 Preliminary Exam Practice Reading (R01)"
+  },
+  "parts": [
+    {
+      "partKey": "part-1-notices",
+      "position": 1,
+      "title": "Part 1: Signs, Notices & Short Messages (Q1–5)",
+      "instructions": "Look at the text in each question. What does it say? Choose the correct letter A, B or C.",
+      "stimulus": {
+        "kind": "notices",
+        "cards": [
+          {
+            "id": "notice-1",
+            "label": "Question 1 · Text message",
+            "heading": "From: Mum · To: Anton",
+            "body": "Anton,\nWhen you see your sister at the basketball match later, can you make sure she remembers that Dad's coming to fetch her instead of me? I've tried ringing, but her phone's off.\nThanks,\nMum"
+          },
+          {
+            "id": "notice-2",
+            "label": "Question 2 · Poster",
+            "heading": "Film notice",
+            "body": "From the famous novel by Ben Whitham:\na film about a bear's adventures.\nFun for all the family!\""
+          },
+          {
+            "id": "notice-3",
+            "label": "Question 3 · New Message",
+            "heading": "From: Mrs Hoskins · To: All students",
+            "body": "Before the end of term, please return all books you have borrowed from the library, or see someone at the desk if you want to have them for the summer holiday."
+          },
+          {
+            "id": "notice-4",
+            "label": "Question 4 · Text message",
+            "heading": "From: Nicola · To: Tina",
+            "body": "Tina,\nWhen you come round tonight, can you bring that earring you found outside school the other day? I think I know who it belongs to, so I'll return it.\nThanks,\nNicola"
+          },
+          {
+            "id": "notice-5",
+            "label": "Question 5 · Sign",
+            "heading": "BIKES FOR HIRE",
+            "body": "Adult cycles always available\nChildren's cycles – book in advance\n8 a.m. – 9 p.m.\nOnly €20 per day"
+          }
+        ]
+      },
+      "metadata": {
+        "sourceId": "R01",
+        "pages": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "partKey": "part-2-matching",
+      "position": 2,
+      "title": "Part 2: Matching People to Descriptions (Q6–10)",
+      "instructions": "The young people below all want to find an art course to attend. Choose the most suitable course A–H for each person.",
+      "stimulus": {
+        "kind": "option_bank",
+        "heading": "Art Courses",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "Get Artistic — Teachers here always have ideas to get you drawing, painting and printing – but you can use your own material, too. The studio-based course focuses on portraits – you'll learn how to develop whatever you've brought, or use famous portraits, to create pictures of people. One-to-one sessions also available."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "Art Attack! — Learn how to create pictures, perhaps based on your own writing, to put into a short book or poster, using simple techniques that don't require technology. Discover, too, how to put a book together, with a professional-looking cover designed and hand-printed by you. Perfect for anyone considering further studies in art."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "Art and imagination — If you like designing clothes, you'll enjoy learning to use special computer software here to create and print out designs for tops, shoes and hats that people would love to wear! You'll go home with a folder of work, perfect to present when applying for a higher-level art course. Individual classes also available."
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "Create! — Draw and paint in different situations – in the studio or even in the park! Gallery visits are also included, and you're taught how to base your work on studies of landscapes and portraits by well-known artists. Teachers also encourage you to experiment with various styles and methods."
+          },
+          {
+            "id": "opt-e",
+            "label": "E",
+            "text": "More Art Now! — Improve how you paint people and places on this studio-based course. The teachers bring in work, ranging from photos to posters, to give you ideas. And use the studio website to show your work and exchange ideas with other students – useful for anyone wishing to study art at a higher level."
+          },
+          {
+            "id": "opt-f",
+            "label": "F",
+            "text": "Art Workshop — Do some drawings, in the studio or outside, or bring along your own. The teachers will then help you to turn them into wonderful printed designs, using simple methods you can try yourself after the course. You'll then transfer your designs onto cotton and silk, using special paints – perfect to use in sewing projects afterwards."
+          },
+          {
+            "id": "opt-g",
+            "label": "G",
+            "text": "Do it yourself — Try making art to go with your stories here – working inside or outside! You'll get ideas from books showing famous paintings and cartoons, and then create and print pictures of people to accompany your stories, using digital design techniques. There's even one-to-one teaching if you'd prefer."
+          },
+          {
+            "id": "opt-h",
+            "label": "H",
+            "text": "The Studio — Come and experiment with digital design. You'll get great ideas through research, then using special software, create your pictures and add details on screen, whether it's clothes, people, books or something to put on the wall. Upload your work on the studio website and get opinions from your classmates there – and comment on theirs!"
+          }
+        ]
+      },
+      "metadata": {
+        "sourceId": "R01",
+        "pages": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "partKey": "part-3-reading",
+      "position": 3,
+      "title": "Part 3: Reading Comprehension (Q11–15)",
+      "instructions": "Read the text and questions below. For each question, choose the correct answer A, B, C or D.",
+      "stimulus": {
+        "kind": "passage",
+        "title": "Our Great Ocean Road adventure — by Donna Waverley",
+        "paragraphs": [
+          "My family and I recently went to Australia, to see my grandparents. But before we visited them, we went sightseeing along the Great Ocean Road, on the Australian coast.",
+          "Dad had intended to drive, but even though he was used to driving miles without getting exhausted, he then read on the website that the road wouldn't be an easy drive, with a number of sharp bends. Anyway, we thought he deserved to enjoy the fantastic views too, which he couldn't do as our driver. So instead, we persuaded him to book discount bus tickets and off we went.",
+          "Our first stop was where wild kangaroos lived – and Dad and I were taking a walk when a big one appeared! For a moment, it seemed to consider coming towards us, which made me slightly nervous – but then it went off along the road, stopping to check if we were following. Although it was with us a while, I was so excited I didn't even manage to pull out my camera. Then it looked back once more, and went off into the bushes.",
+          "That wasn't the only wildlife we saw. I thought it unlikely we'd see Australia's famous koala bears during our short visit, as I'd heard they were rare – but we weren't disappointed at our next stop. In fact, we discovered there were roughly six million in that area! Sadly, some gum trees they were in had very few leaves left, which people told us was because of the koalas, although I'd read that lack of water is actually the problem. Still, I guess they looked cute, and were easy to find – we just followed the tourists looking up into the trees!",
+          "Dad had booked a campsite for the night, with ready-made tents – for an adventure! I wasn't sure about that, but they were actually luxury tents, within walking distance of some famous rocks and other places we hoped to visit. However, Dad also said the sounds of wild creatures would help us sleep. That sounded worrying – until the 'wild creatures' turned out to be frogs! So I was embarrassed by my fears – and kept awake by the frogs! But we had fun making meals together – we'd brought food, as we knew there'd be nowhere to eat.",
+          "In fact, this whole trip was fantastic!"
+        ]
+      },
+      "metadata": {
+        "sourceId": "R01",
+        "pages": [
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "partKey": "part-4-gapped-text",
+      "position": 4,
+      "title": "Part 4: Gapped Text (Q16–20)",
+      "instructions": "Five sentences have been removed from the text below. For each gap, choose the correct sentence A–H. There are three extra sentences which you do not need to use.",
+      "stimulus": {
+        "kind": "passage",
+        "title": "Digging into the past",
+        "paragraphs": [
+          "Last year, Kate Marshall was given a very exciting opportunity – to help her father, who's a history lecturer, at a historical site! He was leading a team to dig up and explore the area.",
+          "When they arrived, though, the site wasn't quite what Kate had expected. [16] So the first job was to remove it all and prepare the land for digging. Says Kate, 'Dad hadn't warned me I'd have to work so hard as soon as we got there!'",
+          "But when the site was completely cleared, the team found pieces of ancient pots on the ground. However, those weren't as exciting as everyone had thought. Kate's dad told them that the important pots were still under the ground. And because no-one had touched them for centuries, the team would learn far more about their history – but first they would have to dig deeper. Says Kate, '[17] But we all knew Dad was right!'",
+          "The site was divided into small squares, with a leader for each square, who told everyone how to dig. 'That wasn't as easy as it sounded, either,' Kate reports. 'Instead of just digging great big holes, we all had to dig really carefully, and remove small amounts of soil each time. [18] So it made sense.'",
+          "'My friends at home were really interested in what I was doing,' Kate explains. 'They kept texting me to ask what I'd found. [19] But actually, we were looking for ordinary, everyday objects that could tell us about the people who'd lived in the area centuries ago.'",
+          "In the end, though, Kate wasn't disappointed by what she found. 'One day, when I was digging away, I found a stone with a strange shape. [20] Someone had obviously made it hundreds of years ago, which meant it was really important. So Dad cleaned it up, and said it would go to the nearby museum. So I was pleased that at last, I'd found something interesting!'",
+          "Sentence bank:\nA. It turned out to be a small figure of a horse.\nB. No-one made that mistake, luckily.\nC. That way, everyone made sure they didn't miss anything.\nD. In fact, the whole area was actually still covered in grass.\nE. It was a bit sad to see it disappear.\nF. Some people were a bit disappointed by that news.\nG. They probably imagined it was things like gold jewellery.\nH. It was a new experience for me, too."
+        ]
+      },
+      "metadata": {
+        "sourceId": "R01",
+        "pages": [
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "partKey": "part-5-mc-cloze",
+      "position": 5,
+      "title": "Part 5: Multiple-Choice Cloze (Q21–26)",
+      "instructions": "Read the text below and choose the correct word for each space.",
+      "stimulus": {
+        "kind": "passage",
+        "title": "Ice Sculptures in Fairbanks, Alaska",
+        "paragraphs": [
+          "Many cities have parks for people to enjoy. And it's very (21) ____ to find wonderful sculptures in them. However, some sculptures found in Fairbanks, Alaska, aren't quite the same as in other cities. When the temperature (22) ____ at the end of winter, they all disappear – because they're made of ice!",
+          "Fairbanks has been the home of the World Ice Art Championships for over 20 years, and artists from many different countries come to create spectacular ice sculptures. The ice is brought from a lake (23) ____ near the sculpture park. It's said to be so clear that visitors can read a newspaper through it – even though the individual pieces are over one metre (24) ____ !",
+          "Visitors also have the (25) ____ to make their own ice sculptures if they wish, at special classes. There's a children's play park, too, where (26) ____ everything is made of ice, including sculptures of favourite animals. It's a great place to visit!"
+        ]
+      },
+      "metadata": {
+        "sourceId": "R01",
+        "pages": [
+          9
+        ]
+      }
+    },
+    {
+      "partKey": "part-6-open-cloze",
+      "position": 6,
+      "title": "Part 6: Open Cloze (Q27–32)",
+      "instructions": "For each question, write the correct word. Write ONE word for each gap.",
+      "stimulus": {
+        "kind": "passage",
+        "title": "Email from Sally to Anna",
+        "paragraphs": [
+          "Hi Anna,",
+          "I've just been to the museum in our city. That was my first visit, believe it or (27) ____ ! I wanted to collect some information for our class history project. We have to hand it (28) ____ soon, don't we?",
+          "I went to the Ancient History section, (29) ____ the museum keeps all its ancient Egyptian stuff. It was really interesting! There were some amazing statues of various animals, so I drew some pictures of them and then (30) ____ some research about them online when I got home.",
+          "I've still got some work to do on my project, so I'll need to go back to the museum again some time soon. In fact, (31) ____ don't we go together? I don't think you've been there before, (32) ____ you? I'm sure you'll find something that you could use for your project.",
+          "See you soon!\nSally"
+        ]
+      },
+      "metadata": {
+        "sourceId": "R01",
+        "pages": [
+          10
+        ]
+      }
+    }
+  ],
+  "items": [
+    {
+      "stableKey": "r01-q01",
+      "partKey": "part-1-notices",
+      "position": 1,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Question 1 (Mum's message to Anton):",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "Anton has to check his sister knows about the arrangements for getting home."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "Anton should remind his sister to switch her phone back on."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "Anton needs to ask his sister if she's taking part in a sports event later."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R01",
+        "page": 1,
+        "questionNumber": 1
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-a"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r01-q02",
+      "partKey": "part-1-notices",
+      "position": 2,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Question 2 — This film is",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "about a family of wild animals."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "not suitable for people under a certain age."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "based on a popular fiction book."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R01",
+        "page": 1,
+        "questionNumber": 2
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-c"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r01-q03",
+      "partKey": "part-1-notices",
+      "position": 3,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Question 3 (Library message from Mrs Hoskins):",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "You must take back all the library books you've got before the summer holiday."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "If there are library books you want, borrow them before the end of term."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "To keep any library books for holiday reading, ask staff at the desk."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R01",
+        "page": 2,
+        "questionNumber": 3
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-c"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r01-q04",
+      "partKey": "part-1-notices",
+      "position": 4,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Question 4 (Nicola's message to Tina):",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "Nicola is telling Tina to return something she was lent recently."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "Nicola is hoping she can give a lost item back to its owner."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "Nicola is asking for help to find a lost earring belonging to her."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R01",
+        "page": 2,
+        "questionNumber": 4
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-b"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r01-q05",
+      "partKey": "part-1-notices",
+      "position": 5,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Question 5 (Bikes for Hire sign):",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "Families may not find suitable bikes for everyone unless they've reserved them."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "You can always find a range of bikes for hire here."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "Bikes aren't available for customers' use in the evenings."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R01",
+        "page": 2,
+        "questionNumber": 5
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-a"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r01-q06",
+      "partKey": "part-2-matching",
+      "position": 6,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Rafa wants to produce artwork to support his art college application. He's written stories, which he'd like to publish, and wants to learn how to include drawings in them, without using a computer."
+      },
+      "sourceRef": {
+        "sourceId": "R01",
+        "page": 3,
+        "questionNumber": 6
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-b"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r01-q07",
+      "partKey": "part-2-matching",
+      "position": 7,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Simona enjoys creating art on her computer, and wants to find ways to improve the posters she makes on it. She also wants to share what she's done with other students on the course."
+      },
+      "sourceRef": {
+        "sourceId": "R01",
+        "page": 3,
+        "questionNumber": 7
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-h"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r01-q08",
+      "partKey": "part-2-matching",
+      "position": 8,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Andrei wants to try different painting techniques, and have trips to see the work of famous painters, to get ideas for his own pictures. He'd also like to try painting outdoors."
+      },
+      "sourceRef": {
+        "sourceId": "R01",
+        "page": 3,
+        "questionNumber": 8
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-d"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r01-q09",
+      "partKey": "part-2-matching",
+      "position": 9,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Nicola enjoys printing by hand. She wants to print the patterns she's created onto different materials, for her mother to make into clothes, and also learn basic printing techniques to use at home."
+      },
+      "sourceRef": {
+        "sourceId": "R01",
+        "page": 3,
+        "questionNumber": 9
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-f"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r01-q10",
+      "partKey": "part-2-matching",
+      "position": 10,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Karl enjoys taking photos of his family, and wants to use them as a basis for the art he produces. He'd like to go somewhere that also offers private lessons."
+      },
+      "sourceRef": {
+        "sourceId": "R01",
+        "page": 3,
+        "questionNumber": 10
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-a"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r01-q11",
+      "partKey": "part-3-reading",
+      "position": 11,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Donna's Dad decided not to drive the Great Ocean Road himself because",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "he realised he wouldn't enjoy the views as much."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "he thought it would be too tiring for him."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "he discovered the bus would be a cheaper option."
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "he found out the route was very challenging."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R01",
+        "page": 6,
+        "questionNumber": 11
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-d"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r01-q12",
+      "partKey": "part-3-reading",
+      "position": 12,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "When Donna saw a kangaroo along the route, she was",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "worried that it might approach her."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "amazed at the size of it."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "sad that it didn't stay with them long."
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "disappointed that she had forgotten her camera."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R01",
+        "page": 6,
+        "questionNumber": 12
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-a"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r01-q13",
+      "partKey": "part-3-reading",
+      "position": 13,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Donna says that the koala bears they saw were",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "responsible for damage to the trees."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "even more attractive than people had told her."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "more common than she'd expected."
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "very skilled at hiding away from tourists."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R01",
+        "page": 6,
+        "questionNumber": 13
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-c"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r01-q14",
+      "partKey": "part-3-reading",
+      "position": 14,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "What was Donna's opinion of the place where they stayed?",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "She found it was less comfortable than she'd hoped."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "She liked the fact that it was convenient for sightseeing."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "She enjoyed hearing the sounds of nature as she slept."
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "She was disappointed there was no restaurant nearby."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R01",
+        "page": 6,
+        "questionNumber": 14
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-b"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r01-q15",
+      "partKey": "part-3-reading",
+      "position": 15,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "What might Donna write in her blog during the trip?",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "The bus we're travelling on is pretty comfortable, with great views from the window. Grandma and Grandad are enjoying it, too!"
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "We can see quite a lot as we drive along. I just wish we could stop and get out to explore properly."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "Yesterday we went to see some huge rocks near our campsite – and we were really impressed! I'm surprised they're not well known."
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "I wasn't looking forward to camping, in case there were wild animals, but we haven't seen anything at all dangerous, so I feel silly now!"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R01",
+        "page": 6,
+        "questionNumber": 15
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-d"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r01-q16",
+      "partKey": "part-4-gapped-text",
+      "position": 16,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Gap [16]: Which sentence fits gap 16?",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "It turned out to be a small figure of a horse."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "No-one made that mistake, luckily."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "That way, everyone made sure they didn't miss anything."
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "In fact, the whole area was actually still covered in grass."
+          },
+          {
+            "id": "opt-e",
+            "label": "E",
+            "text": "It was a bit sad to see it disappear."
+          },
+          {
+            "id": "opt-f",
+            "label": "F",
+            "text": "Some people were a bit disappointed by that news."
+          },
+          {
+            "id": "opt-g",
+            "label": "G",
+            "text": "They probably imagined it was things like gold jewellery."
+          },
+          {
+            "id": "opt-h",
+            "label": "H",
+            "text": "It was a new experience for me, too."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R01",
+        "page": 7,
+        "questionNumber": 16
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-d"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r01-q17",
+      "partKey": "part-4-gapped-text",
+      "position": 17,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Gap [17]: Which sentence fits gap 17?",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "It turned out to be a small figure of a horse."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "No-one made that mistake, luckily."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "That way, everyone made sure they didn't miss anything."
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "In fact, the whole area was actually still covered in grass."
+          },
+          {
+            "id": "opt-e",
+            "label": "E",
+            "text": "It was a bit sad to see it disappear."
+          },
+          {
+            "id": "opt-f",
+            "label": "F",
+            "text": "Some people were a bit disappointed by that news."
+          },
+          {
+            "id": "opt-g",
+            "label": "G",
+            "text": "They probably imagined it was things like gold jewellery."
+          },
+          {
+            "id": "opt-h",
+            "label": "H",
+            "text": "It was a new experience for me, too."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R01",
+        "page": 7,
+        "questionNumber": 17
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-f"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r01-q18",
+      "partKey": "part-4-gapped-text",
+      "position": 18,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Gap [18]: Which sentence fits gap 18?",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "It turned out to be a small figure of a horse."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "No-one made that mistake, luckily."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "That way, everyone made sure they didn't miss anything."
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "In fact, the whole area was actually still covered in grass."
+          },
+          {
+            "id": "opt-e",
+            "label": "E",
+            "text": "It was a bit sad to see it disappear."
+          },
+          {
+            "id": "opt-f",
+            "label": "F",
+            "text": "Some people were a bit disappointed by that news."
+          },
+          {
+            "id": "opt-g",
+            "label": "G",
+            "text": "They probably imagined it was things like gold jewellery."
+          },
+          {
+            "id": "opt-h",
+            "label": "H",
+            "text": "It was a new experience for me, too."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R01",
+        "page": 7,
+        "questionNumber": 18
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-c"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r01-q19",
+      "partKey": "part-4-gapped-text",
+      "position": 19,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Gap [19]: Which sentence fits gap 19?",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "It turned out to be a small figure of a horse."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "No-one made that mistake, luckily."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "That way, everyone made sure they didn't miss anything."
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "In fact, the whole area was actually still covered in grass."
+          },
+          {
+            "id": "opt-e",
+            "label": "E",
+            "text": "It was a bit sad to see it disappear."
+          },
+          {
+            "id": "opt-f",
+            "label": "F",
+            "text": "Some people were a bit disappointed by that news."
+          },
+          {
+            "id": "opt-g",
+            "label": "G",
+            "text": "They probably imagined it was things like gold jewellery."
+          },
+          {
+            "id": "opt-h",
+            "label": "H",
+            "text": "It was a new experience for me, too."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R01",
+        "page": 7,
+        "questionNumber": 19
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-g"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r01-q20",
+      "partKey": "part-4-gapped-text",
+      "position": 20,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Gap [20]: Which sentence fits gap 20?",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "It turned out to be a small figure of a horse."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "No-one made that mistake, luckily."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "That way, everyone made sure they didn't miss anything."
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "In fact, the whole area was actually still covered in grass."
+          },
+          {
+            "id": "opt-e",
+            "label": "E",
+            "text": "It was a bit sad to see it disappear."
+          },
+          {
+            "id": "opt-f",
+            "label": "F",
+            "text": "Some people were a bit disappointed by that news."
+          },
+          {
+            "id": "opt-g",
+            "label": "G",
+            "text": "They probably imagined it was things like gold jewellery."
+          },
+          {
+            "id": "opt-h",
+            "label": "H",
+            "text": "It was a new experience for me, too."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R01",
+        "page": 7,
+        "questionNumber": 20
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-a"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r01-q21",
+      "partKey": "part-5-mc-cloze",
+      "position": 21,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Gap (21): Choose the best word to fill gap (21).",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "usual"
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "general"
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "common"
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "familiar"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R01",
+        "page": 9,
+        "questionNumber": 21
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-c"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r01-q22",
+      "partKey": "part-5-mc-cloze",
+      "position": 22,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Gap (22): Choose the best word to fill gap (22).",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "develops"
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "rises"
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "grows"
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "builds"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R01",
+        "page": 9,
+        "questionNumber": 22
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-b"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r01-q23",
+      "partKey": "part-5-mc-cloze",
+      "position": 23,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Gap (23): Choose the best word to fill gap (23).",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "located"
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "arranged"
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "contained"
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "attached"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R01",
+        "page": 9,
+        "questionNumber": 23
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-a"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r01-q24",
+      "partKey": "part-5-mc-cloze",
+      "position": 24,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Gap (24): Choose the best word to fill gap (24).",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "heavy"
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "large"
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "strong"
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "thick"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R01",
+        "page": 9,
+        "questionNumber": 24
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-d"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r01-q25",
+      "partKey": "part-5-mc-cloze",
+      "position": 25,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Gap (25): Choose the best word to fill gap (25).",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "occasion"
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "benefit"
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "opportunity"
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "ability"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R01",
+        "page": 9,
+        "questionNumber": 25
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-c"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r01-q26",
+      "partKey": "part-5-mc-cloze",
+      "position": 26,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Gap (26): Choose the best word to fill gap (26).",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "totally"
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "absolutely"
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "completely"
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "fully"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R01",
+        "page": 9,
+        "questionNumber": 26
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-b"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r01-q27",
+      "partKey": "part-6-open-cloze",
+      "position": 27,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Gap (27): That was my first visit, believe it or ____ !",
+        "placeholder": "Write one word...",
+        "maxWords": 1
+      },
+      "sourceRef": {
+        "sourceId": "R01",
+        "page": 10,
+        "questionNumber": 27
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "not"
+          ]
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "r01-q28",
+      "partKey": "part-6-open-cloze",
+      "position": 28,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Gap (28): We have to hand it ____ soon, don't we?",
+        "placeholder": "Write one word...",
+        "maxWords": 1
+      },
+      "sourceRef": {
+        "sourceId": "R01",
+        "page": 10,
+        "questionNumber": 28
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "in"
+          ]
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "r01-q29",
+      "partKey": "part-6-open-cloze",
+      "position": 29,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Gap (29): the Ancient History section, ____ the museum keeps all its ancient Egyptian stuff.",
+        "placeholder": "Write one word...",
+        "maxWords": 1
+      },
+      "sourceRef": {
+        "sourceId": "R01",
+        "page": 10,
+        "questionNumber": 29
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "where"
+          ]
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "r01-q30",
+      "partKey": "part-6-open-cloze",
+      "position": 30,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Gap (30): drew some pictures of them and then ____ some research about them online",
+        "placeholder": "Write one word...",
+        "maxWords": 1
+      },
+      "sourceRef": {
+        "sourceId": "R01",
+        "page": 10,
+        "questionNumber": 30
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "did"
+          ]
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "r01-q31",
+      "partKey": "part-6-open-cloze",
+      "position": 31,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Gap (31): In fact, ____ don't we go together?",
+        "placeholder": "Write one word...",
+        "maxWords": 1
+      },
+      "sourceRef": {
+        "sourceId": "R01",
+        "page": 10,
+        "questionNumber": 31
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "why"
+          ]
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "r01-q32",
+      "partKey": "part-6-open-cloze",
+      "position": 32,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Gap (32): I don't think you've been there before, ____ you?",
+        "placeholder": "Write one word...",
+        "maxWords": 1
+      },
+      "sourceRef": {
+        "sourceId": "R01",
+        "page": 10,
+        "questionNumber": 32
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "have"
+          ]
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    }
+  ]
+}

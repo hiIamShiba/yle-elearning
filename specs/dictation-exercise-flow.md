@@ -1,7 +1,7 @@
 # Spec — Dictation Exercise Flow (Phase 03)
 
 Status: draft (confirm payload names at phase start).  
-Scope source of truth: `phases/phase-03-dictation-engine.md`.
+See the [Dictation engine design](../docs/superpowers/specs/2026-10-12-phase-03-dictation-engine-design.md).
 
 ## 1. Routes
 

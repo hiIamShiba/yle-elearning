@@ -1,0 +1,865 @@
+{
+  "courseSlug": "b1-preliminary",
+  "skillCode": "VOCABULARY",
+  "exerciseType": "vocab_deck",
+  "slug": "vocab-topic-13-places-and-buildings",
+  "title": "Topic 13: Places and buildings",
+  "instructions": "Study the topic cards in short batches, then test yourself with Choose the meaning or Type the word.",
+  "difficulty": "B1",
+  "contentVersion": "1.0.0",
+  "source": {
+    "provider": "pet-vocab-v01",
+    "sourceUrl": null,
+    "permissionStatus": "permission-granted",
+    "attribution": "Supplied B1 PET vocabulary list (V01)"
+  },
+  "parts": [
+    {
+      "partKey": "topic-13",
+      "position": 1,
+      "title": "Topic 13: Places and buildings",
+      "instructions": "Review the English headword, reveal pronunciation and meaning, or launch a review game.",
+      "stimulus": {
+        "kind": "none"
+      },
+      "metadata": {
+        "topicNumber": 13
+      }
+    }
+  ],
+  "items": [
+    {
+      "stableKey": "topic-13-001",
+      "partKey": "topic-13",
+      "position": 1,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Apartment block",
+        "meaningVi": "chung cư",
+        "ipa": "/əˈpɑːt.mənt blɒk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 40,
+        "questionNumber": 1
+      }
+    },
+    {
+      "stableKey": "topic-13-002",
+      "partKey": "topic-13",
+      "position": 2,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Apartment building",
+        "meaningVi": "nhà căn hộ",
+        "ipa": "/əˈpɑːt.mənt ˌbɪl.dɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 40,
+        "questionNumber": 2
+      }
+    },
+    {
+      "stableKey": "topic-13-003",
+      "partKey": "topic-13",
+      "position": 3,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Bank",
+        "meaningVi": "ngân hàng",
+        "ipa": "/bæŋk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 40,
+        "questionNumber": 3
+      }
+    },
+    {
+      "stableKey": "topic-13-004",
+      "partKey": "topic-13",
+      "position": 4,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Centre bookshop",
+        "meaningVi": "nhà sách",
+        "ipa": "/ˈsen.tər ˈbʊk.ʃɒp/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 40,
+        "questionNumber": 4
+      }
+    },
+    {
+      "stableKey": "topic-13-005",
+      "partKey": "topic-13",
+      "position": 5,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Bookstore",
+        "meaningVi": "cửa hàng sách",
+        "ipa": "/ˈbʊk.stɔːr/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 40,
+        "questionNumber": 5
+      }
+    },
+    {
+      "stableKey": "topic-13-006",
+      "partKey": "topic-13",
+      "position": 6,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Building",
+        "meaningVi": "toà nhà",
+        "ipa": "/ˈbɪl.dɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 40,
+        "questionNumber": 6
+      }
+    },
+    {
+      "stableKey": "topic-13-007",
+      "partKey": "topic-13",
+      "position": 7,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Cafe /café",
+        "meaningVi": "quán cà phê",
+        "ipa": "/ˈkæf.eɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 40,
+        "questionNumber": 7
+      }
+    },
+    {
+      "stableKey": "topic-13-008",
+      "partKey": "topic-13",
+      "position": 8,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Cafeteria",
+        "meaningVi": "nhà hàng tự phục vụ",
+        "ipa": "/ˌkæf.əˈtɪə.ri.ə/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 41,
+        "questionNumber": 8
+      }
+    },
+    {
+      "stableKey": "topic-13-009",
+      "partKey": "topic-13",
+      "position": 9,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Castle",
+        "meaningVi": "lâu đài",
+        "ipa": "/ˈkɑː.səl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 41,
+        "questionNumber": 9
+      }
+    },
+    {
+      "stableKey": "topic-13-010",
+      "partKey": "topic-13",
+      "position": 10,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Cinema",
+        "meaningVi": "rạp chiếu phim",
+        "ipa": "/ˈsɪn.ə.mɑː/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 41,
+        "questionNumber": 10
+      }
+    },
+    {
+      "stableKey": "topic-13-011",
+      "partKey": "topic-13",
+      "position": 11,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Clinic",
+        "meaningVi": "phòng khám",
+        "ipa": "/ˈklɪn.ɪk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 41,
+        "questionNumber": 11
+      }
+    },
+    {
+      "stableKey": "topic-13-012",
+      "partKey": "topic-13",
+      "position": 12,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Club",
+        "meaningVi": "câu lạc bộ",
+        "ipa": "/klʌb/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 41,
+        "questionNumber": 12
+      }
+    },
+    {
+      "stableKey": "topic-13-013",
+      "partKey": "topic-13",
+      "position": 13,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "College",
+        "meaningVi": "cao đẳng",
+        "ipa": "/ˈkɒl.ɪdʒ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 41,
+        "questionNumber": 13
+      }
+    },
+    {
+      "stableKey": "topic-13-014",
+      "partKey": "topic-13",
+      "position": 14,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Cottage",
+        "meaningVi": "nhà tranh",
+        "ipa": "/ˈkɒt.ɪdʒ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 41,
+        "questionNumber": 14
+      }
+    },
+    {
+      "stableKey": "topic-13-015",
+      "partKey": "topic-13",
+      "position": 15,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Department store",
+        "meaningVi": "phòng, ban",
+        "ipa": "/dɪˈpɑːt.mənt ˌstɔːr/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 41,
+        "questionNumber": 15
+      }
+    },
+    {
+      "stableKey": "topic-13-016",
+      "partKey": "topic-13",
+      "position": 16,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Disco",
+        "meaningVi": "sàn nhảy",
+        "ipa": "/ˈdɪs.kəʊ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 41,
+        "questionNumber": 16
+      }
+    },
+    {
+      "stableKey": "topic-13-017",
+      "partKey": "topic-13",
+      "position": 17,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Elevator",
+        "meaningVi": "thang máy",
+        "ipa": "/ˈel.ɪ.veɪ.tər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 41,
+        "questionNumber": 17
+      }
+    },
+    {
+      "stableKey": "topic-13-018",
+      "partKey": "topic-13",
+      "position": 18,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Entrance",
+        "meaningVi": "lối vào",
+        "ipa": "/ˈen.trəns/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 41,
+        "questionNumber": 18
+      }
+    },
+    {
+      "stableKey": "topic-13-019",
+      "partKey": "topic-13",
+      "position": 19,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Exit",
+        "meaningVi": "lối thoát",
+        "ipa": "/ˈek.sɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 41,
+        "questionNumber": 19
+      }
+    },
+    {
+      "stableKey": "topic-13-020",
+      "partKey": "topic-13",
+      "position": 20,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Factory",
+        "meaningVi": "nhà máy",
+        "ipa": "/ˈfæk.tər.i/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 41,
+        "questionNumber": 20
+      }
+    },
+    {
+      "stableKey": "topic-13-021",
+      "partKey": "topic-13",
+      "position": 21,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Flat",
+        "meaningVi": "căn hộ",
+        "ipa": "/flæt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 41,
+        "questionNumber": 21
+      }
+    },
+    {
+      "stableKey": "topic-13-022",
+      "partKey": "topic-13",
+      "position": 22,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Gallery",
+        "meaningVi": "phòng trưng bày",
+        "ipa": "/ˈɡæl.ər.i/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 41,
+        "questionNumber": 22
+      }
+    },
+    {
+      "stableKey": "topic-13-023",
+      "partKey": "topic-13",
+      "position": 23,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Garage",
+        "meaningVi": "nhà để xe",
+        "ipa": "/ˈɡær.ɑːʒ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 41,
+        "questionNumber": 23
+      }
+    },
+    {
+      "stableKey": "topic-13-024",
+      "partKey": "topic-13",
+      "position": 24,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Grocery store",
+        "meaningVi": "tiệm tạp hoá",
+        "ipa": "/ˈɡrəʊ.sər.i ˌstɔːr/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 41,
+        "questionNumber": 24
+      }
+    },
+    {
+      "stableKey": "topic-13-025",
+      "partKey": "topic-13",
+      "position": 25,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Guest-house",
+        "meaningVi": "nhà khách",
+        "ipa": "/ˈɡest.haʊs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 41,
+        "questionNumber": 25
+      }
+    },
+    {
+      "stableKey": "topic-13-026",
+      "partKey": "topic-13",
+      "position": 26,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Hospital",
+        "meaningVi": "bệnh viện",
+        "ipa": "/ˈhɒs.pɪ.təl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 41,
+        "questionNumber": 26
+      }
+    },
+    {
+      "stableKey": "topic-13-027",
+      "partKey": "topic-13",
+      "position": 27,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Hotel",
+        "meaningVi": "khách sạn",
+        "ipa": "/həʊˈtel/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 41,
+        "questionNumber": 27
+      }
+    },
+    {
+      "stableKey": "topic-13-028",
+      "partKey": "topic-13",
+      "position": 28,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "House",
+        "meaningVi": "nhà",
+        "ipa": "/haʊs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 41,
+        "questionNumber": 28
+      }
+    },
+    {
+      "stableKey": "topic-13-029",
+      "partKey": "topic-13",
+      "position": 29,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Library",
+        "meaningVi": "thư viện",
+        "ipa": "/ˈlaɪ.brər.i/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 41,
+        "questionNumber": 29
+      }
+    },
+    {
+      "stableKey": "topic-13-030",
+      "partKey": "topic-13",
+      "position": 30,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Lift",
+        "meaningVi": "thang máy",
+        "ipa": "/lɪft/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 41,
+        "questionNumber": 30
+      }
+    },
+    {
+      "stableKey": "topic-13-031",
+      "partKey": "topic-13",
+      "position": 31,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Museum",
+        "meaningVi": "bảo tàng",
+        "ipa": "/mjuːˈziː.əm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 41,
+        "questionNumber": 31
+      }
+    },
+    {
+      "stableKey": "topic-13-032",
+      "partKey": "topic-13",
+      "position": 32,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Office",
+        "meaningVi": "căn phòng",
+        "ipa": "/ˈɒf.ɪs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 41,
+        "questionNumber": 32
+      }
+    },
+    {
+      "stableKey": "topic-13-033",
+      "partKey": "topic-13",
+      "position": 33,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Palace",
+        "meaningVi": "cung điện",
+        "ipa": "/ˈpæl.ɪs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 41,
+        "questionNumber": 33
+      }
+    },
+    {
+      "stableKey": "topic-13-034",
+      "partKey": "topic-13",
+      "position": 34,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Police station",
+        "meaningVi": "sở cảnh sát",
+        "ipa": "/pəˈliːs ˌsteɪ.ʃən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 41,
+        "questionNumber": 34
+      }
+    },
+    {
+      "stableKey": "topic-13-035",
+      "partKey": "topic-13",
+      "position": 35,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Post office",
+        "meaningVi": "bưu điện",
+        "ipa": "/ˈpəʊst ˌɒf.ɪs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 42,
+        "questionNumber": 35
+      }
+    },
+    {
+      "stableKey": "topic-13-036",
+      "partKey": "topic-13",
+      "position": 36,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Prison",
+        "meaningVi": "nhà tù",
+        "ipa": "/ˈprɪz.ən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 42,
+        "questionNumber": 36
+      }
+    },
+    {
+      "stableKey": "topic-13-037",
+      "partKey": "topic-13",
+      "position": 37,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Railway station",
+        "meaningVi": "trạm tàu xe lửa",
+        "ipa": "/ˈreɪl.weɪ ˌsteɪ.ʃən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 42,
+        "questionNumber": 37
+      }
+    },
+    {
+      "stableKey": "topic-13-038",
+      "partKey": "topic-13",
+      "position": 38,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Ruin",
+        "meaningVi": "sự đổ nát",
+        "ipa": "/ˈruː.ɪn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 42,
+        "questionNumber": 38
+      }
+    },
+    {
+      "stableKey": "topic-13-039",
+      "partKey": "topic-13",
+      "position": 39,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "School",
+        "meaningVi": "trường",
+        "ipa": "/skuːl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 42,
+        "questionNumber": 39
+      }
+    },
+    {
+      "stableKey": "topic-13-040",
+      "partKey": "topic-13",
+      "position": 40,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Shop",
+        "meaningVi": "cửa tiệm",
+        "ipa": "/ʃɒp/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 42,
+        "questionNumber": 40
+      }
+    },
+    {
+      "stableKey": "topic-13-041",
+      "partKey": "topic-13",
+      "position": 41,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Sports",
+        "meaningVi": "các môn thể thao",
+        "ipa": "/spɔːts/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 42,
+        "questionNumber": 41
+      }
+    },
+    {
+      "stableKey": "topic-13-042",
+      "partKey": "topic-13",
+      "position": 42,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Stadium",
+        "meaningVi": "sân vận động",
+        "ipa": "/ˈsteɪ.di.əm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 42,
+        "questionNumber": 42
+      }
+    },
+    {
+      "stableKey": "topic-13-043",
+      "partKey": "topic-13",
+      "position": 43,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Supermarket",
+        "meaningVi": "siêu thị",
+        "ipa": "/ˈsuː.pəˌmɑː.kɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 42,
+        "questionNumber": 43
+      }
+    },
+    {
+      "stableKey": "topic-13-044",
+      "partKey": "topic-13",
+      "position": 44,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Swimming pool",
+        "meaningVi": "bể bơi",
+        "ipa": "/ˈswɪm.ɪŋ ˌpuːl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 42,
+        "questionNumber": 44
+      }
+    },
+    {
+      "stableKey": "topic-13-045",
+      "partKey": "topic-13",
+      "position": 45,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Theatre",
+        "meaningVi": "rạp chiếu phim",
+        "ipa": "/ˈθɪə.tər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 42,
+        "questionNumber": 45
+      }
+    },
+    {
+      "stableKey": "topic-13-046",
+      "partKey": "topic-13",
+      "position": 46,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Tourist",
+        "meaningVi": "khách du lịch",
+        "ipa": "/ˈtʊə.rɪst/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 42,
+        "questionNumber": 46
+      }
+    },
+    {
+      "stableKey": "topic-13-047",
+      "partKey": "topic-13",
+      "position": 47,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Information centre",
+        "meaningVi": "quầy thông tin",
+        "ipa": "/ˌɪn.fəˈmeɪ.ʃən ˈsen.tər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 42,
+        "questionNumber": 47
+      }
+    },
+    {
+      "stableKey": "topic-13-048",
+      "partKey": "topic-13",
+      "position": 48,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "Tower",
+        "meaningVi": "toà tháp",
+        "ipa": "/taʊər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 42,
+        "questionNumber": 48
+      }
+    },
+    {
+      "stableKey": "topic-13-049",
+      "partKey": "topic-13",
+      "position": 49,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "University",
+        "meaningVi": "trường đại học",
+        "ipa": "/ˌjuː.nɪˈvɜː.sə.ti/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 42,
+        "questionNumber": 49
+      }
+    }
+  ]
+}

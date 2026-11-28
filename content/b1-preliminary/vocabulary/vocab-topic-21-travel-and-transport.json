@@ -1,0 +1,3065 @@
+{
+  "courseSlug": "b1-preliminary",
+  "skillCode": "VOCABULARY",
+  "exerciseType": "vocab_deck",
+  "slug": "vocab-topic-21-travel-and-transport",
+  "title": "Topic 21: Travel and transport",
+  "instructions": "Study the topic cards in short batches, then test yourself with Choose the meaning or Type the word.",
+  "difficulty": "B1",
+  "contentVersion": "1.0.0",
+  "source": {
+    "provider": "pet-vocab-v01",
+    "sourceUrl": null,
+    "permissionStatus": "permission-granted",
+    "attribution": "Supplied B1 PET vocabulary list (V01)"
+  },
+  "parts": [
+    {
+      "partKey": "topic-21",
+      "position": 1,
+      "title": "Topic 21: Travel and transport",
+      "instructions": "Review the English headword, reveal pronunciation and meaning, or launch a review game.",
+      "stimulus": {
+        "kind": "none"
+      },
+      "metadata": {
+        "topicNumber": 21
+      }
+    }
+  ],
+  "items": [
+    {
+      "stableKey": "topic-21-001",
+      "partKey": "topic-21",
+      "position": 1,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "abroad",
+        "meaningVi": "xuất ngoại",
+        "ipa": "/əˈbrɔːd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 59,
+        "questionNumber": 1
+      }
+    },
+    {
+      "stableKey": "topic-21-002",
+      "partKey": "topic-21",
+      "position": 2,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "accommodation",
+        "meaningVi": "chỗ ở",
+        "ipa": "/əˌkɒm.əˈdeɪ.ʃən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 59,
+        "questionNumber": 2
+      }
+    },
+    {
+      "stableKey": "topic-21-003",
+      "partKey": "topic-21",
+      "position": 3,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "(aero)/(air)plane",
+        "meaningVi": "máy bay",
+        "variants": [
+          "/plane",
+          "aero/airplane"
+        ],
+        "ipa": "(/eə.rəʊ-/,/eər/) /pleɪn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 59,
+        "questionNumber": 3
+      }
+    },
+    {
+      "stableKey": "topic-21-004",
+      "partKey": "topic-21",
+      "position": 4,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "airline",
+        "meaningVi": "hãng hàng không",
+        "ipa": "/ˈeə.laɪn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 59,
+        "questionNumber": 4
+      }
+    },
+    {
+      "stableKey": "topic-21-005",
+      "partKey": "topic-21",
+      "position": 5,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "airport",
+        "meaningVi": "sân bay",
+        "ipa": "/ˈeə.pɔːt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 59,
+        "questionNumber": 5
+      }
+    },
+    {
+      "stableKey": "topic-21-006",
+      "partKey": "topic-21",
+      "position": 6,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "ambulance",
+        "meaningVi": "xe cấp cứu",
+        "ipa": "/ˈæm.bjə.ləns/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 59,
+        "questionNumber": 6
+      }
+    },
+    {
+      "stableKey": "topic-21-007",
+      "partKey": "topic-21",
+      "position": 7,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "announcement",
+        "meaningVi": "thông báo",
+        "ipa": "/əˈnaʊns.mənt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 59,
+        "questionNumber": 7
+      }
+    },
+    {
+      "stableKey": "topic-21-008",
+      "partKey": "topic-21",
+      "position": 8,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "arrival",
+        "meaningVi": "đi đến nơi",
+        "ipa": "/əˈraɪ.vəl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 59,
+        "questionNumber": 8
+      }
+    },
+    {
+      "stableKey": "topic-21-009",
+      "partKey": "topic-21",
+      "position": 9,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "arrive",
+        "meaningVi": "đến (nơi)",
+        "ipa": "/əˈraɪv/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 59,
+        "questionNumber": 9
+      }
+    },
+    {
+      "stableKey": "topic-21-010",
+      "partKey": "topic-21",
+      "position": 10,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "at sea",
+        "meaningVi": "ở biển",
+        "ipa": "/æt siː/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 59,
+        "questionNumber": 10
+      }
+    },
+    {
+      "stableKey": "topic-21-011",
+      "partKey": "topic-21",
+      "position": 11,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "backpack",
+        "meaningVi": "ba lô",
+        "ipa": "/ˈbæk.pæk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 59,
+        "questionNumber": 11
+      }
+    },
+    {
+      "stableKey": "topic-21-012",
+      "partKey": "topic-21",
+      "position": 12,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "backpacker",
+        "meaningVi": "phượt thủ",
+        "ipa": "/ˈbæk.pæk.ər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 59,
+        "questionNumber": 12
+      }
+    },
+    {
+      "stableKey": "topic-21-013",
+      "partKey": "topic-21",
+      "position": 13,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "backpacking",
+        "meaningVi": "đi phượt",
+        "ipa": "/ˈbækˌpæk.ɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 59,
+        "questionNumber": 13
+      }
+    },
+    {
+      "stableKey": "topic-21-014",
+      "partKey": "topic-21",
+      "position": 14,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "bag",
+        "meaningVi": "cái túi",
+        "ipa": "/bæɡ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 59,
+        "questionNumber": 14
+      }
+    },
+    {
+      "stableKey": "topic-21-015",
+      "partKey": "topic-21",
+      "position": 15,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "baggage",
+        "meaningVi": "hành lí",
+        "ipa": "/ˈbæɡ.ɪdʒ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 59,
+        "questionNumber": 15
+      }
+    },
+    {
+      "stableKey": "topic-21-016",
+      "partKey": "topic-21",
+      "position": 16,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "bicycle/bike",
+        "meaningVi": "xe đạp",
+        "ipa": "/ˈbaɪ.sɪ.kəl/,/baɪk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 59,
+        "questionNumber": 16
+      }
+    },
+    {
+      "stableKey": "topic-21-017",
+      "partKey": "topic-21",
+      "position": 17,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "board",
+        "meaningVi": "lên tàu",
+        "ipa": "/bɔːd/",
+        "partOfSpeech": "v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 59,
+        "questionNumber": 17
+      }
+    },
+    {
+      "stableKey": "topic-21-018",
+      "partKey": "topic-21",
+      "position": 18,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "boarding pass",
+        "meaningVi": "vé tàu",
+        "ipa": "/ˈbɔː.dɪŋ//pɑːs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 59,
+        "questionNumber": 18
+      }
+    },
+    {
+      "stableKey": "topic-21-019",
+      "partKey": "topic-21",
+      "position": 19,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "boat",
+        "meaningVi": "tàu , thuyền",
+        "ipa": "/bəʊt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 60,
+        "questionNumber": 19
+      }
+    },
+    {
+      "stableKey": "topic-21-020",
+      "partKey": "topic-21",
+      "position": 20,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "border",
+        "meaningVi": "biên giới",
+        "ipa": "/ˈbɔː.dər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 60,
+        "questionNumber": 20
+      }
+    },
+    {
+      "stableKey": "topic-21-021",
+      "partKey": "topic-21",
+      "position": 21,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "bridge",
+        "meaningVi": "cây cầu",
+        "ipa": "/brɪdʒ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 60,
+        "questionNumber": 21
+      }
+    },
+    {
+      "stableKey": "topic-21-022",
+      "partKey": "topic-21",
+      "position": 22,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "brochure",
+        "meaningVi": "cẩm nang bỏ túi",
+        "ipa": "/ˈbrəʊ.ʃər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 60,
+        "questionNumber": 22
+      }
+    },
+    {
+      "stableKey": "topic-21-023",
+      "partKey": "topic-21",
+      "position": 23,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "bus",
+        "meaningVi": "xe buýt, xe bus",
+        "ipa": "/bʌs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 60,
+        "questionNumber": 23
+      }
+    },
+    {
+      "stableKey": "topic-21-024",
+      "partKey": "topic-21",
+      "position": 24,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "bus station",
+        "meaningVi": "trạm xe bus",
+        "ipa": "/bʌs ˈsteɪ.ʃən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 60,
+        "questionNumber": 24
+      }
+    },
+    {
+      "stableKey": "topic-21-025",
+      "partKey": "topic-21",
+      "position": 25,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "bus stop",
+        "meaningVi": "trạm dừng xe bus",
+        "ipa": "/bʌs stɒp/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 60,
+        "questionNumber": 25
+      }
+    },
+    {
+      "stableKey": "topic-21-026",
+      "partKey": "topic-21",
+      "position": 26,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "by air",
+        "meaningVi": "bằng đường hàng không",
+        "ipa": "/baɪ eər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 60,
+        "questionNumber": 26
+      }
+    },
+    {
+      "stableKey": "topic-21-027",
+      "partKey": "topic-21",
+      "position": 27,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "by land",
+        "meaningVi": "bằng đường bộ",
+        "ipa": "/baɪ lænd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 60,
+        "questionNumber": 27
+      }
+    },
+    {
+      "stableKey": "topic-21-028",
+      "partKey": "topic-21",
+      "position": 28,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "by rail",
+        "meaningVi": "bằng đường sắt",
+        "ipa": "/baɪ reɪl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 60,
+        "questionNumber": 28
+      }
+    },
+    {
+      "stableKey": "topic-21-029",
+      "partKey": "topic-21",
+      "position": 29,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "by road",
+        "meaningVi": "bằng đường bộ",
+        "ipa": "/baɪ rəʊd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 60,
+        "questionNumber": 29
+      }
+    },
+    {
+      "stableKey": "topic-21-030",
+      "partKey": "topic-21",
+      "position": 30,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "by sea",
+        "meaningVi": "bằng đường biển",
+        "ipa": "/baɪ siː/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 60,
+        "questionNumber": 30
+      }
+    },
+    {
+      "stableKey": "topic-21-031",
+      "partKey": "topic-21",
+      "position": 31,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "cab",
+        "meaningVi": "xe taxi",
+        "ipa": "/kæb/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 60,
+        "questionNumber": 31
+      }
+    },
+    {
+      "stableKey": "topic-21-032",
+      "partKey": "topic-21",
+      "position": 32,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "cabin",
+        "meaningVi": "ca-bin, buồng lái",
+        "ipa": "/ˈkæb.ɪn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 60,
+        "questionNumber": 32
+      }
+    },
+    {
+      "stableKey": "topic-21-033",
+      "partKey": "topic-21",
+      "position": 33,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "canal",
+        "meaningVi": "kênh đào",
+        "ipa": "/kəˈnæl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 60,
+        "questionNumber": 33
+      }
+    },
+    {
+      "stableKey": "topic-21-034",
+      "partKey": "topic-21",
+      "position": 34,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "capital city",
+        "meaningVi": "thủ đô",
+        "ipa": "/ˈkæp.ɪ.təl ˈsɪt.i/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 60,
+        "questionNumber": 34
+      }
+    },
+    {
+      "stableKey": "topic-21-035",
+      "partKey": "topic-21",
+      "position": 35,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "car",
+        "meaningVi": "xe ô tô",
+        "ipa": "/kɑːr/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 60,
+        "questionNumber": 35
+      }
+    },
+    {
+      "stableKey": "topic-21-036",
+      "partKey": "topic-21",
+      "position": 36,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "car alarm",
+        "meaningVi": "báo động trên xe ô tô",
+        "ipa": "/kɑːr əˈlɑːm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 60,
+        "questionNumber": 36
+      }
+    },
+    {
+      "stableKey": "topic-21-037",
+      "partKey": "topic-21",
+      "position": 37,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "car park",
+        "meaningVi": "bãi đậu xe",
+        "ipa": "/kɑːr ˈpɑːk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 60,
+        "questionNumber": 37
+      }
+    },
+    {
+      "stableKey": "topic-21-038",
+      "partKey": "topic-21",
+      "position": 38,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "case",
+        "meaningVi": "trường hợp",
+        "ipa": "/keɪs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 60,
+        "questionNumber": 38
+      }
+    },
+    {
+      "stableKey": "topic-21-039",
+      "partKey": "topic-21",
+      "position": 39,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "catch",
+        "meaningVi": "bắt (xe)",
+        "ipa": "/kætʃ/",
+        "partOfSpeech": "v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 60,
+        "questionNumber": 39
+      }
+    },
+    {
+      "stableKey": "topic-21-040",
+      "partKey": "topic-21",
+      "position": 40,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "change",
+        "meaningVi": "thay đổi",
+        "ipa": "/tʃeɪndʒ/",
+        "partOfSpeech": "v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 60,
+        "questionNumber": 40
+      }
+    },
+    {
+      "stableKey": "topic-21-041",
+      "partKey": "topic-21",
+      "position": 41,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "charter",
+        "meaningVi": "thuê (phương tiện)",
+        "ipa": "/ˈtʃɑː.tər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 60,
+        "questionNumber": 41
+      }
+    },
+    {
+      "stableKey": "topic-21-042",
+      "partKey": "topic-21",
+      "position": 42,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "check in",
+        "meaningVi": "đăng kí vào",
+        "ipa": "/’tʃek ,ɪn/",
+        "partOfSpeech": "v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 60,
+        "questionNumber": 42
+      }
+    },
+    {
+      "stableKey": "topic-21-043",
+      "partKey": "topic-21",
+      "position": 43,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "check-in",
+        "meaningVi": "thủ tục đăng kí vào",
+        "ipa": "/’tʃek ,ɪn/",
+        "partOfSpeech": "n"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 60,
+        "questionNumber": 43
+      }
+    },
+    {
+      "stableKey": "topic-21-044",
+      "partKey": "topic-21",
+      "position": 44,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "check out",
+        "meaningVi": "thủ tục trả phòng",
+        "ipa": "/’tʃek ,aʊt/",
+        "partOfSpeech": "v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 60,
+        "questionNumber": 44
+      }
+    },
+    {
+      "stableKey": "topic-21-045",
+      "partKey": "topic-21",
+      "position": 45,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "coach",
+        "meaningVi": "xe khách , xe đò",
+        "ipa": "/kəʊtʃ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 60,
+        "questionNumber": 45
+      }
+    },
+    {
+      "stableKey": "topic-21-046",
+      "partKey": "topic-21",
+      "position": 46,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "confirm",
+        "meaningVi": "xác nhận",
+        "ipa": "/kənˈfɜːm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 61,
+        "questionNumber": 46
+      }
+    },
+    {
+      "stableKey": "topic-21-047",
+      "partKey": "topic-21",
+      "position": 47,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "country",
+        "meaningVi": "đất nước",
+        "ipa": "/ˈkʌn.tri/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 61,
+        "questionNumber": 47
+      }
+    },
+    {
+      "stableKey": "topic-21-048",
+      "partKey": "topic-21",
+      "position": 48,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "crossing",
+        "meaningVi": "vạch kẻ đường",
+        "ipa": "/ˈkrɒs.ɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 61,
+        "questionNumber": 48
+      }
+    },
+    {
+      "stableKey": "topic-21-049",
+      "partKey": "topic-21",
+      "position": 49,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "crossroads",
+        "meaningVi": "ngã tư",
+        "ipa": "/ˈkrɒs.rəʊdz/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 61,
+        "questionNumber": 49
+      }
+    },
+    {
+      "stableKey": "topic-21-050",
+      "partKey": "topic-21",
+      "position": 50,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "currency",
+        "meaningVi": "đơn vị tiền tệ",
+        "ipa": "/ˈkʌr.ən.si/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 61,
+        "questionNumber": 50
+      }
+    },
+    {
+      "stableKey": "topic-21-051",
+      "partKey": "topic-21",
+      "position": 51,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "customs",
+        "meaningVi": "hải quan",
+        "ipa": "/ˈkʌs.təmz/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 61,
+        "questionNumber": 51
+      }
+    },
+    {
+      "stableKey": "topic-21-052",
+      "partKey": "topic-21",
+      "position": 52,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "cycle",
+        "meaningVi": "xe đạp (n), đạp xe (v)",
+        "ipa": "/ˈsaɪ.kəl/",
+        "partOfSpeech": "n & v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 61,
+        "questionNumber": 52
+      }
+    },
+    {
+      "stableKey": "topic-21-053",
+      "partKey": "topic-21",
+      "position": 53,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "cyclist",
+        "meaningVi": "vận động viên xe đạp",
+        "ipa": "/ˈsaɪ.klɪst/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 61,
+        "questionNumber": 53
+      }
+    },
+    {
+      "stableKey": "topic-21-054",
+      "partKey": "topic-21",
+      "position": 54,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "delay",
+        "meaningVi": "trì hoãn",
+        "ipa": "/dɪˈleɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 61,
+        "questionNumber": 54
+      }
+    },
+    {
+      "stableKey": "topic-21-055",
+      "partKey": "topic-21",
+      "position": 55,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "delayed",
+        "meaningVi": "bị trì hoãn",
+        "ipa": "/dɪˈleɪd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 61,
+        "questionNumber": 55
+      }
+    },
+    {
+      "stableKey": "topic-21-056",
+      "partKey": "topic-21",
+      "position": 56,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "deliver",
+        "meaningVi": "vận chuyển",
+        "ipa": "/dɪˈlɪv.ər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 61,
+        "questionNumber": 56
+      }
+    },
+    {
+      "stableKey": "topic-21-057",
+      "partKey": "topic-21",
+      "position": 57,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "depart",
+        "meaningVi": "khởi hành",
+        "ipa": "/dɪˈpɑːt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 61,
+        "questionNumber": 57
+      }
+    },
+    {
+      "stableKey": "topic-21-058",
+      "partKey": "topic-21",
+      "position": 58,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "departure",
+        "meaningVi": "sự khởi hành",
+        "ipa": "/dɪˈpɑː.tʃər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 61,
+        "questionNumber": 58
+      }
+    },
+    {
+      "stableKey": "topic-21-059",
+      "partKey": "topic-21",
+      "position": 59,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "destination",
+        "meaningVi": "điểm đến",
+        "ipa": "/ˌdes.tɪˈneɪ.ʃən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 61,
+        "questionNumber": 59
+      }
+    },
+    {
+      "stableKey": "topic-21-060",
+      "partKey": "topic-21",
+      "position": 60,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "direction",
+        "meaningVi": "phương hướng",
+        "ipa": "/daɪˈrek.ʃən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 61,
+        "questionNumber": 60
+      }
+    },
+    {
+      "stableKey": "topic-21-061",
+      "partKey": "topic-21",
+      "position": 61,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "document(s)",
+        "meaningVi": "tài liệu",
+        "variants": [
+          "document",
+          "documents"
+        ],
+        "ipa": "/ˈdɒk.jə.mənt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 61,
+        "questionNumber": 61
+      }
+    },
+    {
+      "stableKey": "topic-21-062",
+      "partKey": "topic-21",
+      "position": 62,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "dollar",
+        "meaningVi": "đô-la",
+        "ipa": "/ˈdɒl.ər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 61,
+        "questionNumber": 62
+      }
+    },
+    {
+      "stableKey": "topic-21-063",
+      "partKey": "topic-21",
+      "position": 63,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "double room",
+        "meaningVi": "phòng đôi",
+        "ipa": "/ˌdʌb.əl ˈruːm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 61,
+        "questionNumber": 63
+      }
+    },
+    {
+      "stableKey": "topic-21-064",
+      "partKey": "topic-21",
+      "position": 64,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "drive",
+        "meaningVi": "lái xe",
+        "ipa": "/draɪv/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 61,
+        "questionNumber": 64
+      }
+    },
+    {
+      "stableKey": "topic-21-065",
+      "partKey": "topic-21",
+      "position": 65,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "driver",
+        "meaningVi": "tài xế",
+        "ipa": "/ˈdraɪ.vər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 61,
+        "questionNumber": 65
+      }
+    },
+    {
+      "stableKey": "topic-21-066",
+      "partKey": "topic-21",
+      "position": 66,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "driving licence",
+        "meaningVi": "bằng lái xe",
+        "ipa": "/ˈdraɪ.vɪŋ ˌlaɪ.səns/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 61,
+        "questionNumber": 66
+      }
+    },
+    {
+      "stableKey": "topic-21-067",
+      "partKey": "topic-21",
+      "position": 67,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "driver's licence",
+        "meaningVi": "bằng lái xe",
+        "ipa": "/ˈdraɪ.vəz ˌlaɪ.səns/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 61,
+        "questionNumber": 67
+      }
+    },
+    {
+      "stableKey": "topic-21-068",
+      "partKey": "topic-21",
+      "position": 68,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "due",
+        "meaningVi": "bởi vì",
+        "ipa": "/dʒuː/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 61,
+        "questionNumber": 68
+      }
+    },
+    {
+      "stableKey": "topic-21-069",
+      "partKey": "topic-21",
+      "position": 69,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "duty-free",
+        "meaningVi": "miễn thuế",
+        "ipa": "/ˌdʒuː.ti ˈfriː/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 61,
+        "questionNumber": 69
+      }
+    },
+    {
+      "stableKey": "topic-21-070",
+      "partKey": "topic-21",
+      "position": 70,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "embassy",
+        "meaningVi": "đại sứ quán",
+        "ipa": "/ˈem.bə.si/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 61,
+        "questionNumber": 70
+      }
+    },
+    {
+      "stableKey": "topic-21-071",
+      "partKey": "topic-21",
+      "position": 71,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "euro",
+        "meaningVi": "euro",
+        "ipa": "/ˈjʊə.rəʊ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 61,
+        "questionNumber": 71
+      }
+    },
+    {
+      "stableKey": "topic-21-072",
+      "partKey": "topic-21",
+      "position": 72,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "exchange rate",
+        "meaningVi": "tỉ giá hối đoái",
+        "ipa": "/ɪksˈtʃeɪndʒ ˌreɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 61,
+        "questionNumber": 72
+      }
+    },
+    {
+      "stableKey": "topic-21-073",
+      "partKey": "topic-21",
+      "position": 73,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "facilities",
+        "meaningVi": "cơ sở vật chất",
+        "ipa": "/fəˈsɪl.ə.tiz/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 62,
+        "questionNumber": 73
+      }
+    },
+    {
+      "stableKey": "topic-21-074",
+      "partKey": "topic-21",
+      "position": 74,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "far",
+        "meaningVi": "xa",
+        "ipa": "/fɑːr/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 62,
+        "questionNumber": 74
+      }
+    },
+    {
+      "stableKey": "topic-21-075",
+      "partKey": "topic-21",
+      "position": 75,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "fare",
+        "meaningVi": "phí",
+        "ipa": "/feər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 62,
+        "questionNumber": 75
+      }
+    },
+    {
+      "stableKey": "topic-21-076",
+      "partKey": "topic-21",
+      "position": 76,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "ferry",
+        "meaningVi": "phà",
+        "ipa": "/ˈfer.i/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 62,
+        "questionNumber": 76
+      }
+    },
+    {
+      "stableKey": "topic-21-077",
+      "partKey": "topic-21",
+      "position": 77,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "flight",
+        "meaningVi": "chuyến bay",
+        "ipa": "/flaɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 62,
+        "questionNumber": 77
+      }
+    },
+    {
+      "stableKey": "topic-21-078",
+      "partKey": "topic-21",
+      "position": 78,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "fly",
+        "meaningVi": "bay",
+        "ipa": "/flaɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 62,
+        "questionNumber": 78
+      }
+    },
+    {
+      "stableKey": "topic-21-079",
+      "partKey": "topic-21",
+      "position": 79,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "foreign",
+        "meaningVi": "nước ngoài",
+        "ipa": "/ˈfɒr.ən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 62,
+        "questionNumber": 79
+      }
+    },
+    {
+      "stableKey": "topic-21-080",
+      "partKey": "topic-21",
+      "position": 80,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "fuel",
+        "meaningVi": "nhiên liệu",
+        "ipa": "/ˈfjuː.əl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 62,
+        "questionNumber": 80
+      }
+    },
+    {
+      "stableKey": "topic-21-081",
+      "partKey": "topic-21",
+      "position": 81,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "garage",
+        "meaningVi": "nhà để xe",
+        "ipa": "/ˈɡærɑːʒ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 62,
+        "questionNumber": 81
+      }
+    },
+    {
+      "stableKey": "topic-21-082",
+      "partKey": "topic-21",
+      "position": 82,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "gas/gas station",
+        "meaningVi": "trạm xăng",
+        "ipa": "/ˈɡæs steɪʃn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 62,
+        "questionNumber": 82
+      }
+    },
+    {
+      "stableKey": "topic-21-083",
+      "partKey": "topic-21",
+      "position": 83,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "gate",
+        "meaningVi": "cổng vào",
+        "ipa": "/ɡeɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 62,
+        "questionNumber": 83
+      }
+    },
+    {
+      "stableKey": "topic-21-084",
+      "partKey": "topic-21",
+      "position": 84,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "guest",
+        "meaningVi": "khách",
+        "ipa": "/ɡest/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 62,
+        "questionNumber": 84
+      }
+    },
+    {
+      "stableKey": "topic-21-085",
+      "partKey": "topic-21",
+      "position": 85,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "guide",
+        "meaningVi": "hướng dẫn",
+        "ipa": "/ɡaɪd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 62,
+        "questionNumber": 85
+      }
+    },
+    {
+      "stableKey": "topic-21-086",
+      "partKey": "topic-21",
+      "position": 86,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "guidebook",
+        "meaningVi": "sách hướng dẫn",
+        "ipa": "/ˈɡaɪdbʊk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 62,
+        "questionNumber": 86
+      }
+    },
+    {
+      "stableKey": "topic-21-087",
+      "partKey": "topic-21",
+      "position": 87,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "handle-bar",
+        "meaningVi": "tay lái, ghi đông (xe đạp)",
+        "ipa": "/ˈhændlbɑː(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 62,
+        "questionNumber": 87
+      }
+    },
+    {
+      "stableKey": "topic-21-088",
+      "partKey": "topic-21",
+      "position": 88,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "harbour",
+        "meaningVi": "cảng",
+        "ipa": "/ˈhɑːbə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 62,
+        "questionNumber": 88
+      }
+    },
+    {
+      "stableKey": "topic-21-089",
+      "partKey": "topic-21",
+      "position": 89,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "helicopter",
+        "meaningVi": "máy bay trực thăng",
+        "ipa": "/ˈhelɪkɒptə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 62,
+        "questionNumber": 89
+      }
+    },
+    {
+      "stableKey": "topic-21-090",
+      "partKey": "topic-21",
+      "position": 90,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "hitch-hike",
+        "meaningVi": "xin đi nhờ xe",
+        "ipa": "/ˈhɪtʃhaɪk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 62,
+        "questionNumber": 90
+      }
+    },
+    {
+      "stableKey": "topic-21-091",
+      "partKey": "topic-21",
+      "position": 91,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "hotel",
+        "meaningVi": "khách sạn",
+        "ipa": "/həʊˈtel/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 62,
+        "questionNumber": 91
+      }
+    },
+    {
+      "stableKey": "topic-21-092",
+      "partKey": "topic-21",
+      "position": 92,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "immigration",
+        "meaningVi": "sự di cư",
+        "ipa": "/ˌɪmɪˈɡreɪʃn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 62,
+        "questionNumber": 92
+      }
+    },
+    {
+      "stableKey": "topic-21-093",
+      "partKey": "topic-21",
+      "position": 93,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "jet",
+        "meaningVi": "máy bay phản lực",
+        "ipa": "/dʒet/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 62,
+        "questionNumber": 93
+      }
+    },
+    {
+      "stableKey": "topic-21-094",
+      "partKey": "topic-21",
+      "position": 94,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "journey",
+        "meaningVi": "hành trình",
+        "ipa": "/ˈdʒɜːni/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 62,
+        "questionNumber": 94
+      }
+    },
+    {
+      "stableKey": "topic-21-095",
+      "partKey": "topic-21",
+      "position": 95,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "land",
+        "meaningVi": "hạ cánh",
+        "ipa": "/lænd/",
+        "partOfSpeech": "v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 62,
+        "questionNumber": 95
+      }
+    },
+    {
+      "stableKey": "topic-21-096",
+      "partKey": "topic-21",
+      "position": 96,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "leave",
+        "meaningVi": "rời khỏi",
+        "ipa": "/liːv/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 62,
+        "questionNumber": 96
+      }
+    },
+    {
+      "stableKey": "topic-21-097",
+      "partKey": "topic-21",
+      "position": 97,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "left",
+        "meaningVi": "bên trái",
+        "ipa": "/left/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 62,
+        "questionNumber": 97
+      }
+    },
+    {
+      "stableKey": "topic-21-098",
+      "partKey": "topic-21",
+      "position": 98,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "light",
+        "meaningVi": "bên phải",
+        "ipa": "/laɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 62,
+        "questionNumber": 98
+      }
+    },
+    {
+      "stableKey": "topic-21-099",
+      "partKey": "topic-21",
+      "position": 99,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "lorry",
+        "meaningVi": "xe tải",
+        "ipa": "/ˈlɒri/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 62,
+        "questionNumber": 99
+      }
+    },
+    {
+      "stableKey": "topic-21-100",
+      "partKey": "topic-21",
+      "position": 100,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "luggage",
+        "meaningVi": "hành lí",
+        "ipa": "/ˈlʌɡɪdʒ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 63,
+        "questionNumber": 100
+      }
+    },
+    {
+      "stableKey": "topic-21-101",
+      "partKey": "topic-21",
+      "position": 101,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "machine",
+        "meaningVi": "máy móc",
+        "ipa": "/məˈʃiːn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 63,
+        "questionNumber": 101
+      }
+    },
+    {
+      "stableKey": "topic-21-102",
+      "partKey": "topic-21",
+      "position": 102,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "map",
+        "meaningVi": "bản đồ",
+        "ipa": "/mæp/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 63,
+        "questionNumber": 102
+      }
+    },
+    {
+      "stableKey": "topic-21-103",
+      "partKey": "topic-21",
+      "position": 103,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "mechanic",
+        "meaningVi": "thợ sửa máy",
+        "ipa": "/məˈkænɪk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 63,
+        "questionNumber": 103
+      }
+    },
+    {
+      "stableKey": "topic-21-104",
+      "partKey": "topic-21",
+      "position": 104,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "mirror",
+        "meaningVi": "gương",
+        "ipa": "/ˈmɪrə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 63,
+        "questionNumber": 104
+      }
+    },
+    {
+      "stableKey": "topic-21-105",
+      "partKey": "topic-21",
+      "position": 105,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "miss",
+        "meaningVi": "trễ",
+        "ipa": "/mɪs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 63,
+        "questionNumber": 105
+      }
+    },
+    {
+      "stableKey": "topic-21-106",
+      "partKey": "topic-21",
+      "position": 106,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "motorbike",
+        "meaningVi": "xe máy",
+        "ipa": "/ˈməʊtəbaɪk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 63,
+        "questionNumber": 106
+      }
+    },
+    {
+      "stableKey": "topic-21-107",
+      "partKey": "topic-21",
+      "position": 107,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "motorway",
+        "meaningVi": "đường cao tốc",
+        "ipa": "/ˈməʊtəweɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 63,
+        "questionNumber": 107
+      }
+    },
+    {
+      "stableKey": "topic-21-108",
+      "partKey": "topic-21",
+      "position": 108,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "move",
+        "meaningVi": "di chuyển",
+        "ipa": "/muːv/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 63,
+        "questionNumber": 108
+      }
+    },
+    {
+      "stableKey": "topic-21-109",
+      "partKey": "topic-21",
+      "position": 109,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "nationality",
+        "meaningVi": "quốc tịch",
+        "ipa": "/ˌnæʃəˈnæləti/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 63,
+        "questionNumber": 109
+      }
+    },
+    {
+      "stableKey": "topic-21-110",
+      "partKey": "topic-21",
+      "position": 110,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "on board",
+        "meaningVi": "trên tàu / máy bay",
+        "ipa": "/ɒn bɔːd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 63,
+        "questionNumber": 110
+      }
+    },
+    {
+      "stableKey": "topic-21-111",
+      "partKey": "topic-21",
+      "position": 111,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "on business",
+        "meaningVi": "bận , có việc",
+        "ipa": "/ɒn ˈbɪznəs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 63,
+        "questionNumber": 111
+      }
+    },
+    {
+      "stableKey": "topic-21-112",
+      "partKey": "topic-21",
+      "position": 112,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "on foot",
+        "meaningVi": "đi bộ",
+        "ipa": "/ɒn fʊt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 63,
+        "questionNumber": 112
+      }
+    },
+    {
+      "stableKey": "topic-21-113",
+      "partKey": "topic-21",
+      "position": 113,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "on holiday",
+        "meaningVi": "vào kì nghỉ",
+        "ipa": "/ɒn ˈhɒlədeɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 63,
+        "questionNumber": 113
+      }
+    },
+    {
+      "stableKey": "topic-21-114",
+      "partKey": "topic-21",
+      "position": 114,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "on time",
+        "meaningVi": "đúng giờ",
+        "ipa": "/ɒn taɪm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 63,
+        "questionNumber": 114
+      }
+    },
+    {
+      "stableKey": "topic-21-115",
+      "partKey": "topic-21",
+      "position": 115,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "on vacation",
+        "meaningVi": "đang đi nghỉ",
+        "ipa": "/ɒn veɪˈkeɪʃn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 63,
+        "questionNumber": 115
+      }
+    },
+    {
+      "stableKey": "topic-21-116",
+      "partKey": "topic-21",
+      "position": 116,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "oil",
+        "meaningVi": "dầu",
+        "ipa": "/ɔɪl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 63,
+        "questionNumber": 116
+      }
+    },
+    {
+      "stableKey": "topic-21-117",
+      "partKey": "topic-21",
+      "position": 117,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "operator",
+        "meaningVi": "người điều khiển",
+        "ipa": "/ˈɒpəreɪtə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 63,
+        "questionNumber": 117
+      }
+    },
+    {
+      "stableKey": "topic-21-118",
+      "partKey": "topic-21",
+      "position": 118,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "overnight",
+        "meaningVi": "qua đêm",
+        "ipa": "/ˌəʊvəˈnaɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 63,
+        "questionNumber": 118
+      }
+    },
+    {
+      "stableKey": "topic-21-119",
+      "partKey": "topic-21",
+      "position": 119,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "park",
+        "meaningVi": "đậu xe",
+        "ipa": "/pɑːk/",
+        "partOfSpeech": "v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 63,
+        "questionNumber": 119
+      }
+    },
+    {
+      "stableKey": "topic-21-120",
+      "partKey": "topic-21",
+      "position": 120,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "parking lot",
+        "meaningVi": "khu vực đậu xe",
+        "ipa": "/pɑːkɪŋ lɒt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 63,
+        "questionNumber": 120
+      }
+    },
+    {
+      "stableKey": "topic-21-121",
+      "partKey": "topic-21",
+      "position": 121,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "parking space",
+        "meaningVi": "khu vực đậu xe",
+        "ipa": "/pɑːkɪŋ speɪs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 63,
+        "questionNumber": 121
+      }
+    },
+    {
+      "stableKey": "topic-21-122",
+      "partKey": "topic-21",
+      "position": 122,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "passenger",
+        "meaningVi": "hành khách",
+        "ipa": "/ˈpæsɪndʒə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 63,
+        "questionNumber": 122
+      }
+    },
+    {
+      "stableKey": "topic-21-123",
+      "partKey": "topic-21",
+      "position": 123,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "passport",
+        "meaningVi": "hộ chiếu",
+        "ipa": "/ˈpɑːspɔːt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 63,
+        "questionNumber": 123
+      }
+    },
+    {
+      "stableKey": "topic-21-124",
+      "partKey": "topic-21",
+      "position": 124,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "path",
+        "meaningVi": "con đường",
+        "ipa": "/pɑːθ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 63,
+        "questionNumber": 124
+      }
+    },
+    {
+      "stableKey": "topic-21-125",
+      "partKey": "topic-21",
+      "position": 125,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "petrol",
+        "meaningVi": "xăng",
+        "ipa": "/ˈpetrəl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 63,
+        "questionNumber": 125
+      }
+    },
+    {
+      "stableKey": "topic-21-126",
+      "partKey": "topic-21",
+      "position": 126,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "petrol station",
+        "meaningVi": "trạm xăng",
+        "ipa": "/ˈpetrəl steɪʃn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 63,
+        "questionNumber": 126
+      }
+    },
+    {
+      "stableKey": "topic-21-127",
+      "partKey": "topic-21",
+      "position": 127,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "pilot",
+        "meaningVi": "phi công",
+        "ipa": "/ˈpaɪlət/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 64,
+        "questionNumber": 127
+      }
+    },
+    {
+      "stableKey": "topic-21-128",
+      "partKey": "topic-21",
+      "position": 128,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "platform",
+        "meaningVi": "sân ga",
+        "ipa": "/ˈplætfɔːm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 64,
+        "questionNumber": 128
+      }
+    },
+    {
+      "stableKey": "topic-21-129",
+      "partKey": "topic-21",
+      "position": 129,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "public transport",
+        "meaningVi": "phương tiện công cộng",
+        "ipa": "/ˌpʌblɪk ˈtrænspɔːt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 64,
+        "questionNumber": 129
+      }
+    },
+    {
+      "stableKey": "topic-21-130",
+      "partKey": "topic-21",
+      "position": 130,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "railroad",
+        "meaningVi": "đường sắt",
+        "ipa": "/ˈreɪlrəʊd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 64,
+        "questionNumber": 130
+      }
+    },
+    {
+      "stableKey": "topic-21-131",
+      "partKey": "topic-21",
+      "position": 131,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "railway",
+        "meaningVi": "đường ray",
+        "ipa": "/ˈreɪlweɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 64,
+        "questionNumber": 131
+      }
+    },
+    {
+      "stableKey": "topic-21-132",
+      "partKey": "topic-21",
+      "position": 132,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "reception",
+        "meaningVi": "sự tiếp nhận",
+        "ipa": "/rɪˈsepʃn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 64,
+        "questionNumber": 132
+      }
+    },
+    {
+      "stableKey": "topic-21-133",
+      "partKey": "topic-21",
+      "position": 133,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "repair",
+        "meaningVi": "sửa chữa",
+        "ipa": "/rɪˈpeə(r)/",
+        "partOfSpeech": "v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 64,
+        "questionNumber": 133
+      }
+    },
+    {
+      "stableKey": "topic-21-134",
+      "partKey": "topic-21",
+      "position": 134,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "reservation",
+        "meaningVi": "việc đặt chỗ",
+        "ipa": "/ˌrezəˈveɪʃn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 64,
+        "questionNumber": 134
+      }
+    },
+    {
+      "stableKey": "topic-21-135",
+      "partKey": "topic-21",
+      "position": 135,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "reserve",
+        "meaningVi": "đặt chỗ",
+        "ipa": "/rɪˈzɜːv/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 64,
+        "questionNumber": 135
+      }
+    },
+    {
+      "stableKey": "topic-21-136",
+      "partKey": "topic-21",
+      "position": 136,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "return",
+        "meaningVi": "trả lại, trở về",
+        "ipa": "/rɪˈtɜːn/",
+        "partOfSpeech": "n & v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 64,
+        "questionNumber": 136
+      }
+    },
+    {
+      "stableKey": "topic-21-137",
+      "partKey": "topic-21",
+      "position": 137,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "ride",
+        "meaningVi": "lái (xe đạp)",
+        "ipa": "/raɪd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 64,
+        "questionNumber": 137
+      }
+    },
+    {
+      "stableKey": "topic-21-138",
+      "partKey": "topic-21",
+      "position": 138,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "road sign",
+        "meaningVi": "biển báo",
+        "ipa": "/ˈrəʊd saɪn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 64,
+        "questionNumber": 138
+      }
+    },
+    {
+      "stableKey": "topic-21-139",
+      "partKey": "topic-21",
+      "position": 139,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "roundabout",
+        "meaningVi": "xòng xoay",
+        "ipa": "/ˈraʊndəbaʊt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 64,
+        "questionNumber": 139
+      }
+    },
+    {
+      "stableKey": "topic-21-140",
+      "partKey": "topic-21",
+      "position": 140,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "route",
+        "meaningVi": "tuyến đường",
+        "ipa": "/ruːt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 64,
+        "questionNumber": 140
+      }
+    },
+    {
+      "stableKey": "topic-21-141",
+      "partKey": "topic-21",
+      "position": 141,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "sail",
+        "meaningVi": "lái thuyền",
+        "ipa": "/seɪl/",
+        "partOfSpeech": "v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 64,
+        "questionNumber": 141
+      }
+    },
+    {
+      "stableKey": "topic-21-142",
+      "partKey": "topic-21",
+      "position": 142,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "scooter",
+        "meaningVi": "xe tay ga",
+        "ipa": "/ˈskuːtə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 64,
+        "questionNumber": 142
+      }
+    },
+    {
+      "stableKey": "topic-21-143",
+      "partKey": "topic-21",
+      "position": 143,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "(bus) service",
+        "meaningVi": "dịch vụ",
+        "variants": [
+          "service",
+          "bus service"
+        ],
+        "ipa": "/(bʌs)ˈsɜːvɪs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 64,
+        "questionNumber": 143
+      }
+    },
+    {
+      "stableKey": "topic-21-144",
+      "partKey": "topic-21",
+      "position": 144,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "ship",
+        "meaningVi": "thuyền",
+        "ipa": "/ʃɪp/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 64,
+        "questionNumber": 144
+      }
+    },
+    {
+      "stableKey": "topic-21-145",
+      "partKey": "topic-21",
+      "position": 145,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "sightseeing",
+        "meaningVi": "cảnh đẹp",
+        "ipa": "/ˈsaɪtsiːɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 64,
+        "questionNumber": 145
+      }
+    },
+    {
+      "stableKey": "topic-21-146",
+      "partKey": "topic-21",
+      "position": 146,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "signpost",
+        "meaningVi": "biển báo giao thông",
+        "ipa": "/ˈsaɪnpəʊst/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 64,
+        "questionNumber": 146
+      }
+    },
+    {
+      "stableKey": "topic-21-147",
+      "partKey": "topic-21",
+      "position": 147,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "single room",
+        "meaningVi": "phòng đơn",
+        "ipa": "/ˈsɪŋɡl ruːm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 64,
+        "questionNumber": 147
+      }
+    },
+    {
+      "stableKey": "topic-21-148",
+      "partKey": "topic-21",
+      "position": 148,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "speed",
+        "meaningVi": "tốc độ",
+        "ipa": "/spiːd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 64,
+        "questionNumber": 148
+      }
+    },
+    {
+      "stableKey": "topic-21-149",
+      "partKey": "topic-21",
+      "position": 149,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "subway",
+        "meaningVi": "đường hầm",
+        "ipa": "/ˈsʌbweɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 64,
+        "questionNumber": 149
+      }
+    },
+    {
+      "stableKey": "topic-21-150",
+      "partKey": "topic-21",
+      "position": 150,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "suitcase",
+        "meaningVi": "vali / hành lí",
+        "ipa": "/ˈsuːtkeɪs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 64,
+        "questionNumber": 150
+      }
+    },
+    {
+      "stableKey": "topic-21-151",
+      "partKey": "topic-21",
+      "position": 151,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "take off",
+        "meaningVi": "cất cánh",
+        "ipa": "/teɪk ɒf/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 64,
+        "questionNumber": 151
+      }
+    },
+    {
+      "stableKey": "topic-21-152",
+      "partKey": "topic-21",
+      "position": 152,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "taxi",
+        "meaningVi": "xe taxi",
+        "ipa": "/ˈtæksi/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 64,
+        "questionNumber": 152
+      }
+    },
+    {
+      "stableKey": "topic-21-153",
+      "partKey": "topic-21",
+      "position": 153,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "tour",
+        "meaningVi": "chuyến du lịch",
+        "ipa": "/tʊə(r)/",
+        "partOfSpeech": "n & v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 64,
+        "questionNumber": 153
+      }
+    },
+    {
+      "stableKey": "topic-21-154",
+      "partKey": "topic-21",
+      "position": 154,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "tour guide",
+        "meaningVi": "hướng dẫn viên du lịch",
+        "ipa": "/tʊə(r) ɡaɪd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 65,
+        "questionNumber": 154
+      }
+    },
+    {
+      "stableKey": "topic-21-155",
+      "partKey": "topic-21",
+      "position": 155,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "tourist",
+        "meaningVi": "khách du lịch",
+        "ipa": "/ˈtʊərɪst/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 65,
+        "questionNumber": 155
+      }
+    },
+    {
+      "stableKey": "topic-21-156",
+      "partKey": "topic-21",
+      "position": 156,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "tourist information centre",
+        "meaningVi": "trung tâm thông tin du lịch"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 65,
+        "questionNumber": 156
+      }
+    },
+    {
+      "stableKey": "topic-21-157",
+      "partKey": "topic-21",
+      "position": 157,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "traffic",
+        "meaningVi": "giao thông",
+        "ipa": "/ˈtræfɪk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 65,
+        "questionNumber": 157
+      }
+    },
+    {
+      "stableKey": "topic-21-158",
+      "partKey": "topic-21",
+      "position": 158,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "traffic jam",
+        "meaningVi": "kẹt xe",
+        "ipa": "/ˈtræfɪk dʒæm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 65,
+        "questionNumber": 158
+      }
+    },
+    {
+      "stableKey": "topic-21-159",
+      "partKey": "topic-21",
+      "position": 159,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "traffic lights",
+        "meaningVi": "đèn giao thông",
+        "ipa": "/ˈtræfɪk laɪts/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 65,
+        "questionNumber": 159
+      }
+    },
+    {
+      "stableKey": "topic-21-160",
+      "partKey": "topic-21",
+      "position": 160,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "train",
+        "meaningVi": "tàu (lửa)",
+        "ipa": "/treɪn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 65,
+        "questionNumber": 160
+      }
+    },
+    {
+      "stableKey": "topic-21-161",
+      "partKey": "topic-21",
+      "position": 161,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "tram",
+        "meaningVi": "xe điện",
+        "ipa": "/træm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 65,
+        "questionNumber": 161
+      }
+    },
+    {
+      "stableKey": "topic-21-162",
+      "partKey": "topic-21",
+      "position": 162,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "translate",
+        "meaningVi": "dịch",
+        "ipa": "/trænzˈleɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 65,
+        "questionNumber": 162
+      }
+    },
+    {
+      "stableKey": "topic-21-163",
+      "partKey": "topic-21",
+      "position": 163,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "translation",
+        "meaningVi": "dịch",
+        "ipa": "/trænzˈleɪʃn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 65,
+        "questionNumber": 163
+      }
+    },
+    {
+      "stableKey": "topic-21-164",
+      "partKey": "topic-21",
+      "position": 164,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "travel",
+        "meaningVi": "đi du lịch",
+        "ipa": "/ˈtrævl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 65,
+        "questionNumber": 164
+      }
+    },
+    {
+      "stableKey": "topic-21-165",
+      "partKey": "topic-21",
+      "position": 165,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "trip",
+        "meaningVi": "chuyến du lịch",
+        "ipa": "/trɪp/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 65,
+        "questionNumber": 165
+      }
+    },
+    {
+      "stableKey": "topic-21-166",
+      "partKey": "topic-21",
+      "position": 166,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "tunnel",
+        "meaningVi": "đường hầm",
+        "ipa": "/ˈtʌnl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 65,
+        "questionNumber": 166
+      }
+    },
+    {
+      "stableKey": "topic-21-167",
+      "partKey": "topic-21",
+      "position": 167,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "tyre/tire",
+        "meaningVi": "lốp xe",
+        "ipa": "/ˈtaɪə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 65,
+        "questionNumber": 167
+      }
+    },
+    {
+      "stableKey": "topic-21-168",
+      "partKey": "topic-21",
+      "position": 168,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "underground",
+        "meaningVi": "dưới lòng đất",
+        "ipa": "/ˌʌndəˈɡraʊnd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 65,
+        "questionNumber": 168
+      }
+    },
+    {
+      "stableKey": "topic-21-169",
+      "partKey": "topic-21",
+      "position": 169,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "vehicle",
+        "meaningVi": "phương tiện",
+        "ipa": "/ˈviːəkl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 65,
+        "questionNumber": 169
+      }
+    },
+    {
+      "stableKey": "topic-21-170",
+      "partKey": "topic-21",
+      "position": 170,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "visa",
+        "meaningVi": "visa",
+        "ipa": "/ˈviːzə/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 65,
+        "questionNumber": 170
+      }
+    },
+    {
+      "stableKey": "topic-21-171",
+      "partKey": "topic-21",
+      "position": 171,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "visit",
+        "meaningVi": "tham quan",
+        "ipa": "/ˈvɪzɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 65,
+        "questionNumber": 171
+      }
+    },
+    {
+      "stableKey": "topic-21-172",
+      "partKey": "topic-21",
+      "position": 172,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "visitor",
+        "meaningVi": "người tham quan",
+        "ipa": "/ˈvɪzɪtə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 65,
+        "questionNumber": 172
+      }
+    },
+    {
+      "stableKey": "topic-21-173",
+      "partKey": "topic-21",
+      "position": 173,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "waiting room",
+        "meaningVi": "phòng chờ",
+        "ipa": "/ˈweɪtɪŋ ruːm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 65,
+        "questionNumber": 173
+      }
+    },
+    {
+      "stableKey": "topic-21-174",
+      "partKey": "topic-21",
+      "position": 174,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "way",
+        "meaningVi": "đường đi",
+        "ipa": "/weɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 65,
+        "questionNumber": 174
+      }
+    },
+    {
+      "stableKey": "topic-21-175",
+      "partKey": "topic-21",
+      "position": 175,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "wheel",
+        "meaningVi": "bánh xe",
+        "ipa": "/wiːl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 65,
+        "questionNumber": 175
+      }
+    },
+    {
+      "stableKey": "topic-21-176",
+      "partKey": "topic-21",
+      "position": 176,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "window",
+        "meaningVi": "cửa sổ",
+        "ipa": "/ˈwɪndəʊ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 65,
+        "questionNumber": 176
+      }
+    },
+    {
+      "stableKey": "topic-21-177",
+      "partKey": "topic-21",
+      "position": 177,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "windscreen",
+        "meaningVi": "kính chắn gió",
+        "ipa": "/ˈwɪndskriːn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 65,
+        "questionNumber": 177
+      }
+    }
+  ]
+}

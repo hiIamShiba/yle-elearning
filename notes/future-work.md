@@ -312,3 +312,10 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
   56 kbps mono, ~7.4 min), gitignored and overridable with `E2E_SAMPLE_AUDIO`. The E2E suite uploads
   it for real, so the MP3 byte path is covered — verified passing. Its provenance is still open; see
   **Sample MP3 provenance** under Later phases.
+
+## B1 Preliminary batch rollout (28 November 2026)
+
+- **Operator production deploy & attribution text:** All 34 B1 structured JSONs (`content/b1-preliminary/{vocabulary,grammar,reading,listening}/`) and Listening media assets (`data/working/listening/media-manifest.json`) are prepared and verified locally. Before running live publication:
+  1. Upload the 100 Listening media objects (16 MP3s including `A34`/`A44` derivatives + 84 Part 1 PNGs) and register `media_assets` via `node --import ./scripts/content-loader.mjs --env-file-if-exists=.env.local scripts/upload-listening-media.ts --actor <teacher-or-admin-uuid>`.
+  2. Import and publish all 34 exercises under `b1-preliminary` via `node --import ./scripts/content-loader.mjs --env-file-if-exists=.env.local scripts/seed-b1-preliminary.ts --actor <teacher-or-admin-uuid> --publish`.
+  3. Finalize printed source attribution strings (`source.attribution`) for `V01`, `G01`, `R01`–`R04`, and `L01`–`L04` once supplied.

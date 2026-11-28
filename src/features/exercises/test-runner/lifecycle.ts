@@ -1,0 +1,448 @@
+import { z } from "zod";
+import { itemAnswerKeySchema } from "@/features/exercises/contracts/schemas";
+import { gradeStructuredSubmission } from "@/features/exercises/grading/grade-item";
+import {
+  resolveMaxDurationMinutes,
+  validateTestDurationMinutes,
+} from "@/features/exercises/test-runner/constants";
+import type {
+  ActiveTimedAttempt,
+  FinalizedTimedTestResult,
+  FinalizeTimedTestResult,
+  SaveTimedAnswersResult,
+  SavedTestResponse,
+  StartTimedTestResult,
+  TimedTestInitialState,
+} from "@/features/exercises/test-runner/types";
+import type { Json } from "@/lib/supabase/database.types";
+import type { getSupabaseAdminClient } from "@/lib/supabase/admin";
+
+type AdminClient = ReturnType<typeof getSupabaseAdminClient>;
+
+const rpcAnswersSchema = z.array(
+  z.object({
+    exerciseItemId: z.string(),
+    response: z.object({
+      optionId: z.string().optional(),
+      text: z.string().optional(),
+    }),
+  }),
+);
+
+function mapRpcAnswers(raw: unknown): Record<string, SavedTestResponse> {
+  const parsed = rpcAnswersSchema.safeParse(raw);
+  if (!parsed.success) return {};
+  const mapped: Record<string, SavedTestResponse> = {};
+  for (const entry of parsed.data) {
+    mapped[entry.exerciseItemId] = entry.response;
+  }
+  return mapped;
+}
+
+function hasCommittedResponse(response: SavedTestResponse | undefined): boolean {
+  return Boolean(response?.optionId?.trim() || response?.text?.trim());
+}
+
+async function readFinalizedReceipt(
+  admin: AdminClient,
+  attemptId: string,
+  userId: string,
+): Promise<FinalizedTimedTestResult | null> {
+  const { data, error } = await admin
+    .from("exercise_submission_receipts")
+    .select("user_id, result")
+    .eq("submission_id", attemptId)
+    .maybeSingle();
+  if (error || !data || data.user_id !== userId) return null;
+  return data.result as unknown as FinalizedTimedTestResult;
+}
+
+export async function loadActiveTimedAttempt(
+  admin: AdminClient,
+  args: { userId: string; exerciseId: string },
+  nowOverride?: Date,
+): Promise<TimedTestInitialState> {
+  const nowIso = nowOverride?.toISOString() ?? null;
+  const { data, error } = await admin.rpc("load_active_timed_attempt", {
+    p_user_id: args.userId,
+    p_exercise_id: args.exerciseId,
+    ...(nowIso ? { p_now: nowIso } : {}),
+  });
+
+  if (error || !data || typeof data !== "object" || Array.isArray(data)) {
+    return { status: "setup" };
+  }
+
+  const payload = data as Record<string, unknown>;
+  if (payload.status === "none") {
+    return { status: "setup" };
+  }
+
+  const attemptId = String(payload.attemptId ?? "");
+  if (payload.status === "expired_pending" && attemptId) {
+    const finalized = await finalizeTimedAttempt(
+      admin,
+      {
+        attemptId,
+        userId: args.userId,
+        reason: "expired",
+      },
+      nowOverride,
+    );
+    if (finalized.ok) {
+      return { status: "expired_finalized", result: finalized };
+    }
+    return { status: "setup" };
+  }
+
+  if (payload.status === "active" && attemptId) {
+    const attempt: ActiveTimedAttempt = {
+      attemptId,
+      startedAt: String(payload.startedAt),
+      expiresAt: payload.expiresAt ? String(payload.expiresAt) : null,
+      durationMinutes: typeof payload.durationMinutes === "number" ? payload.durationMinutes : null,
+      answers: mapRpcAnswers(payload.answers),
+    };
+    return { status: "active", attempt };
+  }
+
+  return { status: "setup" };
+}
+
+export async function startTimedAttempt(
+  admin: AdminClient,
+  args: {
+    userId: string;
+    exerciseId: string;
+    assignmentId?: string | null;
+    durationMinutes: number | null;
+  },
+  nowOverride?: Date,
+): Promise<StartTimedTestResult> {
+  const { data: exercise, error: exerciseError } = await admin
+    .from("exercises")
+    .select("id, exercise_type, settings, is_published")
+    .eq("id", args.exerciseId)
+    .maybeSingle();
+
+  if (
+    exerciseError ||
+    !exercise ||
+    !exercise.is_published ||
+    (exercise.exercise_type !== "reading_test" && exercise.exercise_type !== "listening_test")
+  ) {
+    return { ok: false, error: "Exercise unavailable." };
+  }
+
+  if (args.durationMinutes !== null) {
+    const settings =
+      exercise.settings && typeof exercise.settings === "object" && !Array.isArray(exercise.settings)
+        ? (exercise.settings as Record<string, unknown>)
+        : {};
+    const maxAllowed = resolveMaxDurationMinutes(settings);
+    const valid = validateTestDurationMinutes(args.durationMinutes, maxAllowed);
+    if (!valid.ok) {
+      return { ok: false, error: valid.error };
+    }
+  }
+
+  const nowIso = nowOverride?.toISOString() ?? null;
+  const { data, error } = await admin.rpc("start_timed_attempt", {
+    p_user_id: args.userId,
+    p_exercise_id: args.exerciseId,
+    p_assignment_id: args.assignmentId ?? (null as unknown as string),
+    p_duration_minutes: args.durationMinutes ?? (null as unknown as number),
+    ...(nowIso ? { p_now: nowIso } : {}),
+  });
+
+  if (error || !data || typeof data !== "object" || Array.isArray(data)) {
+    return { ok: false, error: "Could not start the test. Please try again." };
+  }
+
+  const payload = data as Record<string, unknown>;
+  const attemptId = String(payload.attemptId ?? "");
+  if (!attemptId) {
+    return { ok: false, error: "Could not start the test." };
+  }
+
+  if (payload.status === "expired_pending") {
+    const finalized = await finalizeTimedAttempt(
+      admin,
+      { attemptId, userId: args.userId, reason: "expired" },
+      nowOverride,
+    );
+    if (!finalized.ok) return finalized;
+    return { ok: true, state: { status: "expired_finalized", result: finalized } };
+  }
+
+  return {
+    ok: true,
+    state: {
+      status: "active",
+      attempt: {
+        attemptId,
+        startedAt: String(payload.startedAt),
+        expiresAt: payload.expiresAt ? String(payload.expiresAt) : null,
+        durationMinutes: typeof payload.durationMinutes === "number" ? payload.durationMinutes : null,
+        answers: mapRpcAnswers(payload.answers),
+      },
+    },
+  };
+}
+
+export async function saveTimedAttemptAnswers(
+  admin: AdminClient,
+  args: {
+    attemptId: string;
+    userId: string;
+    responses: Array<{ exerciseItemId: string; optionId?: string; text?: string }>;
+  },
+  nowOverride?: Date,
+): Promise<SaveTimedAnswersResult> {
+  const payloadAnswers = args.responses.map((entry) => ({
+    exerciseItemId: entry.exerciseItemId,
+    response: {
+      ...(entry.optionId !== undefined ? { optionId: entry.optionId } : {}),
+      ...(entry.text !== undefined ? { text: entry.text } : {}),
+    },
+  }));
+
+  const nowIso = nowOverride?.toISOString() ?? null;
+  const { data, error } = await admin.rpc("save_timed_attempt_answers", {
+    p_attempt_id: args.attemptId,
+    p_user_id: args.userId,
+    p_answers: payloadAnswers as Json,
+    ...(nowIso ? { p_now: nowIso } : {}),
+  });
+
+  if (error || !data || typeof data !== "object" || Array.isArray(data)) {
+    return { ok: false, error: "Could not save your answers." };
+  }
+
+  const result = data as Record<string, unknown>;
+  if (result.status === "already_finalized") {
+    const receipt = await readFinalizedReceipt(admin, args.attemptId, args.userId);
+    if (receipt) {
+      return { ok: true, status: "already_finalized", result: receipt };
+    }
+    return { ok: false, error: "Attempt already submitted." };
+  }
+
+  if (result.status === "expired") {
+    return { ok: true, status: "expired" };
+  }
+
+  return { ok: true, status: "saved", savedAt: String(result.savedAt ?? new Date().toISOString()) };
+}
+
+export async function finalizeTimedAttempt(
+  admin: AdminClient,
+  args: {
+    attemptId: string;
+    userId: string;
+    responses?: Array<{ exerciseItemId: string; optionId?: string; text?: string }>;
+    reason: "manual" | "expired";
+  },
+  nowOverride?: Date,
+): Promise<FinalizeTimedTestResult> {
+  const existingReceipt = await readFinalizedReceipt(admin, args.attemptId, args.userId);
+  if (existingReceipt) return existingReceipt;
+
+  const { data: attemptRow, error: attemptError } = await admin
+    .from("attempts")
+    .select("id, user_id, exercise_id, started_at, expires_at, submitted_at, metadata")
+    .eq("id", args.attemptId)
+    .maybeSingle();
+
+  if (attemptError || !attemptRow || attemptRow.user_id !== args.userId) {
+    return { ok: false, error: "Attempt unavailable." };
+  }
+
+  const meta =
+    attemptRow.metadata && typeof attemptRow.metadata === "object" && !Array.isArray(attemptRow.metadata)
+      ? (attemptRow.metadata as Record<string, unknown>)
+      : {};
+  if (meta.runner !== "timed_test") {
+    return { ok: false, error: "Attempt unavailable." };
+  }
+
+  let effectiveReason: "manual" | "expired" = args.reason;
+  const nowMs = nowOverride ? nowOverride.getTime() : Date.now();
+  if (attemptRow.expires_at && nowMs > Date.parse(attemptRow.expires_at)) {
+    effectiveReason = "expired";
+  }
+
+  // Only persist incoming manual answers when before the server deadline.
+  if (args.responses?.length && effectiveReason === "manual") {
+    const saveRes = await saveTimedAttemptAnswers(
+      admin,
+      {
+        attemptId: args.attemptId,
+        userId: args.userId,
+        responses: args.responses,
+      },
+      nowOverride,
+    );
+    if (!saveRes.ok) {
+      return saveRes;
+    }
+    if (saveRes.status === "already_finalized") {
+      return saveRes.result;
+    }
+    if (saveRes.status === "expired") {
+      effectiveReason = "expired";
+    }
+  }
+
+  const [{ data: items, error: itemsError }, { data: keys, error: keyError }] = await Promise.all([
+    admin
+      .from("exercise_items")
+      .select("id, position, item_kind")
+      .eq("exercise_id", attemptRow.exercise_id)
+      .order("position")
+      .order("id"),
+    admin
+      .from("answer_keys")
+      .select("exercise_item_id, answer, scoring_config, exercise_items!inner(exercise_id)")
+      .eq("exercise_items.exercise_id", attemptRow.exercise_id),
+  ]);
+
+  if (itemsError || keyError || !items?.length || !keys) {
+    return { ok: false, error: "Exercise unavailable. Please notify your teacher." };
+  }
+
+  const keyMap = new Map(keys.map((entry) => [entry.exercise_item_id, entry]));
+  const gradableItems: Array<{
+    id: string;
+    itemKind: "question" | "self_check";
+    answerKey: z.infer<typeof itemAnswerKeySchema>;
+  }> = [];
+
+  for (const item of items) {
+    if (item.item_kind !== "question" && item.item_kind !== "self_check") continue;
+    const key = keyMap.get(item.id);
+    const parsedKey = key
+      ? itemAnswerKeySchema.safeParse({ answer: key.answer, scoringConfig: key.scoring_config })
+      : null;
+    if (!parsedKey?.success) {
+      return { ok: false, error: "Exercise unavailable. Please notify your teacher." };
+    }
+    gradableItems.push({
+      id: item.id,
+      itemKind: item.item_kind,
+      answerKey: parsedKey.data,
+    });
+  }
+
+  const expectedSnapshot = items.map((item) => {
+    const key = keyMap.get(item.id);
+    return {
+      id: item.id,
+      kind: item.item_kind,
+      answer: key?.answer ?? null,
+      config: key?.scoring_config ?? null,
+    };
+  });
+
+  for (let pass = 0; pass < 2; pass += 1) {
+    const { data: persistedRows, error: persistedError } = await admin
+      .from("attempt_answers")
+      .select("exercise_item_id, response, answered_at")
+      .eq("attempt_id", args.attemptId)
+      .order("answered_at", { ascending: false });
+
+    if (persistedError || !persistedRows) {
+      return { ok: false, error: "Could not read saved answers." };
+    }
+
+    // Keep exact raw PostgREST timestamp string so microsecond comparison in SQL matches.
+    const expectedLatestSave = persistedRows[0]?.answered_at ?? null;
+    const savedMap = new Map<string, { response: SavedTestResponse; answeredAt: string }>();
+    for (const row of persistedRows) {
+      const respObj =
+        row.response && typeof row.response === "object" && !Array.isArray(row.response)
+          ? (row.response as SavedTestResponse)
+          : {};
+      savedMap.set(row.exercise_item_id, { response: respObj, answeredAt: row.answered_at });
+    }
+
+    let answeredCount = 0;
+    let unansweredCount = 0;
+    const structuredResponses = gradableItems.map((item) => {
+      const saved = savedMap.get(item.id)?.response;
+      if (hasCommittedResponse(saved)) {
+        answeredCount += 1;
+      } else {
+        unansweredCount += 1;
+      }
+      return {
+        exerciseItemId: item.id,
+        ...(saved?.optionId !== undefined ? { optionId: saved.optionId } : {}),
+        ...(saved?.text !== undefined ? { text: saved.text } : {}),
+      };
+    });
+
+    const graded = gradeStructuredSubmission({
+      items: gradableItems,
+      responses: structuredResponses,
+    });
+
+    const resultPayload: FinalizedTimedTestResult = {
+      ok: true,
+      attemptId: args.attemptId,
+      finalizationReason: effectiveReason,
+      score: graded.score,
+      maxScore: graded.maxScore,
+      answeredCount,
+      unansweredCount,
+      items: graded.items,
+    };
+
+    const pAnswers = graded.items.map((gradedItem) => {
+      const saved = savedMap.get(gradedItem.exerciseItemId);
+      const responseJson: Json = saved
+        ? {
+            ...(saved.response.optionId !== undefined ? { optionId: saved.response.optionId } : {}),
+            ...(saved.response.text !== undefined ? { text: saved.response.text } : {}),
+          }
+        : {};
+      return {
+        exercise_item_id: gradedItem.exerciseItemId,
+        response: responseJson,
+        answered_at: saved?.answeredAt ?? attemptRow.started_at,
+        score: gradedItem.score,
+        is_correct: gradedItem.isCorrect,
+        feedback: gradedItem.feedback,
+      };
+    });
+
+    const nowIso = nowOverride?.toISOString() ?? null;
+    const { data: committed, error: commitError } = await admin.rpc("commit_timed_attempt_finalization", {
+      p_attempt_id: args.attemptId,
+      p_user_id: args.userId,
+      p_expected: expectedSnapshot as Json,
+      p_answers: pAnswers as Json,
+      p_score: graded.score,
+      p_max_score: graded.maxScore,
+      p_result: resultPayload as Json,
+      p_finalization_reason: effectiveReason,
+      ...(expectedLatestSave ? { p_expected_latest_save: expectedLatestSave } : {}),
+      ...(nowIso ? { p_now: nowIso } : {}),
+    });
+
+    if (!commitError && committed) {
+      return committed as unknown as FinalizedTimedTestResult;
+    }
+
+    const msg = commitError?.message ?? "";
+    if (msg.includes("answers_changed_retry") && pass === 0) {
+      continue;
+    }
+
+    const fallbackReceipt = await readFinalizedReceipt(admin, args.attemptId, args.userId);
+    if (fallbackReceipt) return fallbackReceipt;
+    return { ok: false, error: "Could not finalize your test. Please try again." };
+  }
+
+  return { ok: false, error: "Could not finalize your test. Please try again." };
+}

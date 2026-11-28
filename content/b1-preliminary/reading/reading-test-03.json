@@ -1,0 +1,1544 @@
+{
+  "courseSlug": "b1-preliminary",
+  "skillCode": "READING",
+  "exerciseType": "reading_test",
+  "slug": "reading-test-03",
+  "title": "B1 Preliminary Reading — Test 3",
+  "instructions": "Complete all six parts of this B1 Preliminary Reading paper. You can set a custom time limit or practise untimed.",
+  "difficulty": "B1",
+  "contentVersion": "1.0.0",
+  "settings": {
+    "defaultDurationMinutes": 45,
+    "maxDurationMinutes": 90
+  },
+  "source": {
+    "provider": "pet-trainer-r03",
+    "sourceUrl": null,
+    "permissionStatus": "permission-granted",
+    "attribution": "B1 Preliminary Exam Practice Reading (R03)"
+  },
+  "parts": [
+    {
+      "partKey": "part-1-notices",
+      "position": 1,
+      "title": "Part 1: Signs, Notices & Short Messages (Q1–5)",
+      "instructions": "Look at the text in each question. What does it say? Choose the correct letter A, B or C.",
+      "stimulus": {
+        "kind": "notices",
+        "cards": [
+          {
+            "id": "notice-1",
+            "label": "Question 1 · Poster",
+            "heading": "Toni's Pizza Bar",
+            "body": "Want to enjoy a pizza with your friends?\nThis week only – special offers on our giant pizzas."
+          },
+          {
+            "id": "notice-2",
+            "label": "Question 2 · New Message",
+            "heading": "From: Mrs Walsh, head teacher · To: All students",
+            "body": "Lots of you have got in touch with me, with good ideas for increasing recycling around the school. I'll announce which ones we've chosen in the hall this afternoon."
+          },
+          {
+            "id": "notice-3",
+            "label": "Question 3 · Text message",
+            "heading": "From: Sarah · To: Tim",
+            "body": "Tim\nI'm going to a tree-planting day tomorrow, to help the environment by increasing the number of trees. If you're interested, come along – and bring some friends, if they'd also like to help!\nSarah"
+          },
+          {
+            "id": "notice-4",
+            "label": "Question 4 · Shop Notice",
+            "heading": "BROWN'S BOOKS",
+            "body": "Everything must go!\nMoving to a new location in town\nAll goods, including books, half-price this week."
+          },
+          {
+            "id": "notice-5",
+            "label": "Question 5 · Text message",
+            "heading": "From: Carrie · To: Mum",
+            "body": "Mum,\nAre you at work? I thought I'd put my gym kit in my room – and it's not in the washing machine either. Could it still be in your car?\nCall me?\nThanks!\nCarrie"
+          }
+        ]
+      },
+      "metadata": {
+        "sourceId": "R03",
+        "pages": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "partKey": "part-2-matching",
+      "position": 2,
+      "title": "Part 2: Matching People to Descriptions (Q6–10)",
+      "instructions": "The people below all want to watch an animated film. Decide which film A–H would be the most suitable for each person.",
+      "stimulus": {
+        "kind": "option_bank",
+        "heading": "Reviews of animated films",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "Aero — You'll want to see this film again and again, with a wonderful cast of animals, and folk music soundtrack sung by studio performers. And you'll learn something new about the characters each time you watch. Based on the book by a well-known author, it's a favourite for all the family."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "Magic Makers — This is a gentle film about a village of animals who all help each other through life – but things don't always go at all as they expected. In fact, they're usually far better! A beautiful, funny film with great songs you won't forget. You'll never get tired of watching it!"
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "Imagining — While you're watching this beautiful film, you'll also be entertained by the wonderful piano and violin music that accompanies it. It's a film for the whole family, including young children, to sit down and see together. And everyone will find that they have something in common with the people in the film."
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "The Dance — Although they haven't been together for long, a group of brave dancers decide to put on a performance, and their experiences are both funny and sad. The film's message is particularly suitable for teenagers, and the animation, in the form of old-fashioned cartoons rather than created by computers, is spectacular."
+          },
+          {
+            "id": "opt-e",
+            "label": "E",
+            "text": "Roundabout — The pictures are so fantastic, they almost need nothing more than the piano music that accompanies them. The film focuses on some brave friends who come together to support each other in various ways, and the well-known performers saying their words bring something really special to it. The film has lots to teach teenagers."
+          },
+          {
+            "id": "opt-f",
+            "label": "F",
+            "text": "Terry — The pop music in this film is great, as it features the voices of top performers. The film follows a friendly tiger in the jungle, who becomes a hero to his friends. This film first came out in the 70s, and the graphics in this beautiful film have changed very little."
+          },
+          {
+            "id": "opt-g",
+            "label": "G",
+            "text": "Rainbow — The whole family will sing along to the songs by well-known performers in this film. Choose which of the characters is most like you – and who's your hero! From the book by teenagers' author Dylan Peters, it's been a favourite with audiences since it came out years ago."
+          },
+          {
+            "id": "opt-h",
+            "label": "H",
+            "text": "Constanz — This beautiful film, with simple graphics, is based on the well-known novel, which has become very popular in school classrooms. Although it's full of comedy situations and surprises from beginning to end, the film also has a serious message, and will leave you with something to think about after you've watched it."
+          }
+        ]
+      },
+      "metadata": {
+        "sourceId": "R03",
+        "pages": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "partKey": "part-3-reading",
+      "position": 3,
+      "title": "Part 3: Reading Comprehension (Q11–15)",
+      "instructions": "Read the text and questions below. For each question, choose the correct answer A, B, C or D.",
+      "stimulus": {
+        "kind": "passage",
+        "title": "Karina Moore – teenage high diver!",
+        "paragraphs": [
+          "Several times a week, teenager Karina Moore trains at her local pool to jump from the high-diving board into the water – in an attempt to become a national diving champion.",
+          "Karina first learned about diving during a family break in Spain, where the resort's pool had a high-diving board. Young people were diving off it, and it looked fun, but Karina didn't join in, even though she was a strong swimmer. Then after returning home, she discovered a long-distance runner she'd always admired had started diving for relaxation – so she became more interested.",
+          "Karina joined a beginners' diving class at her local pool. They had several sessions jumping onto soft materials before trying the high board. 'The water looked a long way down,' says Karina, 'but after our training, I felt I'd handle it – without injuring myself! They'd warned me I'd land in the water fast – at around 60 kph – but I was prepared. I couldn't wait to get started – although the others weren't so keen! Anyway, I wasn't disappointed by the experience.'",
+          "In Karina's area, there's now lots of interest in high diving, but it's sometimes difficult for swimmers to find suitable practice facilities. Although the pools are deep enough, they're in use so often by diving clubs that other people don't get opportunities to practise. Fortunately, though, Karina's coach noticed her talent and helped her develop her techniques. After only two years, she's winning competitions in her area.",
+          "But what's it like to concentrate so much on diving? 'I train 20 hours a week,' says Karina, 'and I won't pretend it's easy – you have to enjoy it to spend so much time doing it! It's not easy for my parents either, though – they drive me to training sessions early in the morning, and that costs money. But they've had financial help from sports organisations, luckily. And my schoolwork and social life are good. I still meet my mates – and there's always the phone! The only thing I hadn't realised was that the pool water would damage my hair – I used to love my long hair, but I've had to cut it short because it looked awful! But I'll definitely keep on diving!'"
+        ]
+      },
+      "metadata": {
+        "sourceId": "R03",
+        "pages": [
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "partKey": "part-4-gapped-text",
+      "position": 4,
+      "title": "Part 4: Gapped Text (Q16–20)",
+      "instructions": "Five sentences have been removed from the text below. For each gap, choose the correct sentence A–H. There are three extra sentences which you do not need to use.",
+      "stimulus": {
+        "kind": "passage",
+        "title": "Computer game exhibition",
+        "paragraphs": [
+          "Have you ever tried playing the kind of video games that your parents played? The Museum of Science in Manchester, in the UK, has held an exhibition for the last few years, which invites visitors to do exactly that. It offers them the chance to play games from the last 40 years, in various sessions throughout the day.",
+          "These video games sessions have now become one of the main attractions of the museum. They are full of people every day, playing a wide range of games.",
+          "[16] For parents, for example, these are usually the games they used to play in their childhood.",
+          "There's also an educational purpose to the games. For instance, some old types of computer, dating back 40 years, are also available in the sessions. They were originally used in classrooms to teach pupils to write their own computer programs.",
+          "[17] Now, the museum is holding workshops that encourage children to learn similar skills – and they're still very popular.",
+          "The sessions are also seen as social events, as people discover how much fun it is to play video games with other family members. And there's also an area at Power Up! where a number of visitors can sit down together. [18] And nowadays, this is often how fans of video games are more likely to experience playing.",
+          "The exhibition also shows how much progress technology has made over the last 40 years. Parents can often remember playing very simple games. But the games that are played today are more complex. [19] And the players also have to use much more complicated techniques.",
+          "However, one serious side of the exhibition is that organisers also want to show that video gaming is an important industry, employing many skilled people.",
+          "[20] That way, people who enjoy gaming will also understand all the hard work, talent and imagination that goes into creating these amazing games.",
+          "Sentence bank:\nA. Visitors each pay for 90-minute sessions.\nB. And at the time, it helped lots of young people to do that.\nC. So they hope the exhibition will share this message.\nD. But not everyone thinks it's a lot of fun.\nE. However, visitors often choose the ones they're familiar with.\nF. They have better storylines and animation, too.\nG. They also create the music to go with the game.\nH. Then they can all enjoy playing the same game."
+        ]
+      },
+      "metadata": {
+        "sourceId": "R03",
+        "pages": [
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "partKey": "part-5-mc-cloze",
+      "position": 5,
+      "title": "Part 5: Multiple-Choice Cloze (Q21–26)",
+      "instructions": "Read the text below and choose the correct word for each space.",
+      "stimulus": {
+        "kind": "passage",
+        "title": "Music can change the taste of vegetables!",
+        "paragraphs": [
+          "Many children, and some adults too, dislike the taste of certain vegetables. The flavours of foods such as cabbage and broccoli are generally the ones people mention as their least (21) ____ vegetables, as these vegetables are believed to have an extremely (22) ____ taste.",
+          "However, according to an Oxford psychologist, children might change their (23) ____ about these foods if they can hear simple music while they're eating – such as the sounds that come from one musical instrument, called a wind chime. This instrument often (24) ____ in people's gardens, and plays sweet notes when the wind blows through it. These notes may make the food seem to taste sweeter than it would do normally.",
+          "However, many adults (25) ____ that their tastes developed as they grew up, so they now enjoy a far greater range of food. As a result, they're much more (26) ____ to eat the kind of vegetables they always hated during their childhood."
+        ]
+      },
+      "metadata": {
+        "sourceId": "R03",
+        "pages": [
+          9
+        ]
+      }
+    },
+    {
+      "partKey": "part-6-open-cloze",
+      "position": 6,
+      "title": "Part 6: Open Cloze (Q27–32)",
+      "instructions": "For each question, write the correct word. Write ONE word for each gap.",
+      "stimulus": {
+        "kind": "passage",
+        "title": "Email from Janine to Marta",
+        "paragraphs": [
+          "Hi Marta",
+          "How are you? Sorry I haven't written for a while. But now I have some news – I've got a Saturday job! As you know, I've (27) ____ meaning to look for a job for ages. But then Mum offered to let (28) ____ work in her clothes shop, so I started last week. I'm really enjoying it, although it's hard work. There's (29) ____ time at all to chat with the other assistants, sadly. That's (30) ____ we're always so busy.",
+          "The good thing is that I'm finally earning a bit of money of my own, (31) ____ I can use to buy the things I want. I'm also getting some great work experience.",
+          "Why don't you come to the shop (32) ____ day soon? It's called Modes, and it's on Green Street. I'm sure you'll find lots of clothes that you like!",
+          "Hope to see you soon.\nJanine"
+        ]
+      },
+      "metadata": {
+        "sourceId": "R03",
+        "pages": [
+          10
+        ]
+      }
+    }
+  ],
+  "items": [
+    {
+      "stableKey": "r03-q01",
+      "partKey": "part-1-notices",
+      "position": 1,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Question 1 (Toni's Pizza Bar):",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "Choose which size of pizza you buy and still get a special price."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "Pay less at the moment for pizzas big enough to share with other people."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "The very big pizzas at Toni's are only available this week."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R03",
+        "page": 1,
+        "questionNumber": 1
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-b"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r03-q02",
+      "partKey": "part-1-notices",
+      "position": 2,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Question 2 (New Message from Mrs Walsh):",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "Mrs Walsh wants students to contact her with plans for recycling around the school."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "Mrs Walsh intends to let students know which of their suggestions the school will use."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "Mrs Walsh wants students to go to the hall today to help recycle rubbish."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R03",
+        "page": 1,
+        "questionNumber": 2
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-b"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r03-q03",
+      "partKey": "part-1-notices",
+      "position": 3,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Question 3 (Sarah's message to Tim):",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "Sarah is keen to get others involved in an environmental project she's joining."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "Sarah says a tree-planting project is still short of volunteers to complete their work."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "Sarah is wondering whether to take part in a project with her friend."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R03",
+        "page": 2,
+        "questionNumber": 3
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-a"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r03-q04",
+      "partKey": "part-1-notices",
+      "position": 4,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Question 4 (Brown's Books notice):",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "This bookstore will no longer serve customers in the town after this week."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "Only books are available here this week, at a reduced price."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "To buy books from Brown's, find their new store in town after this week."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R03",
+        "page": 2,
+        "questionNumber": 4
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-c"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r03-q05",
+      "partKey": "part-1-notices",
+      "position": 5,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Question 5 (Carrie's text to Mum):",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "Carrie is asking if her mum has washed her gym kit for her."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "Carrie has just remembered where she left her gym kit."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "Carrie wonders if her mum has driven to work with her gym kit."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R03",
+        "page": 2,
+        "questionNumber": 5
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-c"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r03-q06",
+      "partKey": "part-2-matching",
+      "position": 6,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Kerim wants a film that uses traditional animation methods, such as simple drawings rather than computers to create pictures. He particularly enjoys films about animals, and with great songs sung by well-known singers."
+      },
+      "sourceRef": {
+        "sourceId": "R03",
+        "page": 3,
+        "questionNumber": 6
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-f"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r03-q07",
+      "partKey": "part-2-matching",
+      "position": 7,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Alice, her mum and small sister want a film they can all enjoy. Alice loves films where she feels the main characters are like her, and that have soundtracks involving only instruments, with no singing."
+      },
+      "sourceRef": {
+        "sourceId": "R03",
+        "page": 3,
+        "questionNumber": 7
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-c"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r03-q08",
+      "partKey": "part-2-matching",
+      "position": 8,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Lukas enjoys films that make him laugh, but that he can learn something from at the same time. He's a keen reader, and he'd like a film of something he's probably already read."
+      },
+      "sourceRef": {
+        "sourceId": "R03",
+        "page": 3,
+        "questionNumber": 8
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-h"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r03-q09",
+      "partKey": "part-2-matching",
+      "position": 9,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Minnie wants to see a happy film that isn't just about heroes against bad people. She'd like a film that's full of surprises, that she'll want to watch over and over again."
+      },
+      "sourceRef": {
+        "sourceId": "R03",
+        "page": 3,
+        "questionNumber": 9
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-b"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r03-q10",
+      "partKey": "part-2-matching",
+      "position": 10,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Susana wants to see a film about characters that show courage in different situations, and that have the voices of famous actors. She'd like the film to have really beautiful animation."
+      },
+      "sourceRef": {
+        "sourceId": "R03",
+        "page": 3,
+        "questionNumber": 10
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-e"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r03-q11",
+      "partKey": "part-3-reading",
+      "position": 11,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "What made Karina keen to take up diving?",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "She wanted to repeat her holiday experience."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "She found out her athletics hero had taken it up."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "She'd visited a pool where some teenagers were doing it."
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "She wanted a new challenge after her success at swimming."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R03",
+        "page": 6,
+        "questionNumber": 11
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-b"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r03-q12",
+      "partKey": "part-3-reading",
+      "position": 12,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "How did Karina feel the first time she used the high board?",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "worried about how far it was above the pool"
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "pleased to experience it with other beginners"
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "confident that she wouldn't get hurt"
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "shocked to hit the water at such speed"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R03",
+        "page": 6,
+        "questionNumber": 12
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-c"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r03-q13",
+      "partKey": "part-3-reading",
+      "position": 13,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "What does the writer suggest about diving facilities in Karina's area?",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "They're not used as much as they could be."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "There aren't enough coaches teaching people to use them."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "There aren't as many boards as there used to be."
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "They're not available to the public for long enough each day."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R03",
+        "page": 6,
+        "questionNumber": 13
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-d"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r03-q14",
+      "partKey": "part-3-reading",
+      "position": 14,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "How does Karina feel about spending so much time diving?",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "surprised by one effect it has had on her"
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "sorry she no longer sees her friends so much"
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "anxious about the amount of money it costs"
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "grateful to be able to focus on something she loves"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R03",
+        "page": 6,
+        "questionNumber": 14
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-a"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r03-q15",
+      "partKey": "part-3-reading",
+      "position": 15,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "What would the writer say about Karina?",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "She's a young girl who's achieved a lot by becoming a national diving champion – and all with very little support."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "She's made enormous progress in a very short time – after only a couple of years, she's already showing great signs of success."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "She has a lot of natural talent, but she's already thinking of having a break from the high board for a while."
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "She's sad that she's given up almost everything for her sport – and her lifestyle really sounds quite hard."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R03",
+        "page": 6,
+        "questionNumber": 15
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-b"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r03-q16",
+      "partKey": "part-4-gapped-text",
+      "position": 16,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Gap [16]: Which sentence fits gap 16?",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "Visitors each pay for 90-minute sessions."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "And at the time, it helped lots of young people to do that."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "So they hope the exhibition will share this message."
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "But not everyone thinks it's a lot of fun."
+          },
+          {
+            "id": "opt-e",
+            "label": "E",
+            "text": "However, visitors often choose the ones they're familiar with."
+          },
+          {
+            "id": "opt-f",
+            "label": "F",
+            "text": "They have better storylines and animation, too."
+          },
+          {
+            "id": "opt-g",
+            "label": "G",
+            "text": "They also create the music to go with the game."
+          },
+          {
+            "id": "opt-h",
+            "label": "H",
+            "text": "Then they can all enjoy playing the same game."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R03",
+        "page": 7,
+        "questionNumber": 16
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-e"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r03-q17",
+      "partKey": "part-4-gapped-text",
+      "position": 17,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Gap [17]: Which sentence fits gap 17?",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "Visitors each pay for 90-minute sessions."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "And at the time, it helped lots of young people to do that."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "So they hope the exhibition will share this message."
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "But not everyone thinks it's a lot of fun."
+          },
+          {
+            "id": "opt-e",
+            "label": "E",
+            "text": "However, visitors often choose the ones they're familiar with."
+          },
+          {
+            "id": "opt-f",
+            "label": "F",
+            "text": "They have better storylines and animation, too."
+          },
+          {
+            "id": "opt-g",
+            "label": "G",
+            "text": "They also create the music to go with the game."
+          },
+          {
+            "id": "opt-h",
+            "label": "H",
+            "text": "Then they can all enjoy playing the same game."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R03",
+        "page": 7,
+        "questionNumber": 17
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-b"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r03-q18",
+      "partKey": "part-4-gapped-text",
+      "position": 18,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Gap [18]: Which sentence fits gap 18?",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "Visitors each pay for 90-minute sessions."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "And at the time, it helped lots of young people to do that."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "So they hope the exhibition will share this message."
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "But not everyone thinks it's a lot of fun."
+          },
+          {
+            "id": "opt-e",
+            "label": "E",
+            "text": "However, visitors often choose the ones they're familiar with."
+          },
+          {
+            "id": "opt-f",
+            "label": "F",
+            "text": "They have better storylines and animation, too."
+          },
+          {
+            "id": "opt-g",
+            "label": "G",
+            "text": "They also create the music to go with the game."
+          },
+          {
+            "id": "opt-h",
+            "label": "H",
+            "text": "Then they can all enjoy playing the same game."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R03",
+        "page": 7,
+        "questionNumber": 18
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-h"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r03-q19",
+      "partKey": "part-4-gapped-text",
+      "position": 19,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Gap [19]: Which sentence fits gap 19?",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "Visitors each pay for 90-minute sessions."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "And at the time, it helped lots of young people to do that."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "So they hope the exhibition will share this message."
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "But not everyone thinks it's a lot of fun."
+          },
+          {
+            "id": "opt-e",
+            "label": "E",
+            "text": "However, visitors often choose the ones they're familiar with."
+          },
+          {
+            "id": "opt-f",
+            "label": "F",
+            "text": "They have better storylines and animation, too."
+          },
+          {
+            "id": "opt-g",
+            "label": "G",
+            "text": "They also create the music to go with the game."
+          },
+          {
+            "id": "opt-h",
+            "label": "H",
+            "text": "Then they can all enjoy playing the same game."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R03",
+        "page": 7,
+        "questionNumber": 19
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-f"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r03-q20",
+      "partKey": "part-4-gapped-text",
+      "position": 20,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Gap [20]: Which sentence fits gap 20?",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "Visitors each pay for 90-minute sessions."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "And at the time, it helped lots of young people to do that."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "So they hope the exhibition will share this message."
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "But not everyone thinks it's a lot of fun."
+          },
+          {
+            "id": "opt-e",
+            "label": "E",
+            "text": "However, visitors often choose the ones they're familiar with."
+          },
+          {
+            "id": "opt-f",
+            "label": "F",
+            "text": "They have better storylines and animation, too."
+          },
+          {
+            "id": "opt-g",
+            "label": "G",
+            "text": "They also create the music to go with the game."
+          },
+          {
+            "id": "opt-h",
+            "label": "H",
+            "text": "Then they can all enjoy playing the same game."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R03",
+        "page": 7,
+        "questionNumber": 20
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-c"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r03-q21",
+      "partKey": "part-5-mc-cloze",
+      "position": 21,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Gap (21): Choose the best word to fill gap (21).",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "pleasant"
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "delicious"
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "special"
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "favourite"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R03",
+        "page": 9,
+        "questionNumber": 21
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-d"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r03-q22",
+      "partKey": "part-5-mc-cloze",
+      "position": 22,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Gap (22): Choose the best word to fill gap (22).",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "bitter"
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "hard"
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "heavy"
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "raw"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R03",
+        "page": 9,
+        "questionNumber": 22
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-a"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r03-q23",
+      "partKey": "part-5-mc-cloze",
+      "position": 23,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Gap (23): Choose the best word to fill gap (23).",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "senses"
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "minds"
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "moods"
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "reasons"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R03",
+        "page": 9,
+        "questionNumber": 23
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-b"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r03-q24",
+      "partKey": "part-5-mc-cloze",
+      "position": 24,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Gap (24): Choose the best word to fill gap (24).",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "drops"
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "connects"
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "attaches"
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "hangs"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R03",
+        "page": 9,
+        "questionNumber": 24
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-d"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r03-q25",
+      "partKey": "part-5-mc-cloze",
+      "position": 25,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Gap (25): Choose the best word to fill gap (25).",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "complain"
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "advise"
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "admit"
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "warn"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R03",
+        "page": 9,
+        "questionNumber": 25
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-c"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r03-q26",
+      "partKey": "part-5-mc-cloze",
+      "position": 26,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Gap (26): Choose the best word to fill gap (26).",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "likely"
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "possible"
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "reasonable"
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "sure"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R03",
+        "page": 9,
+        "questionNumber": 26
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-a"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r03-q27",
+      "partKey": "part-6-open-cloze",
+      "position": 27,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Gap (27): As you know, I've ____ meaning to look for a job for ages.",
+        "placeholder": "Write one word...",
+        "maxWords": 1
+      },
+      "sourceRef": {
+        "sourceId": "R03",
+        "page": 10,
+        "questionNumber": 27
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "been"
+          ]
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "r03-q28",
+      "partKey": "part-6-open-cloze",
+      "position": 28,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Gap (28): Mum offered to let ____ work in her clothes shop",
+        "placeholder": "Write one word...",
+        "maxWords": 1
+      },
+      "sourceRef": {
+        "sourceId": "R03",
+        "page": 10,
+        "questionNumber": 28
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "me"
+          ]
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "r03-q29",
+      "partKey": "part-6-open-cloze",
+      "position": 29,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Gap (29): There's ____ time at all to chat with the other assistants, sadly.",
+        "placeholder": "Write one word...",
+        "maxWords": 1
+      },
+      "sourceRef": {
+        "sourceId": "R03",
+        "page": 10,
+        "questionNumber": 29
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "no"
+          ]
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "r03-q30",
+      "partKey": "part-6-open-cloze",
+      "position": 30,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Gap (30): That's ____ we're always so busy.",
+        "placeholder": "Write one word...",
+        "maxWords": 1
+      },
+      "sourceRef": {
+        "sourceId": "R03",
+        "page": 10,
+        "questionNumber": 30
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "because"
+          ]
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "r03-q31",
+      "partKey": "part-6-open-cloze",
+      "position": 31,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Gap (31): earning a bit of money of my own, ____ I can use to buy the things I want.",
+        "placeholder": "Write one word...",
+        "maxWords": 1
+      },
+      "sourceRef": {
+        "sourceId": "R03",
+        "page": 10,
+        "questionNumber": 31
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "which"
+          ]
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "r03-q32",
+      "partKey": "part-6-open-cloze",
+      "position": 32,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Gap (32): Why don't you come to the shop ____ day soon?",
+        "placeholder": "Write one word...",
+        "maxWords": 1
+      },
+      "sourceRef": {
+        "sourceId": "R03",
+        "page": 10,
+        "questionNumber": 32
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "one",
+            "some"
+          ]
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    }
+  ]
+}

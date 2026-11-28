@@ -1,0 +1,682 @@
+{
+  "courseSlug": "b1-preliminary",
+  "skillCode": "VOCABULARY",
+  "exerciseType": "vocab_deck",
+  "slug": "vocab-topic-22-weather",
+  "title": "Topic 22: Weather",
+  "instructions": "Study the topic cards in short batches, then test yourself with Choose the meaning or Type the word.",
+  "difficulty": "B1",
+  "contentVersion": "1.0.0",
+  "source": {
+    "provider": "pet-vocab-v01",
+    "sourceUrl": null,
+    "permissionStatus": "permission-granted",
+    "attribution": "Supplied B1 PET vocabulary list (V01)"
+  },
+  "parts": [
+    {
+      "partKey": "topic-22",
+      "position": 1,
+      "title": "Topic 22: Weather",
+      "instructions": "Review the English headword, reveal pronunciation and meaning, or launch a review game.",
+      "stimulus": {
+        "kind": "none"
+      },
+      "metadata": {
+        "topicNumber": 22
+      }
+    }
+  ],
+  "items": [
+    {
+      "stableKey": "topic-22-001",
+      "partKey": "topic-22",
+      "position": 1,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "blow",
+        "meaningVi": "thổi",
+        "ipa": "/bləʊ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 66,
+        "questionNumber": 1
+      }
+    },
+    {
+      "stableKey": "topic-22-002",
+      "partKey": "topic-22",
+      "position": 2,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "breeze",
+        "meaningVi": "gió nhè nhẹ",
+        "ipa": "/briːz/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 66,
+        "questionNumber": 2
+      }
+    },
+    {
+      "stableKey": "topic-22-003",
+      "partKey": "topic-22",
+      "position": 3,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "centigrade",
+        "meaningVi": "độ C",
+        "ipa": "/ˈsentɪɡreɪd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 66,
+        "questionNumber": 3
+      }
+    },
+    {
+      "stableKey": "topic-22-004",
+      "partKey": "topic-22",
+      "position": 4,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "cloud",
+        "meaningVi": "mây",
+        "ipa": "/klaʊd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 66,
+        "questionNumber": 4
+      }
+    },
+    {
+      "stableKey": "topic-22-005",
+      "partKey": "topic-22",
+      "position": 5,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "cloudy",
+        "meaningVi": "có mây",
+        "ipa": "/ˈklaʊdi/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 66,
+        "questionNumber": 5
+      }
+    },
+    {
+      "stableKey": "topic-22-006",
+      "partKey": "topic-22",
+      "position": 6,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "cold",
+        "meaningVi": "lạnh",
+        "ipa": "/kəʊld/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 66,
+        "questionNumber": 6
+      }
+    },
+    {
+      "stableKey": "topic-22-007",
+      "partKey": "topic-22",
+      "position": 7,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "cool",
+        "meaningVi": "mát mẻ",
+        "ipa": "/kuːl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 66,
+        "questionNumber": 7
+      }
+    },
+    {
+      "stableKey": "topic-22-008",
+      "partKey": "topic-22",
+      "position": 8,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "degrees",
+        "meaningVi": "độ",
+        "ipa": "/dɪˈɡriːz/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 66,
+        "questionNumber": 8
+      }
+    },
+    {
+      "stableKey": "topic-22-009",
+      "partKey": "topic-22",
+      "position": 9,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "dry",
+        "meaningVi": "khô",
+        "ipa": "/draɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 66,
+        "questionNumber": 9
+      }
+    },
+    {
+      "stableKey": "topic-22-010",
+      "partKey": "topic-22",
+      "position": 10,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "forecast",
+        "meaningVi": "dự báo",
+        "ipa": "/ˈfɔːkɑːst/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 66,
+        "questionNumber": 10
+      }
+    },
+    {
+      "stableKey": "topic-22-011",
+      "partKey": "topic-22",
+      "position": 11,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "fog",
+        "meaningVi": "sương mù",
+        "ipa": "/fɒɡ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 66,
+        "questionNumber": 11
+      }
+    },
+    {
+      "stableKey": "topic-22-012",
+      "partKey": "topic-22",
+      "position": 12,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "foggy",
+        "meaningVi": "có sương",
+        "ipa": "/ˈfɒɡi/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 66,
+        "questionNumber": 12
+      }
+    },
+    {
+      "stableKey": "topic-22-013",
+      "partKey": "topic-22",
+      "position": 13,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "freezing",
+        "meaningVi": "lạnh cóng",
+        "ipa": "/ˈfriːzɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 66,
+        "questionNumber": 13
+      }
+    },
+    {
+      "stableKey": "topic-22-014",
+      "partKey": "topic-22",
+      "position": 14,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "frozen",
+        "meaningVi": "đóng băng",
+        "ipa": "/ˈfrəʊzn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 66,
+        "questionNumber": 14
+      }
+    },
+    {
+      "stableKey": "topic-22-015",
+      "partKey": "topic-22",
+      "position": 15,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "gale",
+        "meaningVi": "gió mạnh",
+        "ipa": "/ɡeɪl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 66,
+        "questionNumber": 15
+      }
+    },
+    {
+      "stableKey": "topic-22-016",
+      "partKey": "topic-22",
+      "position": 16,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "get wet",
+        "meaningVi": "bị ướt",
+        "ipa": "/ɡet wet/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 66,
+        "questionNumber": 16
+      }
+    },
+    {
+      "stableKey": "topic-22-017",
+      "partKey": "topic-22",
+      "position": 17,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "heat",
+        "meaningVi": "nhiệt, sức nóng",
+        "ipa": "/hiːt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 66,
+        "questionNumber": 17
+      }
+    },
+    {
+      "stableKey": "topic-22-018",
+      "partKey": "topic-22",
+      "position": 18,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "hot",
+        "meaningVi": "nóng",
+        "ipa": "/hɒt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 66,
+        "questionNumber": 18
+      }
+    },
+    {
+      "stableKey": "topic-22-019",
+      "partKey": "topic-22",
+      "position": 19,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "humid",
+        "meaningVi": "ẩm ướt",
+        "ipa": "/ˈhjuːmɪd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 66,
+        "questionNumber": 19
+      }
+    },
+    {
+      "stableKey": "topic-22-020",
+      "partKey": "topic-22",
+      "position": 20,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "ice",
+        "meaningVi": "băng",
+        "ipa": "/aɪs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 66,
+        "questionNumber": 20
+      }
+    },
+    {
+      "stableKey": "topic-22-021",
+      "partKey": "topic-22",
+      "position": 21,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "icy",
+        "meaningVi": "lạnh cóng , buốt",
+        "ipa": "/ˈaɪsi/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 66,
+        "questionNumber": 21
+      }
+    },
+    {
+      "stableKey": "topic-22-022",
+      "partKey": "topic-22",
+      "position": 22,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "lightning",
+        "meaningVi": "sét",
+        "ipa": "/ˈlaɪtnɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 66,
+        "questionNumber": 22
+      }
+    },
+    {
+      "stableKey": "topic-22-023",
+      "partKey": "topic-22",
+      "position": 23,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "mild",
+        "meaningVi": "nhẹ",
+        "ipa": "/maɪld/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 66,
+        "questionNumber": 23
+      }
+    },
+    {
+      "stableKey": "topic-22-024",
+      "partKey": "topic-22",
+      "position": 24,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "rain",
+        "meaningVi": "mưa",
+        "ipa": "/reɪn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 66,
+        "questionNumber": 24
+      }
+    },
+    {
+      "stableKey": "topic-22-025",
+      "partKey": "topic-22",
+      "position": 25,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "shower",
+        "meaningVi": "mưa rào",
+        "ipa": "/ˈʃaʊə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 66,
+        "questionNumber": 25
+      }
+    },
+    {
+      "stableKey": "topic-22-026",
+      "partKey": "topic-22",
+      "position": 26,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "snow",
+        "meaningVi": "tuyết",
+        "ipa": "/snəʊ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 66,
+        "questionNumber": 26
+      }
+    },
+    {
+      "stableKey": "topic-22-027",
+      "partKey": "topic-22",
+      "position": 27,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "snowfall",
+        "meaningVi": "tuyết rơi",
+        "ipa": "/ˈsnəʊfɔːl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 66,
+        "questionNumber": 27
+      }
+    },
+    {
+      "stableKey": "topic-22-028",
+      "partKey": "topic-22",
+      "position": 28,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "storm",
+        "meaningVi": "bão",
+        "ipa": "/stɔːm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 67,
+        "questionNumber": 28
+      }
+    },
+    {
+      "stableKey": "topic-22-029",
+      "partKey": "topic-22",
+      "position": 29,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "sun",
+        "meaningVi": "mặt trời",
+        "ipa": "/sʌn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 67,
+        "questionNumber": 29
+      }
+    },
+    {
+      "stableKey": "topic-22-030",
+      "partKey": "topic-22",
+      "position": 30,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "sunny",
+        "meaningVi": "có nắng",
+        "ipa": "/ˈsʌni/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 67,
+        "questionNumber": 30
+      }
+    },
+    {
+      "stableKey": "topic-22-031",
+      "partKey": "topic-22",
+      "position": 31,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "sunshine",
+        "meaningVi": "ánh nắng mặt trời",
+        "ipa": "/ˈsʌnʃaɪn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 67,
+        "questionNumber": 31
+      }
+    },
+    {
+      "stableKey": "topic-22-032",
+      "partKey": "topic-22",
+      "position": 32,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "temperature",
+        "meaningVi": "nhiệt độ",
+        "ipa": "/ˈtemprətʃə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 67,
+        "questionNumber": 32
+      }
+    },
+    {
+      "stableKey": "topic-22-033",
+      "partKey": "topic-22",
+      "position": 33,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "thunder(storm)",
+        "meaningVi": "sấm",
+        "variants": [
+          "thunder",
+          "thunderstorm"
+        ],
+        "ipa": "/ˈθʌndə(stɔːm)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 67,
+        "questionNumber": 33
+      }
+    },
+    {
+      "stableKey": "topic-22-034",
+      "partKey": "topic-22",
+      "position": 34,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "warm",
+        "meaningVi": "ấm áp",
+        "ipa": "/wɔːm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 67,
+        "questionNumber": 34
+      }
+    },
+    {
+      "stableKey": "topic-22-035",
+      "partKey": "topic-22",
+      "position": 35,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "weather",
+        "meaningVi": "thời tiết",
+        "ipa": "/ˈweðə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 67,
+        "questionNumber": 35
+      }
+    },
+    {
+      "stableKey": "topic-22-036",
+      "partKey": "topic-22",
+      "position": 36,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "wet",
+        "meaningVi": "ướt",
+        "ipa": "/ wet/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 67,
+        "questionNumber": 36
+      }
+    },
+    {
+      "stableKey": "topic-22-037",
+      "partKey": "topic-22",
+      "position": 37,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "wind",
+        "meaningVi": "gió",
+        "ipa": "/wɪnd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 67,
+        "questionNumber": 37
+      }
+    },
+    {
+      "stableKey": "topic-22-038",
+      "partKey": "topic-22",
+      "position": 38,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "windy",
+        "meaningVi": "có gió",
+        "ipa": "/ˈwɪndi/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 67,
+        "questionNumber": 38
+      }
+    }
+  ]
+}

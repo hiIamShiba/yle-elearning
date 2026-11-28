@@ -1,0 +1,44 @@
+import type { GradedStructuredItem } from "@/features/exercises/grading/grade-item";
+
+export type SavedTestResponse = {
+  optionId?: string;
+  text?: string;
+};
+
+export type ActiveTimedAttempt = {
+  attemptId: string;
+  startedAt: string;
+  expiresAt: string | null;
+  durationMinutes: number | null;
+  answers: Record<string, SavedTestResponse>;
+};
+
+export type FinalizedTimedTestResult = {
+  ok: true;
+  attemptId: string;
+  finalizationReason: "manual" | "expired";
+  score: number;
+  maxScore: number;
+  answeredCount: number;
+  unansweredCount: number;
+  items: GradedStructuredItem[];
+};
+
+export type TimedTestInitialState =
+  | { status: "setup" }
+  | { status: "active"; attempt: ActiveTimedAttempt }
+  | { status: "expired_finalized"; result: FinalizedTimedTestResult };
+
+export type StartTimedTestResult =
+  | { ok: true; state: TimedTestInitialState }
+  | { ok: false; error: string };
+
+export type SaveTimedAnswersResult =
+  | { ok: true; status: "saved"; savedAt: string }
+  | { ok: true; status: "expired" }
+  | { ok: true; status: "already_finalized"; result: FinalizedTimedTestResult }
+  | { ok: false; error: string };
+
+export type FinalizeTimedTestResult =
+  | FinalizedTimedTestResult
+  | { ok: false; error: string };

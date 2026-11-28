@@ -1,0 +1,1063 @@
+{
+  "courseSlug": "b1-preliminary",
+  "skillCode": "LISTENING",
+  "exerciseType": "listening_test",
+  "slug": "listening-test-01",
+  "title": "Listening Practice Test 1",
+  "instructions": "Listen to each recording carefully and answer questions 1–25. You can move between parts and control playback from the active part bar.",
+  "difficulty": "B1",
+  "contentVersion": "1.0.0",
+  "settings": {
+    "defaultDurationMinutes": 30,
+    "maxDurationMinutes": 60
+  },
+  "source": {
+    "provider": "Cambridge B1 Preliminary (PET Trainer)",
+    "sourceUrl": null,
+    "permissionStatus": "permission-granted",
+    "attribution": null
+  },
+  "parts": [
+    {
+      "partKey": "part-1",
+      "position": 1,
+      "title": "Part 1: Questions 1–7",
+      "instructions": "For each question, choose the correct picture (A, B, or C).",
+      "stimulus": {
+        "kind": "none"
+      },
+      "audioObjectKey": "courses/b1-preliminary/LISTENING/listening-test-01/audio/49622748-f256-5597-b835-03cb7f14cf1a.mp3"
+    },
+    {
+      "partKey": "part-2",
+      "position": 2,
+      "title": "Part 2: Questions 8–13",
+      "instructions": "You will hear six short dialogues. For each question, choose the correct answer (A, B, or C).",
+      "stimulus": {
+        "kind": "none"
+      },
+      "audioObjectKey": "courses/b1-preliminary/LISTENING/listening-test-01/audio/c3b2d10a-9f59-53a9-9194-b715220d4cd2.mp3"
+    },
+    {
+      "partKey": "part-3",
+      "position": 3,
+      "title": "Part 3: Questions 14–19",
+      "instructions": "Listen and write one or two words or a number or a date or a time in each gap.",
+      "stimulus": {
+        "kind": "passage",
+        "title": "Video game review",
+        "paragraphs": [
+          "You will hear a student giving a review of a new video game to his class.",
+          "Action takes place in: a (14) ____",
+          "Players answer questions about: (15) ____",
+          "Name of most difficult level of game: the (16) ____",
+          "Best thing about the game: the (17) ____",
+          "Maximum number of players: (18) ____",
+          "Website for more details: www.(19)____.com"
+        ]
+      },
+      "audioObjectKey": "courses/b1-preliminary/LISTENING/listening-test-01/audio/1e7aa1c3-9687-54bb-97cd-c48102754ad7.mp3"
+    },
+    {
+      "partKey": "part-4",
+      "position": 4,
+      "title": "Part 4: Questions 20–25",
+      "instructions": "For each question, choose the correct answer (A, B, or C).",
+      "stimulus": {
+        "kind": "passage",
+        "title": "Test 1 Interview",
+        "paragraphs": [
+          "You will hear an interview with a 15-year-old girl called Andrea, who plays ice hockey for her National Under-16s Team."
+        ]
+      },
+      "audioObjectKey": "courses/b1-preliminary/LISTENING/listening-test-01/audio/dcc1c8f0-11a4-5606-b644-e0b290dccff4.mp3"
+    }
+  ],
+  "items": [
+    {
+      "stableKey": "l01-q01",
+      "partKey": "part-1",
+      "position": 1,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "What is the girl going to bring for the picnic?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-01/images/215b87a9-4e3c-5f59-8887-a42c09e8df61.png",
+            "imageAlt": "Three round burgers on a large plate resting on a table"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-01/images/9286f22b-6fa7-5c0c-8293-27daaf208f80.png",
+            "imageAlt": "Two large bottles and a cup with a straw standing on a table"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-01/images/d42aa783-f2f5-5a23-befd-0f938e541ae8.png",
+            "imageAlt": "A bowl containing apples and bananas on a table"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L01",
+        "page": 1,
+        "questionNumber": 1,
+        "trackPart": "Part 1"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "a"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l01-q02",
+      "partKey": "part-1",
+      "position": 2,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Which activity did the boy enjoy most during his holiday?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-01/images/70594894-5e12-52a9-909c-5e64dd1e325f.png",
+            "imageAlt": "A person riding a horse along a path in the countryside"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-01/images/04a816a5-ba38-5102-87bf-902d79392a23.png",
+            "imageAlt": "A cyclist wearing a helmet riding along a road in front of mountains"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-01/images/0dd30ca2-9a95-5efb-90cd-896dd4e2b75c.png",
+            "imageAlt": "A windsurfer holding a sail on water with small waves"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L01",
+        "page": 1,
+        "questionNumber": 2,
+        "trackPart": "Part 1"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "c"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l01-q03",
+      "partKey": "part-1",
+      "position": 3,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "What homework does the girl have to do tonight?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-01/images/80ec37a7-7a2e-5298-b6e7-8c3ccf43b1f7.png",
+            "imageAlt": "Hands completing addition sums on a maths worksheet at a desk"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-01/images/65f62c1c-09cf-559a-bbb8-a5e3ab626652.png",
+            "imageAlt": "Hands sketching a vase of flowers on a sheet of paper next to a real vase"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-01/images/141ad58f-ea5c-52d6-91d1-8143328a4d90.png",
+            "imageAlt": "Hands writing lines of text with a pen on lined paper"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L01",
+        "page": 1,
+        "questionNumber": 3,
+        "trackPart": "Part 1"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "c"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l01-q04",
+      "partKey": "part-1",
+      "position": 4,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Where did the students go on their school trip?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-01/images/de05a710-7cf6-569b-8c32-4c2c1868b740.png",
+            "imageAlt": "Two students standing beside a fence looking at sheep and cows on a farm"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-01/images/d1a4dc03-e1ab-58ae-ab81-bed6159ad7f8.png",
+            "imageAlt": "Two students outside an enclosure watching a giraffe and a zebra"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-01/images/106307c6-6f0e-52ae-9dc1-6ff5ebf5e6fe.png",
+            "imageAlt": "Two students inside a hall looking at a large dinosaur skeleton"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L01",
+        "page": 2,
+        "questionNumber": 4,
+        "trackPart": "Part 1"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "b"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l01-q05",
+      "partKey": "part-1",
+      "position": 5,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Which present has the boy already bought?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-01/images/361a9aad-972e-5c52-a5c2-c1952e8eba0b.png",
+            "imageAlt": "A pair of plain light-coloured socks with dark heels, toes, and top stripes"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-01/images/e3eb8d66-2a5b-5aba-a43e-c517f247359f.png",
+            "imageAlt": "A cookbook beside a frying pan, a wooden spoon, and a basket of ingredients"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-01/images/35f85eda-164a-593c-a3bc-605974f17aaf.png",
+            "imageAlt": "A box of assorted chocolates tied with a ribbon with the lid partly lifted"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L01",
+        "page": 2,
+        "questionNumber": 5,
+        "trackPart": "Part 1"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "c"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l01-q06",
+      "partKey": "part-1",
+      "position": 6,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Where did the boy go with his family at the weekend?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-01/images/3ea90db2-708f-5cde-b86d-84c4356ca3d9.png",
+            "imageAlt": "Children playing football inside a domed indoor sports hall"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-01/images/463a577a-a564-53a8-afed-aaf58863929e.png",
+            "imageAlt": "A narrow stream winding through a grassy park with trees"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-01/images/f580a726-6330-5a31-bd23-7f89a40afd2a.png",
+            "imageAlt": "An outdoor fairground with stalls, a carousel, a Ferris wheel, and a roller coaster"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L01",
+        "page": 2,
+        "questionNumber": 6,
+        "trackPart": "Part 1"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "a"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l01-q07",
+      "partKey": "part-1",
+      "position": 7,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "How will the girl get to her friend's house?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-01/images/1452fc49-6158-538e-9526-e7f5ded424d3.png",
+            "imageAlt": "A long single-decker bus with large windows"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-01/images/5f0f449d-eab3-54ae-b2d0-da511309fc8c.png",
+            "imageAlt": "A four-door saloon car viewed from the front-left angle"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "imageObjectKey": "courses/b1-preliminary/LISTENING/listening-test-01/images/59fe40f1-4b25-5265-8baa-8145925e685e.png",
+            "imageAlt": "A bicycle with two spoked wheels and curved handlebars"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L01",
+        "page": 2,
+        "questionNumber": 7,
+        "trackPart": "Part 1"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "b"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l01-q08",
+      "partKey": "part-2",
+      "position": 8,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "You will hear two friends talking about a film they've just seen. Why didn't the boy enjoy the film?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "It was very frightening."
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "It lasted too long."
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "It had terrible acting."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L01",
+        "page": 3,
+        "questionNumber": 8,
+        "trackPart": "Part 2"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "c"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l01-q09",
+      "partKey": "part-2",
+      "position": 9,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "You will hear two friends talking about some biology homework. The girl suggests that the boy should",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "ask his teacher for help."
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "get information from the internet."
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "look in the biology textbook."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L01",
+        "page": 3,
+        "questionNumber": 9,
+        "trackPart": "Part 2"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "a"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l01-q10",
+      "partKey": "part-2",
+      "position": 10,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "You will hear two friends talking about an interview with a singer they've seen on TV. They agree that",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "the singer's answers were interesting."
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "the interviewer was quite rude."
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "the questions were confusing."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L01",
+        "page": 3,
+        "questionNumber": 10,
+        "trackPart": "Part 2"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "a"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l01-q11",
+      "partKey": "part-2",
+      "position": 11,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "You will hear a girl telling her friend about a diving trip. How did the girl feel about it?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "sure she will go again"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "glad she went with a relative"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "pleased with her diving skills"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L01",
+        "page": 3,
+        "questionNumber": 11,
+        "trackPart": "Part 2"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "b"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l01-q12",
+      "partKey": "part-2",
+      "position": 12,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "You will hear a girl talking to a friend about basketball. The girl is trying to",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "explain the rules of the game."
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "describe a game she took part in."
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "encourage the boy to start playing."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L01",
+        "page": 3,
+        "questionNumber": 12,
+        "trackPart": "Part 2"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "c"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l01-q13",
+      "partKey": "part-2",
+      "position": 13,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "You will hear a boy talking about a trip to a city with his family. Why did the boy's family get lost?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "They couldn't understand their map."
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "Someone gave them the wrong directions."
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "The guidebook contained incorrect information."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L01",
+        "page": 3,
+        "questionNumber": 13,
+        "trackPart": "Part 2"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "b"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l01-q14",
+      "partKey": "part-3",
+      "position": 14,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Action takes place in: a ____",
+        "maxWords": 2
+      },
+      "sourceRef": {
+        "sourceId": "L01",
+        "page": 4,
+        "questionNumber": 14,
+        "trackPart": "Part 3"
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "rainforest",
+            "rain forest"
+          ]
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "l01-q15",
+      "partKey": "part-3",
+      "position": 15,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Players answer questions about: ____",
+        "maxWords": 2
+      },
+      "sourceRef": {
+        "sourceId": "L01",
+        "page": 4,
+        "questionNumber": 15,
+        "trackPart": "Part 3"
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "insects"
+          ]
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "l01-q16",
+      "partKey": "part-3",
+      "position": 16,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Name of most difficult level of game: the ____",
+        "maxWords": 2
+      },
+      "sourceRef": {
+        "sourceId": "L01",
+        "page": 4,
+        "questionNumber": 16,
+        "trackPart": "Part 3"
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "Monkey",
+            "the Monkey"
+          ]
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "l01-q17",
+      "partKey": "part-3",
+      "position": 17,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Best thing about the game: the ____",
+        "maxWords": 2
+      },
+      "sourceRef": {
+        "sourceId": "L01",
+        "page": 4,
+        "questionNumber": 17,
+        "trackPart": "Part 3"
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "characters"
+          ]
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "l01-q18",
+      "partKey": "part-3",
+      "position": 18,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Maximum number of players: ____",
+        "maxWords": 2
+      },
+      "sourceRef": {
+        "sourceId": "L01",
+        "page": 4,
+        "questionNumber": 18,
+        "trackPart": "Part 3"
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "6",
+            "six"
+          ]
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "l01-q19",
+      "partKey": "part-3",
+      "position": 19,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Website for more details: www.____.com",
+        "maxWords": 2
+      },
+      "sourceRef": {
+        "sourceId": "L01",
+        "page": 4,
+        "questionNumber": 19,
+        "trackPart": "Part 3"
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "lombardio",
+            "lombardio.com",
+            "www.lombardio.com"
+          ]
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "l01-q20",
+      "partKey": "part-4",
+      "position": 20,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Which sport does Andrea say she started playing first?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "football"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "ice hockey"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "basketball"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L01",
+        "page": 5,
+        "questionNumber": 20,
+        "trackPart": "Part 4"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "c"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l01-q21",
+      "partKey": "part-4",
+      "position": 21,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Andrea says that she first started playing ice hockey after",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "watching a family member play."
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "seeing a game on television."
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "talking about it with her friends."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L01",
+        "page": 5,
+        "questionNumber": 21,
+        "trackPart": "Part 4"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "b"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l01-q22",
+      "partKey": "part-4",
+      "position": 22,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Why does Andrea think that playing against boys is important?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "It improves her own playing skills."
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "It proves there are many girls playing the sport."
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "It increases respect for female players."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L01",
+        "page": 5,
+        "questionNumber": 22,
+        "trackPart": "Part 4"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "a"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l01-q23",
+      "partKey": "part-4",
+      "position": 23,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "How did Andrea feel when she was chosen for the national under-16s team?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "surprised to be asked"
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "sorry to leave her club"
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "confident in her abilities"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L01",
+        "page": 5,
+        "questionNumber": 23,
+        "trackPart": "Part 4"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "c"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l01-q24",
+      "partKey": "part-4",
+      "position": 24,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Andrea's favourite games are those which are",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "easy to win."
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "shown on TV."
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "exciting to watch."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L01",
+        "page": 5,
+        "questionNumber": 24,
+        "trackPart": "Part 4"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "c"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "l01-q25",
+      "partKey": "part-4",
+      "position": 25,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Andrea says that people who want to start playing ice hockey should",
+        "options": [
+          {
+            "id": "a",
+            "label": "A",
+            "text": "find a club."
+          },
+          {
+            "id": "b",
+            "label": "B",
+            "text": "buy good equipment."
+          },
+          {
+            "id": "c",
+            "label": "C",
+            "text": "learn the rules."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "L01",
+        "page": 5,
+        "questionNumber": 25,
+        "trackPart": "Part 4"
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "a"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    }
+  ]
+}

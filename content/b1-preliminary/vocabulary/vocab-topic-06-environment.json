@@ -1,0 +1,250 @@
+{
+  "courseSlug": "b1-preliminary",
+  "skillCode": "VOCABULARY",
+  "exerciseType": "vocab_deck",
+  "slug": "vocab-topic-06-environment",
+  "title": "Topic 6: Environment",
+  "instructions": "Study the topic cards in short batches, then test yourself with Choose the meaning or Type the word.",
+  "difficulty": "B1",
+  "contentVersion": "1.0.0",
+  "source": {
+    "provider": "pet-vocab-v01",
+    "sourceUrl": null,
+    "permissionStatus": "permission-granted",
+    "attribution": "Supplied B1 PET vocabulary list (V01)"
+  },
+  "parts": [
+    {
+      "partKey": "topic-06",
+      "position": 1,
+      "title": "Topic 6: Environment",
+      "instructions": "Review the English headword, reveal pronunciation and meaning, or launch a review game.",
+      "stimulus": {
+        "kind": "none"
+      },
+      "metadata": {
+        "topicNumber": 6
+      }
+    }
+  ],
+  "items": [
+    {
+      "stableKey": "topic-06-001",
+      "partKey": "topic-06",
+      "position": 1,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "bottle bank",
+        "meaningVi": "thùng đựng đồ có thể tái chế",
+        "ipa": "/ˈbɒt.əl ˌbæŋk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 16,
+        "questionNumber": 1
+      }
+    },
+    {
+      "stableKey": "topic-06-002",
+      "partKey": "topic-06",
+      "position": 2,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "climate change",
+        "meaningVi": "thay đổi khí hậu",
+        "ipa": "/ˈklaɪ.mət ˌtʃeɪndʒ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 16,
+        "questionNumber": 2
+      }
+    },
+    {
+      "stableKey": "topic-06-003",
+      "partKey": "topic-06",
+      "position": 3,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "gas (Am Eng)",
+        "meaningVi": "khí ga",
+        "variants": [
+          "gas"
+        ],
+        "ipa": "/ɡæs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 16,
+        "questionNumber": 3
+      }
+    },
+    {
+      "stableKey": "topic-06-004",
+      "partKey": "topic-06",
+      "position": 4,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "litter",
+        "meaningVi": "xả rác",
+        "ipa": "/ˈlɪt.ər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 16,
+        "questionNumber": 4
+      }
+    },
+    {
+      "stableKey": "topic-06-005",
+      "partKey": "topic-06",
+      "position": 5,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "petrol (Br Eng)",
+        "meaningVi": "xăng dầu",
+        "variants": [
+          "petrol"
+        ],
+        "ipa": "/ˈpet.rəl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 16,
+        "questionNumber": 5
+      }
+    },
+    {
+      "stableKey": "topic-06-006",
+      "partKey": "topic-06",
+      "position": 6,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "pollution",
+        "meaningVi": "sự ô nhiễm",
+        "ipa": "/pəˈluː.ʃən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 16,
+        "questionNumber": 6
+      }
+    },
+    {
+      "stableKey": "topic-06-007",
+      "partKey": "topic-06",
+      "position": 7,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "public transport",
+        "meaningVi": "phương tiện công cộng",
+        "ipa": "/ˌpʌb.lɪk ˈtræn.spɔːt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 16,
+        "questionNumber": 7
+      }
+    },
+    {
+      "stableKey": "topic-06-008",
+      "partKey": "topic-06",
+      "position": 8,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "recycle",
+        "meaningVi": "tái chế",
+        "ipa": "/ˌriːˈsaɪ.kəl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 16,
+        "questionNumber": 8
+      }
+    },
+    {
+      "stableKey": "topic-06-009",
+      "partKey": "topic-06",
+      "position": 9,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "recycled",
+        "meaningVi": "có thể tái chế",
+        "ipa": "/ˌriːˈsaɪ.kəld/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 16,
+        "questionNumber": 9
+      }
+    },
+    {
+      "stableKey": "topic-06-010",
+      "partKey": "topic-06",
+      "position": 10,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "recycling",
+        "meaningVi": "vật liệu tái chế",
+        "ipa": "/ˌriːˈsaɪ.klɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 16,
+        "questionNumber": 10
+      }
+    },
+    {
+      "stableKey": "topic-06-011",
+      "partKey": "topic-06",
+      "position": 11,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "rubbish (bin)",
+        "meaningVi": "thùng rác",
+        "variants": [
+          "rubbish",
+          "rubbish bin"
+        ],
+        "ipa": "/ˈrʌb.ɪʃ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 16,
+        "questionNumber": 11
+      }
+    },
+    {
+      "stableKey": "topic-06-012",
+      "partKey": "topic-06",
+      "position": 12,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "traffic (am)",
+        "meaningVi": "giao thông",
+        "variants": [
+          "traffic",
+          "traffic am"
+        ],
+        "ipa": "/ˈtræf.ɪk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 16,
+        "questionNumber": 12
+      }
+    }
+  ]
+}

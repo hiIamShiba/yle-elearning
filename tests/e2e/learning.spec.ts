@@ -117,7 +117,9 @@ test.describe("student learning and saved progress", () => {
       await expect(nav.getByRole("link", { name: "Overview", exact: true })).toHaveAttribute("aria-current", "page");
       await expect(nav.locator('[aria-current="page"]')).toHaveCount(1);
       if (width < 1024) await page.keyboard.press("Escape");
-      const practice = await page.getByRole("heading", { name: "Ready for your next listening session?" }).boundingBox();
+      const practice = await page
+        .getByRole("heading", { name: /Ready for your next (listening|practice) session\?/ })
+        .boundingBox();
       const summary = await page.getByRole("heading", { name: "Your progress", exact: true }).boundingBox();
       if (width < 1280) {
         expect(practice!.y).toBeLessThan(summary!.y);

@@ -1,0 +1,1540 @@
+{
+  "courseSlug": "b1-preliminary",
+  "skillCode": "READING",
+  "exerciseType": "reading_test",
+  "slug": "reading-test-04",
+  "title": "B1 Preliminary Reading — Test 4",
+  "instructions": "Complete all six parts of this B1 Preliminary Reading paper. You can set a custom time limit or practise untimed.",
+  "difficulty": "B1",
+  "contentVersion": "1.0.0",
+  "settings": {
+    "defaultDurationMinutes": 45,
+    "maxDurationMinutes": 90
+  },
+  "source": {
+    "provider": "pet-trainer-r04",
+    "sourceUrl": null,
+    "permissionStatus": "permission-granted",
+    "attribution": "B1 Preliminary Exam Practice Reading (R04)"
+  },
+  "parts": [
+    {
+      "partKey": "part-1-notices",
+      "position": 1,
+      "title": "Part 1: Signs, Notices & Short Messages (Q1–5)",
+      "instructions": "Look at the text in each question. What does it say? Choose the correct letter A, B or C.",
+      "stimulus": {
+        "kind": "notices",
+        "cards": [
+          {
+            "id": "notice-1",
+            "label": "Question 1 · Text message",
+            "heading": "From: Lena · To: Marta",
+            "body": "Marta\nI won't be ready in time to catch the bus into town with you, so I'll get a lift there with Mum instead. See you at the shopping centre at about 3 p.m.\nLena"
+          },
+          {
+            "id": "notice-2",
+            "label": "Question 2 · New Message",
+            "heading": "From: Coach · To: Hockey team",
+            "body": "You played well in last week's game, but we'll need extra practice before our match against Anbridge next month – they're good.\nSo see you on Saturday, usual place, 1p.m. – or call me."
+          },
+          {
+            "id": "notice-3",
+            "label": "Question 3 · Study Centre Notice",
+            "heading": "Computer Use",
+            "body": "Please give staff at the desk your college student number before using any of the computers in the Study Centre."
+          },
+          {
+            "id": "notice-4",
+            "label": "Question 4 · Text message",
+            "heading": "From: Mum · To: Tom",
+            "body": "Tom\nThe sports shop called – the one on Hatton Street. They've finally repaired your tennis racket! Will you have time to collect it, or shall I do it on my way home from work?\nMum"
+          },
+          {
+            "id": "notice-5",
+            "label": "Question 5 · Shop Advert",
+            "heading": "Milton Music Store",
+            "body": "Second-hand guitars and violins for sale.\nVery reasonable prices.\nNew instruments also available.\nCall: 08413 672 521"
+          }
+        ]
+      },
+      "metadata": {
+        "sourceId": "R04",
+        "pages": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "partKey": "part-2-matching",
+      "position": 2,
+      "title": "Part 2: Matching People to Descriptions (Q6–10)",
+      "instructions": "The people below are all doing school geography projects and want to find a website to help them. Decide which website A–H would be the most suitable for each person.",
+      "stimulus": {
+        "kind": "option_bank",
+        "heading": "Geography websites",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "Geoview — This website has fantastic videos of animals in challenging locations, and information about how they manage to live there. There are also helpful tips on understanding geographical information, such as maps and diagrams of the Earth and its oceans. Users can also share information about useful links to follow."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "Geographical — This website has lots of maps, quizzes and advice, to check your knowledge of what you've studied – and remind you of anything you've forgotten! There's a brilliant section about popular places in many different countries, which attract large numbers of visitors, with background historical details about the reasons these places are now so well known."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "Geography.com — This website has interesting maps and details about places that have become famous tourist destinations in different countries, and also some famous geographical features around the world, such as the biggest mountains and rivers. There are also online tips available on how to research information for projects."
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "Goworld — How do people live in places with very high or low temperatures in different seasons? Find out how people adapt to the climate they live in, how it affects their lives and what they do to stay warm or keep cool, as necessary. You can also upload your own stories about life in extreme temperatures in your country."
+          },
+          {
+            "id": "opt-e",
+            "label": "E",
+            "text": "Planet Zoom — Not sure how to understand the information included on maps? Here's a step-by-step guide to using them! The site also has games and puzzles about all the continents, including Africa, Asia and Europe, and important details about them, such as their huge size, and their mountain ranges, rivers and climate."
+          },
+          {
+            "id": "opt-f",
+            "label": "F",
+            "text": "Worldwide — This website has lots of beautiful photos, maps and film clips to help you learn more about some of the highest – and coldest – peaks on the planet. You'll find plenty of amazing facts about them, together with details of the wildlife that makes its home in the surrounding areas."
+          },
+          {
+            "id": "opt-g",
+            "label": "G",
+            "text": "GeoInfo — Which countries in the world have the coldest winters, the highest mountains or the most unusual animals? Check your knowledge with some fantastic geography puzzles and games. And the photos on this site also show people's everyday lives in very different climate conditions."
+          },
+          {
+            "id": "opt-h",
+            "label": "H",
+            "text": "Geowatch — What's underneath the ground we walk on? You'll find maps and diagrams here to tell you – including what you'd see inside the planet if you cut it in half! There's information, too, about parts of the world that aren't land, but actually oceans and seas, and help on researching and presenting project information."
+          }
+        ]
+      },
+      "metadata": {
+        "sourceId": "R04",
+        "pages": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "partKey": "part-3-reading",
+      "position": 3,
+      "title": "Part 3: Reading Comprehension (Q11–15)",
+      "instructions": "Read the text and questions below. For each question, choose the correct answer A, B, C or D.",
+      "stimulus": {
+        "kind": "passage",
+        "title": "Cross-country skiing in Sweden — by Jenna Walton, aged 15",
+        "paragraphs": [
+          "Last year, Mum and I wanted to try a winter sport called cross-country skiing – travelling on skis across the countryside. And pictures of one area in Sweden, with people skiing along through forests on wonderful white snow, persuaded us that destination was a good choice. We hadn't done much skiing, though, so weren't sure how difficult cross-country skiing was, compared with skiing fast down steep mountains. But we signed up to join a group of people, of all ages, plus a guide.",
+          "We'd read about the place we went to before we left, so we knew it was close to where Sweden ends and Norway starts. And our family knew we couldn't text home, as there was no internet connection – and actually, it was relaxing to be far from anywhere, or anyone. What we hadn't realised was that from there, we'd be able to see amazing coloured lights in the sky, which appeared at certain times of year, called the Northern Lights – what a sight!",
+          "On our first day there, I hated getting up in the dark, but it meant I saw the sun come up over the forest, so I was glad I did. And sunshine was forecast for the week, I was delighted to hear! But the real problem was my 15kg rucksack, full of food and clothes – I had no idea it would weigh that much. Anyway, we skied for hours across mainly flat snow. Having special light skis was supposed to help us climb the few hills there were – although I still couldn't do it!",
+          "Finally we stopped for the night. It wasn't until we'd reached our hut that our guide mentioned we'd just crossed a frozen lake to get there – but nothing surprised us by that point! Anyway, he gave us all jobs to do – cutting fire wood and cooking food – and soon we were having dinner, made from whatever food we'd brought – a strange mix, but it tasted delicious. And everywhere was so peaceful outside that none of us stayed awake long.",
+          "Mum and I want to try another winter sports trip, maybe snowboarding. But we'll probably end up just as exhausted as we were after this trip!"
+        ]
+      },
+      "metadata": {
+        "sourceId": "R04",
+        "pages": [
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "partKey": "part-4-gapped-text",
+      "position": 4,
+      "title": "Part 4: Gapped Text (Q16–20)",
+      "instructions": "Five sentences have been removed from the text below. For each gap, choose the correct sentence A–H. There are three extra sentences which you do not need to use.",
+      "stimulus": {
+        "kind": "passage",
+        "title": "The giant piano",
+        "paragraphs": [
+          "A young man in New Zealand recently became famous for making one of the largest pianos ever.",
+          "Adrian Mann, who now works as a professional piano builder, started building the piano when he was just 16 years old, and made many of the parts for it himself. The piano is 5.7 metres long and is very heavy. And the keyboard actually has keys that are a metre in length. [16] But despite this difference in size, the instrument can still be played perfectly, thanks to Adrian's hard work.",
+          "[17] In fact, the whole thing started when Adrian became interested in the materials used for the wires inside the piano. These create the notes when they're hit.",
+          "And he found that if the wires were really long, he could get an amazing sound. From there, he went on to build the whole piano.",
+          "The instrument was kept inside a church in his town for some time, before Adrian decided it was time to transfer the huge piano from the church to his workshop. [18] So in the end, the fire service had to come and help take the instrument to its new home.",
+          "Since the move, a lot of piano players have visited Adrian to try out the piano. But Adrian says that when they arrive, some people aren't very positive about the piano.",
+          "[19] But actually, it always performs brilliantly. They soon discover that the piano can play a wide range of music, just like any normal piano.",
+          "There's been so much interest in Adrian's piano that he could probably start making and selling others just like it. [20] So, at the moment, he has no plans to make any more.",
+          "Sentence bank:\nA. However, he put a lot of work into his original model.\nB. It's so big, you could imagine actually lying down inside it!\nC. So what gave Adrian the idea to create such a huge piano?\nD. They expect that the instrument won't sound very good.\nE. But things weren't always that simple.\nF. That's much larger than on a normal-sized piano.\nG. Most of them were surprised by the wonderful result.\nH. But he soon found he couldn't move it out on his own."
+        ]
+      },
+      "metadata": {
+        "sourceId": "R04",
+        "pages": [
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "partKey": "part-5-mc-cloze",
+      "position": 5,
+      "title": "Part 5: Multiple-Choice Cloze (Q21–26)",
+      "instructions": "Read the text below and choose the correct word for each space.",
+      "stimulus": {
+        "kind": "passage",
+        "title": "Clever birds",
+        "paragraphs": [
+          "The wild birds known as ravens are thought to be very clever. In fact, they can solve some quite (21) ____ problems, especially when they're trying to get food. For example, one bird was filmed taking a box of nuts from a bird table and (22) ____ it onto the ground, so that it would break and the bird could eat the nuts inside!",
+          "Scientists also (23) ____ that the birds could actually use stones as tools to (24) ____ out simple tasks. So in an experiment, they taught five birds to use a tool to open a box with food inside. The birds soon became very (25) ____ at doing this. So for the next experiment, the birds were given a small (26) ____ of tools to choose from. They always picked the tool that scientists had given them for the first task. And hours later, they could still remember which tool they'd used!"
+        ]
+      },
+      "metadata": {
+        "sourceId": "R04",
+        "pages": [
+          9
+        ]
+      }
+    },
+    {
+      "partKey": "part-6-open-cloze",
+      "position": 6,
+      "title": "Part 6: Open Cloze (Q27–32)",
+      "instructions": "For each question, write the correct word. Write ONE word for each gap.",
+      "stimulus": {
+        "kind": "passage",
+        "title": "My thoughts on how to write — by Sarah Beecham",
+        "paragraphs": [
+          "Welcome to my blog! That's for anyone who's new and has (27) ____ visited this site before! But if you (28) ____ seen some of my blogs, then you'll know I like sharing ideas about creative writing and how to do it.",
+          "At the moment, I'm sitting at my desk in my room, (29) ____ I do most of my writing. I love writing stories, but not every day. I'll often update my diary or something, too – and this blog, (30) ____ course! But I have a notebook of things I would like to include in my writing and new words I like the sound of.",
+          "But I recently discovered the most important thing is just to (31) ____ going once you've started writing. And (32) ____ doesn't matter how bad your writing is at the beginning, because you can always go back and make improvements. In fact, that's the part I enjoy most!"
+        ]
+      },
+      "metadata": {
+        "sourceId": "R04",
+        "pages": [
+          10
+        ]
+      }
+    }
+  ],
+  "items": [
+    {
+      "stableKey": "r04-q01",
+      "partKey": "part-1-notices",
+      "position": 1,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Question 1 — Lena is",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "suggesting that Marta travels into town without her."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "offering Marta a lift into town instead of catching the bus."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "checking the time she arranged to meet Marta at the shopping centre."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R04",
+        "page": 1,
+        "questionNumber": 1
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-a"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r04-q02",
+      "partKey": "part-1-notices",
+      "position": 2,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Question 2 (New Message from Coach):",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "The coach needs team members to tell him if they're available for a match."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "The coach wants to help the team improve their performance before they play again."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "The coach is congratulating the netball team for winning their game last week."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R04",
+        "page": 1,
+        "questionNumber": 2
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-b"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r04-q03",
+      "partKey": "part-1-notices",
+      "position": 3,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Question 3 (Study Centre notice):",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "Staff at the desk will show you how to use the computers here."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "These computers are reserved only for students at this college."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "If you're not a college student, ask staff for permission to use a computer."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R04",
+        "page": 2,
+        "questionNumber": 3
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-b"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r04-q04",
+      "partKey": "part-1-notices",
+      "position": 4,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Question 4 — What does Mum want to know?",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "how to find the sports shop that's repaired Tom's racket"
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "whether the sports shop will still be open when she finishes work"
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "if Tom is going to be available to pick up his racket"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R04",
+        "page": 2,
+        "questionNumber": 4
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-c"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r04-q05",
+      "partKey": "part-1-notices",
+      "position": 5,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Question 5 (Milton Music Store advert):",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "This store has more second-hand instruments available than new ones."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "You can only buy instruments here that other people have already used."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "This store doesn't charge a lot for instruments that aren't new."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R04",
+        "page": 2,
+        "questionNumber": 5
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-c"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r04-q06",
+      "partKey": "part-2-matching",
+      "position": 6,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Sandra wants to learn more about what Planet Earth is actually made of, and how much of it is covered by water. She'd also like online advice about how to organise her work."
+      },
+      "sourceRef": {
+        "sourceId": "R04",
+        "page": 3,
+        "questionNumber": 6
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-h"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r04-q07",
+      "partKey": "part-2-matching",
+      "position": 7,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Miranda wants to learn about some of the famous tourist sites in the world, and why they have become famous. She'd like to play games on the website to help her remember the information."
+      },
+      "sourceRef": {
+        "sourceId": "R04",
+        "page": 3,
+        "questionNumber": 7
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-b"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r04-q08",
+      "partKey": "part-2-matching",
+      "position": 8,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "For his project, Billy needs to find out about the biggest mountains in the world, and the kind of animals living near them. He'd also like to see videos of the locations he's studying."
+      },
+      "sourceRef": {
+        "sourceId": "R04",
+        "page": 3,
+        "questionNumber": 8
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-f"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r04-q09",
+      "partKey": "part-2-matching",
+      "position": 9,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Anna wants to learn about the biggest land areas of the world, and get key facts about their geography. She'd also like advice on how to improve her map-reading skills."
+      },
+      "sourceRef": {
+        "sourceId": "R04",
+        "page": 3,
+        "questionNumber": 9
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-e"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r04-q10",
+      "partKey": "part-2-matching",
+      "position": 10,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Kristofer's country has very cold winters, so he's interested in how other people in cold countries deal with their environment. He'd like to share his experiences online with teenagers there."
+      },
+      "sourceRef": {
+        "sourceId": "R04",
+        "page": 3,
+        "questionNumber": 10
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-d"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r04-q11",
+      "partKey": "part-3-reading",
+      "position": 11,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Jenna and her mum decided to go cross-country skiing in Sweden because",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "they wanted a change from mountain skiing holidays."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "they'd heard the sport would be easier than skiing down hills."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "they'd met a group of people who wanted to go, too."
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "they found a place there that they were keen to visit."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R04",
+        "page": 6,
+        "questionNumber": 11
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-d"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r04-q12",
+      "partKey": "part-3-reading",
+      "position": 12,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "After their arrival, what did they discover about where they were staying?",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "It wasn't far from the border with another country."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "They could get great views of a spectacular natural event."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "It was at a point where they couldn't use technology."
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "They weren't near local people or their homes."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R04",
+        "page": 6,
+        "questionNumber": 12
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-b"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r04-q13",
+      "partKey": "part-3-reading",
+      "position": 13,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "How did Jenna feel about the long trips through the snow on skis?",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "surprised she had to carry such a heavy bag"
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "pleased about the weight of the skis she was given"
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "glad that going uphill wasn't as hard as she'd thought"
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "worried the good weather they were having wouldn't last"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R04",
+        "page": 6,
+        "questionNumber": 13
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-a"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r04-q14",
+      "partKey": "part-3-reading",
+      "position": 14,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Regarding their accommodation, Jenna says everyone",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "had difficulties getting to sleep there."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "was unhappy at the quality of the food."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "had to help out with all the housework."
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "was shocked to hear details of their journey there."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R04",
+        "page": 6,
+        "questionNumber": 14
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-c"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r04-q15",
+      "partKey": "part-3-reading",
+      "position": 15,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "What would Jenna text to a friend about her trip?",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "One reason we chose this trip was that we thought we'd be among loads of trees, which we love – but that hasn't happened so far."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "The people in our group were really friendly – but they were all Mum's age and older, really."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "I'm not used to getting out of bed so early to do things! But it was worth it, as the sunrise was wonderful."
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "Mum and I have agreed that although the trip was great, we might attempt something less tiring on our next winter holiday."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R04",
+        "page": 6,
+        "questionNumber": 15
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-c"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r04-q16",
+      "partKey": "part-4-gapped-text",
+      "position": 16,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Gap [16]: Which sentence fits gap 16?",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "However, he put a lot of work into his original model."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "It's so big, you could imagine actually lying down inside it!"
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "So what gave Adrian the idea to create such a huge piano?"
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "They expect that the instrument won't sound very good."
+          },
+          {
+            "id": "opt-e",
+            "label": "E",
+            "text": "But things weren't always that simple."
+          },
+          {
+            "id": "opt-f",
+            "label": "F",
+            "text": "That's much larger than on a normal-sized piano."
+          },
+          {
+            "id": "opt-g",
+            "label": "G",
+            "text": "Most of them were surprised by the wonderful result."
+          },
+          {
+            "id": "opt-h",
+            "label": "H",
+            "text": "But he soon found he couldn't move it out on his own."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R04",
+        "page": 7,
+        "questionNumber": 16
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-f"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r04-q17",
+      "partKey": "part-4-gapped-text",
+      "position": 17,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Gap [17]: Which sentence fits gap 17?",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "However, he put a lot of work into his original model."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "It's so big, you could imagine actually lying down inside it!"
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "So what gave Adrian the idea to create such a huge piano?"
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "They expect that the instrument won't sound very good."
+          },
+          {
+            "id": "opt-e",
+            "label": "E",
+            "text": "But things weren't always that simple."
+          },
+          {
+            "id": "opt-f",
+            "label": "F",
+            "text": "That's much larger than on a normal-sized piano."
+          },
+          {
+            "id": "opt-g",
+            "label": "G",
+            "text": "Most of them were surprised by the wonderful result."
+          },
+          {
+            "id": "opt-h",
+            "label": "H",
+            "text": "But he soon found he couldn't move it out on his own."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R04",
+        "page": 7,
+        "questionNumber": 17
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-c"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r04-q18",
+      "partKey": "part-4-gapped-text",
+      "position": 18,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Gap [18]: Which sentence fits gap 18?",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "However, he put a lot of work into his original model."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "It's so big, you could imagine actually lying down inside it!"
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "So what gave Adrian the idea to create such a huge piano?"
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "They expect that the instrument won't sound very good."
+          },
+          {
+            "id": "opt-e",
+            "label": "E",
+            "text": "But things weren't always that simple."
+          },
+          {
+            "id": "opt-f",
+            "label": "F",
+            "text": "That's much larger than on a normal-sized piano."
+          },
+          {
+            "id": "opt-g",
+            "label": "G",
+            "text": "Most of them were surprised by the wonderful result."
+          },
+          {
+            "id": "opt-h",
+            "label": "H",
+            "text": "But he soon found he couldn't move it out on his own."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R04",
+        "page": 7,
+        "questionNumber": 18
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-h"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r04-q19",
+      "partKey": "part-4-gapped-text",
+      "position": 19,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Gap [19]: Which sentence fits gap 19?",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "However, he put a lot of work into his original model."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "It's so big, you could imagine actually lying down inside it!"
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "So what gave Adrian the idea to create such a huge piano?"
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "They expect that the instrument won't sound very good."
+          },
+          {
+            "id": "opt-e",
+            "label": "E",
+            "text": "But things weren't always that simple."
+          },
+          {
+            "id": "opt-f",
+            "label": "F",
+            "text": "That's much larger than on a normal-sized piano."
+          },
+          {
+            "id": "opt-g",
+            "label": "G",
+            "text": "Most of them were surprised by the wonderful result."
+          },
+          {
+            "id": "opt-h",
+            "label": "H",
+            "text": "But he soon found he couldn't move it out on his own."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R04",
+        "page": 7,
+        "questionNumber": 19
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-d"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r04-q20",
+      "partKey": "part-4-gapped-text",
+      "position": 20,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Gap [20]: Which sentence fits gap 20?",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "However, he put a lot of work into his original model."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "It's so big, you could imagine actually lying down inside it!"
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "So what gave Adrian the idea to create such a huge piano?"
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "They expect that the instrument won't sound very good."
+          },
+          {
+            "id": "opt-e",
+            "label": "E",
+            "text": "But things weren't always that simple."
+          },
+          {
+            "id": "opt-f",
+            "label": "F",
+            "text": "That's much larger than on a normal-sized piano."
+          },
+          {
+            "id": "opt-g",
+            "label": "G",
+            "text": "Most of them were surprised by the wonderful result."
+          },
+          {
+            "id": "opt-h",
+            "label": "H",
+            "text": "But he soon found he couldn't move it out on his own."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R04",
+        "page": 7,
+        "questionNumber": 20
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-a"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r04-q21",
+      "partKey": "part-5-mc-cloze",
+      "position": 21,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Gap (21): Choose the best word to fill gap (21).",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "expert"
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "complicated"
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "heavy"
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "confused"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R04",
+        "page": 9,
+        "questionNumber": 21
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-b"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r04-q22",
+      "partKey": "part-5-mc-cloze",
+      "position": 22,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Gap (22): Choose the best word to fill gap (22).",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "letting"
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "falling"
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "dropping"
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "leaving"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R04",
+        "page": 9,
+        "questionNumber": 22
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-c"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r04-q23",
+      "partKey": "part-5-mc-cloze",
+      "position": 23,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Gap (23): Choose the best word to fill gap (23).",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "noticed"
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "advised"
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "watched"
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "studied"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R04",
+        "page": 9,
+        "questionNumber": 23
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-a"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r04-q24",
+      "partKey": "part-5-mc-cloze",
+      "position": 24,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Gap (24): Choose the best word to fill gap (24).",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "take"
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "carry"
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "make"
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "check"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R04",
+        "page": 9,
+        "questionNumber": 24
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-b"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r04-q25",
+      "partKey": "part-5-mc-cloze",
+      "position": 25,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Gap (25): Choose the best word to fill gap (25).",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "experienced"
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "intelligent"
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "correct"
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "keen"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R04",
+        "page": 9,
+        "questionNumber": 25
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-a"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r04-q26",
+      "partKey": "part-5-mc-cloze",
+      "position": 26,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Gap (26): Choose the best word to fill gap (26).",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "group"
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "total"
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "amount"
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "number"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R04",
+        "page": 9,
+        "questionNumber": 26
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-d"
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r04-q27",
+      "partKey": "part-6-open-cloze",
+      "position": 27,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Gap (27): anyone who's new and has ____ visited this site before!",
+        "placeholder": "Write one word...",
+        "maxWords": 1
+      },
+      "sourceRef": {
+        "sourceId": "R04",
+        "page": 10,
+        "questionNumber": 27
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "never",
+            "not"
+          ]
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "r04-q28",
+      "partKey": "part-6-open-cloze",
+      "position": 28,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Gap (28): But if you ____ seen some of my blogs",
+        "placeholder": "Write one word...",
+        "maxWords": 1
+      },
+      "sourceRef": {
+        "sourceId": "R04",
+        "page": 10,
+        "questionNumber": 28
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "have"
+          ]
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "r04-q29",
+      "partKey": "part-6-open-cloze",
+      "position": 29,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Gap (29): at my desk in my room, ____ I do most of my writing.",
+        "placeholder": "Write one word...",
+        "maxWords": 1
+      },
+      "sourceRef": {
+        "sourceId": "R04",
+        "page": 10,
+        "questionNumber": 29
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "where"
+          ]
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "r04-q30",
+      "partKey": "part-6-open-cloze",
+      "position": 30,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Gap (30): and this blog, ____ course!",
+        "placeholder": "Write one word...",
+        "maxWords": 1
+      },
+      "sourceRef": {
+        "sourceId": "R04",
+        "page": 10,
+        "questionNumber": 30
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "of"
+          ]
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "r04-q31",
+      "partKey": "part-6-open-cloze",
+      "position": 31,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Gap (31): the most important thing is just to ____ going once you've started writing.",
+        "placeholder": "Write one word...",
+        "maxWords": 1
+      },
+      "sourceRef": {
+        "sourceId": "R04",
+        "page": 10,
+        "questionNumber": 31
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "keep"
+          ]
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "r04-q32",
+      "partKey": "part-6-open-cloze",
+      "position": 32,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Gap (32): And ____ doesn't matter how bad your writing is at the beginning",
+        "placeholder": "Write one word...",
+        "maxWords": 1
+      },
+      "sourceRef": {
+        "sourceId": "R04",
+        "page": 10,
+        "questionNumber": 32
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "it"
+          ]
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,2746 @@
+{
+  "courseSlug": "b1-preliminary",
+  "skillCode": "VOCABULARY",
+  "exerciseType": "vocab_deck",
+  "slug": "vocab-topic-07-food-and-drink",
+  "title": "Topic 7: Food and drink",
+  "instructions": "Study the topic cards in short batches, then test yourself with Choose the meaning or Type the word.",
+  "difficulty": "B1",
+  "contentVersion": "1.0.0",
+  "source": {
+    "provider": "pet-vocab-v01",
+    "sourceUrl": null,
+    "permissionStatus": "permission-granted",
+    "attribution": "Supplied B1 PET vocabulary list (V01)"
+  },
+  "parts": [
+    {
+      "partKey": "topic-07",
+      "position": 1,
+      "title": "Topic 7: Food and drink",
+      "instructions": "Review the English headword, reveal pronunciation and meaning, or launch a review game.",
+      "stimulus": {
+        "kind": "none"
+      },
+      "metadata": {
+        "topicNumber": 7
+      }
+    }
+  ],
+  "items": [
+    {
+      "stableKey": "topic-07-001",
+      "partKey": "topic-07",
+      "position": 1,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "apple",
+        "meaningVi": "quả táo",
+        "ipa": "/ˈæp.əl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 16,
+        "questionNumber": 1
+      }
+    },
+    {
+      "stableKey": "topic-07-002",
+      "partKey": "topic-07",
+      "position": 2,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "bake",
+        "meaningVi": "nướng",
+        "ipa": "/beɪk/",
+        "partOfSpeech": "v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 16,
+        "questionNumber": 2
+      }
+    },
+    {
+      "stableKey": "topic-07-003",
+      "partKey": "topic-07",
+      "position": 3,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "banana",
+        "meaningVi": "quả chuối",
+        "ipa": "/bəˈnɑː.nə/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 16,
+        "questionNumber": 3
+      }
+    },
+    {
+      "stableKey": "topic-07-004",
+      "partKey": "topic-07",
+      "position": 4,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "bananas",
+        "meaningVi": "nhiều quả chuối",
+        "ipa": "/bəˈnɑː.nəz/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 16,
+        "questionNumber": 4
+      }
+    },
+    {
+      "stableKey": "topic-07-005",
+      "partKey": "topic-07",
+      "position": 5,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "barbecue",
+        "meaningVi": "tiệc nướng",
+        "ipa": "/ˈbɑːbɪkjuː/",
+        "partOfSpeech": "n & v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 16,
+        "questionNumber": 5
+      }
+    },
+    {
+      "stableKey": "topic-07-006",
+      "partKey": "topic-07",
+      "position": 6,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "bean",
+        "meaningVi": "đậu",
+        "ipa": "/biːn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 17,
+        "questionNumber": 6
+      }
+    },
+    {
+      "stableKey": "topic-07-007",
+      "partKey": "topic-07",
+      "position": 7,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "biscuit",
+        "meaningVi": "bánh quy",
+        "ipa": "/ˈbɪs.kɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 17,
+        "questionNumber": 7
+      }
+    },
+    {
+      "stableKey": "topic-07-008",
+      "partKey": "topic-07",
+      "position": 8,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "bitter",
+        "meaningVi": "đắng",
+        "ipa": "/ˈbɪtə(r)/",
+        "partOfSpeech": "adj"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 17,
+        "questionNumber": 8
+      }
+    },
+    {
+      "stableKey": "topic-07-009",
+      "partKey": "topic-07",
+      "position": 9,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "boil",
+        "meaningVi": "đun sôi/ luộc",
+        "ipa": "/bɔɪl/",
+        "partOfSpeech": "v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 17,
+        "questionNumber": 9
+      }
+    },
+    {
+      "stableKey": "topic-07-010",
+      "partKey": "topic-07",
+      "position": 10,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "boiled",
+        "meaningVi": "sôi",
+        "ipa": "/bɔɪld/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 17,
+        "questionNumber": 10
+      }
+    },
+    {
+      "stableKey": "topic-07-011",
+      "partKey": "topic-07",
+      "position": 11,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "bottle",
+        "meaningVi": "chai",
+        "ipa": "/ˈbɒt.əl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 17,
+        "questionNumber": 11
+      }
+    },
+    {
+      "stableKey": "topic-07-012",
+      "partKey": "topic-07",
+      "position": 12,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "bowl",
+        "meaningVi": "cái tô",
+        "ipa": "/bəʊl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 17,
+        "questionNumber": 12
+      }
+    },
+    {
+      "stableKey": "topic-07-013",
+      "partKey": "topic-07",
+      "position": 13,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "box",
+        "meaningVi": "cái hộp",
+        "ipa": "/bɒks/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 17,
+        "questionNumber": 13
+      }
+    },
+    {
+      "stableKey": "topic-07-014",
+      "partKey": "topic-07",
+      "position": 14,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "bread",
+        "meaningVi": "bánh mì",
+        "ipa": "/bred/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 17,
+        "questionNumber": 14
+      }
+    },
+    {
+      "stableKey": "topic-07-015",
+      "partKey": "topic-07",
+      "position": 15,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "break",
+        "meaningVi": "vỡ/ bể",
+        "ipa": "/breɪk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 17,
+        "questionNumber": 15
+      }
+    },
+    {
+      "stableKey": "topic-07-016",
+      "partKey": "topic-07",
+      "position": 16,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "breakfast",
+        "meaningVi": "bữa sáng",
+        "ipa": "/ˈbrekfəst/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 17,
+        "questionNumber": 16
+      }
+    },
+    {
+      "stableKey": "topic-07-017",
+      "partKey": "topic-07",
+      "position": 17,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "broccoli",
+        "meaningVi": "bông cải xanh",
+        "ipa": "/ˈbrɒk.əl.i/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 17,
+        "questionNumber": 17
+      }
+    },
+    {
+      "stableKey": "topic-07-018",
+      "partKey": "topic-07",
+      "position": 18,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "bunch (of)",
+        "meaningVi": "chum/ nải",
+        "variants": [
+          "bunch",
+          "bunch of"
+        ],
+        "ipa": "/bʌntʃ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 17,
+        "questionNumber": 18
+      }
+    },
+    {
+      "stableKey": "topic-07-019",
+      "partKey": "topic-07",
+      "position": 19,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "burger",
+        "meaningVi": "bánh mì kẹp thịt",
+        "ipa": "/ˈbɜːɡə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 17,
+        "questionNumber": 19
+      }
+    },
+    {
+      "stableKey": "topic-07-020",
+      "partKey": "topic-07",
+      "position": 20,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "butter",
+        "meaningVi": "bơ",
+        "ipa": "/ˈbʌt.ər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 17,
+        "questionNumber": 20
+      }
+    },
+    {
+      "stableKey": "topic-07-021",
+      "partKey": "topic-07",
+      "position": 21,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "cabbage",
+        "meaningVi": "bắp cải",
+        "ipa": "/ˈkæbɪdʒ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 17,
+        "questionNumber": 21
+      }
+    },
+    {
+      "stableKey": "topic-07-022",
+      "partKey": "topic-07",
+      "position": 22,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "cafe",
+        "meaningVi": "cà phê",
+        "ipa": "/ˈkæf.eɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 17,
+        "questionNumber": 22
+      }
+    },
+    {
+      "stableKey": "topic-07-023",
+      "partKey": "topic-07",
+      "position": 23,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "cafeteria",
+        "meaningVi": "quán ăn tự phục vụ",
+        "ipa": "/ˌkæf.əˈtɪə.ri.ə/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 17,
+        "questionNumber": 23
+      }
+    },
+    {
+      "stableKey": "topic-07-024",
+      "partKey": "topic-07",
+      "position": 24,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "cake",
+        "meaningVi": "bánh kem",
+        "ipa": "/keɪk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 17,
+        "questionNumber": 24
+      }
+    },
+    {
+      "stableKey": "topic-07-025",
+      "partKey": "topic-07",
+      "position": 25,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "can (of beans)",
+        "meaningVi": "hộp",
+        "variants": [
+          "can",
+          "can of beans"
+        ],
+        "ipa": "/kæn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 17,
+        "questionNumber": 25
+      }
+    },
+    {
+      "stableKey": "topic-07-026",
+      "partKey": "topic-07",
+      "position": 26,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "candy",
+        "meaningVi": "kẹo",
+        "ipa": "/ˈkæn.di/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 17,
+        "questionNumber": 26
+      }
+    },
+    {
+      "stableKey": "topic-07-027",
+      "partKey": "topic-07",
+      "position": 27,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "canteen",
+        "meaningVi": "căn tin",
+        "ipa": "/kænˈtiːn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 17,
+        "questionNumber": 27
+      }
+    },
+    {
+      "stableKey": "topic-07-028",
+      "partKey": "topic-07",
+      "position": 28,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "carrot",
+        "meaningVi": "cà rốt",
+        "ipa": "/ˈkær.ət/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 17,
+        "questionNumber": 28
+      }
+    },
+    {
+      "stableKey": "topic-07-029",
+      "partKey": "topic-07",
+      "position": 29,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "cereal",
+        "meaningVi": "ngũ cốc",
+        "ipa": "/ˈsɪə.ri.əl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 17,
+        "questionNumber": 29
+      }
+    },
+    {
+      "stableKey": "topic-07-030",
+      "partKey": "topic-07",
+      "position": 30,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "cheese",
+        "meaningVi": "phô mai",
+        "ipa": "/tʃiːz/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 17,
+        "questionNumber": 30
+      }
+    },
+    {
+      "stableKey": "topic-07-031",
+      "partKey": "topic-07",
+      "position": 31,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "chef",
+        "meaningVi": "bếp trưởng",
+        "ipa": "/ʃef/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 17,
+        "questionNumber": 31
+      }
+    },
+    {
+      "stableKey": "topic-07-032",
+      "partKey": "topic-07",
+      "position": 32,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "chicken",
+        "meaningVi": "gà",
+        "ipa": "/ˈtʃɪk.ɪn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 17,
+        "questionNumber": 32
+      }
+    },
+    {
+      "stableKey": "topic-07-033",
+      "partKey": "topic-07",
+      "position": 33,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "chili",
+        "meaningVi": "ớt",
+        "ipa": "/ˈtʃɪl.i/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 18,
+        "questionNumber": 33
+      }
+    },
+    {
+      "stableKey": "topic-07-034",
+      "partKey": "topic-07",
+      "position": 34,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "chips",
+        "meaningVi": "khoai tây chiên",
+        "ipa": "/tʃɪp/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 18,
+        "questionNumber": 34
+      }
+    },
+    {
+      "stableKey": "topic-07-035",
+      "partKey": "topic-07",
+      "position": 35,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "chocolate",
+        "meaningVi": "sô cô la",
+        "ipa": "/ˈtʃɒk.lət/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 18,
+        "questionNumber": 35
+      }
+    },
+    {
+      "stableKey": "topic-07-036",
+      "partKey": "topic-07",
+      "position": 36,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "coconut",
+        "meaningVi": "dừa",
+        "ipa": "/ˈkəʊ.kə.nʌt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 18,
+        "questionNumber": 36
+      }
+    },
+    {
+      "stableKey": "topic-07-037",
+      "partKey": "topic-07",
+      "position": 37,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "coffee",
+        "meaningVi": "cà phê",
+        "ipa": "/ˈkɒf.i/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 18,
+        "questionNumber": 37
+      }
+    },
+    {
+      "stableKey": "topic-07-038",
+      "partKey": "topic-07",
+      "position": 38,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "cola",
+        "meaningVi": "coca cola",
+        "ipa": "/ˈkəʊ.lə/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 18,
+        "questionNumber": 38
+      }
+    },
+    {
+      "stableKey": "topic-07-039",
+      "partKey": "topic-07",
+      "position": 39,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "cook",
+        "meaningVi": "đầu bếp / nấu ăn",
+        "ipa": "/kʊk/",
+        "partOfSpeech": "n & v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 18,
+        "questionNumber": 39
+      }
+    },
+    {
+      "stableKey": "topic-07-040",
+      "partKey": "topic-07",
+      "position": 40,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "cooker",
+        "meaningVi": "nồi cơm điện",
+        "ipa": "/ˈkʊk.ər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 18,
+        "questionNumber": 40
+      }
+    },
+    {
+      "stableKey": "topic-07-041",
+      "partKey": "topic-07",
+      "position": 41,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "cookie",
+        "meaningVi": "bánh quy",
+        "ipa": "/ˈkʊk.i/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 18,
+        "questionNumber": 41
+      }
+    },
+    {
+      "stableKey": "topic-07-042",
+      "partKey": "topic-07",
+      "position": 42,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "corn",
+        "meaningVi": "bắp",
+        "ipa": "/kɔːn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 18,
+        "questionNumber": 42
+      }
+    },
+    {
+      "stableKey": "topic-07-043",
+      "partKey": "topic-07",
+      "position": 43,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "cream",
+        "meaningVi": "kem",
+        "ipa": "/kriːm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 18,
+        "questionNumber": 43
+      }
+    },
+    {
+      "stableKey": "topic-07-044",
+      "partKey": "topic-07",
+      "position": 44,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "cucumber",
+        "meaningVi": "dưa leo",
+        "ipa": "/ˈkjuː.kʌm.bər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 18,
+        "questionNumber": 44
+      }
+    },
+    {
+      "stableKey": "topic-07-045",
+      "partKey": "topic-07",
+      "position": 45,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "cup",
+        "meaningVi": "ly, tách",
+        "ipa": "/kʌp/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 18,
+        "questionNumber": 45
+      }
+    },
+    {
+      "stableKey": "topic-07-046",
+      "partKey": "topic-07",
+      "position": 46,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "curry",
+        "meaningVi": "cà ri",
+        "ipa": "/ˈkʌr.i/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 18,
+        "questionNumber": 46
+      }
+    },
+    {
+      "stableKey": "topic-07-047",
+      "partKey": "topic-07",
+      "position": 47,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "cut",
+        "meaningVi": "cắt",
+        "ipa": "/kʌt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 18,
+        "questionNumber": 47
+      }
+    },
+    {
+      "stableKey": "topic-07-048",
+      "partKey": "topic-07",
+      "position": 48,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "delicious",
+        "meaningVi": "ngon",
+        "ipa": "/dɪˈlɪʃ.əs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 18,
+        "questionNumber": 48
+      }
+    },
+    {
+      "stableKey": "topic-07-049",
+      "partKey": "topic-07",
+      "position": 49,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "dessert",
+        "meaningVi": "món tráng miệng",
+        "ipa": "/dɪˈzɜːt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 18,
+        "questionNumber": 49
+      }
+    },
+    {
+      "stableKey": "topic-07-050",
+      "partKey": "topic-07",
+      "position": 50,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "diet",
+        "meaningVi": "chế độ ăn",
+        "ipa": "/ˈdaɪ.ət/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 18,
+        "questionNumber": 50
+      }
+    },
+    {
+      "stableKey": "topic-07-051",
+      "partKey": "topic-07",
+      "position": 51,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "dinner",
+        "meaningVi": "bữa tối",
+        "ipa": "/ˈdɪn.ər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 18,
+        "questionNumber": 51
+      }
+    },
+    {
+      "stableKey": "topic-07-052",
+      "partKey": "topic-07",
+      "position": 52,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "dish",
+        "meaningVi": "đĩa/ món ăn",
+        "ipa": "/dɪʃ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 18,
+        "questionNumber": 52
+      }
+    },
+    {
+      "stableKey": "topic-07-053",
+      "partKey": "topic-07",
+      "position": 53,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "drink",
+        "meaningVi": "nước uống",
+        "ipa": "/drɪŋk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 18,
+        "questionNumber": 53
+      }
+    },
+    {
+      "stableKey": "topic-07-054",
+      "partKey": "topic-07",
+      "position": 54,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "duck",
+        "meaningVi": "con vịt",
+        "ipa": "/dʌk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 18,
+        "questionNumber": 54
+      }
+    },
+    {
+      "stableKey": "topic-07-055",
+      "partKey": "topic-07",
+      "position": 55,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "eat",
+        "meaningVi": "ăn",
+        "ipa": "/iːt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 18,
+        "questionNumber": 55
+      }
+    },
+    {
+      "stableKey": "topic-07-056",
+      "partKey": "topic-07",
+      "position": 56,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "egg",
+        "meaningVi": "trứng",
+        "ipa": "/eɡ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 18,
+        "questionNumber": 56
+      }
+    },
+    {
+      "stableKey": "topic-07-057",
+      "partKey": "topic-07",
+      "position": 57,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "fish",
+        "meaningVi": "cá",
+        "ipa": "/fɪʃ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 18,
+        "questionNumber": 57
+      }
+    },
+    {
+      "stableKey": "topic-07-058",
+      "partKey": "topic-07",
+      "position": 58,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "flavour",
+        "meaningVi": "vị",
+        "ipa": "/ˈfleɪ.vər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 18,
+        "questionNumber": 58
+      }
+    },
+    {
+      "stableKey": "topic-07-059",
+      "partKey": "topic-07",
+      "position": 59,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "flour",
+        "meaningVi": "bột",
+        "ipa": "/flaʊər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 18,
+        "questionNumber": 59
+      }
+    },
+    {
+      "stableKey": "topic-07-060",
+      "partKey": "topic-07",
+      "position": 60,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "food",
+        "meaningVi": "thức ăn",
+        "ipa": "/fuːd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 19,
+        "questionNumber": 60
+      }
+    },
+    {
+      "stableKey": "topic-07-061",
+      "partKey": "topic-07",
+      "position": 61,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "fork",
+        "meaningVi": "cái nĩa",
+        "ipa": "/fɔːk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 19,
+        "questionNumber": 61
+      }
+    },
+    {
+      "stableKey": "topic-07-062",
+      "partKey": "topic-07",
+      "position": 62,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "French fries",
+        "meaningVi": "khoai tây chiên",
+        "ipa": "/ˈfrentʃ ˈfrɑɪz/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 19,
+        "questionNumber": 62
+      }
+    },
+    {
+      "stableKey": "topic-07-063",
+      "partKey": "topic-07",
+      "position": 63,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "fresh",
+        "meaningVi": "tươi",
+        "ipa": "/freʃ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 19,
+        "questionNumber": 63
+      }
+    },
+    {
+      "stableKey": "topic-07-064",
+      "partKey": "topic-07",
+      "position": 64,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "fridge",
+        "meaningVi": "tủ lạnh",
+        "ipa": "/frɪdʒ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 19,
+        "questionNumber": 64
+      }
+    },
+    {
+      "stableKey": "topic-07-065",
+      "partKey": "topic-07",
+      "position": 65,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "fried",
+        "meaningVi": "chiên",
+        "ipa": "/fraɪd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 19,
+        "questionNumber": 65
+      }
+    },
+    {
+      "stableKey": "topic-07-066",
+      "partKey": "topic-07",
+      "position": 66,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "fruit",
+        "meaningVi": "trái cây",
+        "ipa": "/fruːt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 19,
+        "questionNumber": 66
+      }
+    },
+    {
+      "stableKey": "topic-07-067",
+      "partKey": "topic-07",
+      "position": 67,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "fruit juice",
+        "meaningVi": "nước trái cây",
+        "ipa": "/fruːt. dʒuːs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 19,
+        "questionNumber": 67
+      }
+    },
+    {
+      "stableKey": "topic-07-068",
+      "partKey": "topic-07",
+      "position": 68,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "fry",
+        "meaningVi": "chiên",
+        "ipa": "/fraɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 19,
+        "questionNumber": 68
+      }
+    },
+    {
+      "stableKey": "topic-07-069",
+      "partKey": "topic-07",
+      "position": 69,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "frying pan",
+        "meaningVi": "chảo",
+        "ipa": "/ˈfraɪ.ɪŋ ˌpæn /"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 19,
+        "questionNumber": 69
+      }
+    },
+    {
+      "stableKey": "topic-07-070",
+      "partKey": "topic-07",
+      "position": 70,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "garlic",
+        "meaningVi": "tỏi",
+        "ipa": "/ˈɡɑː.lɪk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 19,
+        "questionNumber": 70
+      }
+    },
+    {
+      "stableKey": "topic-07-071",
+      "partKey": "topic-07",
+      "position": 71,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "glass",
+        "meaningVi": "ly thủy tinh",
+        "ipa": "/ɡlɑːs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 19,
+        "questionNumber": 71
+      }
+    },
+    {
+      "stableKey": "topic-07-072",
+      "partKey": "topic-07",
+      "position": 72,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "grape",
+        "meaningVi": "nho",
+        "ipa": "/ɡreɪp/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 19,
+        "questionNumber": 72
+      }
+    },
+    {
+      "stableKey": "topic-07-073",
+      "partKey": "topic-07",
+      "position": 73,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "grill",
+        "meaningVi": "nướng",
+        "ipa": "/ɡrɪl/",
+        "partOfSpeech": "n & v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 19,
+        "questionNumber": 73
+      }
+    },
+    {
+      "stableKey": "topic-07-074",
+      "partKey": "topic-07",
+      "position": 74,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "grilled",
+        "meaningVi": "món nướng",
+        "ipa": "/ɡrɪld/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 19,
+        "questionNumber": 74
+      }
+    },
+    {
+      "stableKey": "topic-07-075",
+      "partKey": "topic-07",
+      "position": 75,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "herbs",
+        "meaningVi": "thảo dược",
+        "ipa": "/hɜːbs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 19,
+        "questionNumber": 75
+      }
+    },
+    {
+      "stableKey": "topic-07-076",
+      "partKey": "topic-07",
+      "position": 76,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "honey",
+        "meaningVi": "mật ong",
+        "ipa": "/ˈhʌn.i/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 19,
+        "questionNumber": 76
+      }
+    },
+    {
+      "stableKey": "topic-07-077",
+      "partKey": "topic-07",
+      "position": 77,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "hot",
+        "meaningVi": "nóng",
+        "ipa": "/hɒt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 19,
+        "questionNumber": 77
+      }
+    },
+    {
+      "stableKey": "topic-07-078",
+      "partKey": "topic-07",
+      "position": 78,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "hungry",
+        "meaningVi": "đói bụng",
+        "ipa": "/ˈhʌŋ.ɡri/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 19,
+        "questionNumber": 78
+      }
+    },
+    {
+      "stableKey": "topic-07-079",
+      "partKey": "topic-07",
+      "position": 79,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "ice",
+        "meaningVi": "đá",
+        "ipa": "/aɪs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 19,
+        "questionNumber": 79
+      }
+    },
+    {
+      "stableKey": "topic-07-080",
+      "partKey": "topic-07",
+      "position": 80,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "ice cream",
+        "meaningVi": "kem",
+        "ipa": "/ˌaɪs ˈkriːm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 19,
+        "questionNumber": 80
+      }
+    },
+    {
+      "stableKey": "topic-07-081",
+      "partKey": "topic-07",
+      "position": 81,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "ingredients",
+        "meaningVi": "nguyên liệu",
+        "ipa": "/ɪnˈɡriː.di.ənts/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 19,
+        "questionNumber": 81
+      }
+    },
+    {
+      "stableKey": "topic-07-082",
+      "partKey": "topic-07",
+      "position": 82,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "jam",
+        "meaningVi": "mứt",
+        "ipa": "/dʒæm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 19,
+        "questionNumber": 82
+      }
+    },
+    {
+      "stableKey": "topic-07-083",
+      "partKey": "topic-07",
+      "position": 83,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "jug",
+        "meaningVi": "cái bình",
+        "ipa": "/dʒʌɡ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 19,
+        "questionNumber": 83
+      }
+    },
+    {
+      "stableKey": "topic-07-084",
+      "partKey": "topic-07",
+      "position": 84,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "juice",
+        "meaningVi": "nước ép",
+        "ipa": "/dʒuːs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 19,
+        "questionNumber": 84
+      }
+    },
+    {
+      "stableKey": "topic-07-085",
+      "partKey": "topic-07",
+      "position": 85,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "kitchen",
+        "meaningVi": "nhà bếp",
+        "ipa": "/ˈkɪtʃ.ən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 19,
+        "questionNumber": 85
+      }
+    },
+    {
+      "stableKey": "topic-07-086",
+      "partKey": "topic-07",
+      "position": 86,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "knife",
+        "meaningVi": "con dao",
+        "ipa": "/naɪf/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 19,
+        "questionNumber": 86
+      }
+    },
+    {
+      "stableKey": "topic-07-087",
+      "partKey": "topic-07",
+      "position": 87,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "lamb",
+        "meaningVi": "thịt cừu",
+        "ipa": "/læm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 20,
+        "questionNumber": 87
+      }
+    },
+    {
+      "stableKey": "topic-07-088",
+      "partKey": "topic-07",
+      "position": 88,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "lemon",
+        "meaningVi": "quả chanh",
+        "ipa": "/ˈlem.ən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 20,
+        "questionNumber": 88
+      }
+    },
+    {
+      "stableKey": "topic-07-089",
+      "partKey": "topic-07",
+      "position": 89,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "lemonade",
+        "meaningVi": "nước chanh",
+        "ipa": "/ˌlem.əˈneɪd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 20,
+        "questionNumber": 89
+      }
+    },
+    {
+      "stableKey": "topic-07-090",
+      "partKey": "topic-07",
+      "position": 90,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "lettuce",
+        "meaningVi": "rau diếp",
+        "ipa": "/ˈlet.ɪs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 20,
+        "questionNumber": 90
+      }
+    },
+    {
+      "stableKey": "topic-07-091",
+      "partKey": "topic-07",
+      "position": 91,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "lunch",
+        "meaningVi": "bữa trưa",
+        "ipa": "/lʌntʃ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 20,
+        "questionNumber": 91
+      }
+    },
+    {
+      "stableKey": "topic-07-092",
+      "partKey": "topic-07",
+      "position": 92,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "main course",
+        "meaningVi": "món chính",
+        "ipa": "/ˌmeɪn ˈkɔːs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 20,
+        "questionNumber": 92
+      }
+    },
+    {
+      "stableKey": "topic-07-093",
+      "partKey": "topic-07",
+      "position": 93,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "meal",
+        "meaningVi": "bữa ăn",
+        "ipa": "/mɪəl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 20,
+        "questionNumber": 93
+      }
+    },
+    {
+      "stableKey": "topic-07-094",
+      "partKey": "topic-07",
+      "position": 94,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "meat",
+        "meaningVi": "thịt",
+        "ipa": "/miːt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 20,
+        "questionNumber": 94
+      }
+    },
+    {
+      "stableKey": "topic-07-095",
+      "partKey": "topic-07",
+      "position": 95,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "melon",
+        "meaningVi": "quả dưa",
+        "ipa": "/ˈmel.ən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 20,
+        "questionNumber": 95
+      }
+    },
+    {
+      "stableKey": "topic-07-096",
+      "partKey": "topic-07",
+      "position": 96,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "menu",
+        "meaningVi": "thực đơn",
+        "ipa": "/ˈmen.juː/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 20,
+        "questionNumber": 96
+      }
+    },
+    {
+      "stableKey": "topic-07-097",
+      "partKey": "topic-07",
+      "position": 97,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "microwave",
+        "meaningVi": "lò vi sóng",
+        "ipa": "/ˈmaɪ.krə.weɪv/",
+        "partOfSpeech": "n"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 20,
+        "questionNumber": 97
+      }
+    },
+    {
+      "stableKey": "topic-07-098",
+      "partKey": "topic-07",
+      "position": 98,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "milk",
+        "meaningVi": "sữa",
+        "ipa": "/mɪlk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 20,
+        "questionNumber": 98
+      }
+    },
+    {
+      "stableKey": "topic-07-099",
+      "partKey": "topic-07",
+      "position": 99,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "mineral water",
+        "meaningVi": "nước khoáng",
+        "ipa": "/ˈmɪn.ər.əl ˌwɔː.tər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 20,
+        "questionNumber": 99
+      }
+    },
+    {
+      "stableKey": "topic-07-100",
+      "partKey": "topic-07",
+      "position": 100,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "mushroom",
+        "meaningVi": "nấm",
+        "ipa": "/ˈmʌʃ.ruːm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 20,
+        "questionNumber": 100
+      }
+    },
+    {
+      "stableKey": "topic-07-101",
+      "partKey": "topic-07",
+      "position": 101,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "oil",
+        "meaningVi": "dầu ăn",
+        "ipa": "/ɔɪl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 20,
+        "questionNumber": 101
+      }
+    },
+    {
+      "stableKey": "topic-07-102",
+      "partKey": "topic-07",
+      "position": 102,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "omelet",
+        "meaningVi": "trứng chiên",
+        "ipa": "/ˈɑː.mə.lət/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 20,
+        "questionNumber": 102
+      }
+    },
+    {
+      "stableKey": "topic-07-103",
+      "partKey": "topic-07",
+      "position": 103,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "onion",
+        "meaningVi": "hành tây",
+        "ipa": "/ˈʌn.jən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 20,
+        "questionNumber": 103
+      }
+    },
+    {
+      "stableKey": "topic-07-104",
+      "partKey": "topic-07",
+      "position": 104,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "orange",
+        "meaningVi": "trái cam",
+        "ipa": "/ˈɒr.ɪndʒ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 20,
+        "questionNumber": 104
+      }
+    },
+    {
+      "stableKey": "topic-07-105",
+      "partKey": "topic-07",
+      "position": 105,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "pan",
+        "meaningVi": "cái nồi",
+        "ipa": "/pæn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 20,
+        "questionNumber": 105
+      }
+    },
+    {
+      "stableKey": "topic-07-106",
+      "partKey": "topic-07",
+      "position": 106,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "pasta",
+        "meaningVi": "mì ống",
+        "ipa": "/ˈpæs.tə/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 20,
+        "questionNumber": 106
+      }
+    },
+    {
+      "stableKey": "topic-07-107",
+      "partKey": "topic-07",
+      "position": 107,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "pea",
+        "meaningVi": "đậu",
+        "ipa": "/piː/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 20,
+        "questionNumber": 107
+      }
+    },
+    {
+      "stableKey": "topic-07-108",
+      "partKey": "topic-07",
+      "position": 108,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "peach",
+        "meaningVi": "trái đào",
+        "ipa": "/piːtʃ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 20,
+        "questionNumber": 108
+      }
+    },
+    {
+      "stableKey": "topic-07-109",
+      "partKey": "topic-07",
+      "position": 109,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "peanut",
+        "meaningVi": "đậu phộng",
+        "ipa": "/ˈpiː.nʌt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 20,
+        "questionNumber": 109
+      }
+    },
+    {
+      "stableKey": "topic-07-110",
+      "partKey": "topic-07",
+      "position": 110,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "pear",
+        "meaningVi": "trái lê",
+        "ipa": "/peər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 20,
+        "questionNumber": 110
+      }
+    },
+    {
+      "stableKey": "topic-07-111",
+      "partKey": "topic-07",
+      "position": 111,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "pepper",
+        "meaningVi": "tiêu",
+        "ipa": "/ˈpep.ər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 20,
+        "questionNumber": 111
+      }
+    },
+    {
+      "stableKey": "topic-07-112",
+      "partKey": "topic-07",
+      "position": 112,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "picnic",
+        "meaningVi": "tiệc dã ngoại",
+        "ipa": "/ˈpɪk.nɪk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 20,
+        "questionNumber": 112
+      }
+    },
+    {
+      "stableKey": "topic-07-113",
+      "partKey": "topic-07",
+      "position": 113,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "pie",
+        "meaningVi": "bánh nướng",
+        "ipa": "/paɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 20,
+        "questionNumber": 113
+      }
+    },
+    {
+      "stableKey": "topic-07-114",
+      "partKey": "topic-07",
+      "position": 114,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "piece of cake",
+        "meaningVi": "miếng bánh",
+        "ipa": "/piːs. əv. keɪk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 21,
+        "questionNumber": 114
+      }
+    },
+    {
+      "stableKey": "topic-07-115",
+      "partKey": "topic-07",
+      "position": 115,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "pineapple",
+        "meaningVi": "trái thơm/ dứa",
+        "ipa": "/ˈpaɪnˌæp.əl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 21,
+        "questionNumber": 115
+      }
+    },
+    {
+      "stableKey": "topic-07-116",
+      "partKey": "topic-07",
+      "position": 116,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "pizza",
+        "meaningVi": "bánh pizza",
+        "ipa": "/ˈpiːt.sə/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 21,
+        "questionNumber": 116
+      }
+    },
+    {
+      "stableKey": "topic-07-117",
+      "partKey": "topic-07",
+      "position": 117,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "plate",
+        "meaningVi": "cái dĩa",
+        "ipa": "/pleɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 21,
+        "questionNumber": 117
+      }
+    },
+    {
+      "stableKey": "topic-07-118",
+      "partKey": "topic-07",
+      "position": 118,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "potato",
+        "meaningVi": "khoai tây",
+        "ipa": "/pəˈteɪ.təʊ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 21,
+        "questionNumber": 118
+      }
+    },
+    {
+      "stableKey": "topic-07-119",
+      "partKey": "topic-07",
+      "position": 119,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "recipe",
+        "meaningVi": "công thức nấu ăn",
+        "ipa": "/ˈres.ɪ.pi/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 21,
+        "questionNumber": 119
+      }
+    },
+    {
+      "stableKey": "topic-07-120",
+      "partKey": "topic-07",
+      "position": 120,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "refreshments",
+        "meaningVi": "bữa ăn nhẹ",
+        "ipa": "/rɪˈfreʃ.mənts/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 21,
+        "questionNumber": 120
+      }
+    },
+    {
+      "stableKey": "topic-07-121",
+      "partKey": "topic-07",
+      "position": 121,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "rice",
+        "meaningVi": "cơm,gạo",
+        "ipa": "/raɪs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 21,
+        "questionNumber": 121
+      }
+    },
+    {
+      "stableKey": "topic-07-122",
+      "partKey": "topic-07",
+      "position": 122,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "roast (v & adj)",
+        "meaningVi": "quay, nướng",
+        "variants": [
+          "roast",
+          "roast v & adj"
+        ],
+        "ipa": "/rəʊst/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 21,
+        "questionNumber": 122
+      }
+    },
+    {
+      "stableKey": "topic-07-123",
+      "partKey": "topic-07",
+      "position": 123,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "roll",
+        "meaningVi": "bánh mì tròn",
+        "ipa": "/rəʊl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 21,
+        "questionNumber": 123
+      }
+    },
+    {
+      "stableKey": "topic-07-124",
+      "partKey": "topic-07",
+      "position": 124,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "salad",
+        "meaningVi": "rau cải trộn",
+        "ipa": "/ˈsæl.əd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 21,
+        "questionNumber": 124
+      }
+    },
+    {
+      "stableKey": "topic-07-125",
+      "partKey": "topic-07",
+      "position": 125,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "salmon",
+        "meaningVi": "cá hồi",
+        "ipa": "/ˈsæm.ən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 21,
+        "questionNumber": 125
+      }
+    },
+    {
+      "stableKey": "topic-07-126",
+      "partKey": "topic-07",
+      "position": 126,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "salt",
+        "meaningVi": "muối",
+        "ipa": "/sɒlt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 21,
+        "questionNumber": 126
+      }
+    },
+    {
+      "stableKey": "topic-07-127",
+      "partKey": "topic-07",
+      "position": 127,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "sandwich",
+        "meaningVi": "bánh mì kẹp thịt",
+        "ipa": "/ˈsæn.wɪdʒ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 21,
+        "questionNumber": 127
+      }
+    },
+    {
+      "stableKey": "topic-07-128",
+      "partKey": "topic-07",
+      "position": 128,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "sauce",
+        "meaningVi": "nước sốt",
+        "ipa": "/sɔːs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 21,
+        "questionNumber": 128
+      }
+    },
+    {
+      "stableKey": "topic-07-129",
+      "partKey": "topic-07",
+      "position": 129,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "saucepan",
+        "meaningVi": "cái chảo",
+        "ipa": "/ˈsɔː.spən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 21,
+        "questionNumber": 129
+      }
+    },
+    {
+      "stableKey": "topic-07-130",
+      "partKey": "topic-07",
+      "position": 130,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "saucer",
+        "meaningVi": "cái dĩa lót ly",
+        "ipa": "/ˈsɔː.sər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 21,
+        "questionNumber": 130
+      }
+    },
+    {
+      "stableKey": "topic-07-131",
+      "partKey": "topic-07",
+      "position": 131,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "sausage",
+        "meaningVi": "xúc xích",
+        "ipa": "/ˈsɒs.ɪdʒ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 21,
+        "questionNumber": 131
+      }
+    },
+    {
+      "stableKey": "topic-07-132",
+      "partKey": "topic-07",
+      "position": 132,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "slice",
+        "meaningVi": "lát, miếng",
+        "ipa": "/slaɪs/",
+        "partOfSpeech": "n"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 21,
+        "questionNumber": 132
+      }
+    },
+    {
+      "stableKey": "topic-07-133",
+      "partKey": "topic-07",
+      "position": 133,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "snack",
+        "meaningVi": "bữa ăn nhẹ",
+        "ipa": "/snæk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 21,
+        "questionNumber": 133
+      }
+    },
+    {
+      "stableKey": "topic-07-134",
+      "partKey": "topic-07",
+      "position": 134,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "soft drink",
+        "meaningVi": "nước ngọt",
+        "ipa": "/ˌsɒft ˈdrɪŋk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 21,
+        "questionNumber": 134
+      }
+    },
+    {
+      "stableKey": "topic-07-135",
+      "partKey": "topic-07",
+      "position": 135,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "soup",
+        "meaningVi": "canh, súp",
+        "ipa": "/suːp/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 21,
+        "questionNumber": 135
+      }
+    },
+    {
+      "stableKey": "topic-07-136",
+      "partKey": "topic-07",
+      "position": 136,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "sour",
+        "meaningVi": "chua",
+        "ipa": "/saʊər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 21,
+        "questionNumber": 136
+      }
+    },
+    {
+      "stableKey": "topic-07-137",
+      "partKey": "topic-07",
+      "position": 137,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "spicy",
+        "meaningVi": "cay",
+        "ipa": "/ˈspaɪ.si/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 21,
+        "questionNumber": 137
+      }
+    },
+    {
+      "stableKey": "topic-07-138",
+      "partKey": "topic-07",
+      "position": 138,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "spinach",
+        "meaningVi": "rau chân vịt",
+        "ipa": "/ˈspɪn.ɪtʃ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 21,
+        "questionNumber": 138
+      }
+    },
+    {
+      "stableKey": "topic-07-139",
+      "partKey": "topic-07",
+      "position": 139,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "spoon",
+        "meaningVi": "cái muỗng/ thìa",
+        "ipa": "/spuːn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 21,
+        "questionNumber": 139
+      }
+    },
+    {
+      "stableKey": "topic-07-140",
+      "partKey": "topic-07",
+      "position": 140,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "steak",
+        "meaningVi": "thịt nướng",
+        "ipa": "/steɪk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 21,
+        "questionNumber": 140
+      }
+    },
+    {
+      "stableKey": "topic-07-141",
+      "partKey": "topic-07",
+      "position": 141,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "strawberry",
+        "meaningVi": "trái dâu",
+        "ipa": "/ˈstrɔː.bər.i/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 22,
+        "questionNumber": 141
+      }
+    },
+    {
+      "stableKey": "topic-07-142",
+      "partKey": "topic-07",
+      "position": 142,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "sugar",
+        "meaningVi": "đường",
+        "ipa": "/ˈʃʊɡ.ər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 22,
+        "questionNumber": 142
+      }
+    },
+    {
+      "stableKey": "topic-07-143",
+      "partKey": "topic-07",
+      "position": 143,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "sweet (adj & n)",
+        "meaningVi": "ngọt/ kẹo",
+        "variants": [
+          "sweet",
+          "sweet adj & n"
+        ],
+        "ipa": "/swiːt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 22,
+        "questionNumber": 143
+      }
+    },
+    {
+      "stableKey": "topic-07-144",
+      "partKey": "topic-07",
+      "position": 144,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "takeaway",
+        "meaningVi": "mang đi",
+        "ipa": "/ˈteɪk.ə.weɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 22,
+        "questionNumber": 144
+      }
+    },
+    {
+      "stableKey": "topic-07-145",
+      "partKey": "topic-07",
+      "position": 145,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "taste",
+        "meaningVi": "nếm/ có vị",
+        "ipa": "/teɪst/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 22,
+        "questionNumber": 145
+      }
+    },
+    {
+      "stableKey": "topic-07-146",
+      "partKey": "topic-07",
+      "position": 146,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "tasty",
+        "meaningVi": "ngon",
+        "ipa": "/ˈteɪ.sti/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 22,
+        "questionNumber": 146
+      }
+    },
+    {
+      "stableKey": "topic-07-147",
+      "partKey": "topic-07",
+      "position": 147,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "tea",
+        "meaningVi": "trà",
+        "ipa": "/tiː/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 22,
+        "questionNumber": 147
+      }
+    },
+    {
+      "stableKey": "topic-07-148",
+      "partKey": "topic-07",
+      "position": 148,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "thirsty",
+        "meaningVi": "khát nước",
+        "ipa": "/ˈθɜː.sti/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 22,
+        "questionNumber": 148
+      }
+    },
+    {
+      "stableKey": "topic-07-149",
+      "partKey": "topic-07",
+      "position": 149,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "toast",
+        "meaningVi": "bánh mì nướng",
+        "ipa": "/təʊst/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 22,
+        "questionNumber": 149
+      }
+    },
+    {
+      "stableKey": "topic-07-150",
+      "partKey": "topic-07",
+      "position": 150,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "tomato",
+        "meaningVi": "cà chua",
+        "ipa": "/təˈmɑː.təʊ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 22,
+        "questionNumber": 150
+      }
+    },
+    {
+      "stableKey": "topic-07-151",
+      "partKey": "topic-07",
+      "position": 151,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "tuna",
+        "meaningVi": "cá ngừ",
+        "ipa": "/ˈtʃuː.nə/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 22,
+        "questionNumber": 151
+      }
+    },
+    {
+      "stableKey": "topic-07-152",
+      "partKey": "topic-07",
+      "position": 152,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "turkey",
+        "meaningVi": "gà tây",
+        "ipa": "/ˈtɜː.ki/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 22,
+        "questionNumber": 152
+      }
+    },
+    {
+      "stableKey": "topic-07-153",
+      "partKey": "topic-07",
+      "position": 153,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "vegetable",
+        "meaningVi": "rau củ quả",
+        "ipa": "/ˈvedʒ.tə.bəl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 22,
+        "questionNumber": 153
+      }
+    },
+    {
+      "stableKey": "topic-07-154",
+      "partKey": "topic-07",
+      "position": 154,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "vegetarian",
+        "meaningVi": "người ăn chay",
+        "ipa": "/ˌvedʒ.ɪˈteə.ri.ən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 22,
+        "questionNumber": 154
+      }
+    },
+    {
+      "stableKey": "topic-07-155",
+      "partKey": "topic-07",
+      "position": 155,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "waiter",
+        "meaningVi": "bồi bàn nam",
+        "ipa": "/ˈweɪ.tər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 22,
+        "questionNumber": 155
+      }
+    },
+    {
+      "stableKey": "topic-07-156",
+      "partKey": "topic-07",
+      "position": 156,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "waitress",
+        "meaningVi": "bồi bàn nữ",
+        "ipa": "/ˈweɪ.trəs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 22,
+        "questionNumber": 156
+      }
+    },
+    {
+      "stableKey": "topic-07-157",
+      "partKey": "topic-07",
+      "position": 157,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "wash up",
+        "meaningVi": "rửa chén",
+        "ipa": "/wɒʃ. ʌp/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 22,
+        "questionNumber": 157
+      }
+    },
+    {
+      "stableKey": "topic-07-158",
+      "partKey": "topic-07",
+      "position": 158,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "yog(h)urt",
+        "meaningVi": "sữa chua",
+        "variants": [
+          "yogurt",
+          "yoghurt"
+        ],
+        "ipa": "/ˈjɒɡ.ət/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 22,
+        "questionNumber": 158
+      }
+    }
+  ]
+}

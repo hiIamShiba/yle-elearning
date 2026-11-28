@@ -1,0 +1,2465 @@
+{
+  "courseSlug": "b1-preliminary",
+  "skillCode": "VOCABULARY",
+  "exerciseType": "vocab_deck",
+  "slug": "vocab-topic-23-work-and-jobs",
+  "title": "Topic 23: Work and jobs",
+  "instructions": "Study the topic cards in short batches, then test yourself with Choose the meaning or Type the word.",
+  "difficulty": "B1",
+  "contentVersion": "1.0.0",
+  "source": {
+    "provider": "pet-vocab-v01",
+    "sourceUrl": null,
+    "permissionStatus": "permission-granted",
+    "attribution": "Supplied B1 PET vocabulary list (V01)"
+  },
+  "parts": [
+    {
+      "partKey": "topic-23",
+      "position": 1,
+      "title": "Topic 23: Work and jobs",
+      "instructions": "Review the English headword, reveal pronunciation and meaning, or launch a review game.",
+      "stimulus": {
+        "kind": "none"
+      },
+      "metadata": {
+        "topicNumber": 23
+      }
+    }
+  ],
+  "items": [
+    {
+      "stableKey": "topic-23-001",
+      "partKey": "topic-23",
+      "position": 1,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "actor",
+        "meaningVi": "diễn viên nam",
+        "ipa": "/ˈæktə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 67,
+        "questionNumber": 1
+      }
+    },
+    {
+      "stableKey": "topic-23-002",
+      "partKey": "topic-23",
+      "position": 2,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "actress",
+        "meaningVi": "diễn viên nữ",
+        "ipa": "/ˈæktrəs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 67,
+        "questionNumber": 2
+      }
+    },
+    {
+      "stableKey": "topic-23-003",
+      "partKey": "topic-23",
+      "position": 3,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "application",
+        "meaningVi": "sự / đơn đăng kí",
+        "ipa": "/ˌæplɪˈkeɪʃn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 67,
+        "questionNumber": 3
+      }
+    },
+    {
+      "stableKey": "topic-23-004",
+      "partKey": "topic-23",
+      "position": 4,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "apply",
+        "meaningVi": "đăng kí",
+        "ipa": "/əˈplaɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 67,
+        "questionNumber": 4
+      }
+    },
+    {
+      "stableKey": "topic-23-005",
+      "partKey": "topic-23",
+      "position": 5,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "architect",
+        "meaningVi": "kiến trúc sư",
+        "ipa": "/ˈɑːkɪtekt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 67,
+        "questionNumber": 5
+      }
+    },
+    {
+      "stableKey": "topic-23-006",
+      "partKey": "topic-23",
+      "position": 6,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "army",
+        "meaningVi": "quân đội",
+        "ipa": "/ˈɑːmi/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 67,
+        "questionNumber": 6
+      }
+    },
+    {
+      "stableKey": "topic-23-007",
+      "partKey": "topic-23",
+      "position": 7,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "artist",
+        "meaningVi": "họa sĩ",
+        "ipa": "/ˈɑːtɪst/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 67,
+        "questionNumber": 7
+      }
+    },
+    {
+      "stableKey": "topic-23-008",
+      "partKey": "topic-23",
+      "position": 8,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "assistant",
+        "meaningVi": "trợ lí",
+        "ipa": "/əˈsɪstənt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 67,
+        "questionNumber": 8
+      }
+    },
+    {
+      "stableKey": "topic-23-009",
+      "partKey": "topic-23",
+      "position": 9,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "athlete",
+        "meaningVi": "vận động viên",
+        "ipa": "/ˈæθliːt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 67,
+        "questionNumber": 9
+      }
+    },
+    {
+      "stableKey": "topic-23-010",
+      "partKey": "topic-23",
+      "position": 10,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "babysitter",
+        "meaningVi": "người chăm trẻ",
+        "ipa": "/ˈbeɪbisɪtə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 67,
+        "questionNumber": 10
+      }
+    },
+    {
+      "stableKey": "topic-23-011",
+      "partKey": "topic-23",
+      "position": 11,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "banker",
+        "meaningVi": "nhân viên ngân hàng",
+        "ipa": "/ˈbæŋkə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 67,
+        "questionNumber": 11
+      }
+    },
+    {
+      "stableKey": "topic-23-012",
+      "partKey": "topic-23",
+      "position": 12,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "boss",
+        "meaningVi": "ông chủ",
+        "ipa": "/bɒs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 67,
+        "questionNumber": 12
+      }
+    },
+    {
+      "stableKey": "topic-23-013",
+      "partKey": "topic-23",
+      "position": 13,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "break",
+        "meaningVi": "thời gian nghỉ",
+        "ipa": "/breɪk/",
+        "partOfSpeech": "n"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 67,
+        "questionNumber": 13
+      }
+    },
+    {
+      "stableKey": "topic-23-014",
+      "partKey": "topic-23",
+      "position": 14,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "businessman",
+        "meaningVi": "doanh nhân nam",
+        "ipa": "/ˈbɪznəsmæn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 67,
+        "questionNumber": 14
+      }
+    },
+    {
+      "stableKey": "topic-23-015",
+      "partKey": "topic-23",
+      "position": 15,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "businesswoman",
+        "meaningVi": "doanh nhân nữ",
+        "ipa": "/ˈbɪznəswʊmən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 68,
+        "questionNumber": 15
+      }
+    },
+    {
+      "stableKey": "topic-23-016",
+      "partKey": "topic-23",
+      "position": 16,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "butcher",
+        "meaningVi": "đồ tể",
+        "ipa": "/ˈbʊtʃə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 68,
+        "questionNumber": 16
+      }
+    },
+    {
+      "stableKey": "topic-23-017",
+      "partKey": "topic-23",
+      "position": 17,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "cameraman",
+        "meaningVi": "thợ chụp ảnh",
+        "ipa": "/ˈkæmrəmæn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 68,
+        "questionNumber": 17
+      }
+    },
+    {
+      "stableKey": "topic-23-018",
+      "partKey": "topic-23",
+      "position": 18,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "candidate",
+        "meaningVi": "ứng viên",
+        "ipa": "/ˈkændɪdət/, /ˈkændɪdeɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 68,
+        "questionNumber": 18
+      }
+    },
+    {
+      "stableKey": "topic-23-019",
+      "partKey": "topic-23",
+      "position": 19,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "canteen",
+        "meaningVi": "căn tin",
+        "ipa": "/kænˈtiːn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 68,
+        "questionNumber": 19
+      }
+    },
+    {
+      "stableKey": "topic-23-020",
+      "partKey": "topic-23",
+      "position": 20,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "captain",
+        "meaningVi": "thuyền trưởng",
+        "ipa": "/ˈkæptɪn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 68,
+        "questionNumber": 20
+      }
+    },
+    {
+      "stableKey": "topic-23-021",
+      "partKey": "topic-23",
+      "position": 21,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "career",
+        "meaningVi": "sự nghiệp",
+        "ipa": "/kəˈrɪə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 68,
+        "questionNumber": 21
+      }
+    },
+    {
+      "stableKey": "topic-23-022",
+      "partKey": "topic-23",
+      "position": 22,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "chef",
+        "meaningVi": "bếp trưởng",
+        "ipa": "/ʃef/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 68,
+        "questionNumber": 22
+      }
+    },
+    {
+      "stableKey": "topic-23-023",
+      "partKey": "topic-23",
+      "position": 23,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "chemist",
+        "meaningVi": "dược sĩ",
+        "ipa": "/ˈkemɪst/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 68,
+        "questionNumber": 23
+      }
+    },
+    {
+      "stableKey": "topic-23-024",
+      "partKey": "topic-23",
+      "position": 24,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "cleaner",
+        "meaningVi": "người dọn dẹp",
+        "ipa": "/ˈkliːnə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 68,
+        "questionNumber": 24
+      }
+    },
+    {
+      "stableKey": "topic-23-025",
+      "partKey": "topic-23",
+      "position": 25,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "colleague",
+        "meaningVi": "đồng nghiệp",
+        "ipa": "/ˈkɒliːɡ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 68,
+        "questionNumber": 25
+      }
+    },
+    {
+      "stableKey": "topic-23-026",
+      "partKey": "topic-23",
+      "position": 26,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "company",
+        "meaningVi": "công ty",
+        "ipa": "/ˈkʌmpəni/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 68,
+        "questionNumber": 26
+      }
+    },
+    {
+      "stableKey": "topic-23-027",
+      "partKey": "topic-23",
+      "position": 27,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "computer",
+        "meaningVi": "máy vi tính",
+        "ipa": "/kəmˈpjuːtə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 68,
+        "questionNumber": 27
+      }
+    },
+    {
+      "stableKey": "topic-23-028",
+      "partKey": "topic-23",
+      "position": 28,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "conference",
+        "meaningVi": "hội nghị",
+        "ipa": "/ˈkɒnfərəns/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 68,
+        "questionNumber": 28
+      }
+    },
+    {
+      "stableKey": "topic-23-029",
+      "partKey": "topic-23",
+      "position": 29,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "contract",
+        "meaningVi": "hợp đồng",
+        "ipa": "/ˈkɒntrækt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 68,
+        "questionNumber": 29
+      }
+    },
+    {
+      "stableKey": "topic-23-030",
+      "partKey": "topic-23",
+      "position": 30,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "cook",
+        "meaningVi": "nấu ăn",
+        "ipa": "/kʊk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 68,
+        "questionNumber": 30
+      }
+    },
+    {
+      "stableKey": "topic-23-031",
+      "partKey": "topic-23",
+      "position": 31,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "crew",
+        "meaningVi": "đoàn",
+        "ipa": "/kruː/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 68,
+        "questionNumber": 31
+      }
+    },
+    {
+      "stableKey": "topic-23-032",
+      "partKey": "topic-23",
+      "position": 32,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "customs officer",
+        "meaningVi": "văn phòng hải quan",
+        "ipa": "/ˈkʌstəmz ˈɒfɪsə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 68,
+        "questionNumber": 32
+      }
+    },
+    {
+      "stableKey": "topic-23-033",
+      "partKey": "topic-23",
+      "position": 33,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "curriculum vitae (CV)",
+        "meaningVi": "lí lịch",
+        "variants": [
+          "curriculum vitae",
+          "curriculum vitae CV"
+        ],
+        "ipa": "/kəˌrɪkjələm ˈviːtaɪ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 68,
+        "questionNumber": 33
+      }
+    },
+    {
+      "stableKey": "topic-23-034",
+      "partKey": "topic-23",
+      "position": 34,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "dancer",
+        "meaningVi": "vũ công",
+        "ipa": "/ˈdɑːnsə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 68,
+        "questionNumber": 34
+      }
+    },
+    {
+      "stableKey": "topic-23-035",
+      "partKey": "topic-23",
+      "position": 35,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "dentist",
+        "meaningVi": "nha sĩ",
+        "ipa": "/ˈdentɪst/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 68,
+        "questionNumber": 35
+      }
+    },
+    {
+      "stableKey": "topic-23-036",
+      "partKey": "topic-23",
+      "position": 36,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "department",
+        "meaningVi": "bộ phận (công ty)",
+        "ipa": "/dɪˈpɑːtmənt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 68,
+        "questionNumber": 36
+      }
+    },
+    {
+      "stableKey": "topic-23-037",
+      "partKey": "topic-23",
+      "position": 37,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "designer",
+        "meaningVi": "nhà thiết kế",
+        "ipa": "/dɪˈzaɪnə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 68,
+        "questionNumber": 37
+      }
+    },
+    {
+      "stableKey": "topic-23-038",
+      "partKey": "topic-23",
+      "position": 38,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "desk",
+        "meaningVi": "bàn làm việc",
+        "ipa": "/desk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 68,
+        "questionNumber": 38
+      }
+    },
+    {
+      "stableKey": "topic-23-039",
+      "partKey": "topic-23",
+      "position": 39,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "detective",
+        "meaningVi": "thám tử",
+        "ipa": "/dɪˈtektɪv/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 68,
+        "questionNumber": 39
+      }
+    },
+    {
+      "stableKey": "topic-23-040",
+      "partKey": "topic-23",
+      "position": 40,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "diary",
+        "meaningVi": "nhật ký",
+        "ipa": "/ˈdaɪəri/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 68,
+        "questionNumber": 40
+      }
+    },
+    {
+      "stableKey": "topic-23-041",
+      "partKey": "topic-23",
+      "position": 41,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "diploma",
+        "meaningVi": "bằng cấp",
+        "ipa": "/dɪˈpləʊmə/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 68,
+        "questionNumber": 41
+      }
+    },
+    {
+      "stableKey": "topic-23-042",
+      "partKey": "topic-23",
+      "position": 42,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "director",
+        "meaningVi": "đạo diễn",
+        "ipa": "/dəˈrektə(r)/,/daɪˈrektə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 69,
+        "questionNumber": 42
+      }
+    },
+    {
+      "stableKey": "topic-23-043",
+      "partKey": "topic-23",
+      "position": 43,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "diver",
+        "meaningVi": "thợ lặn",
+        "ipa": "/ˈdaɪvə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 69,
+        "questionNumber": 43
+      }
+    },
+    {
+      "stableKey": "topic-23-044",
+      "partKey": "topic-23",
+      "position": 44,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "doctor",
+        "meaningVi": "bác sĩ",
+        "ipa": "/ˈdɒktə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 69,
+        "questionNumber": 44
+      }
+    },
+    {
+      "stableKey": "topic-23-045",
+      "partKey": "topic-23",
+      "position": 45,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "earn",
+        "meaningVi": "kiếm tiền",
+        "ipa": "/ɜːn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 69,
+        "questionNumber": 45
+      }
+    },
+    {
+      "stableKey": "topic-23-046",
+      "partKey": "topic-23",
+      "position": 46,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "email",
+        "meaningVi": "thư điện tử",
+        "ipa": "/ˈiːmeɪl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 69,
+        "questionNumber": 46
+      }
+    },
+    {
+      "stableKey": "topic-23-047",
+      "partKey": "topic-23",
+      "position": 47,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "employ",
+        "meaningVi": "thuê, mướn lao động",
+        "ipa": "/ɪmˈplɔɪ/",
+        "partOfSpeech": "v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 69,
+        "questionNumber": 47
+      }
+    },
+    {
+      "stableKey": "topic-23-048",
+      "partKey": "topic-23",
+      "position": 48,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "employee",
+        "meaningVi": "người lao động",
+        "ipa": "/ɪmˈplɔɪiː/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 69,
+        "questionNumber": 48
+      }
+    },
+    {
+      "stableKey": "topic-23-049",
+      "partKey": "topic-23",
+      "position": 49,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "employer",
+        "meaningVi": "người sử dụng lao động",
+        "ipa": "/ɪmˈplɔɪə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 69,
+        "questionNumber": 49
+      }
+    },
+    {
+      "stableKey": "topic-23-050",
+      "partKey": "topic-23",
+      "position": 50,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "employment",
+        "meaningVi": "việc làm",
+        "ipa": "/ɪmˈplɔɪmənt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 69,
+        "questionNumber": 50
+      }
+    },
+    {
+      "stableKey": "topic-23-051",
+      "partKey": "topic-23",
+      "position": 51,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "engineer",
+        "meaningVi": "kĩ sư",
+        "ipa": "/ˌendʒɪˈnɪə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 69,
+        "questionNumber": 51
+      }
+    },
+    {
+      "stableKey": "topic-23-052",
+      "partKey": "topic-23",
+      "position": 52,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "explorer",
+        "meaningVi": "nhà thám hiểm",
+        "ipa": "/ɪkˈsplɔːrə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 69,
+        "questionNumber": 52
+      }
+    },
+    {
+      "stableKey": "topic-23-053",
+      "partKey": "topic-23",
+      "position": 53,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "factory",
+        "meaningVi": "nhà máy",
+        "ipa": "/ˈfæktri/ , /ˈfæktəri/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 69,
+        "questionNumber": 53
+      }
+    },
+    {
+      "stableKey": "topic-23-054",
+      "partKey": "topic-23",
+      "position": 54,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "farm",
+        "meaningVi": "nông trại",
+        "ipa": "/fɑːm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 69,
+        "questionNumber": 54
+      }
+    },
+    {
+      "stableKey": "topic-23-055",
+      "partKey": "topic-23",
+      "position": 55,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "farmer",
+        "meaningVi": "nông dân",
+        "ipa": "/ˈfɑːmə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 69,
+        "questionNumber": 55
+      }
+    },
+    {
+      "stableKey": "topic-23-056",
+      "partKey": "topic-23",
+      "position": 56,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "film star",
+        "meaningVi": "ngôi sao điện ảnh",
+        "ipa": "/ˈfɪlm stɑː(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 69,
+        "questionNumber": 56
+      }
+    },
+    {
+      "stableKey": "topic-23-057",
+      "partKey": "topic-23",
+      "position": 57,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "fireman",
+        "meaningVi": "lính cứu hỏa",
+        "ipa": "/ˈfaɪəmən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 69,
+        "questionNumber": 57
+      }
+    },
+    {
+      "stableKey": "topic-23-058",
+      "partKey": "topic-23",
+      "position": 58,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "football player",
+        "meaningVi": "cầu thủ bóng đá",
+        "ipa": "/ˈfʊtbɔːl ˈpleɪə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 69,
+        "questionNumber": 58
+      }
+    },
+    {
+      "stableKey": "topic-23-059",
+      "partKey": "topic-23",
+      "position": 59,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "footballer",
+        "meaningVi": "cầu thủ bóng đá",
+        "ipa": "/ˈfʊtbɔːlə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 69,
+        "questionNumber": 59
+      }
+    },
+    {
+      "stableKey": "topic-23-060",
+      "partKey": "topic-23",
+      "position": 60,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "full time",
+        "meaningVi": "toàn thời gian",
+        "ipa": "/ˌfʊl ˈtaɪm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 69,
+        "questionNumber": 60
+      }
+    },
+    {
+      "stableKey": "topic-23-061",
+      "partKey": "topic-23",
+      "position": 61,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "goalkeeper",
+        "meaningVi": "thủ môn",
+        "ipa": "/ˈɡəʊlkiːpə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 69,
+        "questionNumber": 61
+      }
+    },
+    {
+      "stableKey": "topic-23-062",
+      "partKey": "topic-23",
+      "position": 62,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "guard",
+        "meaningVi": "bảo vệ",
+        "ipa": "/ɡɑːd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 69,
+        "questionNumber": 62
+      }
+    },
+    {
+      "stableKey": "topic-23-063",
+      "partKey": "topic-23",
+      "position": 63,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "guest",
+        "meaningVi": "khách mời",
+        "ipa": "/ɡest/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 69,
+        "questionNumber": 63
+      }
+    },
+    {
+      "stableKey": "topic-23-064",
+      "partKey": "topic-23",
+      "position": 64,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "guide",
+        "meaningVi": "người chỉ dẫn",
+        "ipa": "/ɡaɪd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 69,
+        "questionNumber": 64
+      }
+    },
+    {
+      "stableKey": "topic-23-065",
+      "partKey": "topic-23",
+      "position": 65,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "hairdresser",
+        "meaningVi": "nhà tạo mẫu tóc",
+        "ipa": "/ˈheədresə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 69,
+        "questionNumber": 65
+      }
+    },
+    {
+      "stableKey": "topic-23-066",
+      "partKey": "topic-23",
+      "position": 66,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "housewife",
+        "meaningVi": "nội trợ",
+        "ipa": "/ˈhaʊswaɪf/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 69,
+        "questionNumber": 66
+      }
+    },
+    {
+      "stableKey": "topic-23-067",
+      "partKey": "topic-23",
+      "position": 67,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "housework",
+        "meaningVi": "việc nhà",
+        "ipa": "/ˈhaʊswɜːk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 69,
+        "questionNumber": 67
+      }
+    },
+    {
+      "stableKey": "topic-23-068",
+      "partKey": "topic-23",
+      "position": 68,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "instructions",
+        "meaningVi": "lời chỉ dẫn",
+        "ipa": "/ɪnˈstrʌkʃnz/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 69,
+        "questionNumber": 68
+      }
+    },
+    {
+      "stableKey": "topic-23-069",
+      "partKey": "topic-23",
+      "position": 69,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "instructor",
+        "meaningVi": "người hướng dẫn",
+        "ipa": "/ɪnˈstrʌktə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 70,
+        "questionNumber": 69
+      }
+    },
+    {
+      "stableKey": "topic-23-070",
+      "partKey": "topic-23",
+      "position": 70,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "job",
+        "meaningVi": "công việc",
+        "ipa": "/dʒɒb/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 70,
+        "questionNumber": 70
+      }
+    },
+    {
+      "stableKey": "topic-23-071",
+      "partKey": "topic-23",
+      "position": 71,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "journalist",
+        "meaningVi": "nhà báo",
+        "ipa": "/ˈdʒɜːnəlɪst/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 70,
+        "questionNumber": 71
+      }
+    },
+    {
+      "stableKey": "topic-23-072",
+      "partKey": "topic-23",
+      "position": 72,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "judge",
+        "meaningVi": "thẩm phán",
+        "ipa": "/dʒʌdʒ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 70,
+        "questionNumber": 72
+      }
+    },
+    {
+      "stableKey": "topic-23-073",
+      "partKey": "topic-23",
+      "position": 73,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "king",
+        "meaningVi": "nhà vua",
+        "ipa": "/kɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 70,
+        "questionNumber": 73
+      }
+    },
+    {
+      "stableKey": "topic-23-074",
+      "partKey": "topic-23",
+      "position": 74,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "laboratory",
+        "meaningVi": "phòng thí nghiệm",
+        "ipa": "/ləˈbɒrətri/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 70,
+        "questionNumber": 74
+      }
+    },
+    {
+      "stableKey": "topic-23-075",
+      "partKey": "topic-23",
+      "position": 75,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "lawyer",
+        "meaningVi": "luật sư",
+        "ipa": "/ˈlɔɪə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 70,
+        "questionNumber": 75
+      }
+    },
+    {
+      "stableKey": "topic-23-076",
+      "partKey": "topic-23",
+      "position": 76,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "lecturer",
+        "meaningVi": "giảng viên",
+        "ipa": "/ˈlektʃərə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 70,
+        "questionNumber": 76
+      }
+    },
+    {
+      "stableKey": "topic-23-077",
+      "partKey": "topic-23",
+      "position": 77,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "letter",
+        "meaningVi": "lá thư",
+        "ipa": "/ˈletə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 70,
+        "questionNumber": 77
+      }
+    },
+    {
+      "stableKey": "topic-23-078",
+      "partKey": "topic-23",
+      "position": 78,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "librarian",
+        "meaningVi": "thủ thư",
+        "ipa": "/laɪˈbreəriən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 70,
+        "questionNumber": 78
+      }
+    },
+    {
+      "stableKey": "topic-23-079",
+      "partKey": "topic-23",
+      "position": 79,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "manager",
+        "meaningVi": "quản lí",
+        "ipa": "/ˈmænɪdʒə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 70,
+        "questionNumber": 79
+      }
+    },
+    {
+      "stableKey": "topic-23-080",
+      "partKey": "topic-23",
+      "position": 80,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "mechanic",
+        "meaningVi": "thợ sửa máy",
+        "ipa": "/məˈkænɪk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 70,
+        "questionNumber": 80
+      }
+    },
+    {
+      "stableKey": "topic-23-081",
+      "partKey": "topic-23",
+      "position": 81,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "meeting",
+        "meaningVi": "cuộc họp",
+        "ipa": "/ˈmiːtɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 70,
+        "questionNumber": 81
+      }
+    },
+    {
+      "stableKey": "topic-23-082",
+      "partKey": "topic-23",
+      "position": 82,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "message",
+        "meaningVi": "tin nhắn",
+        "ipa": "/ˈmesɪdʒ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 70,
+        "questionNumber": 82
+      }
+    },
+    {
+      "stableKey": "topic-23-083",
+      "partKey": "topic-23",
+      "position": 83,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "model",
+        "meaningVi": "người mẫu",
+        "ipa": "/ˈmɒdl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 70,
+        "questionNumber": 83
+      }
+    },
+    {
+      "stableKey": "topic-23-084",
+      "partKey": "topic-23",
+      "position": 84,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "musician",
+        "meaningVi": "nhạc sĩ",
+        "ipa": "/mjuˈzɪʃn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 70,
+        "questionNumber": 84
+      }
+    },
+    {
+      "stableKey": "topic-23-085",
+      "partKey": "topic-23",
+      "position": 85,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "novelist",
+        "meaningVi": "tiểu thuyết gia",
+        "ipa": "/ˈnɒvəlɪst/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 70,
+        "questionNumber": 85
+      }
+    },
+    {
+      "stableKey": "topic-23-086",
+      "partKey": "topic-23",
+      "position": 86,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "nurse",
+        "meaningVi": "y tá",
+        "ipa": "/nɜːs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 70,
+        "questionNumber": 86
+      }
+    },
+    {
+      "stableKey": "topic-23-087",
+      "partKey": "topic-23",
+      "position": 87,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "occupation",
+        "meaningVi": "công việc",
+        "ipa": "/ˌɒkjuˈpeɪʃn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 70,
+        "questionNumber": 87
+      }
+    },
+    {
+      "stableKey": "topic-23-088",
+      "partKey": "topic-23",
+      "position": 88,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "office",
+        "meaningVi": "văn phòng",
+        "ipa": "/ˈɒfɪs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 70,
+        "questionNumber": 88
+      }
+    },
+    {
+      "stableKey": "topic-23-089",
+      "partKey": "topic-23",
+      "position": 89,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "officer (e.g. prison/police)",
+        "meaningVi": "nhân viên, sĩ quan (nhà tù / cảnh sát)",
+        "variants": [
+          "officer",
+          "prison officer",
+          "police officer"
+        ],
+        "ipa": "/ˈɒfɪsə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 70,
+        "questionNumber": 89
+      }
+    },
+    {
+      "stableKey": "topic-23-090",
+      "partKey": "topic-23",
+      "position": 90,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "out of work",
+        "meaningVi": "thất nghiệp",
+        "ipa": "/ˌaʊt əv ˈwɜːk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 70,
+        "questionNumber": 90
+      }
+    },
+    {
+      "stableKey": "topic-23-091",
+      "partKey": "topic-23",
+      "position": 91,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "owner",
+        "meaningVi": "chủ sở hữu",
+        "ipa": "/ˈəʊnə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 70,
+        "questionNumber": 91
+      }
+    },
+    {
+      "stableKey": "topic-23-092",
+      "partKey": "topic-23",
+      "position": 92,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "painter",
+        "meaningVi": "họa sĩ",
+        "ipa": "/ˈpeɪntə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 70,
+        "questionNumber": 92
+      }
+    },
+    {
+      "stableKey": "topic-23-093",
+      "partKey": "topic-23",
+      "position": 93,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "part time",
+        "meaningVi": "bán thời gian",
+        "ipa": "/ˌpɑːt ˈtaɪm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 70,
+        "questionNumber": 93
+      }
+    },
+    {
+      "stableKey": "topic-23-094",
+      "partKey": "topic-23",
+      "position": 94,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "photographer",
+        "meaningVi": "nhiếp ảnh gia",
+        "ipa": "/fəˈtɒɡrəfə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 70,
+        "questionNumber": 94
+      }
+    },
+    {
+      "stableKey": "topic-23-095",
+      "partKey": "topic-23",
+      "position": 95,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "pilot",
+        "meaningVi": "phi công",
+        "ipa": "/ˈpaɪlət/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 70,
+        "questionNumber": 95
+      }
+    },
+    {
+      "stableKey": "topic-23-096",
+      "partKey": "topic-23",
+      "position": 96,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "poet",
+        "meaningVi": "nhà thơ",
+        "ipa": "/ˈpəʊɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 71,
+        "questionNumber": 96
+      }
+    },
+    {
+      "stableKey": "topic-23-097",
+      "partKey": "topic-23",
+      "position": 97,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "policeman",
+        "meaningVi": "cảnh sát (nam)",
+        "ipa": "/pəˈliːsmən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 71,
+        "questionNumber": 97
+      }
+    },
+    {
+      "stableKey": "topic-23-098",
+      "partKey": "topic-23",
+      "position": 98,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "police officer",
+        "meaningVi": "đồn cảnh sát",
+        "ipa": "/pəˈliːs ɒfɪsə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 71,
+        "questionNumber": 98
+      }
+    },
+    {
+      "stableKey": "topic-23-099",
+      "partKey": "topic-23",
+      "position": 99,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "policewoman",
+        "meaningVi": "cảnh sát (nữ)",
+        "ipa": "/pəˈliːswʊmən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 71,
+        "questionNumber": 99
+      }
+    },
+    {
+      "stableKey": "topic-23-100",
+      "partKey": "topic-23",
+      "position": 100,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "politician",
+        "meaningVi": "chính trị gia",
+        "ipa": "/ˌpɒləˈtɪʃn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 71,
+        "questionNumber": 100
+      }
+    },
+    {
+      "stableKey": "topic-23-101",
+      "partKey": "topic-23",
+      "position": 101,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "porter",
+        "meaningVi": "người gác cổng",
+        "ipa": "/ˈpɔːtə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 71,
+        "questionNumber": 101
+      }
+    },
+    {
+      "stableKey": "topic-23-102",
+      "partKey": "topic-23",
+      "position": 102,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "postman",
+        "meaningVi": "người giao thư",
+        "ipa": "/ˈpəʊstmən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 71,
+        "questionNumber": 102
+      }
+    },
+    {
+      "stableKey": "topic-23-103",
+      "partKey": "topic-23",
+      "position": 103,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "president",
+        "meaningVi": "chủ tịch , tổng thống",
+        "ipa": "/ˈprezɪdənt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 71,
+        "questionNumber": 103
+      }
+    },
+    {
+      "stableKey": "topic-23-104",
+      "partKey": "topic-23",
+      "position": 104,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "profession",
+        "meaningVi": "nghề nghiệp",
+        "ipa": "/prəˈfeʃn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 71,
+        "questionNumber": 104
+      }
+    },
+    {
+      "stableKey": "topic-23-105",
+      "partKey": "topic-23",
+      "position": 105,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "professional",
+        "meaningVi": "chuyên nghiệp",
+        "ipa": "/prəˈfeʃənl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 71,
+        "questionNumber": 105
+      }
+    },
+    {
+      "stableKey": "topic-23-106",
+      "partKey": "topic-23",
+      "position": 106,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "professor",
+        "meaningVi": "giáo sư",
+        "ipa": "/prəˈfesə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 71,
+        "questionNumber": 106
+      }
+    },
+    {
+      "stableKey": "topic-23-107",
+      "partKey": "topic-23",
+      "position": 107,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "(computer) programmer",
+        "meaningVi": "lập trình viên",
+        "variants": [
+          "programmer",
+          "computer programmer"
+        ],
+        "ipa": "/ˈprəʊɡræmə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 71,
+        "questionNumber": 107
+      }
+    },
+    {
+      "stableKey": "topic-23-108",
+      "partKey": "topic-23",
+      "position": 108,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "publisher",
+        "meaningVi": "nhà xuất bản",
+        "ipa": "/ˈpʌblɪʃə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 71,
+        "questionNumber": 108
+      }
+    },
+    {
+      "stableKey": "topic-23-109",
+      "partKey": "topic-23",
+      "position": 109,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "qualification",
+        "meaningVi": "bằng cấp",
+        "ipa": "/ˌkwɒlɪfɪˈkeɪʃn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 71,
+        "questionNumber": 109
+      }
+    },
+    {
+      "stableKey": "topic-23-110",
+      "partKey": "topic-23",
+      "position": 110,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "queen",
+        "meaningVi": "nữ hoàng",
+        "ipa": "/kwiːn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 71,
+        "questionNumber": 110
+      }
+    },
+    {
+      "stableKey": "topic-23-111",
+      "partKey": "topic-23",
+      "position": 111,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "quit",
+        "meaningVi": "từ bỏ",
+        "ipa": "/kwɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 71,
+        "questionNumber": 111
+      }
+    },
+    {
+      "stableKey": "topic-23-112",
+      "partKey": "topic-23",
+      "position": 112,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "receptionist",
+        "meaningVi": "lễ tân",
+        "ipa": "/rɪˈsepʃənɪst/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 71,
+        "questionNumber": 112
+      }
+    },
+    {
+      "stableKey": "topic-23-113",
+      "partKey": "topic-23",
+      "position": 113,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "reporter",
+        "meaningVi": "phóng viên",
+        "ipa": "/rɪˈpɔːtə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 71,
+        "questionNumber": 113
+      }
+    },
+    {
+      "stableKey": "topic-23-114",
+      "partKey": "topic-23",
+      "position": 114,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "retire",
+        "meaningVi": "nghỉ hưu",
+        "ipa": "/rɪˈtaɪə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 71,
+        "questionNumber": 114
+      }
+    },
+    {
+      "stableKey": "topic-23-115",
+      "partKey": "topic-23",
+      "position": 115,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "retirement",
+        "meaningVi": "sự nghỉ hưu",
+        "ipa": "/rɪˈtaɪəmənt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 71,
+        "questionNumber": 115
+      }
+    },
+    {
+      "stableKey": "topic-23-116",
+      "partKey": "topic-23",
+      "position": 116,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "sailor",
+        "meaningVi": "thủy thủ",
+        "ipa": "/ˈseɪlə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 71,
+        "questionNumber": 116
+      }
+    },
+    {
+      "stableKey": "topic-23-117",
+      "partKey": "topic-23",
+      "position": 117,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "salary",
+        "meaningVi": "tiền lương",
+        "ipa": "/ˈsæləri/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 71,
+        "questionNumber": 117
+      }
+    },
+    {
+      "stableKey": "topic-23-118",
+      "partKey": "topic-23",
+      "position": 118,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "salesman",
+        "meaningVi": "người bán hàng (nam)",
+        "ipa": "/ˈseɪlzmən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 71,
+        "questionNumber": 118
+      }
+    },
+    {
+      "stableKey": "topic-23-119",
+      "partKey": "topic-23",
+      "position": 119,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "saleswoman",
+        "meaningVi": "người bán hàng (nữ)",
+        "ipa": "/ˈseɪlzwʊmən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 71,
+        "questionNumber": 119
+      }
+    },
+    {
+      "stableKey": "topic-23-120",
+      "partKey": "topic-23",
+      "position": 120,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "sales assistant",
+        "meaningVi": "trợ lí bán hàng",
+        "ipa": "/ˈseɪlz əsɪstənt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 71,
+        "questionNumber": 120
+      }
+    },
+    {
+      "stableKey": "topic-23-121",
+      "partKey": "topic-23",
+      "position": 121,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "scientist",
+        "meaningVi": "nhà khoa học",
+        "ipa": "/ˈsaɪəntɪst/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 71,
+        "questionNumber": 121
+      }
+    },
+    {
+      "stableKey": "topic-23-122",
+      "partKey": "topic-23",
+      "position": 122,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "secretary",
+        "meaningVi": "thư kí",
+        "ipa": "/ˈsekrətri/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 71,
+        "questionNumber": 122
+      }
+    },
+    {
+      "stableKey": "topic-23-123",
+      "partKey": "topic-23",
+      "position": 123,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "security guard",
+        "meaningVi": "bảo vệ",
+        "ipa": "/sɪˈkjʊərəti ɡɑːd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 72,
+        "questionNumber": 123
+      }
+    },
+    {
+      "stableKey": "topic-23-124",
+      "partKey": "topic-23",
+      "position": 124,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "shop assistant",
+        "meaningVi": "trợ lí cửa hàng",
+        "ipa": "/ˈʃɒp əsɪstənt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 72,
+        "questionNumber": 124
+      }
+    },
+    {
+      "stableKey": "topic-23-125",
+      "partKey": "topic-23",
+      "position": 125,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "shopper",
+        "meaningVi": "người mua hàng",
+        "ipa": "/ˈʃɒpə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 72,
+        "questionNumber": 125
+      }
+    },
+    {
+      "stableKey": "topic-23-126",
+      "partKey": "topic-23",
+      "position": 126,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "singer",
+        "meaningVi": "ca sĩ",
+        "ipa": "/ˈsɪŋə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 72,
+        "questionNumber": 126
+      }
+    },
+    {
+      "stableKey": "topic-23-127",
+      "partKey": "topic-23",
+      "position": 127,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "soldier",
+        "meaningVi": "người lính",
+        "ipa": "/ˈsəʊldʒə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 72,
+        "questionNumber": 127
+      }
+    },
+    {
+      "stableKey": "topic-23-128",
+      "partKey": "topic-23",
+      "position": 128,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "staff",
+        "meaningVi": "nhân viên",
+        "ipa": "/stɑːf/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 72,
+        "questionNumber": 128
+      }
+    },
+    {
+      "stableKey": "topic-23-129",
+      "partKey": "topic-23",
+      "position": 129,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "student",
+        "meaningVi": "học sinh",
+        "ipa": "/ˈstjuːdnt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 72,
+        "questionNumber": 129
+      }
+    },
+    {
+      "stableKey": "topic-23-130",
+      "partKey": "topic-23",
+      "position": 130,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "taxi driver",
+        "meaningVi": "tài xế taxi",
+        "ipa": "/ˈtæksi draɪvə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 72,
+        "questionNumber": 130
+      }
+    },
+    {
+      "stableKey": "topic-23-131",
+      "partKey": "topic-23",
+      "position": 131,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "teacher",
+        "meaningVi": "giáo viên",
+        "ipa": "/ˈtiːtʃə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 72,
+        "questionNumber": 131
+      }
+    },
+    {
+      "stableKey": "topic-23-132",
+      "partKey": "topic-23",
+      "position": 132,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "tennis player",
+        "meaningVi": "vđv tennis",
+        "ipa": "/ˈtenɪs ˈpleɪə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 72,
+        "questionNumber": 132
+      }
+    },
+    {
+      "stableKey": "topic-23-133",
+      "partKey": "topic-23",
+      "position": 133,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "tour guide",
+        "meaningVi": "hướng dẫn viên du lịch",
+        "ipa": "/tʊə(r) ɡaɪd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 72,
+        "questionNumber": 133
+      }
+    },
+    {
+      "stableKey": "topic-23-134",
+      "partKey": "topic-23",
+      "position": 134,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "trade",
+        "meaningVi": "buôn bán",
+        "ipa": "/treɪd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 72,
+        "questionNumber": 134
+      }
+    },
+    {
+      "stableKey": "topic-23-135",
+      "partKey": "topic-23",
+      "position": 135,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "travel agent",
+        "meaningVi": "đại lí du lịch",
+        "ipa": "/ˈtrævl eɪdʒənt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 72,
+        "questionNumber": 135
+      }
+    },
+    {
+      "stableKey": "topic-23-136",
+      "partKey": "topic-23",
+      "position": 136,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "unemployed",
+        "meaningVi": "thất nghiệp",
+        "ipa": "/ˌʌnɪmˈplɔɪd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 72,
+        "questionNumber": 136
+      }
+    },
+    {
+      "stableKey": "topic-23-137",
+      "partKey": "topic-23",
+      "position": 137,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "uniform",
+        "meaningVi": "đồng phục",
+        "ipa": "/ˈjuːnɪfɔːm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 72,
+        "questionNumber": 137
+      }
+    },
+    {
+      "stableKey": "topic-23-138",
+      "partKey": "topic-23",
+      "position": 138,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "wage(s)",
+        "meaningVi": "tiền công",
+        "variants": [
+          "wage",
+          "wages"
+        ],
+        "ipa": "/weɪdʒ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 72,
+        "questionNumber": 138
+      }
+    },
+    {
+      "stableKey": "topic-23-139",
+      "partKey": "topic-23",
+      "position": 139,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "waiter",
+        "meaningVi": "phục vụ (nam)",
+        "ipa": "/ˈweɪtə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 72,
+        "questionNumber": 139
+      }
+    },
+    {
+      "stableKey": "topic-23-140",
+      "partKey": "topic-23",
+      "position": 140,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "waitress",
+        "meaningVi": "phục vụ (nữ)",
+        "ipa": "/ˈweɪtrəs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 72,
+        "questionNumber": 140
+      }
+    },
+    {
+      "stableKey": "topic-23-141",
+      "partKey": "topic-23",
+      "position": 141,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "work",
+        "meaningVi": "công việc",
+        "ipa": "/wɜːk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 72,
+        "questionNumber": 141
+      }
+    },
+    {
+      "stableKey": "topic-23-142",
+      "partKey": "topic-23",
+      "position": 142,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "worker",
+        "meaningVi": "công nhân",
+        "ipa": "/ˈwɜːkə(r)/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 72,
+        "questionNumber": 142
+      }
+    }
+  ]
+}

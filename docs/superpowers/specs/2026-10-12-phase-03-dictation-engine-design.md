@@ -2,7 +2,6 @@
 
 Status: **design approved; implementation present, live verification blocked**. See
 `notes/phase-03-completion.md` for refinements and remaining acceptance evidence.
-Scope source of truth: `phases/phase-03-dictation-engine.md`.
 Supersedes as the Phase 03 source of truth: `specs/dictation-exercise-flow.md`,
 `specs/dictation-scoring.md` (both drafts, carried forward with their open questions resolved below).
 Date: 2026-10-12. Branch: `phase-03-dictation-engine` (to be cut from `phase-02-r2-audio`).
@@ -449,8 +448,8 @@ The phase document is silent; the README product constraint requires it.
 
 ### 7.7 Feature location
 
-`src/features/exercises/dictation/`, per the phase document, `docs/implementation-plan.md` and both
-draft specs. Phase 02 used `src/lib/media/`; `specs/foundation-conventions.md` permits either.
+`src/features/exercises/dictation/`, as specified in both draft specs. Phase 02 used `src/lib/media/`.
+The [foundation conventions](../../../specs/foundation-conventions.md) permit either location.
 
 ## 8. Known limitations
 

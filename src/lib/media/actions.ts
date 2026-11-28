@@ -12,16 +12,21 @@ import {
 } from "@/lib/media/errors";
 import {
   assertAllowedAudioMimeType,
+  assertAllowedImageMimeType,
+  assertImageUploadSizeWithinLimit,
   assertUploadSizeWithinLimit,
   isAllowedAudioMimeType,
+  isAllowedImageMimeType,
   type AllowedAudioMimeType,
+  type AllowedImageMimeType,
 } from "@/lib/media/mime";
-import { buildMediaObjectKey, type MediaObjectKey } from "@/lib/media/object-key";
+import { buildImageObjectKey, buildMediaObjectKey, type MediaObjectKey } from "@/lib/media/object-key";
 import {
   attachAssetToItem,
   createPendingAsset,
   findVisibleAsset,
   finalizeAsset,
+  linkMediaAssetToExercise,
   readAssetAsService,
   readObjectKeyAsService,
   resolveUploadTarget,
@@ -128,6 +133,16 @@ const attachSchema = z.object({
   endMs: z.number().optional(),
 });
 
+const attachExerciseImageSchema = z.object({
+  mediaAssetId,
+  exerciseId: z.uuid("That is not an exercise id."),
+  partId: z.uuid("That is not an exercise part id.").optional(),
+  exerciseItemId: exerciseItemId.optional(),
+  role: z.enum(["stimulus_image", "option_image"]),
+  slotKey: z.string().trim().min(1).max(64).optional(),
+  altText: z.string().trim().max(500).optional(),
+});
+
 /**
  * Narrowing an untrusted string to the allowlist, refusing with `mime.ts`'s own message.
  *
@@ -142,6 +157,13 @@ function requireAllowedAudioMimeType(value: string): AllowedAudioMimeType {
 
   assertAllowedAudioMimeType(value);
   throw new MediaValidationError("Unreachable: the allowlist guard and the assertion disagreed.");
+}
+
+function requireAllowedImageMimeType(value: string): AllowedImageMimeType {
+  if (isAllowedImageMimeType(value)) return value;
+
+  assertAllowedImageMimeType(value);
+  throw new MediaValidationError("Unreachable: the image allowlist guard and the assertion disagreed.");
 }
 
 /**
@@ -278,7 +300,11 @@ export async function finalizeUpload(
     // as proof of an empty object would reject a real upload over a truncated response (spec §6
     // accepts a zero-byte object rather than rejecting it here).
     try {
-      assertUploadSizeWithinLimit(head.sizeBytes);
+      if (isAllowedImageMimeType(asset.mimeType ?? "")) {
+        assertImageUploadSizeWithinLimit(head.sizeBytes);
+      } else {
+        assertUploadSizeWithinLimit(head.sizeBytes);
+      }
     } catch (error) {
       // `mime.ts` owns the bound and its wording; the asset id is appended here because the pure
       // helper has no asset in scope, which is the one half of the rule only this call site can
@@ -419,3 +445,70 @@ export async function createPlaybackUrl(
     return { ok: false, error: MEDIA_TEMPORARILY_UNAVAILABLE };
   }
 }
+
+/**
+ * Signs a PUT URL for a private exercise image (`image/png`, `image/jpeg`, `image/webp`)
+ * and records the pending `media_assets` row with `asset_kind = 'image'`.
+ */
+export async function requestImageUploadUrl(input: unknown): Promise<UploadUrlResult> {
+  const profile = await requireRole("teacher", "admin");
+
+  const parsed = requestUploadUrlSchema.safeParse(input);
+  if (!parsed.success) {
+    return { ok: false, error: firstIssueMessage(parsed.error) };
+  }
+
+  const { courseSlug, skillCode, exerciseSlug, exerciseType, sizeBytes } = parsed.data;
+
+  try {
+    await resolveUploadTarget({ courseSlug, skillCode, exerciseSlug, exerciseType }, profile);
+
+    const mimeType = requireAllowedImageMimeType(parsed.data.mimeType);
+    assertImageUploadSizeWithinLimit(sizeBytes);
+
+    const objectKey = buildImageObjectKey({ courseSlug, skillCode, exerciseSlug, mimeType });
+
+    const mediaAssetId = await createPendingAsset({
+      objectKey,
+      mimeType,
+      createdBy: profile.id,
+      assetKind: "image",
+    });
+
+    const { url, expiresAt } = await presignUploadUrl(objectKey, mimeType);
+
+    return { ok: true, mediaAssetId, uploadUrl: url, objectKey, expiresAt };
+  } catch (error) {
+    if (error instanceof MediaValidationError) {
+      return { ok: false, error: error.message };
+    }
+
+    return { ok: false, error: MEDIA_TEMPORARILY_UNAVAILABLE };
+  }
+}
+
+/**
+ * Links a finalized private image asset to an owned draft exercise, part, or item.
+ */
+export async function attachImageToExercise(
+  input: unknown,
+): Promise<{ ok: true; linkId: string } | { ok: false; error: string }> {
+  const profile = await requireRole("teacher", "admin");
+
+  const parsed = attachExerciseImageSchema.safeParse(input);
+  if (!parsed.success) {
+    return { ok: false, error: firstIssueMessage(parsed.error) };
+  }
+
+  try {
+    const linkId = await linkMediaAssetToExercise(parsed.data, profile);
+    return { ok: true, linkId };
+  } catch (error) {
+    if (error instanceof MediaValidationError) {
+      return { ok: false, error: error.message };
+    }
+
+    return { ok: false, error: forAsset(MEDIA_TEMPORARILY_UNAVAILABLE, parsed.data.mediaAssetId) };
+  }
+}
+

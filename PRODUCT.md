@@ -33,7 +33,7 @@ The first course is B1 Preliminary (PET), with listening dictation as the first 
 - Audio lives in private Cloudflare R2 storage and is played through temporary authorized URLs. Application records and identity use Supabase.
 - Preserve the generic domain hierarchy: Course → Skill → Exercise → Exercise Item → Attempt → Answer. PET is course content, not a special application architecture.
 - Preserve content provenance and permission metadata. Publishing requires the right to use the material; publicly accessible exam content alone is not evidence of permission.
-- Additional exercise types are planned work, not existing capabilities. Follow the active phase and [AGENTS.md](AGENTS.md) for implementation boundaries.
+- Dictation is the current exercise type. Follow the implementation rules in [AGENTS.md](AGENTS.md).
 - Architecture, security, data relationships, and content formats remain authoritative in [docs/architecture.md](docs/architecture.md), [docs/security.md](docs/security.md), [docs/data-model.md](docs/data-model.md), and [docs/content-spec.md](docs/content-spec.md).
 
 ## Brand Commitments

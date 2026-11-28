@@ -19,14 +19,15 @@ async function allRows<T>(fetch: (from: number, to: number) => PromiseLike<{ dat
 export const loadLearning = cache(async () => {
   const user = await requireAuth();
   const db = await getSupabaseServerClient();
-  const [courses, skills, courseSkills, exercises, attempts] = await Promise.all([
+  const [courses, skills, courseSkills, exercises, attempts, studyCompletions] = await Promise.all([
     allRows((from, to) => db.from("courses").select("id, slug, name, level, description").eq("is_published", true).order("name").order("id").range(from, to)),
     allRows((from, to) => db.from("skills").select("id, code, name").order("name").order("id").range(from, to)),
     allRows((from, to) => db.from("course_skills").select("course_id, skill_id").order("course_id").order("skill_id").range(from, to)),
-    allRows((from, to) => db.from("exercises").select("id, title, slug, skill_id, difficulty, instructions").eq("is_published", true).eq("exercise_type", "dictation").order("title").order("id").range(from, to)),
+    allRows((from, to) => db.from("exercises").select("id, title, slug, skill_id, exercise_type, difficulty, instructions, settings").eq("is_published", true).order("title").order("id").range(from, to)),
     allRows((from, to) => db.from("attempts").select("id, assignment_id, exercise_id, started_at, submitted_at, score, max_score").eq("user_id", user.id).order("started_at", { ascending: false }).order("id").range(from, to)),
+    allRows((from, to) => db.from("study_completions").select("id, exercise_id, mode, completed_at, updated_at").eq("user_id", user.id).order("completed_at", { ascending: false }).order("id").range(from, to)),
   ]);
-  return { courses, skills, courseSkills, exercises, attempts };
+  return { courses, skills, courseSkills, exercises, attempts, studyCompletions };
 });
 
 export type LearningData = Awaited<ReturnType<typeof loadLearning>>;

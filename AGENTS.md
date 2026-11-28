@@ -3,7 +3,7 @@
 ## 1. Role
 
 You are an implementation agent working on an English e-learning platform.
-You must implement the current phase without redesigning unrelated parts of the system.
+Keep implementation scoped to the requested change.
 
 ## 2. Mandatory reading
 
@@ -14,7 +14,6 @@ Before changing code, read:
 - `docs/data-model.md`
 - `docs/security.md`
 - `docs/content-spec.md`
-- the active file in `phases/` (when it exists)
 
 Then inspect the existing repository. Do not assume files or APIs that are not present.
 
@@ -74,7 +73,7 @@ Good:
 - Avoid premature abstractions.
 - Do not introduce a new dependency when platform/library functionality already solves the problem.
 - Do not change unrelated code.
-- Do not delete comments or existing lines unless the active phase explicitly requires it.
+- Preserve comments and existing lines outside the scope of the requested change.
 - Preserve behavior outside the requested scope.
 - Import across the project with the `@/*` alias, which maps to `src/*`; never hand-write relative `../../../` paths.
 - shadcn/ui CSS is ejected into `globals.css`. Do not add the `shadcn` CLI as a project dependency; run it as `pnpm dlx shadcn <command>`.
@@ -111,33 +110,30 @@ Test placement is fixed by the runner globs:
 - database-backed integration tests live at `src/**/__tests__/**/*.integration.test.ts`. They match the unit glob, so the Vitest unit config excludes them explicitly — otherwise CI, which runs `pnpm test` with placeholder credentials, would fail on every database test. Run them with `pnpm test:integration`. They deliberately stay inside the documented tree rather than being moved elsewhere, because the one thing worse than a failing database test is one that never runs;
 - `pnpm test:e2e` starts its own dev server on port 3000 unless `PLAYWRIGHT_BASE_URL` is set, so do not expect a second manually started server to be used.
 
-Before reporting any task or phase complete, run and pass the full gate:
+Before reporting any task complete, run and pass the full gate:
 
 ```text
 pnpm lint
 pnpm typecheck
 pnpm test
 pnpm build
-pnpm test:e2e   # for phases containing user-facing flows
+pnpm test:e2e   # for changes to user-facing flows
 ```
 
-## 8. Phase discipline
+## 8. Scope
 
-Do not implement future phases unless a small prerequisite is necessary for the current phase.
-If a future concern is discovered, record it in `notes/future-work.md` instead of expanding scope.
-
-A phase is not complete until `notes/phase-XX-completion.md` has been written, in addition to the report required by section 9.
+Record out-of-scope follow-up items in `notes/future-work.md`.
 
 ## 9. Completion report
 
-At the end of a phase, report:
+At the end of an implementation task, report:
 
 1. files created/changed;
 2. database migrations added;
 3. commands run;
 4. tests and results;
 5. known limitations;
-6. deviations from the phase specification.
+6. deviations from the requested scope.
 
 ## 10. Tooling and commands
 
@@ -163,7 +159,7 @@ At the end of a phase, report:
 
 - `pnpm typecheck` is `next typegen && tsc --noEmit` and must not be replaced with a bare `tsc --noEmit`, which fails on generated route types. Re-run `next typegen` after adding or renaming routes.
 - Use `pnpm test`, never `pnpm test:watch`, when verifying.
-- CI runs Node 22. A higher local Node version can mask incompatibilities, so verify against Node 22 before declaring a phase complete.
+- CI runs Node 22. A higher local Node version can mask incompatibilities, so verify against Node 22.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

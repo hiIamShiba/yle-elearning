@@ -18,10 +18,32 @@ export async function contentCatalog() {
 export async function managedExercise(exerciseId: string) {
   const profile = await requireRole("teacher", "admin");
   const db = getSupabaseAdminClient();
-  const {data: exercise, error} = await db.from("exercises").select("id, title, slug, skill_id, exercise_type, instructions, difficulty, source_provider, source_url, permission_status, is_published, created_by").eq("id", exerciseId).maybeSingle();
+  const {data: exercise, error} = await db.from("exercises").select("id, title, slug, skill_id, exercise_type, instructions, difficulty, source_provider, source_url, permission_status, content_version, attribution, is_published, created_by").eq("id", exerciseId).maybeSingle();
   if (error) throw new Error("Exercise could not be loaded.");
-  if (!exercise || exercise.exercise_type !== "dictation" || !canManageExercise(profile.role, profile.id, exercise.created_by)) notFound();
+  if (!exercise || !canManageExercise(profile.role, profile.id, exercise.created_by)) notFound();
   return {profile, db, exercise};
+}
+
+export async function structuredExerciseSummary(exerciseId: string) {
+  const { db, exercise } = await managedExercise(exerciseId);
+  const [parts, items, links] = await Promise.all([
+    db.from("exercise_parts").select("id, part_key, position, title").eq("exercise_id", exerciseId).order("position"),
+    db.from("exercise_items").select("id, part_id, position, item_kind, stable_key").eq("exercise_id", exerciseId).order("position"),
+    db.from("exercise_media_links").select("id, role, media_asset_id").eq("exercise_id", exerciseId),
+  ]);
+  if (parts.error || items.error || links.error) throw new Error("Structured exercise summary could not be loaded.");
+  const itemIds = (items.data ?? []).map((item) => item.id);
+  const keys = itemIds.length
+    ? await db.from("answer_keys").select("exercise_item_id").in("exercise_item_id", itemIds)
+    : { data: [], error: null };
+  if (keys.error) throw new Error("Answer key summary could not be loaded.");
+  return {
+    exercise,
+    parts: parts.data ?? [],
+    items: items.data ?? [],
+    mediaLinks: links.data ?? [],
+    keyedCount: keys.data?.length ?? 0,
+  };
 }
 export async function exerciseEditor(exerciseId: string) {
   const context = await managedExercise(exerciseId);

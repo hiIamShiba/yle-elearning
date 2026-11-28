@@ -1,0 +1,2218 @@
+{
+  "courseSlug": "b1-preliminary",
+  "skillCode": "VOCABULARY",
+  "exerciseType": "vocab_deck",
+  "slug": "vocab-topic-18-sport",
+  "title": "Topic 18: Sport",
+  "instructions": "Study the topic cards in short batches, then test yourself with Choose the meaning or Type the word.",
+  "difficulty": "B1",
+  "contentVersion": "1.0.0",
+  "source": {
+    "provider": "pet-vocab-v01",
+    "sourceUrl": null,
+    "permissionStatus": "permission-granted",
+    "attribution": "Supplied B1 PET vocabulary list (V01)"
+  },
+  "parts": [
+    {
+      "partKey": "topic-18",
+      "position": 1,
+      "title": "Topic 18: Sport",
+      "instructions": "Review the English headword, reveal pronunciation and meaning, or launch a review game.",
+      "stimulus": {
+        "kind": "none"
+      },
+      "metadata": {
+        "topicNumber": 18
+      }
+    }
+  ],
+  "items": [
+    {
+      "stableKey": "topic-18-001",
+      "partKey": "topic-18",
+      "position": 1,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "athlete",
+        "meaningVi": "điền kinh",
+        "ipa": "/ˈæθ.liːt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 48,
+        "questionNumber": 1
+      }
+    },
+    {
+      "stableKey": "topic-18-002",
+      "partKey": "topic-18",
+      "position": 2,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "badminton",
+        "meaningVi": "cầu lông",
+        "ipa": "/ˈbæd.mɪn.tən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 48,
+        "questionNumber": 2
+      }
+    },
+    {
+      "stableKey": "topic-18-003",
+      "partKey": "topic-18",
+      "position": 3,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "ball",
+        "meaningVi": "quả banh / bóng",
+        "ipa": "/bɔːl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 48,
+        "questionNumber": 3
+      }
+    },
+    {
+      "stableKey": "topic-18-004",
+      "partKey": "topic-18",
+      "position": 4,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "baseball",
+        "meaningVi": "bóng chày",
+        "ipa": "/ˈbeɪs.bɔːl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 48,
+        "questionNumber": 4
+      }
+    },
+    {
+      "stableKey": "topic-18-005",
+      "partKey": "topic-18",
+      "position": 5,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "basketball",
+        "meaningVi": "bóng rổ",
+        "ipa": "/ˈbɑː.skɪt.bɔːl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 48,
+        "questionNumber": 5
+      }
+    },
+    {
+      "stableKey": "topic-18-006",
+      "partKey": "topic-18",
+      "position": 6,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "bat",
+        "meaningVi": "gậy bóng chày",
+        "ipa": "/bæt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 48,
+        "questionNumber": 6
+      }
+    },
+    {
+      "stableKey": "topic-18-007",
+      "partKey": "topic-18",
+      "position": 7,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "bathing suit",
+        "meaningVi": "đồ bơi",
+        "ipa": "/ˈbeɪ.ðɪŋ//suːt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 48,
+        "questionNumber": 7
+      }
+    },
+    {
+      "stableKey": "topic-18-008",
+      "partKey": "topic-18",
+      "position": 8,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "beach",
+        "meaningVi": "bãi biển",
+        "ipa": "/biːtʃ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 48,
+        "questionNumber": 8
+      }
+    },
+    {
+      "stableKey": "topic-18-009",
+      "partKey": "topic-18",
+      "position": 9,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "bicycle",
+        "meaningVi": "xe đạp",
+        "ipa": "/ˈbaɪ.sɪ.kəl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 48,
+        "questionNumber": 9
+      }
+    },
+    {
+      "stableKey": "topic-18-010",
+      "partKey": "topic-18",
+      "position": 10,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "bike",
+        "meaningVi": "xe đạp",
+        "ipa": "/baɪk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 48,
+        "questionNumber": 10
+      }
+    },
+    {
+      "stableKey": "topic-18-011",
+      "partKey": "topic-18",
+      "position": 11,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "boat",
+        "meaningVi": "tàu (thủy)",
+        "ipa": "/bəʊt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 48,
+        "questionNumber": 11
+      }
+    },
+    {
+      "stableKey": "topic-18-012",
+      "partKey": "topic-18",
+      "position": 12,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "boxing",
+        "meaningVi": "quyền anh",
+        "ipa": "/ˈbɒk.sɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 48,
+        "questionNumber": 12
+      }
+    },
+    {
+      "stableKey": "topic-18-013",
+      "partKey": "topic-18",
+      "position": 13,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "catch",
+        "meaningVi": "bắt , chụp",
+        "ipa": "/kætʃ/",
+        "partOfSpeech": "v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 48,
+        "questionNumber": 13
+      }
+    },
+    {
+      "stableKey": "topic-18-014",
+      "partKey": "topic-18",
+      "position": 14,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "champion",
+        "meaningVi": "nhà vô địch",
+        "ipa": "/ˈtʃæm.pi.ən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 48,
+        "questionNumber": 14
+      }
+    },
+    {
+      "stableKey": "topic-18-015",
+      "partKey": "topic-18",
+      "position": 15,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "championship",
+        "meaningVi": "chức vô địch",
+        "ipa": "/ˈtʃæm.pi.ən.ʃɪp/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 48,
+        "questionNumber": 15
+      }
+    },
+    {
+      "stableKey": "topic-18-016",
+      "partKey": "topic-18",
+      "position": 16,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "changing room",
+        "meaningVi": "phòng thay đồ",
+        "ipa": "/ˈtʃeɪn.dʒɪŋ//ˌruːm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 48,
+        "questionNumber": 16
+      }
+    },
+    {
+      "stableKey": "topic-18-017",
+      "partKey": "topic-18",
+      "position": 17,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "climb",
+        "meaningVi": "leo , trèo",
+        "ipa": "/klaɪm/",
+        "partOfSpeech": "v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 48,
+        "questionNumber": 17
+      }
+    },
+    {
+      "stableKey": "topic-18-018",
+      "partKey": "topic-18",
+      "position": 18,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "climbing",
+        "meaningVi": "leo , trèo",
+        "ipa": "/ˈklaɪ.mɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 49,
+        "questionNumber": 18
+      }
+    },
+    {
+      "stableKey": "topic-18-019",
+      "partKey": "topic-18",
+      "position": 19,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "club",
+        "meaningVi": "câu lạc bộ",
+        "ipa": "/klʌb/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 49,
+        "questionNumber": 19
+      }
+    },
+    {
+      "stableKey": "topic-18-020",
+      "partKey": "topic-18",
+      "position": 20,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "coach",
+        "meaningVi": "huấn luyện viên",
+        "ipa": "/kəʊtʃ/",
+        "partOfSpeech": "n"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 49,
+        "questionNumber": 20
+      }
+    },
+    {
+      "stableKey": "topic-18-021",
+      "partKey": "topic-18",
+      "position": 21,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "compete",
+        "meaningVi": "hoàn thành",
+        "ipa": "/kəmˈpiːt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 49,
+        "questionNumber": 21
+      }
+    },
+    {
+      "stableKey": "topic-18-022",
+      "partKey": "topic-18",
+      "position": 22,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "competition",
+        "meaningVi": "cuộc thi",
+        "ipa": "/ˌkɒm.pəˈtɪʃ.ən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 49,
+        "questionNumber": 22
+      }
+    },
+    {
+      "stableKey": "topic-18-023",
+      "partKey": "topic-18",
+      "position": 23,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "competitor",
+        "meaningVi": "thí sinh cuộc thi",
+        "ipa": "/kəmˈpet.ɪ.tər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 49,
+        "questionNumber": 23
+      }
+    },
+    {
+      "stableKey": "topic-18-024",
+      "partKey": "topic-18",
+      "position": 24,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "contest",
+        "meaningVi": "cuộc thi",
+        "ipa": "/ˈkɒn.test/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 49,
+        "questionNumber": 24
+      }
+    },
+    {
+      "stableKey": "topic-18-025",
+      "partKey": "topic-18",
+      "position": 25,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "court",
+        "meaningVi": "sân đấu",
+        "ipa": "/kɔːt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 49,
+        "questionNumber": 25
+      }
+    },
+    {
+      "stableKey": "topic-18-026",
+      "partKey": "topic-18",
+      "position": 26,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "cricket",
+        "meaningVi": "bóng cricket",
+        "ipa": "/ˈkrɪk.ɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 49,
+        "questionNumber": 26
+      }
+    },
+    {
+      "stableKey": "topic-18-027",
+      "partKey": "topic-18",
+      "position": 27,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "cycling",
+        "meaningVi": "chạy xe đạp",
+        "ipa": "/ˈsaɪ.klɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 49,
+        "questionNumber": 27
+      }
+    },
+    {
+      "stableKey": "topic-18-028",
+      "partKey": "topic-18",
+      "position": 28,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "cyclist",
+        "meaningVi": "vđv chạy xe đạp",
+        "ipa": "/ˈsaɪ.klɪst/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 49,
+        "questionNumber": 28
+      }
+    },
+    {
+      "stableKey": "topic-18-029",
+      "partKey": "topic-18",
+      "position": 29,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "dancing",
+        "meaningVi": "nhảy múa",
+        "ipa": "/ˈdɑːn.sɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 49,
+        "questionNumber": 29
+      }
+    },
+    {
+      "stableKey": "topic-18-030",
+      "partKey": "topic-18",
+      "position": 30,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "diving",
+        "meaningVi": "lặn",
+        "ipa": "/ˈdaɪ.vɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 49,
+        "questionNumber": 30
+      }
+    },
+    {
+      "stableKey": "topic-18-031",
+      "partKey": "topic-18",
+      "position": 31,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "enter (a competition)",
+        "meaningVi": "tham gia (cuộc thi)",
+        "variants": [
+          "enter",
+          "enter a competition"
+        ],
+        "ipa": "/ˈen.tər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 49,
+        "questionNumber": 31
+      }
+    },
+    {
+      "stableKey": "topic-18-032",
+      "partKey": "topic-18",
+      "position": 32,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "extreme sports",
+        "meaningVi": "thể thao mạo hiểm",
+        "ipa": "/ɪkˈstriːm//spɔːts/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 49,
+        "questionNumber": 32
+      }
+    },
+    {
+      "stableKey": "topic-18-033",
+      "partKey": "topic-18",
+      "position": 33,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "facilities",
+        "meaningVi": "cơ sở vật chất",
+        "ipa": "/fəˈsɪl.ə.tiz/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 49,
+        "questionNumber": 33
+      }
+    },
+    {
+      "stableKey": "topic-18-034",
+      "partKey": "topic-18",
+      "position": 34,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "fishing",
+        "meaningVi": "câu cá",
+        "ipa": "/ˈfɪʃ.ɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 49,
+        "questionNumber": 34
+      }
+    },
+    {
+      "stableKey": "topic-18-035",
+      "partKey": "topic-18",
+      "position": 35,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "fitness",
+        "meaningVi": "thể dục",
+        "ipa": "/ˈfɪt.nəs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 49,
+        "questionNumber": 35
+      }
+    },
+    {
+      "stableKey": "topic-18-036",
+      "partKey": "topic-18",
+      "position": 36,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "football",
+        "meaningVi": "bóng đá",
+        "ipa": "/ˈfʊt.bɔːl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 49,
+        "questionNumber": 36
+      }
+    },
+    {
+      "stableKey": "topic-18-037",
+      "partKey": "topic-18",
+      "position": 37,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "football player",
+        "meaningVi": "cầu thủ bóng đá",
+        "ipa": "/ˈfʊt.bɔːl/ /ˈpleɪ.ər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 49,
+        "questionNumber": 37
+      }
+    },
+    {
+      "stableKey": "topic-18-038",
+      "partKey": "topic-18",
+      "position": 38,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "game",
+        "meaningVi": "trò chơi",
+        "ipa": "/ɡeɪm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 49,
+        "questionNumber": 38
+      }
+    },
+    {
+      "stableKey": "topic-18-039",
+      "partKey": "topic-18",
+      "position": 39,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "goal",
+        "meaningVi": "khung thành",
+        "ipa": "/ɡəʊl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 49,
+        "questionNumber": 39
+      }
+    },
+    {
+      "stableKey": "topic-18-040",
+      "partKey": "topic-18",
+      "position": 40,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "goalkeeper",
+        "meaningVi": "thủ môn",
+        "ipa": "/ˈɡəʊlˌkiː.pər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 49,
+        "questionNumber": 40
+      }
+    },
+    {
+      "stableKey": "topic-18-041",
+      "partKey": "topic-18",
+      "position": 41,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "golf",
+        "meaningVi": "golf (gôn)",
+        "ipa": "/ɡɒlf/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 49,
+        "questionNumber": 41
+      }
+    },
+    {
+      "stableKey": "topic-18-042",
+      "partKey": "topic-18",
+      "position": 42,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "gym",
+        "meaningVi": "phòng tập thể hình",
+        "ipa": "/dʒɪm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 49,
+        "questionNumber": 42
+      }
+    },
+    {
+      "stableKey": "topic-18-043",
+      "partKey": "topic-18",
+      "position": 43,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "gymnastics",
+        "meaningVi": "thể dục, thể hình",
+        "ipa": "/dʒɪmˈnæs.tɪk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 49,
+        "questionNumber": 43
+      }
+    },
+    {
+      "stableKey": "topic-18-044",
+      "partKey": "topic-18",
+      "position": 44,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "helmet",
+        "meaningVi": "nón bảo hiểm",
+        "ipa": "/ˈhel.mət/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 49,
+        "questionNumber": 44
+      }
+    },
+    {
+      "stableKey": "topic-18-045",
+      "partKey": "topic-18",
+      "position": 45,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "high jump",
+        "meaningVi": "nhảy cao",
+        "ipa": "/haɪdʒʌmp/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 50,
+        "questionNumber": 45
+      }
+    },
+    {
+      "stableKey": "topic-18-046",
+      "partKey": "topic-18",
+      "position": 46,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "hit",
+        "meaningVi": "đánh vào",
+        "ipa": "/hɪt/",
+        "partOfSpeech": "v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 50,
+        "questionNumber": 46
+      }
+    },
+    {
+      "stableKey": "topic-18-047",
+      "partKey": "topic-18",
+      "position": 47,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "hockey",
+        "meaningVi": "khúc côn cầu",
+        "ipa": "/ˈhɒk.i/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 50,
+        "questionNumber": 47
+      }
+    },
+    {
+      "stableKey": "topic-18-048",
+      "partKey": "topic-18",
+      "position": 48,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "horse-riding",
+        "meaningVi": "cưỡi ngựa",
+        "ipa": "/ˈhɔːs ˌraɪ.dɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 50,
+        "questionNumber": 48
+      }
+    },
+    {
+      "stableKey": "topic-18-049",
+      "partKey": "topic-18",
+      "position": 49,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "ice hockey",
+        "meaningVi": "khúc côn cầu",
+        "ipa": "/ˈaɪs//ˌhɒk.i/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 50,
+        "questionNumber": 49
+      }
+    },
+    {
+      "stableKey": "topic-18-050",
+      "partKey": "topic-18",
+      "position": 50,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "ice skating",
+        "meaningVi": "trượt băng",
+        "ipa": "/ˈaɪs//ˈskeɪ.tɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 50,
+        "questionNumber": 50
+      }
+    },
+    {
+      "stableKey": "topic-18-051",
+      "partKey": "topic-18",
+      "position": 51,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "instructor",
+        "meaningVi": "người hướng dẫn",
+        "ipa": "/ɪnˈstrʌk.tər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 50,
+        "questionNumber": 51
+      }
+    },
+    {
+      "stableKey": "topic-18-052",
+      "partKey": "topic-18",
+      "position": 52,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "jogging",
+        "meaningVi": "chạy bộ",
+        "ipa": "/ˈdʒɒɡ.ɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 50,
+        "questionNumber": 52
+      }
+    },
+    {
+      "stableKey": "topic-18-053",
+      "partKey": "topic-18",
+      "position": 53,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "join in",
+        "meaningVi": "tham gia vào",
+        "ipa": "/dʒɔɪn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 50,
+        "questionNumber": 53
+      }
+    },
+    {
+      "stableKey": "topic-18-054",
+      "partKey": "topic-18",
+      "position": 54,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "kick",
+        "meaningVi": "đá vào",
+        "ipa": "/kɪk/",
+        "partOfSpeech": "v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 50,
+        "questionNumber": 54
+      }
+    },
+    {
+      "stableKey": "topic-18-055",
+      "partKey": "topic-18",
+      "position": 55,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "kit",
+        "meaningVi": "đồ chuyên dụng",
+        "ipa": "/kɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 50,
+        "questionNumber": 55
+      }
+    },
+    {
+      "stableKey": "topic-18-056",
+      "partKey": "topic-18",
+      "position": 56,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "league",
+        "meaningVi": "liên đoàn",
+        "ipa": "/liːɡ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 50,
+        "questionNumber": 56
+      }
+    },
+    {
+      "stableKey": "topic-18-057",
+      "partKey": "topic-18",
+      "position": 57,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "locker (room)",
+        "meaningVi": "phòng thay đồ",
+        "variants": [
+          "locker",
+          "locker room"
+        ],
+        "ipa": "/ˈlɒk.ər//ˌruːm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 50,
+        "questionNumber": 57
+      }
+    },
+    {
+      "stableKey": "topic-18-058",
+      "partKey": "topic-18",
+      "position": 58,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "long jump",
+        "meaningVi": "nhảy xa",
+        "ipa": "/lɒŋ dʒʌmp/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 50,
+        "questionNumber": 58
+      }
+    },
+    {
+      "stableKey": "topic-18-059",
+      "partKey": "topic-18",
+      "position": 59,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "luck",
+        "meaningVi": "may mắn",
+        "ipa": "/lʌk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 50,
+        "questionNumber": 59
+      }
+    },
+    {
+      "stableKey": "topic-18-060",
+      "partKey": "topic-18",
+      "position": 60,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "match",
+        "meaningVi": "trận đấu",
+        "ipa": "/mætʃ"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 50,
+        "questionNumber": 60
+      }
+    },
+    {
+      "stableKey": "topic-18-061",
+      "partKey": "topic-18",
+      "position": 61,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "member",
+        "meaningVi": "thành viên",
+        "ipa": "/ˈmem.bər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 50,
+        "questionNumber": 61
+      }
+    },
+    {
+      "stableKey": "topic-18-062",
+      "partKey": "topic-18",
+      "position": 62,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "motor-racing",
+        "meaningVi": "đua xe motor",
+        "ipa": "/ˈməʊ.tə//ˌreɪ.sɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 50,
+        "questionNumber": 62
+      }
+    },
+    {
+      "stableKey": "topic-18-063",
+      "partKey": "topic-18",
+      "position": 63,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "net",
+        "meaningVi": "vợt lưới",
+        "ipa": "/net/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 50,
+        "questionNumber": 63
+      }
+    },
+    {
+      "stableKey": "topic-18-064",
+      "partKey": "topic-18",
+      "position": 64,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "play",
+        "meaningVi": "chơi",
+        "ipa": "/pleɪ/",
+        "partOfSpeech": "v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 50,
+        "questionNumber": 64
+      }
+    },
+    {
+      "stableKey": "topic-18-065",
+      "partKey": "topic-18",
+      "position": 65,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "point(s)",
+        "meaningVi": "điểm",
+        "variants": [
+          "point",
+          "points"
+        ],
+        "ipa": "/pɔɪnt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 50,
+        "questionNumber": 65
+      }
+    },
+    {
+      "stableKey": "topic-18-066",
+      "partKey": "topic-18",
+      "position": 66,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "practice",
+        "meaningVi": "sự luyện tập",
+        "ipa": "/ˈpræk.tɪs/",
+        "partOfSpeech": "n"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 50,
+        "questionNumber": 66
+      }
+    },
+    {
+      "stableKey": "topic-18-067",
+      "partKey": "topic-18",
+      "position": 67,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "practise",
+        "meaningVi": "luyện tập",
+        "ipa": "/ˈpræk.tɪs/",
+        "partOfSpeech": "v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 50,
+        "questionNumber": 67
+      }
+    },
+    {
+      "stableKey": "topic-18-068",
+      "partKey": "topic-18",
+      "position": 68,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "prize",
+        "meaningVi": "giải thưởng",
+        "ipa": "/praɪz/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 50,
+        "questionNumber": 68
+      }
+    },
+    {
+      "stableKey": "topic-18-069",
+      "partKey": "topic-18",
+      "position": 69,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "race",
+        "meaningVi": "cuộc đua",
+        "ipa": "/reɪs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 50,
+        "questionNumber": 69
+      }
+    },
+    {
+      "stableKey": "topic-18-070",
+      "partKey": "topic-18",
+      "position": 70,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "race track",
+        "meaningVi": "đường đua",
+        "ipa": "/ˈreɪs.træk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 50,
+        "questionNumber": 70
+      }
+    },
+    {
+      "stableKey": "topic-18-071",
+      "partKey": "topic-18",
+      "position": 71,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "racing",
+        "meaningVi": "đua",
+        "ipa": "/ˈreɪ.sɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 50,
+        "questionNumber": 71
+      }
+    },
+    {
+      "stableKey": "topic-18-072",
+      "partKey": "topic-18",
+      "position": 72,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "racket",
+        "meaningVi": "vợt",
+        "ipa": "/ˈræk.ɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 51,
+        "questionNumber": 72
+      }
+    },
+    {
+      "stableKey": "topic-18-073",
+      "partKey": "topic-18",
+      "position": 73,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "reserve",
+        "meaningVi": "dự bị, dự phòng",
+        "ipa": "/ˈræk.ɪt/",
+        "partOfSpeech": "n"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 51,
+        "questionNumber": 73
+      }
+    },
+    {
+      "stableKey": "topic-18-074",
+      "partKey": "topic-18",
+      "position": 74,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "rest",
+        "meaningVi": "nghỉ ngơi",
+        "ipa": "/rest/",
+        "partOfSpeech": "n & v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 51,
+        "questionNumber": 74
+      }
+    },
+    {
+      "stableKey": "topic-18-075",
+      "partKey": "topic-18",
+      "position": 75,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "ride",
+        "meaningVi": "cưỡi, lái xe 2 bánh",
+        "ipa": "/raɪd/",
+        "partOfSpeech": "n & v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 51,
+        "questionNumber": 75
+      }
+    },
+    {
+      "stableKey": "topic-18-076",
+      "partKey": "topic-18",
+      "position": 76,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "rider",
+        "meaningVi": "người lái",
+        "ipa": "/ˈraɪ.dər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 51,
+        "questionNumber": 76
+      }
+    },
+    {
+      "stableKey": "topic-18-077",
+      "partKey": "topic-18",
+      "position": 77,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "riding",
+        "meaningVi": "lái , cưỡi",
+        "ipa": "/ˈraɪ.dɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 51,
+        "questionNumber": 77
+      }
+    },
+    {
+      "stableKey": "topic-18-078",
+      "partKey": "topic-18",
+      "position": 78,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "rugby",
+        "meaningVi": "bóng bầu dục",
+        "ipa": "/ˈrʌɡ.bi/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 51,
+        "questionNumber": 78
+      }
+    },
+    {
+      "stableKey": "topic-18-079",
+      "partKey": "topic-18",
+      "position": 79,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "run",
+        "meaningVi": "chạy",
+        "ipa": "/rʌn/",
+        "partOfSpeech": "n & v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 51,
+        "questionNumber": 79
+      }
+    },
+    {
+      "stableKey": "topic-18-080",
+      "partKey": "topic-18",
+      "position": 80,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "running",
+        "meaningVi": "chạy",
+        "ipa": "/rʌn.ɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 51,
+        "questionNumber": 80
+      }
+    },
+    {
+      "stableKey": "topic-18-081",
+      "partKey": "topic-18",
+      "position": 81,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "sail",
+        "meaningVi": "chèo (thuyền)",
+        "ipa": "/seɪl/",
+        "partOfSpeech": "n & v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 51,
+        "questionNumber": 81
+      }
+    },
+    {
+      "stableKey": "topic-18-082",
+      "partKey": "topic-18",
+      "position": 82,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "sailing",
+        "meaningVi": "chèo (thuyền)",
+        "ipa": "/ˈseɪ.lɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 51,
+        "questionNumber": 82
+      }
+    },
+    {
+      "stableKey": "topic-18-083",
+      "partKey": "topic-18",
+      "position": 83,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "score",
+        "meaningVi": "ghi điểm",
+        "ipa": "/skɔːr/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 51,
+        "questionNumber": 83
+      }
+    },
+    {
+      "stableKey": "topic-18-084",
+      "partKey": "topic-18",
+      "position": 84,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "sea",
+        "meaningVi": "biển",
+        "ipa": "/siː/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 51,
+        "questionNumber": 84
+      }
+    },
+    {
+      "stableKey": "topic-18-085",
+      "partKey": "topic-18",
+      "position": 85,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "season",
+        "meaningVi": "mùa",
+        "ipa": "/ˈsiː.zən/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 51,
+        "questionNumber": 85
+      }
+    },
+    {
+      "stableKey": "topic-18-086",
+      "partKey": "topic-18",
+      "position": 86,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "shoot(ing)",
+        "meaningVi": "bắn",
+        "variants": [
+          "shoot",
+          "shooting"
+        ],
+        "ipa": "/ʃuːt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 51,
+        "questionNumber": 86
+      }
+    },
+    {
+      "stableKey": "topic-18-087",
+      "partKey": "topic-18",
+      "position": 87,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "shorts",
+        "meaningVi": "quần đùi",
+        "ipa": "/ʃɔːt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 51,
+        "questionNumber": 87
+      }
+    },
+    {
+      "stableKey": "topic-18-088",
+      "partKey": "topic-18",
+      "position": 88,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "skateboard",
+        "meaningVi": "ván trượt",
+        "ipa": "/ˈskeɪt.bɔːd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 51,
+        "questionNumber": 88
+      }
+    },
+    {
+      "stableKey": "topic-18-089",
+      "partKey": "topic-18",
+      "position": 89,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "skating",
+        "meaningVi": "trượt ván",
+        "ipa": "/skeɪt lɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 51,
+        "questionNumber": 89
+      }
+    },
+    {
+      "stableKey": "topic-18-090",
+      "partKey": "topic-18",
+      "position": 90,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "skiing",
+        "meaningVi": "trượt tuyết",
+        "ipa": "/ˈskiː.ɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 51,
+        "questionNumber": 90
+      }
+    },
+    {
+      "stableKey": "topic-18-091",
+      "partKey": "topic-18",
+      "position": 91,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "snowboard",
+        "meaningVi": "ván trượt tuyết",
+        "ipa": "/ˈsnəʊ.bɔːd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 51,
+        "questionNumber": 91
+      }
+    },
+    {
+      "stableKey": "topic-18-092",
+      "partKey": "topic-18",
+      "position": 92,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "snowboarding",
+        "meaningVi": "trượt tuyết (bằng ván)",
+        "ipa": "/ˈsnəʊ.bɔː.dɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 51,
+        "questionNumber": 92
+      }
+    },
+    {
+      "stableKey": "topic-18-093",
+      "partKey": "topic-18",
+      "position": 93,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "soccer",
+        "meaningVi": "bóng đá",
+        "ipa": "/ˈsɒk.ər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 51,
+        "questionNumber": 93
+      }
+    },
+    {
+      "stableKey": "topic-18-094",
+      "partKey": "topic-18",
+      "position": 94,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "sport(s)",
+        "meaningVi": "thể thao",
+        "variants": [
+          "sport",
+          "sports"
+        ],
+        "ipa": "/spɔːts/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 51,
+        "questionNumber": 94
+      }
+    },
+    {
+      "stableKey": "topic-18-095",
+      "partKey": "topic-18",
+      "position": 95,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "sports centre",
+        "meaningVi": "trung tâm thể thao",
+        "ipa": "/spɔːts//ˈsen.tər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 51,
+        "questionNumber": 95
+      }
+    },
+    {
+      "stableKey": "topic-18-096",
+      "partKey": "topic-18",
+      "position": 96,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "squash",
+        "meaningVi": "đè , ép",
+        "ipa": "/skwɒʃ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 51,
+        "questionNumber": 96
+      }
+    },
+    {
+      "stableKey": "topic-18-097",
+      "partKey": "topic-18",
+      "position": 97,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "stadium",
+        "meaningVi": "sân vận động",
+        "ipa": "/ˈsteɪ.di.əm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 51,
+        "questionNumber": 97
+      }
+    },
+    {
+      "stableKey": "topic-18-098",
+      "partKey": "topic-18",
+      "position": 98,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "surf athletics",
+        "meaningVi": "vđv lướt sóng",
+        "ipa": "/sɜːf//æθˈlet.ɪks/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 51,
+        "questionNumber": 98
+      }
+    },
+    {
+      "stableKey": "topic-18-099",
+      "partKey": "topic-18",
+      "position": 99,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "surfboard",
+        "meaningVi": "ván lướt sóng",
+        "ipa": "/ˈsɜːf.bɔːd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 52,
+        "questionNumber": 99
+      }
+    },
+    {
+      "stableKey": "topic-18-100",
+      "partKey": "topic-18",
+      "position": 100,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "surfboarding",
+        "meaningVi": "lướt sóng",
+        "ipa": "/ˈsɜːf.bɔːdɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 52,
+        "questionNumber": 100
+      }
+    },
+    {
+      "stableKey": "topic-18-101",
+      "partKey": "topic-18",
+      "position": 101,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "surfing",
+        "meaningVi": "lướt sóng",
+        "ipa": "/ˈsɜːf ɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 52,
+        "questionNumber": 101
+      }
+    },
+    {
+      "stableKey": "topic-18-102",
+      "partKey": "topic-18",
+      "position": 102,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "swim",
+        "meaningVi": "bơi lội",
+        "ipa": "/swɪm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 52,
+        "questionNumber": 102
+      }
+    },
+    {
+      "stableKey": "topic-18-103",
+      "partKey": "topic-18",
+      "position": 103,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "swimming",
+        "meaningVi": "bơi lội",
+        "ipa": "/ˈswɪm.ɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 52,
+        "questionNumber": 103
+      }
+    },
+    {
+      "stableKey": "topic-18-104",
+      "partKey": "topic-18",
+      "position": 104,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "swimming costume",
+        "meaningVi": "trang phục bơi lội",
+        "ipa": "/ˈswɪm.ɪŋ//ˌkɒs.tjuːm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 52,
+        "questionNumber": 104
+      }
+    },
+    {
+      "stableKey": "topic-18-105",
+      "partKey": "topic-18",
+      "position": 105,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "swimming pool",
+        "meaningVi": "hồ bơi",
+        "ipa": "/ˈswɪm.ɪŋ//puːl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 52,
+        "questionNumber": 105
+      }
+    },
+    {
+      "stableKey": "topic-18-106",
+      "partKey": "topic-18",
+      "position": 106,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "swimsuit",
+        "meaningVi": "đồ bơi, đồ tắm",
+        "ipa": "/ˈswɪm.sjuːt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 52,
+        "questionNumber": 106
+      }
+    },
+    {
+      "stableKey": "topic-18-107",
+      "partKey": "topic-18",
+      "position": 107,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "table tennis",
+        "meaningVi": "bóng bàn",
+        "ipa": "/ˈteɪ.bəl//ˌten.ɪs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 52,
+        "questionNumber": 107
+      }
+    },
+    {
+      "stableKey": "topic-18-108",
+      "partKey": "topic-18",
+      "position": 108,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "take part",
+        "meaningVi": "tham gia vào",
+        "ipa": "/teɪk//pɑːt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 52,
+        "questionNumber": 108
+      }
+    },
+    {
+      "stableKey": "topic-18-109",
+      "partKey": "topic-18",
+      "position": 109,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "team",
+        "meaningVi": "đội",
+        "ipa": "/tiːm/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 52,
+        "questionNumber": 109
+      }
+    },
+    {
+      "stableKey": "topic-18-110",
+      "partKey": "topic-18",
+      "position": 110,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "tennis",
+        "meaningVi": "tennis / quần vợt",
+        "ipa": "/ˈten.ɪs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 52,
+        "questionNumber": 110
+      }
+    },
+    {
+      "stableKey": "topic-18-111",
+      "partKey": "topic-18",
+      "position": 111,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "tennis player",
+        "meaningVi": "vđv tennis",
+        "ipa": "/ˈten.ɪs//pleɪ.ər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 52,
+        "questionNumber": 111
+      }
+    },
+    {
+      "stableKey": "topic-18-112",
+      "partKey": "topic-18",
+      "position": 112,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "throw",
+        "meaningVi": "ném",
+        "ipa": "/θrəʊ/",
+        "partOfSpeech": "v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 52,
+        "questionNumber": 112
+      }
+    },
+    {
+      "stableKey": "topic-18-113",
+      "partKey": "topic-18",
+      "position": 113,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "ticket",
+        "meaningVi": "vé",
+        "ipa": "/ˈtɪk.ɪt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 52,
+        "questionNumber": 113
+      }
+    },
+    {
+      "stableKey": "topic-18-114",
+      "partKey": "topic-18",
+      "position": 114,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "tired",
+        "meaningVi": "mệt mỏi",
+        "ipa": "/taɪəd/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 52,
+        "questionNumber": 114
+      }
+    },
+    {
+      "stableKey": "topic-18-115",
+      "partKey": "topic-18",
+      "position": 115,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "track",
+        "meaningVi": "đường chạy",
+        "ipa": "/træk/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 52,
+        "questionNumber": 115
+      }
+    },
+    {
+      "stableKey": "topic-18-116",
+      "partKey": "topic-18",
+      "position": 116,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "tracksuit",
+        "meaningVi": "trang phục thể thao",
+        "ipa": "/ˈtræk.suːt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 52,
+        "questionNumber": 116
+      }
+    },
+    {
+      "stableKey": "topic-18-117",
+      "partKey": "topic-18",
+      "position": 117,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "trainer(s)",
+        "meaningVi": "giày thể thao",
+        "variants": [
+          "trainer",
+          "trainers"
+        ],
+        "ipa": "/ˈtreɪ.nər/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 52,
+        "questionNumber": 117
+      }
+    },
+    {
+      "stableKey": "topic-18-118",
+      "partKey": "topic-18",
+      "position": 118,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "train(ing)",
+        "meaningVi": "huấn luyện / đào tạo",
+        "variants": [
+          "train",
+          "training"
+        ],
+        "ipa": "/treɪn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 52,
+        "questionNumber": 118
+      }
+    },
+    {
+      "stableKey": "topic-18-119",
+      "partKey": "topic-18",
+      "position": 119,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "versus/vs",
+        "meaningVi": "với (ai)",
+        "ipa": "/ˈvɜː.səs/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 52,
+        "questionNumber": 119
+      }
+    },
+    {
+      "stableKey": "topic-18-120",
+      "partKey": "topic-18",
+      "position": 120,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "volleyball",
+        "meaningVi": "bóng chuyền",
+        "ipa": "/ˈvɒl.i.bɔːl/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 52,
+        "questionNumber": 120
+      }
+    },
+    {
+      "stableKey": "topic-18-121",
+      "partKey": "topic-18",
+      "position": 121,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "walk",
+        "meaningVi": "đi bộ",
+        "ipa": "/wɔːk/",
+        "partOfSpeech": "v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 52,
+        "questionNumber": 121
+      }
+    },
+    {
+      "stableKey": "topic-18-122",
+      "partKey": "topic-18",
+      "position": 122,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "watch",
+        "meaningVi": "xem",
+        "ipa": "/wɒtʃ/",
+        "partOfSpeech": "v"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 52,
+        "questionNumber": 122
+      }
+    },
+    {
+      "stableKey": "topic-18-123",
+      "partKey": "topic-18",
+      "position": 123,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "water skiing",
+        "meaningVi": "trượt nước",
+        "ipa": "/ˈwɔː.tər//ˈskiː.ɪŋ/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 52,
+        "questionNumber": 123
+      }
+    },
+    {
+      "stableKey": "topic-18-124",
+      "partKey": "topic-18",
+      "position": 124,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "win",
+        "meaningVi": "chiến thắng",
+        "ipa": "/wɪn/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 52,
+        "questionNumber": 124
+      }
+    },
+    {
+      "stableKey": "topic-18-125",
+      "partKey": "topic-18",
+      "position": 125,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "workout",
+        "meaningVi": "tập luyện",
+        "ipa": "/ˈwɜː.kaʊt/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 52,
+        "questionNumber": 125
+      }
+    },
+    {
+      "stableKey": "topic-18-126",
+      "partKey": "topic-18",
+      "position": 126,
+      "itemKind": "study_card",
+      "content": {
+        "kind": "study_card",
+        "headword": "yoga",
+        "meaningVi": "yoga",
+        "ipa": "/ˈjəʊ.ɡə/"
+      },
+      "sourceRef": {
+        "sourceId": "V01",
+        "page": 53,
+        "questionNumber": 126
+      }
+    }
+  ]
+}

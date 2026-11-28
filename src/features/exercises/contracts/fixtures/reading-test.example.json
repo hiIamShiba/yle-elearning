@@ -1,0 +1,122 @@
+{
+  "courseSlug": "b1-preliminary",
+  "skillCode": "READING",
+  "exerciseType": "reading_test",
+  "slug": "example-reading-paper",
+  "title": "Example Reading Test",
+  "instructions": "Read each part carefully and answer all questions.",
+  "difficulty": "B1",
+  "contentVersion": "1.0.0",
+  "settings": { "defaultDurationMinutes": 45, "maxDurationMinutes": 90 },
+  "source": {
+    "provider": "original",
+    "sourceUrl": null,
+    "permissionStatus": "owned",
+    "attribution": null
+  },
+  "parts": [
+    {
+      "partKey": "part-1",
+      "position": 1,
+      "title": "Part 1: Notices",
+      "instructions": "Look at the notice and choose the correct meaning.",
+      "stimulus": {
+        "kind": "notices",
+        "cards": [
+          {
+            "id": "notice-1",
+            "label": "Library Notice",
+            "heading": "Quiet Study Room",
+            "body": "Please switch phones to silent before entering. Food and open drinks are not allowed inside.",
+            "footer": "Open 08:00 – 20:00"
+          }
+        ]
+      }
+    },
+    {
+      "partKey": "part-2",
+      "position": 2,
+      "title": "Part 2: Matching Clubs",
+      "instructions": "Match the person to the most suitable weekend club.",
+      "stimulus": {
+        "kind": "option_bank",
+        "heading": "Weekend Clubs",
+        "options": [
+          { "id": "club-a", "label": "A", "text": "River Cycling Club — guided Saturday morning rides for beginners." },
+          { "id": "club-b", "label": "B", "text": "City Sketchers — outdoor drawing meetups in parks every Sunday." }
+        ]
+      }
+    },
+    {
+      "partKey": "part-3",
+      "position": 3,
+      "title": "Part 6: Open Cloze",
+      "instructions": "Write one word for each gap.",
+      "stimulus": {
+        "kind": "passage",
+        "title": "A Morning Market",
+        "paragraphs": [
+          "Every Saturday morning, local farmers set (1) ____ their stalls along the main square."
+        ]
+      }
+    }
+  ],
+  "items": [
+    {
+      "stableKey": "r-q1",
+      "partKey": "part-1",
+      "position": 1,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "What must visitors do in the Quiet Study Room?",
+        "options": [
+          { "id": "opt-a", "label": "A", "text": "Leave their phones at reception." },
+          { "id": "opt-b", "label": "B", "text": "Turn off phone sounds and avoid bringing food." },
+          { "id": "opt-c", "label": "C", "text": "Book a seat before 08:00." }
+        ]
+      },
+      "sourceRef": { "sourceId": "ORIG-READING", "page": 1, "questionNumber": 1 },
+      "answerKey": {
+        "answer": { "correctOptionId": "opt-b" },
+        "scoringConfig": { "mode": "exact_option" }
+      }
+    },
+    {
+      "stableKey": "r-q2",
+      "partKey": "part-2",
+      "position": 2,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Minh enjoys drawing buildings and trees outdoors on Sundays."
+      },
+      "sourceRef": { "sourceId": "ORIG-READING", "page": 2, "questionNumber": 2 },
+      "answerKey": {
+        "answer": { "correctOptionId": "club-b" },
+        "scoringConfig": { "mode": "exact_option" }
+      }
+    },
+    {
+      "stableKey": "r-q3",
+      "partKey": "part-3",
+      "position": 3,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Gap (1): local farmers set ____ their stalls",
+        "maxWords": 1
+      },
+      "sourceRef": { "sourceId": "ORIG-READING", "page": 3, "questionNumber": 3 },
+      "answerKey": {
+        "answer": { "acceptedAnswers": ["up"] },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    }
+  ]
+}

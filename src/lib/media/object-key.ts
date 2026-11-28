@@ -1,8 +1,11 @@
 import { MediaValidationError } from "@/lib/media/errors";
 import {
   assertAllowedAudioMimeType,
+  assertAllowedImageMimeType,
   extensionForMimeType,
+  imageExtensionForMimeType,
   type AllowedAudioMimeType,
+  type AllowedImageMimeType,
 } from "@/lib/media/mime";
 
 /**
@@ -133,3 +136,24 @@ export function buildMediaObjectKey(input: {
 
   return `courses/${courseSlug}/${skillCode}/${exerciseSlug}/audio/${fileName}` as MediaObjectKey;
 }
+
+/**
+ * Builds a private R2 object key for an exercise image under `/images/` using the closed image MIME allowlist.
+ */
+export function buildImageObjectKey(input: {
+  courseSlug: string;
+  skillCode: string;
+  exerciseSlug: string;
+  mimeType: AllowedImageMimeType;
+}): MediaObjectKey {
+  assertSafeKeySegment("courseSlug", input.courseSlug);
+  assertSafeKeySegment("skillCode", input.skillCode);
+  assertSafeKeySegment("exerciseSlug", input.exerciseSlug);
+  assertAllowedImageMimeType(input.mimeType);
+
+  const { courseSlug, skillCode, exerciseSlug, mimeType } = input;
+  const fileName = `${crypto.randomUUID()}.${imageExtensionForMimeType(mimeType)}`;
+
+  return `courses/${courseSlug}/${skillCode}/${exerciseSlug}/images/${fileName}` as MediaObjectKey;
+}
+
