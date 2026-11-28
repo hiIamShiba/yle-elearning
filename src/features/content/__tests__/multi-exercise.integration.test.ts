@@ -113,9 +113,19 @@ beforeAll(async () => {
   ]);
   if (linkRes.error) throw linkRes.error;
 
+  const tcRes = await db.from("teacher_courses").insert({ teacher_id: teacherId, course_id: courseId });
+  if (tcRes.error) throw tcRes.error;
+
+  const enrollRes = await db.from("enrollments").insert({
+    user_id: studentAId,
+    course_id: courseId,
+    status: "active",
+  });
+  if (enrollRes.error) throw enrollRes.error;
+
   const group = await db
     .from("classroom_groups")
-    .insert({ name: `Group ${stamp}`, teacher_id: teacherId })
+    .insert({ name: `Group ${stamp}`, teacher_id: teacherId, course_id: courseId })
     .select("id")
     .single();
   if (group.error) throw group.error;
@@ -172,19 +182,21 @@ describe.skipIf(!RUN)("multi-exercise platform foundation integration", () => {
     expect(firstImport.itemCount).toBe(3);
 
     expect((await studentA.from("exercises").select("id").eq("id", firstImport.exerciseId)).data).toHaveLength(0);
-    expect((await anon.from("exercises").select("id").eq("id", firstImport.exerciseId)).data).toHaveLength(0);
+    const anonDraftRes = await anon.from("exercises").select("id").eq("id", firstImport.exerciseId);
+    expect(anonDraftRes.error).not.toBeNull();
+    expect(anonDraftRes.data).toBeNull();
     expect((await studentA.from("exercise_parts").select("id").eq("exercise_id", firstImport.exerciseId)).data).toHaveLength(0);
 
-    // 3. Another teacher cannot re-import, mutate, or publish teacher A's draft.
+    // 3. Another teacher unassigned to the course cannot re-import, mutate, or publish teacher A's draft.
     expect(
       (await otherTeacher.from("exercise_parts").update({ title: "Stolen" }).eq("exercise_id", firstImport.exerciseId).select("id")).data,
     ).toHaveLength(0);
     await expect(
       importExerciseDraft(db, reading, { id: otherTeacherId, role: "teacher" }),
-    ).rejects.toThrow(/another author/);
+    ).rejects.toThrow(/not assigned/i);
     await expect(
       publishExercise(db, firstImport.exerciseId, { id: otherTeacherId, role: "teacher" }),
-    ).rejects.toThrow(/not be found/);
+    ).rejects.toThrow(/not be found|not assigned|not available/i);
 
     // 4. Publish and verify visibility + private answer_keys boundary.
     await publishExercise(db, firstImport.exerciseId, { id: teacherId, role: "teacher" });
@@ -195,11 +207,18 @@ describe.skipIf(!RUN)("multi-exercise platform foundation integration", () => {
     expect(anonKeyRes.error).not.toBeNull();
     expect(anonKeyRes.data).toBeNull();
 
-    // 5. Classroom assignment RLS refuses published non-dictation exercises.
-    const assignResult = await teacher
+    // 5. Classroom assignment RLS allows published reading_test in the same course for assigned teacher, refuses unassigned teacher.
+    const unassignedAssign = await otherTeacher
       .from("classroom_assignments")
       .insert({ group_id: classroomGroupId, exercise_id: firstImport.exerciseId });
-    expect(assignResult.error).not.toBeNull();
+    expect(unassignedAssign.error).not.toBeNull();
+    const assignResult = await teacher
+      .from("classroom_assignments")
+      .insert({ group_id: classroomGroupId, exercise_id: firstImport.exerciseId })
+      .select("id")
+      .single();
+    expect(assignResult.error).toBeNull();
+    await db.from("classroom_assignments").delete().eq("id", assignResult.data!.id);
 
     // 6. Grade and save atomic submission + verify receipt idempotency + cross-student isolation.
     const itemsRes = await db
@@ -251,7 +270,7 @@ describe.skipIf(!RUN)("multi-exercise platform foundation integration", () => {
       p_submission_id: submissionId,
       p_user_id: studentAId,
       p_exercise_id: firstImport.exerciseId,
-      p_assignment_id: null,
+      p_assignment_id: null as unknown as string,
       p_request: responses as Json,
       p_result: payload as Json,
       p_answers: pAnswers as Json,
@@ -275,6 +294,7 @@ describe.skipIf(!RUN)("multi-exercise platform foundation integration", () => {
       (await studentA.rpc("import_exercise_draft", {
         p_actor_id: studentAId,
         p_actor_role: "teacher",
+        p_course_id: courseId,
         p_skill_id: skillReadingId,
         p_exercise: {},
         p_parts: [],
@@ -315,6 +335,7 @@ describe.skipIf(!RUN)("multi-exercise platform foundation integration", () => {
     const rollbackRpc = await db.rpc("import_exercise_draft", {
       p_actor_id: teacherId,
       p_actor_role: "teacher",
+      p_course_id: courseId,
       p_skill_id: skillReadingId,
       p_exercise: { slug: failedImportSlug, title: "Should not persist", exercise_type: "reading_test" },
       p_parts: [{ part_key: "p1", position: 1, title: "Part 1", stimulus: { kind: "none" } }],

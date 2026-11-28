@@ -82,7 +82,7 @@ export async function seedWorkflow(store:SeedStore, input:{content:unknown; timi
     store.find("courses",{slug:c.courseSlug}), store.find("skills",{code:c.skillCode}),
     store.find("media_assets",{object_key:key}), store.head(key),
   ]);
-  const exerciseKey = skill ? {skill_id:skill.id,slug:c.slug,exercise_type:c.exerciseType} : null;
+  const exerciseKey = course && skill ? { course_id: course.id, skill_id: skill.id, slug: c.slug, exercise_type: c.exerciseType } : null;
   const exercise = exerciseKey ? await store.find("exercises",exerciseKey) : null;
   const oldItems = exercise ? await store.list("exercise_items",{exercise_id:exercise.id}) : [];
   const settings = exercise?.settings && typeof exercise.settings === "object" && !Array.isArray(exercise.settings) ? exercise.settings as Row : {};
@@ -138,7 +138,7 @@ export async function seedWorkflow(store:SeedStore, input:{content:unknown; timi
   const newCourse = await ensure("courses",{slug:c.courseSlug},{name:"B1 Preliminary",level:"B1"});
   const newSkill = await ensure("skills",{code:c.skillCode},{name:"Listening"});
   await ensure("course_skills",{course_id:newCourse.id,skill_id:newSkill.id},{});
-  const newKey = {skill_id:newSkill.id,slug:c.slug,exercise_type:c.exerciseType};
+  const newKey = { course_id: newCourse.id, skill_id: newSkill.id, slug: c.slug, exercise_type: c.exerciseType };
   const newExercise = await ensure("exercises",newKey,{...exValues,is_published:false});
   if (audioChanged) {
     await store.put(key,input.wav,c.audio.mimeType,hash); writes++;

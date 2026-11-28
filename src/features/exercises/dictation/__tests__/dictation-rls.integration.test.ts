@@ -8,7 +8,7 @@ import type { Database } from "@/lib/supabase/database.types";
 
 const run = process.env.RUN_INTEGRATION === "1";
 const id = {
-  skill: randomUUID(), published: randomUUID(), draft: randomUUID(),
+  course: randomUUID(), skill: randomUUID(), published: randomUUID(), draft: randomUUID(),
   item: randomUUID(), spareItem: randomUUID(), key: randomUUID(),
   attemptA: randomUUID(), attemptB: randomUUID(), answer: randomUUID(), foreignAnswer: randomUUID(),
 };
@@ -39,11 +39,15 @@ beforeAll(async () => {
   if (login.error) throw login.error;
 
   fixturesStarted = true;
+  const course = await admin.from("courses").insert({ id: id.course, slug: `dict-course-${stamp}`, name: "Dictation RLS Course", is_published: true });
+  if (course.error) throw course.error;
   const skill = await admin.from("skills").insert({ id: id.skill, code: `DICT-${stamp}`, name: "Dictation RLS" });
   if (skill.error) throw skill.error;
+  await admin.from("course_skills").insert({ course_id: id.course, skill_id: id.skill });
+  await admin.from("enrollments").insert({ user_id: users[0], course_id: id.course, status: "active" });
   const exercises = await admin.from("exercises").insert([
-    { id: id.published, skill_id: id.skill, slug: `published-${stamp}`, title: "Published", exercise_type: "dictation", is_published: false },
-    { id: id.draft, skill_id: id.skill, slug: `draft-${stamp}`, title: "Draft", exercise_type: "dictation", is_published: false },
+    { id: id.published, course_id: id.course, skill_id: id.skill, slug: `published-${stamp}`, title: "Published", exercise_type: "dictation", is_published: false },
+    { id: id.draft, course_id: id.course, skill_id: id.skill, slug: `draft-${stamp}`, title: "Draft", exercise_type: "dictation", is_published: false },
   ]);
   if (exercises.error) throw exercises.error;
   const items = await admin.from("exercise_items").insert([
@@ -56,8 +60,8 @@ beforeAll(async () => {
   const publication = await admin.from("exercises").update({is_published: true}).eq("id", id.published);
   if (publication.error) throw publication.error;
   const attempts = await admin.from("attempts").insert([
-    { id: id.attemptA, user_id: users[0], exercise_id: id.published, submitted_at: "2026-01-01T00:00:00Z", score: 1, max_score: 1 },
-    { id: id.attemptB, user_id: users[1], exercise_id: id.published },
+    { id: id.attemptA, user_id: users[0], exercise_id: id.published, course_id: id.course, submitted_at: "2026-01-01T00:00:00Z", score: 1, max_score: 1 },
+    { id: id.attemptB, user_id: users[1], exercise_id: id.published, course_id: id.course },
   ]);
   if (attempts.error) throw attempts.error;
   const answer = await admin.from("attempt_answers").insert({ id: id.answer, attempt_id: id.attemptA, exercise_item_id: id.item, response: { text: "fixture" }, is_correct: true, score: 1 });
@@ -79,6 +83,8 @@ afterAll(async () => {
     if (exercises.error) errors.push(exercises.error);
     const skill = await admin.from("skills").delete().eq("id", id.skill);
     if (skill.error) errors.push(skill.error);
+    const course = await admin.from("courses").delete().eq("id", id.course);
+    if (course.error) errors.push(course.error);
   }
   if (errors.length) throw new AggregateError(errors, "Fixture cleanup failed");
 }, 60_000);

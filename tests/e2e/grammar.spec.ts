@@ -73,6 +73,9 @@ test.describe("grammar learn and relative clauses exercise bank", () => {
     const link = await db.from("course_skills").insert({ course_id: courseId, skill_id: skillId });
     if (link.error) throw link.error;
 
+    await db.from("teacher_courses").insert({ teacher_id: teacherId, course_id: courseId });
+    await db.from("enrollments").insert({ user_id: studentId, course_id: courseId, status: "active" });
+
     const grammarDir = join(process.cwd(), "content", "b1-preliminary", "grammar");
     const learnPayload = JSON.parse(
       readFileSync(join(grammarDir, "relative-clauses-learn.json"), "utf8"),
@@ -133,26 +136,26 @@ test.describe("grammar learn and relative clauses exercise bank", () => {
     await page.goto(`/learn/exercises/${bankExerciseId}`);
     await expect(page.locator("em", { hasText: "The man used to be an athlete" })).toBeVisible();
 
-    // Worksheet 1: submit one valid pronoun answer and verify saved result.
+    // Worksheet 1: verify R6 blocks partial save and withholds accepted answers until ALL sections are finished.
     const inputs = page.getByPlaceholder("Write the combined sentence...");
     await inputs.nth(0).fill("She worked for a man who used to be an athlete.");
-    await page.getByRole("button", { name: "Submit section" }).click();
-    await expect(page.getByText("Section saved: 1 / 16")).toBeVisible();
-    await expect(page.getByText("Correct! Accepted:")).toBeVisible();
+    await page.getByRole("button", { name: "Save section" }).click();
+    await expect(page.getByText(/Answer every item in this section before saving/)).toBeVisible();
 
-    // Switch to G01 Section III (self_check): model answer stays hidden until committed text.
+    const w1Count = await inputs.count();
+    for (let i = 0; i < w1Count; i++) {
+      await inputs.nth(i).fill("She worked for a man who used to be an athlete.");
+    }
+    await page.getByRole("button", { name: "Save section" }).click();
+    await expect(page.getByText("Progress: 1 of 10 sections saved")).toBeVisible();
+    await expect(page.getByText("Correct! Accepted:")).toHaveCount(0);
+
+    // Switch to G01 Section III (self_check): model answers stay withheld while other sections remain.
     await page.getByRole("button", { name: /Section III: Combine Sentences — Easy/ }).click();
     await expect(page.getByText("Reviewed model answers")).toHaveCount(0);
-    await page.getByRole("button", { name: "Submit section" }).click();
-    await expect(page.getByText("Write a response and submit to reveal the reviewed model answer.").first()).toBeVisible();
-
-    await page
-      .getByPlaceholder("Write your combined/reduced sentence...")
-      .first()
-      .fill("I gave you a book which had many pictures.");
-    await page.getByRole("button", { name: "Submit section" }).click();
-    await expect(page.getByText("Self-check responses saved (excluded from automatic accuracy).")).toBeVisible();
-    await expect(page.getByText("Reviewed model answers (self-check — excluded from automatic accuracy):")).toBeVisible();
+    await page.getByRole("button", { name: "Save section" }).click();
+    await expect(page.getByText(/Answer every item in this section before saving/)).toBeVisible();
+    await expect(page.getByText("Reviewed model answers")).toHaveCount(0);
 
     // Open Learn session, mark theory read, complete 5-question checkpoint, and follow bank link.
     await page.goto(`/learn/exercises/${learnExerciseId}`);

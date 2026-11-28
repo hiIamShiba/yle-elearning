@@ -1,8 +1,9 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { z } from "zod";
-import { canManageExercise, publicationIssues } from "@/features/content/schemas";
+import { publicationIssues } from "@/features/content/schemas";
 import { itemAnswerKeySchema } from "@/features/exercises/contracts/schemas";
 import { isKnownExerciseType } from "@/features/exercises/registry";
+import { canStaffManageCourse } from "@/lib/auth/course-access";
 import type { MediaObjectKey } from "@/lib/media/object-key";
 import { headObject } from "@/lib/media/storage";
 import type { Database } from "@/lib/supabase/database.types";
@@ -111,13 +112,13 @@ export async function publishExercise(
 
   const exerciseResult = await db
     .from("exercises")
-    .select("id, exercise_type, permission_status, is_published, created_by")
+    .select("id, course_id, exercise_type, permission_status, is_published, created_by")
     .eq("id", validId)
     .maybeSingle();
 
   if (exerciseResult.error) throw new Error("Exercise could not be loaded.");
   const exercise = exerciseResult.data;
-  if (!exercise || !canManageExercise(actor.role, actor.id, exercise.created_by)) {
+  if (!exercise || !(await canStaffManageCourse(actor, exercise.course_id, db))) {
     throw new Error("Exercise could not be found for your account.");
   }
   if (!isKnownExerciseType(exercise.exercise_type)) {

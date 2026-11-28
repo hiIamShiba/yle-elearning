@@ -3,34 +3,78 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { itemContentSchema } from "@/features/exercises/contracts/schemas";
+import type { StructuredExerciseItemPayload } from "@/features/exercises/contracts/types";
 import {
   acceptedAnswersForMeaning,
+  buildChooseMeaningRound,
+  buildTypeWordRound,
   checkTypedVocabAnswer,
   extractVocabCards,
   normalizeMeaning,
   type VocabCard,
 } from "@/features/exercises/vocab/games";
-import type { StructuredExerciseItemPayload } from "@/features/exercises/contracts/types";
 import { requireAuth } from "@/lib/auth/require-auth";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 import type { Json } from "@/lib/supabase/database.types";
-import { getSupabaseServerClient } from "@/lib/supabase/server";
 
-const vocabSubmissionSchema = z.object({
+const startRoundSchema = z.object({
   exerciseId: z.uuid(),
-  submissionId: z.uuid().optional(),
+  assignmentId: z.uuid().nullable().optional(),
   gameMode: z.enum(["choose_meaning", "type_word"]),
+  cardIds: z.array(z.uuid()).max(100).optional(),
+});
+
+const submitRoundSchema = z.object({
+  attemptId: z.uuid(),
+  submissionId: z.uuid().optional(),
   responses: z
     .array(
       z.object({
         exerciseItemId: z.uuid(),
-        selectedCardId: z.uuid().optional(),
+        selectedOptionId: z.uuid().optional(),
         text: z.string().max(500).optional(),
       }),
     )
     .min(1)
     .max(100),
 });
+
+export type ChooseMeaningPrompt = {
+  exerciseItemId: string;
+  headword: string;
+  ipa: string | null;
+  partOfSpeech: string | null;
+  options: Array<{ optionId: string; meaningVi: string }>;
+};
+
+export type TypeWordPrompt = {
+  exerciseItemId: string;
+  meaningVi: string;
+  partOfSpeech: string | null;
+  hasIrregularForms: boolean;
+};
+
+export type StartVocabRoundResult =
+  | {
+      ok: true;
+      eligible: true;
+      attemptId: string;
+      gameMode: "choose_meaning";
+      prompts: ChooseMeaningPrompt[];
+    }
+  | {
+      ok: true;
+      eligible: true;
+      attemptId: string;
+      gameMode: "type_word";
+      prompts: TypeWordPrompt[];
+    }
+  | {
+      ok: true;
+      eligible: false;
+      reason: string;
+    }
+  | { ok: false; error: string };
 
 export type GradedVocabItem = {
   exerciseItemId: string;
@@ -50,15 +94,226 @@ export type SubmitVocabResult =
     }
   | { ok: false; error: string };
 
+async function loadVocabCardsAsService(
+  admin: ReturnType<typeof getSupabaseAdminClient>,
+  exerciseId: string,
+): Promise<VocabCard[] | null> {
+  const { data: rawItems, error } = await admin
+    .from("exercise_items")
+    .select("id, part_id, stable_key, position, item_kind, prompt, content, source_ref")
+    .eq("exercise_id", exerciseId)
+    .order("position")
+    .order("id");
+
+  if (error || !rawItems?.length) return null;
+
+  const parsedPayloads: StructuredExerciseItemPayload[] = [];
+  for (const row of rawItems) {
+    const content = itemContentSchema.safeParse(row.content);
+    if (!content.success || content.data.kind !== "study_card") return null;
+    parsedPayloads.push({
+      id: row.id,
+      partId: row.part_id,
+      stableKey: row.stable_key,
+      position: row.position,
+      itemKind: "study_card",
+      prompt: row.prompt,
+      content: content.data,
+      sourceRef: null,
+      optionImages: {},
+    });
+  }
+  return extractVocabCards(parsedPayloads);
+}
+
+/**
+ * Starts a server-backed scored vocabulary round without exposing expected answers,
+ * card mappings, or accepted word lists in the client payload.
+ */
+export async function startVocabGameRoundAction(input: unknown): Promise<StartVocabRoundResult> {
+  const user = await requireAuth();
+  const parsed = startRoundSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, error: "Invalid vocabulary round request." };
+
+  const { exerciseId, assignmentId, gameMode, cardIds } = parsed.data;
+  const admin = getSupabaseAdminClient();
+
+  const { data: exercise, error: exError } = await admin
+    .from("exercises")
+    .select("id, course_id, exercise_type, is_published, content_revision")
+    .eq("id", exerciseId)
+    .maybeSingle();
+
+  if (
+    exError ||
+    !exercise ||
+    !exercise.is_published ||
+    !exercise.course_id ||
+    exercise.exercise_type !== "vocab_deck"
+  ) {
+    return { ok: false, error: "Vocabulary deck unavailable." };
+  }
+
+  const { data: enrollment } = await admin
+    .from("enrollments")
+    .select("id")
+    .eq("user_id", user.id)
+    .eq("course_id", exercise.course_id)
+    .eq("status", "active")
+    .maybeSingle();
+  if (!enrollment) {
+    return { ok: false, error: "You are not enrolled in this course." };
+  }
+
+  if (assignmentId) {
+    const { data: assignment } = await admin
+      .from("classroom_assignments")
+      .select("id, exercise_id, group_id, classroom_groups!inner(course_id)")
+      .eq("id", assignmentId)
+      .maybeSingle();
+    if (!assignment || assignment.exercise_id !== exercise.id) {
+      return { ok: false, error: "Assignment unavailable." };
+    }
+    const { data: member } = await admin
+      .from("classroom_members")
+      .select("group_id")
+      .eq("group_id", assignment.group_id)
+      .eq("student_id", user.id)
+      .maybeSingle();
+    if (!member) {
+      return { ok: false, error: "Assignment unavailable." };
+    }
+  }
+
+  const cards = await loadVocabCardsAsService(admin, exercise.id);
+  if (!cards?.length) return { ok: false, error: "Vocabulary deck has invalid card data." };
+
+  if (gameMode === "choose_meaning") {
+    const round = buildChooseMeaningRound(cards, { cardIds, roundSize: 10 });
+    if (!round.eligible) {
+      return { ok: true, eligible: false, reason: round.reason };
+    }
+
+    const optionMappings: Record<string, Record<string, string>> = {};
+    const prompts: ChooseMeaningPrompt[] = round.questions.map((question) => {
+      const mapping: Record<string, string> = {};
+      const options = question.options.map((opt) => {
+        const optionId = crypto.randomUUID();
+        mapping[optionId] = opt.cardId;
+        return { optionId, meaningVi: opt.meaningVi };
+      });
+      optionMappings[question.itemId] = mapping;
+      return {
+        exerciseItemId: question.itemId,
+        headword: question.headword,
+        ipa: question.ipa,
+        partOfSpeech: question.partOfSpeech,
+        options,
+      };
+    });
+
+    const { data: attempt, error: attemptError } = await admin
+      .from("attempts")
+      .insert({
+        user_id: user.id,
+        exercise_id: exercise.id,
+        course_id: exercise.course_id,
+        assignment_id: assignmentId ?? null,
+        exercise_version: exercise.content_revision,
+        is_completed: false,
+        review_unlocked: false,
+        metadata: { runner: "vocab_game", gameMode } as Json,
+      })
+      .select("id")
+      .single();
+
+    if (attemptError || !attempt) {
+      return { ok: false, error: "Could not start vocabulary round." };
+    }
+
+    const { error: sessionError } = await admin.from("vocab_game_sessions").insert({
+      attempt_id: attempt.id,
+      user_id: user.id,
+      exercise_id: exercise.id,
+      game_mode: gameMode,
+      prompt_item_ids: prompts.map((p) => p.exerciseItemId),
+      option_mappings: optionMappings as Exclude<Json, null>,
+    });
+
+    if (sessionError) {
+      return { ok: false, error: "Could not start vocabulary round." };
+    }
+
+    return {
+      ok: true,
+      eligible: true,
+      attemptId: attempt.id,
+      gameMode: "choose_meaning",
+      prompts,
+    };
+  }
+
+  const questions = buildTypeWordRound(cards, { cardIds, roundSize: 10 });
+  if (!questions.length) {
+    return { ok: false, error: "No vocabulary cards available for this round." };
+  }
+
+  const prompts: TypeWordPrompt[] = questions.map((q) => ({
+    exerciseItemId: q.itemId,
+    meaningVi: q.meaningVi,
+    partOfSpeech: q.partOfSpeech,
+    hasIrregularForms: Boolean(q.irregularForms),
+  }));
+
+  const { data: attempt, error: attemptError } = await admin
+    .from("attempts")
+    .insert({
+      user_id: user.id,
+      exercise_id: exercise.id,
+      course_id: exercise.course_id,
+      assignment_id: assignmentId ?? null,
+      exercise_version: exercise.content_revision,
+      is_completed: false,
+      review_unlocked: false,
+      metadata: { runner: "vocab_game", gameMode } as Json,
+    })
+    .select("id")
+    .single();
+
+  if (attemptError || !attempt) {
+    return { ok: false, error: "Could not start vocabulary round." };
+  }
+
+  const { error: sessionError } = await admin.from("vocab_game_sessions").insert({
+    attempt_id: attempt.id,
+    user_id: user.id,
+    exercise_id: exercise.id,
+    game_mode: gameMode,
+    prompt_item_ids: prompts.map((p) => p.exerciseItemId),
+    option_mappings: {} as Exclude<Json, null>,
+  });
+
+  if (sessionError) {
+    return { ok: false, error: "Could not start vocabulary round." };
+  }
+
+  return {
+    ok: true,
+    eligible: true,
+    attemptId: attempt.id,
+    gameMode: "type_word",
+    prompts,
+  };
+}
+
 const failure = (error: string): SubmitVocabResult => ({ ok: false, error });
 
 export async function submitVocabGameResult(input: unknown): Promise<SubmitVocabResult> {
   const user = await requireAuth();
-  const parsed = vocabSubmissionSchema.safeParse(input);
+  const parsed = submitRoundSchema.safeParse(input);
   if (!parsed.success) return failure("Invalid vocabulary round submission.");
 
-  const { exerciseId, gameMode, responses } = parsed.data;
-  const submissionId = parsed.data.submissionId ?? crypto.randomUUID();
+  const { attemptId, responses } = parsed.data;
   const seen = new Set<string>();
   for (const response of responses) {
     if (seen.has(response.exerciseItemId)) return failure("Duplicate item in round.");
@@ -67,81 +322,118 @@ export async function submitVocabGameResult(input: unknown): Promise<SubmitVocab
 
   try {
     const admin = getSupabaseAdminClient();
-    const { data: prior, error: priorError } = await admin.rpc("get_exercise_submission", {
-      p_submission_id: submissionId,
-      p_user_id: user.id,
-      p_exercise_id: exerciseId,
-      p_assignment_id: null,
-      p_request: { gameMode, responses } as Json,
-    });
-    if (priorError) return failure("Could not save your round result.");
-    if (prior) return prior as Extract<SubmitVocabResult, { ok: true }>;
 
-    const session = await getSupabaseServerClient();
-    const { data: exercise, error: exerciseError } = await session
-      .from("exercises")
-      .select("id, exercise_type, is_published")
-      .eq("id", exerciseId)
+    const { data: attempt, error: attemptError } = await admin
+      .from("attempts")
+      .select("id, user_id, exercise_id, course_id, assignment_id, submitted_at, review_unlocked, exercise_version")
+      .eq("id", attemptId)
       .maybeSingle();
 
-    if (exerciseError || !exercise || !exercise.is_published || exercise.exercise_type !== "vocab_deck") {
-      return failure("Vocabulary deck unavailable.");
+    if (attemptError || !attempt || attempt.user_id !== user.id) {
+      return failure("Vocabulary round unavailable.");
     }
 
-    const { data: rawItems, error: itemsError } = await session
-      .from("exercise_items")
-      .select("id, part_id, stable_key, position, item_kind, prompt, content, source_ref")
-      .eq("exercise_id", exercise.id)
-      .order("position")
-      .order("id");
-
-    if (itemsError || !rawItems?.length) {
-      return failure("Vocabulary deck unavailable.");
-    }
-
-    const parsedPayloads: StructuredExerciseItemPayload[] = [];
-    for (const row of rawItems) {
-      const content = itemContentSchema.safeParse(row.content);
-      if (!content.success || content.data.kind !== "study_card") {
-        return failure("Vocabulary deck has invalid card data.");
+    if (attempt.submitted_at && attempt.review_unlocked) {
+      const { data: receipt } = await admin
+        .from("exercise_submission_receipts")
+        .select("result")
+        .eq("submission_id", attemptId)
+        .maybeSingle();
+      if (receipt?.result) {
+        return receipt.result as unknown as Extract<SubmitVocabResult, { ok: true }>;
       }
-      parsedPayloads.push({
-        id: row.id,
-        partId: row.part_id,
-        stableKey: row.stable_key,
-        position: row.position,
-        itemKind: "study_card",
-        prompt: row.prompt,
-        content: content.data,
-        sourceRef: null,
-        optionImages: {},
-      });
     }
 
-    const cards: VocabCard[] = extractVocabCards(parsedPayloads);
+    if (attempt.submitted_at) {
+      return failure("Vocabulary round already submitted.");
+    }
+
+    const { data: session, error: sessionError } = await admin
+      .from("vocab_game_sessions")
+      .select("attempt_id, user_id, exercise_id, game_mode, prompt_item_ids, option_mappings")
+      .eq("attempt_id", attemptId)
+      .maybeSingle();
+
+    if (sessionError || !session || session.user_id !== user.id) {
+      return failure("Vocabulary round session not found.");
+    }
+
+    const { data: exercise } = await admin
+      .from("exercises")
+      .select("id, course_id, exercise_type, is_published, content_revision")
+      .eq("id", session.exercise_id)
+      .maybeSingle();
+
+    if (
+      !exercise ||
+      !exercise.is_published ||
+      !exercise.course_id ||
+      exercise.exercise_type !== "vocab_deck"
+    ) {
+      return failure("Vocabulary deck unavailable.");
+    }
+
+    const { data: enrollment } = await admin
+      .from("enrollments")
+      .select("id")
+      .eq("user_id", user.id)
+      .eq("course_id", exercise.course_id)
+      .eq("status", "active")
+      .maybeSingle();
+    if (!enrollment) {
+      return failure("You are not enrolled in this course.");
+    }
+
+    const requiredIds = session.prompt_item_ids;
+    const responseByItem = new Map(responses.map((entry) => [entry.exerciseItemId, entry]));
+    if (
+      requiredIds.length === 0 ||
+      responses.length !== requiredIds.length ||
+      requiredIds.some((id) => !responseByItem.has(id))
+    ) {
+      return failure("Complete every prompt in this round before submitting.");
+    }
+
+    const cards = await loadVocabCardsAsService(admin, exercise.id);
+    if (!cards?.length) return failure("Vocabulary deck has invalid card data.");
     const cardById = new Map(cards.map((card) => [card.id, card]));
 
-    if (responses.some((entry) => !cardById.has(entry.exerciseItemId))) {
-      return failure("Invalid item in vocabulary round.");
-    }
+    const optionMappings =
+      session.option_mappings &&
+      typeof session.option_mappings === "object" &&
+      !Array.isArray(session.option_mappings)
+        ? (session.option_mappings as Record<string, Record<string, string>>)
+        : {};
 
     const gradedItems: GradedVocabItem[] = [];
-    const pAnswers: Array<{
+    const answerRows: Array<{
+      attempt_id: string;
       exercise_item_id: string;
-      response: Json;
+      response: Exclude<Json, null>;
       score: number;
       is_correct: boolean;
-      feedback: Json;
+      feedback: null;
+    }> = [];
+    const reviewRows: Array<{
+      attempt_id: string;
+      exercise_item_id: string;
+      feedback: Exclude<Json, null>;
     }> = [];
 
-    for (const entry of responses) {
-      const promptCard = cardById.get(entry.exerciseItemId)!;
+    for (const itemId of requiredIds) {
+      const promptCard = cardById.get(itemId);
+      const entry = responseByItem.get(itemId)!;
+      if (!promptCard) return failure("Invalid item in vocabulary round.");
 
-      if (gameMode === "choose_meaning") {
-        const chosenCard = entry.selectedCardId ? cardById.get(entry.selectedCardId) : undefined;
-        const isCorrect = Boolean(
-          chosenCard && normalizeMeaning(chosenCard.meaningVi) === normalizeMeaning(promptCard.meaningVi),
-        );
+      if (session.game_mode === "choose_meaning") {
+        const mapping = optionMappings[itemId] ?? {};
+        const mappedCardId = entry.selectedOptionId ? mapping[entry.selectedOptionId] : undefined;
+        const chosenCard = mappedCardId ? cardById.get(mappedCardId) : undefined;
+        if (!chosenCard) {
+          return failure("Select an option for every prompt in this round.");
+        }
+        const isCorrect =
+          normalizeMeaning(chosenCard.meaningVi) === normalizeMeaning(promptCard.meaningVi);
         const score = isCorrect ? 1 : 0;
         gradedItems.push({
           exerciseItemId: promptCard.id,
@@ -150,21 +442,30 @@ export async function submitVocabGameResult(input: unknown): Promise<SubmitVocab
           expectedLabel: promptCard.meaningVi,
           acceptedAnswers: [promptCard.meaningVi],
         });
-        pAnswers.push({
+        answerRows.push({
+          attempt_id: attemptId,
           exercise_item_id: promptCard.id,
-          response: { optionId: chosenCard?.meaningVi ?? "" },
+          response: { optionId: chosenCard.meaningVi },
           score,
           is_correct: isCorrect,
+          feedback: null,
+        });
+        reviewRows.push({
+          attempt_id: attemptId,
+          exercise_item_id: promptCard.id,
           feedback: {
             mode: "exact_option",
-            selectedOptionId: chosenCard?.meaningVi ?? null,
+            selectedOptionId: chosenCard.meaningVi,
             correctOptionId: promptCard.meaningVi,
             explanation: promptCard.headword,
           },
         });
       } else {
-        const acceptedAnswers = acceptedAnswersForMeaning(cards, promptCard);
         const rawText = entry.text ?? "";
+        if (!rawText.trim()) {
+          return failure("Enter an answer for every prompt in this round.");
+        }
+        const acceptedAnswers = acceptedAnswersForMeaning(cards, promptCard);
         const isCorrect = checkTypedVocabAnswer(rawText, acceptedAnswers);
         const score = isCorrect ? 1 : 0;
         gradedItems.push({
@@ -174,11 +475,17 @@ export async function submitVocabGameResult(input: unknown): Promise<SubmitVocab
           expectedLabel: promptCard.headword,
           acceptedAnswers,
         });
-        pAnswers.push({
+        answerRows.push({
+          attempt_id: attemptId,
           exercise_item_id: promptCard.id,
           response: { text: rawText },
           score,
           is_correct: isCorrect,
+          feedback: null,
+        });
+        reviewRows.push({
+          attempt_id: attemptId,
+          exercise_item_id: promptCard.id,
           feedback: {
             mode: "normalized_text",
             responseText: rawText,
@@ -193,41 +500,72 @@ export async function submitVocabGameResult(input: unknown): Promise<SubmitVocab
     const maxScore = gradedItems.length;
     const result: Extract<SubmitVocabResult, { ok: true }> = {
       ok: true,
-      attemptId: submissionId,
+      attemptId,
       score,
       maxScore,
       items: gradedItems,
     };
 
-    const expectedSnapshot = rawItems.map((row) => ({
-      id: row.id,
-      kind: row.item_kind,
-      answer: null,
-      config: null,
-    }));
+    const { error: ansError } = await admin
+      .from("attempt_answers")
+      .upsert(answerRows, { onConflict: "attempt_id,exercise_item_id" });
+    if (ansError) return failure("Could not save your vocabulary round.");
 
-    const { data: saved, error: saveError } = await admin.rpc("save_exercise_submission", {
-      p_submission_id: submissionId,
-      p_user_id: user.id,
-      p_exercise_id: exercise.id,
-      p_assignment_id: null,
-      p_request: { gameMode, responses } as Json,
-      p_result: result as Json,
-      p_answers: pAnswers as Json,
-      p_expected: expectedSnapshot as Json,
-      p_score: score,
-      p_max_score: maxScore,
-      p_metadata: { gameMode } as Json,
-      p_finalization_reason: "manual",
-    });
+    const { error: revError } = await admin
+      .from("attempt_item_reviews")
+      .upsert(reviewRows, { onConflict: "attempt_id,exercise_item_id" });
+    if (revError) return failure("Could not save your vocabulary round.");
 
-    if (saveError || !saved) {
-      return failure("Could not save your vocabulary round.");
-    }
+    const nowIso = new Date().toISOString();
+    const { error: updError } = await admin
+      .from("attempts")
+      .update({
+        course_id: exercise.course_id,
+        submitted_at: nowIso,
+        score,
+        max_score: maxScore,
+        finalization_reason: "manual",
+        is_completed: true,
+        review_unlocked: true,
+        completion_evidence: {
+          mode: "vocab_game",
+          gameMode: session.game_mode,
+          roundCount: requiredIds.length,
+        } as Json,
+      })
+      .eq("id", attemptId)
+      .is("submitted_at", null);
+
+    if (updError) return failure("Could not save your vocabulary round.");
+
+    await admin.from("exercise_completions").upsert(
+      {
+        user_id: user.id,
+        exercise_id: exercise.id,
+        course_id: exercise.course_id,
+        exercise_version: attempt.exercise_version || exercise.content_revision,
+        first_attempt_id: attemptId,
+        latest_attempt_id: attemptId,
+        completed_at: nowIso,
+      },
+      { onConflict: "user_id,exercise_id,exercise_version" },
+    );
+
+    await admin.from("exercise_submission_receipts").upsert(
+      {
+        submission_id: attemptId,
+        user_id: user.id,
+        exercise_id: exercise.id,
+        assignment_id: attempt.assignment_id,
+        request: { gameMode: session.game_mode, responses } as Exclude<Json, null>,
+        result: result as Exclude<Json, null>,
+      },
+      { onConflict: "submission_id" },
+    );
 
     revalidatePath("/dashboard");
     revalidatePath("/history");
-    return saved as Extract<SubmitVocabResult, { ok: true }>;
+    return result;
   } catch {
     return failure("Could not save your vocabulary round.");
   }

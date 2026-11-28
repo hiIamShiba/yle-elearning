@@ -8,11 +8,12 @@ import { Label } from "@/components/ui/label";
 import { signIn } from "@/lib/auth/actions";
 import { initialAuthState } from "@/lib/auth/schemas";
 
-export function SignInForm() {
+export function SignInForm({ next }: { next?: string | null }) {
   const [state, formAction, pending] = useActionState(signIn, initialAuthState);
 
   return (
     <form action={formAction} className="space-y-4">
+      {next ? <input type="hidden" name="next" value={next} /> : null}
       <div className="space-y-2">
         <Label htmlFor="email">Email</Label>
         <Input id="email" name="email" type="email" autoComplete="email" required />

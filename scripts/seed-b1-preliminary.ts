@@ -181,7 +181,13 @@ async function main() {
   }
   const actor = actorRes.data;
 
-  await ensureB1CourseAndSkills(db, options.publish);
+  const { courseId } = await ensureB1CourseAndSkills(db, options.publish);
+  if (actor.role === "teacher") {
+    const assignRes = await db
+      .from("teacher_courses")
+      .upsert({ teacher_id: actor.id, course_id: courseId }, { onConflict: "teacher_id,course_id" });
+    if (assignRes.error) throw assignRes.error;
+  }
 
   let importedCount = 0;
   let publishedCount = 0;

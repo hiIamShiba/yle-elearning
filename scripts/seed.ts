@@ -113,8 +113,12 @@ async function main() {
   const password = required("SEED_TEST_PASSWORD");
 
   console.log("Creating test accounts...");
+  const seededTeacherEmails: string[] = [];
   for (const entry of staff) {
     const email = required(entry.env);
+    if (entry.role === "teacher") {
+      seededTeacherEmails.push(email.toLowerCase());
+    }
 
     const { data: created, error } = await supabase.auth.admin.createUser({
       email,
@@ -143,6 +147,26 @@ async function main() {
     }
 
     console.log(`  ${entry.label}: ${email} -> ${entry.role}`);
+  }
+
+  if (seededTeacherEmails.length > 0) {
+    const { data: userPage, error: listError } = await supabase.auth.admin.listUsers({
+      page: 1,
+      perPage: 1000,
+    });
+    if (listError) throw listError;
+    for (const teacherEmail of seededTeacherEmails) {
+      const authUser = userPage.users.find((u) => u.email?.toLowerCase() === teacherEmail);
+      if (!authUser) continue;
+      const { error: assignError } = await supabase
+        .from("teacher_courses")
+        .upsert(
+          { teacher_id: authUser.id, course_id: course.id },
+          { onConflict: "teacher_id,course_id" },
+        );
+      if (assignError) throw assignError;
+      console.log(`  assigned teacher ${teacherEmail} to ${course.slug}`);
+    }
   }
 }
 

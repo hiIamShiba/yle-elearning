@@ -1,10 +1,19 @@
 import { describe, expect, it } from "vitest";
-import { canManageExercise, importSchema, itemSchema, publicationIssues } from "@/features/content/schemas";
+import { canManageCourseContent, importSchema, itemSchema, publicationIssues } from "@/features/content/schemas";
 const id = "11111111-1111-4111-8111-111111111111";
+const otherCourseId = "22222222-2222-4222-8222-222222222222";
 const lesson = {courseSlug:"b1-preliminary", skillCode:"LISTENING", exerciseType:"dictation", slug:"test-lesson", title:"A lesson", instructions:"Listen", source:{provider:"original", sourceUrl:null, permissionStatus:"owned"}, audio:{objectKey:"courses/b1/LISTENING/test/audio/a.mp3"}, items:[{position:1,startMs:0,endMs:1000,transcript:"An original sentence.",scoring:{mode:"word_accuracy",ignoreCase:true,ignorePunctuation:true}}]};
 describe("content ownership", () => {
-  it("allows the creating teacher and admin", () => { expect(canManageExercise("teacher",id,id)).toBe(true); expect(canManageExercise("admin","other",id)).toBe(true); });
-  it("rejects other teachers, students and orphaned teacher content", () => { expect(canManageExercise("teacher","other",id)).toBe(false); expect(canManageExercise("student",id,id)).toBe(false); expect(canManageExercise("teacher",id,null)).toBe(false); });
+  it("allows assigned course teachers (co-teachers) and admins", () => {
+    expect(canManageCourseContent("teacher", [id], id)).toBe(true);
+    expect(canManageCourseContent("admin", [], otherCourseId)).toBe(true);
+    expect(canManageCourseContent("admin", [], null)).toBe(true);
+  });
+  it("rejects unassigned teachers, students, and missing course placement for teachers", () => {
+    expect(canManageCourseContent("teacher", [id], otherCourseId)).toBe(false);
+    expect(canManageCourseContent("student", [id], id)).toBe(false);
+    expect(canManageCourseContent("teacher", [id], null)).toBe(false);
+  });
 });
 describe("publish readiness", () => {
   it("requires permission, a transcript and audio", () => { const issues=publicationIssues({permissionStatus:"unknown",items:[{position:2,transcript:"",hasAudio:false}]}); expect(issues).toHaveLength(4); });

@@ -11,7 +11,7 @@ let teacher: SupabaseClient<Database>;
 let other: SupabaseClient<Database>;
 let student: SupabaseClient<Database>;
 const users: string[] = [];
-let skillId="", exerciseId="", itemId="";
+let courseId="", skillId="", exerciseId="", itemId="";
 async function provision(role: string) {
   const email=`content-${role}-${stamp}@example.com`;
   const created=await db.auth.admin.createUser({email,password,email_confirm:true});
@@ -27,12 +27,15 @@ async function provision(role: string) {
 beforeAll(async()=>{
   if(!RUN)return;
   db=getSupabaseAdminClient(); teacher=await provision("teacher"); other=await provision("other"); student=await provision("student");
+  const course=await db.from("courses").insert({slug:`ownership-${stamp}`,name:"Ownership course",is_published:true}).select("id").single(); if(course.error)throw course.error; courseId=course.data.id;
+  await db.from("teacher_courses").insert({teacher_id:users[0],course_id:courseId});
   const skill=await db.from("skills").insert({code:`CONTENT-${stamp}`,name:"Content security fixture"}).select("id").single(); if(skill.error)throw skill.error; skillId=skill.data.id;
-  const exercise=await db.from("exercises").insert({skill_id:skillId,slug:`content-${stamp}`,title:"Owner draft",exercise_type:"dictation",created_by:users[0]}).select("id").single(); if(exercise.error)throw exercise.error; exerciseId=exercise.data.id;
+  await db.from("course_skills").insert({course_id:courseId,skill_id:skillId});
+  const exercise=await db.from("exercises").insert({course_id:courseId,skill_id:skillId,slug:`content-${stamp}`,title:"Owner draft",exercise_type:"dictation",created_by:users[0]}).select("id").single(); if(exercise.error)throw exercise.error; exerciseId=exercise.data.id;
   const item=await db.from("exercise_items").insert({exercise_id:exerciseId,position:1,content:{}}).select("id").single(); if(item.error)throw item.error; itemId=item.data.id;
   const key=await db.from("answer_keys").insert({exercise_item_id:itemId,answer:{transcript:"Private transcript"},scoring_config:{mode:"word_accuracy",ignoreCase:true,ignorePunctuation:true}}); if(key.error)throw key.error;
 },30000);
-afterAll(async()=>{if(!RUN)return; if(exerciseId)await db.from("exercises").delete().eq("id",exerciseId); if(skillId)await db.from("skills").delete().eq("id",skillId); for(const id of users)await db.auth.admin.deleteUser(id);},30000);
+afterAll(async()=>{if(!RUN)return; if(exerciseId)await db.from("exercises").delete().eq("id",exerciseId); if(skillId)await db.from("skills").delete().eq("id",skillId); if(courseId)await db.from("courses").delete().eq("id",courseId); for(const id of users)await db.auth.admin.deleteUser(id);},30000);
 describe.skipIf(!RUN)("content owner authorization as authenticated roles",()=>{
   it("allows owner draft edits but denies other teachers",async()=>{
     const own=await teacher.from("exercises").update({title:"Owner updated"}).eq("id",exerciseId).select("id"); expect(own.error).toBeNull(); expect(own.data).toHaveLength(1);

@@ -68,8 +68,9 @@ test.describe("dictation against live services", () => {
     if (assetError || !asset || !asset.duration_ms || asset.duration_ms < 3000) throw assetError ?? new Error("Seeded dictation audio of at least three seconds is required; run pnpm seed:content");
     const { data: seedSkill, error: seedSkillError } = await admin.from("skills").select("id").eq("code", "LISTENING").single();
     if (seedSkillError) throw seedSkillError;
-    const { data: seedExercise, error: seedExerciseError } = await admin.from("exercises").select("id").eq("skill_id", seedSkill.id).eq("slug", "listening-dictation-001").eq("exercise_type", "dictation").single();
+    const { data: seedExercise, error: seedExerciseError } = await admin.from("exercises").select("id, course_id").eq("skill_id", seedSkill.id).eq("slug", "listening-dictation-001").eq("exercise_type", "dictation").single();
     if (seedExerciseError) throw seedExerciseError;
+    await admin.from("enrollments").insert({ user_id: ids.student, course_id: seedExercise.course_id, status: "active" });
     const { data: seedItems, error: seedItemsError } = await admin.from("exercise_items").select("position, media_segment_id").eq("exercise_id", seedExercise.id).in("position", [2, 3]).order("position");
     if (seedItemsError || seedItems?.length !== 2 || seedItems.some(item => !item.media_segment_id)) throw seedItemsError ?? new Error("Seed segments unavailable");
     const { data: seedSegments, error: seedSegmentsError } = await admin.from("media_segments").select("id, start_ms, end_ms").eq("media_asset_id", asset.id).in("id", seedItems.map(item => item.media_segment_id!));
@@ -85,7 +86,7 @@ test.describe("dictation against live services", () => {
     await getR2Client().send(new CopyObjectCommand({ Bucket: bucket, Key: key, CopySource: `${bucket}/${SEED_KEY}` }));
     const { error: readyError } = await admin.from("media_assets").update({ upload_state: "ready", duration_ms: asset.duration_ms }).eq("id", ids.asset);
     if (readyError) throw readyError;
-    const { data: exercise, error: exerciseError } = await admin.from("exercises").insert({ skill_id: seedSkill.id, created_by: ids.student, source_provider: "original", permission_status: "owned", slug: `e2e-dictation-${stamp}`, title: "E2E dictation exercise", exercise_type: "dictation", is_published: false }).select("id").single();
+    const { data: exercise, error: exerciseError } = await admin.from("exercises").insert({ course_id: seedExercise.course_id, skill_id: seedSkill.id, created_by: ids.student, source_provider: "original", permission_status: "owned", slug: `e2e-dictation-${stamp}`, title: "E2E dictation exercise", exercise_type: "dictation", is_published: false }).select("id").single();
     if (exerciseError) throw exerciseError;
     ids.exercise = exercise.id;
     // Record each ID immediately so teardown can recover even from partial setup.

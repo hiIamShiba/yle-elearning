@@ -26,10 +26,21 @@ const RUN = process.env.RUN_INTEGRATION === "1";
 const stamp = `${Date.now()}-${Math.floor(Math.random() * 1e6)}`;
 
 let admin: SupabaseClient<Database>;
+let courseId: string;
 let skillId: string;
 
 /** Ids created by the suite, deleted in `afterAll` in reverse creation order. */
 const createdExerciseIds: string[] = [];
+
+async function createCourse(slug: string): Promise<string> {
+  const { data, error } = await admin
+    .from("courses")
+    .upsert({ slug, name: "Schema fixture course" }, { onConflict: "slug" })
+    .select("id")
+    .single();
+  if (error || !data) throw error ?? new Error("no course returned");
+  return data.id;
+}
 
 /** One skill for the whole file; it is the only fixture every test shares. */
 async function createSkill(code: string): Promise<string> {
@@ -49,6 +60,7 @@ async function createSkill(code: string): Promise<string> {
  * error themselves, and a helper that threw would hide the message they assert on.
  */
 async function insertExercise(input: {
+  courseId: string;
   skillId: string;
   slug: string;
   exerciseType: string;
@@ -59,6 +71,7 @@ async function insertExercise(input: {
   const result = await admin
     .from("exercises")
     .insert({
+      course_id: input.courseId,
       skill_id: input.skillId,
       slug: input.slug,
       title: "Schema fixture exercise",
@@ -79,6 +92,7 @@ async function insertExercise(input: {
 beforeAll(async () => {
   if (!RUN) return;
   admin = getSupabaseAdminClient();
+  courseId = await createCourse(`schema-course-${stamp}`);
   skillId = await createSkill(`SCHEMA-${stamp}`);
 }, 60_000);
 
@@ -90,11 +104,13 @@ afterAll(async () => {
     await admin.from("exercises").delete().eq("id", id);
   }
   if (skillId) await admin.from("skills").delete().eq("id", skillId);
+  if (courseId) await admin.from("courses").delete().eq("id", courseId);
 }, 60_000);
 
 describe.skipIf(!RUN)("exercises provenance", () => {
   it("defaults permission_status to unknown rather than owned", async () => {
     const result = await insertExercise({
+      courseId,
       skillId,
       slug: `default-${stamp}`,
       exerciseType: "dictation",
@@ -108,6 +124,7 @@ describe.skipIf(!RUN)("exercises provenance", () => {
 
   it("records source_provider and source_url when supplied", async () => {
     const result = await insertExercise({
+      courseId,
       skillId,
       slug: `provenance-${stamp}`,
       exerciseType: "dictation",
@@ -130,6 +147,7 @@ describe.skipIf(!RUN)("exercises provenance", () => {
 
   it("refuses a permission_status outside the allowed set", async () => {
     const result = await insertExercise({
+      courseId,
       skillId,
       slug: `bad-status-${stamp}`,
       exerciseType: "dictation",
@@ -149,6 +167,7 @@ describe.skipIf(!RUN)("exercises provenance", () => {
 describe.skipIf(!RUN)("exercises uniqueness", () => {
   it("allows two exercises with the same slug under one skill when their types differ", async () => {
     const first = await insertExercise({
+      courseId,
       skillId,
       slug: `shared-${stamp}`,
       exerciseType: "dictation",
@@ -158,6 +177,7 @@ describe.skipIf(!RUN)("exercises uniqueness", () => {
     // The point of the migration. Under `exercises_skill_slug_key` this second insert was
     // refused, which made a second Dictation under LISTENING impossible to author at all.
     const second = await insertExercise({
+      courseId,
       skillId,
       slug: `shared-${stamp}`,
       exerciseType: "cloze",
@@ -168,8 +188,9 @@ describe.skipIf(!RUN)("exercises uniqueness", () => {
     expect(second.data!.id).not.toBe(first.data!.id);
   });
 
-  it("still refuses a duplicate (skill_id, slug, exercise_type)", async () => {
+  it("still refuses a duplicate (course_id, skill_id, slug, exercise_type)", async () => {
     const first = await insertExercise({
+      courseId,
       skillId,
       slug: `dupe-${stamp}`,
       exerciseType: "dictation",
@@ -177,20 +198,15 @@ describe.skipIf(!RUN)("exercises uniqueness", () => {
     expect(first.error).toBeNull();
 
     const second = await insertExercise({
+      courseId,
       skillId,
       slug: `dupe-${stamp}`,
       exerciseType: "dictation",
     });
 
-    // Widening the unique key must not have weakened it. This test went RED before the
-    // migration, so it is a driver rather than a regression guard, but not for the reason an
-    // earlier draft of this comment claimed. Two things make it fail pre-migration, and both
-    // are about this specific test: `insertExercise` selects `permission_status` (line 72), so
-    // the insert itself fails; and the assertion below names `exercises_skill_slug_type_key`,
-    // which the old constraint could never produce in an error message.
     expect(second.data).toBeNull();
     expect((second.error as { message?: string } | null)?.message).toContain(
-      "exercises_skill_slug_type_key",
+      "exercises_course_skill_slug_type_key",
     );
   });
 });

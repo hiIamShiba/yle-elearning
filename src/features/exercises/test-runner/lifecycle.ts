@@ -54,18 +54,25 @@ async function readFinalizedReceipt(
     .eq("submission_id", attemptId)
     .maybeSingle();
   if (error || !data || data.user_id !== userId) return null;
+  const { data: attempt } = await admin
+    .from("attempts")
+    .select("review_unlocked")
+    .eq("id", attemptId)
+    .maybeSingle();
+  if (!attempt?.review_unlocked) return null;
   return data.result as unknown as FinalizedTimedTestResult;
 }
 
 export async function loadActiveTimedAttempt(
   admin: AdminClient,
-  args: { userId: string; exerciseId: string },
+  args: { userId: string; exerciseId: string; assignmentId?: string | null },
   nowOverride?: Date,
 ): Promise<TimedTestInitialState> {
   const nowIso = nowOverride?.toISOString() ?? null;
   const { data, error } = await admin.rpc("load_active_timed_attempt", {
     p_user_id: args.userId,
     p_exercise_id: args.exerciseId,
+    p_assignment_id: args.assignmentId ?? (null as unknown as string),
     ...(nowIso ? { p_now: nowIso } : {}),
   });
 
@@ -121,7 +128,7 @@ export async function startTimedAttempt(
 ): Promise<StartTimedTestResult> {
   const { data: exercise, error: exerciseError } = await admin
     .from("exercises")
-    .select("id, exercise_type, settings, is_published")
+    .select("id, course_id, exercise_type, settings, is_published")
     .eq("id", args.exerciseId)
     .maybeSingle();
 
@@ -129,9 +136,21 @@ export async function startTimedAttempt(
     exerciseError ||
     !exercise ||
     !exercise.is_published ||
+    !exercise.course_id ||
     (exercise.exercise_type !== "reading_test" && exercise.exercise_type !== "listening_test")
   ) {
     return { ok: false, error: "Exercise unavailable." };
+  }
+
+  const { data: enrollment } = await admin
+    .from("enrollments")
+    .select("id")
+    .eq("user_id", args.userId)
+    .eq("course_id", exercise.course_id)
+    .eq("status", "active")
+    .maybeSingle();
+  if (!enrollment) {
+    return { ok: false, error: "You are not enrolled in this course." };
   }
 
   if (args.durationMinutes !== null) {
@@ -250,7 +269,7 @@ export async function finalizeTimedAttempt(
 
   const { data: attemptRow, error: attemptError } = await admin
     .from("attempts")
-    .select("id, user_id, exercise_id, started_at, expires_at, submitted_at, metadata")
+    .select("id, user_id, exercise_id, course_id, assignment_id, started_at, expires_at, submitted_at, exercise_version, metadata")
     .eq("id", args.attemptId)
     .maybeSingle();
 
@@ -266,11 +285,37 @@ export async function finalizeTimedAttempt(
     return { ok: false, error: "Attempt unavailable." };
   }
 
-  let effectiveReason: "manual" | "expired" = args.reason;
-  const nowMs = nowOverride ? nowOverride.getTime() : Date.now();
-  if (attemptRow.expires_at && nowMs > Date.parse(attemptRow.expires_at)) {
-    effectiveReason = "expired";
+  const { data: exMeta } = await admin
+    .from("exercises")
+    .select("course_id, content_revision, is_published")
+    .eq("id", attemptRow.exercise_id)
+    .maybeSingle();
+
+  if (!exMeta || !exMeta.is_published || !exMeta.course_id) {
+    return { ok: false, error: "Exercise unavailable." };
   }
+  if (attemptRow.exercise_version && exMeta.content_revision !== attemptRow.exercise_version) {
+    return { ok: false, error: "This exercise was updated after your attempt started. Start a new attempt." };
+  }
+
+  const { data: enrollment } = await admin
+    .from("enrollments")
+    .select("id")
+    .eq("user_id", args.userId)
+    .eq("course_id", exMeta.course_id)
+    .eq("status", "active")
+    .maybeSingle();
+  if (!enrollment) {
+    return { ok: false, error: "Course enrollment is no longer active." };
+  }
+
+  const nowMs = nowOverride ? nowOverride.getTime() : Date.now();
+  const isActuallyExpired = Boolean(attemptRow.expires_at && nowMs > Date.parse(attemptRow.expires_at));
+  if (args.reason === "expired" && !isActuallyExpired) {
+    return { ok: false, error: "Only an elapsed timed deadline can trigger expiry." };
+  }
+
+  let effectiveReason: "manual" | "expired" = isActuallyExpired ? "expired" : "manual";
 
   // Only persist incoming manual answers when before the server deadline.
   if (args.responses?.length && effectiveReason === "manual") {
@@ -355,7 +400,6 @@ export async function finalizeTimedAttempt(
       return { ok: false, error: "Could not read saved answers." };
     }
 
-    // Keep exact raw PostgREST timestamp string so microsecond comparison in SQL matches.
     const expectedLatestSave = persistedRows[0]?.answered_at ?? null;
     const savedMap = new Map<string, { response: SavedTestResponse; answeredAt: string }>();
     for (const row of persistedRows) {

@@ -6,45 +6,141 @@ import { Button } from "@/components/ui/button";
 import type { StructuredExercisePayload } from "@/features/exercises/contracts/types";
 import { InlineItalicText } from "@/features/exercises/grammar/InlineItalicText";
 import {
-  submitStructuredExercise,
+  finalizeStructuredAttemptAction,
+  saveStructuredSectionAction,
   type SubmitStructuredResult,
 } from "@/features/exercises/structured/actions";
+
+export type StructuredDraftState =
+  | { status: "none" }
+  | {
+      status: "active";
+      attemptId: string;
+      exerciseVersion: number;
+      savedPartIds: string[];
+      remainingPartIds: string[];
+      answers: Array<{ exerciseItemId: string; response: { optionId?: string; text?: string } }>;
+    };
 
 export function GrammarBankWorkspace({
   payload,
   linkedLessonId,
+  initialDraft = { status: "none" },
+  assignmentId = null,
+  previousReviewAttemptId = null,
 }: {
   payload: StructuredExercisePayload;
   linkedLessonId: string | null;
+  initialDraft?: StructuredDraftState;
+  assignmentId?: string | null;
+  previousReviewAttemptId?: string | null;
 }) {
+  const gradableParts = payload.parts.filter((part) =>
+    payload.items.some(
+      (item) =>
+        item.partId === part.id &&
+        (item.itemKind === "question" || item.itemKind === "self_check"),
+    ),
+  );
+
   const [activePartId, setActivePartId] = useState(payload.parts[0]?.id ?? "");
-  const [responses, setResponses] = useState<Record<string, string>>({});
-  const [resultsByPart, setResultsByPart] = useState<Record<string, SubmitStructuredResult>>({});
+  const [responses, setResponses] = useState<Record<string, string>>(() => {
+    if (initialDraft.status !== "active") return {};
+    const initial: Record<string, string> = {};
+    for (const entry of initialDraft.answers) {
+      if (typeof entry.response.text === "string") {
+        initial[entry.exerciseItemId] = entry.response.text;
+      }
+    }
+    return initial;
+  });
+  const [attemptId, setAttemptId] = useState<string | null>(
+    initialDraft.status === "active" ? initialDraft.attemptId : null,
+  );
+  const [savedPartIds, setSavedPartIds] = useState<string[]>(
+    initialDraft.status === "active" ? initialDraft.savedPartIds : [],
+  );
+  const [remainingPartIds, setRemainingPartIds] = useState<string[]>(
+    initialDraft.status === "active"
+      ? initialDraft.remainingPartIds
+      : gradableParts.map((part) => part.id),
+  );
+  const [sectionNotice, setSectionNotice] = useState<string | null>(null);
+  const [sectionError, setSectionError] = useState<string | null>(null);
+  const [finalResult, setFinalResult] = useState<SubmitStructuredResult | null>(null);
   const [pending, startTransition] = useTransition();
 
   const activePart = payload.parts.find((part) => part.id === activePartId) ?? payload.parts[0];
   const partItems = activePart
     ? payload.items.filter((item) => item.partId === activePart.id)
     : [];
-  const activeResult = activePart ? resultsByPart[activePart.id] : undefined;
 
-  function handleSubmitPart(event: React.FormEvent) {
+  const allSectionsSaved = gradableParts.length > 0 && remainingPartIds.length === 0 && Boolean(attemptId);
+  const remainingParts = gradableParts.filter((part) => remainingPartIds.includes(part.id));
+
+  function handleSaveSection(event: React.FormEvent) {
     event.preventDefault();
     if (!activePart) return;
+    setSectionNotice(null);
+    setSectionError(null);
+
+    if (partItems.some((item) => !(responses[item.id] ?? "").trim())) {
+      setSectionError("Answer every item in this section before saving.");
+      return;
+    }
+
     startTransition(async () => {
-      const submission = await submitStructuredExercise({
+      const saved = await saveStructuredSectionAction({
         exerciseId: payload.exerciseId,
+        assignmentId,
         partId: activePart.id,
-        finalizationReason: "manual",
-        metadata: { partKey: activePart.partKey, partTitle: activePart.title },
         responses: partItems.map((item) => ({
           exerciseItemId: item.id,
           text: responses[item.id] ?? "",
         })),
       });
-      setResultsByPart((prev) => ({ ...prev, [activePart.id]: submission }));
+
+      if (!saved.ok) {
+        setSectionError(saved.error);
+        return;
+      }
+
+      setAttemptId(saved.attemptId);
+      setSavedPartIds(saved.savedPartIds);
+      setRemainingPartIds(saved.remainingPartIds);
+      setSectionNotice(
+        saved.allSectionsSaved
+          ? "All sections saved. Submit the exercise below to unlock your review."
+          : `Section saved. ${saved.remainingPartIds.length} section(s) remaining before review unlocks.`,
+      );
     });
   }
+
+  function handleFinalizeAll() {
+    if (!attemptId) return;
+    setSectionError(null);
+    setSectionNotice(null);
+    startTransition(async () => {
+      const finalized = await finalizeStructuredAttemptAction({
+        attemptId,
+        exerciseId: payload.exerciseId,
+        assignmentId,
+      });
+      setFinalResult(finalized);
+    });
+  }
+
+  function handleStartRetry() {
+    setFinalResult(null);
+    setAttemptId(null);
+    setResponses({});
+    setSavedPartIds([]);
+    setRemainingPartIds(gradableParts.map((part) => part.id));
+    setSectionNotice(null);
+    setSectionError(null);
+  }
+
+  const unlockedResult = finalResult && finalResult.ok ? finalResult : null;
 
   return (
     <div className="mx-auto max-w-4xl space-y-8">
@@ -54,22 +150,52 @@ export function GrammarBankWorkspace({
         </Link>
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h1 className="text-3xl font-semibold tracking-tight">{payload.title}</h1>
-          {linkedLessonId && (
-            <Link
-              href={`/learn/exercises/${linkedLessonId}`}
-              className="inline-flex min-h-10 items-center rounded-xl border bg-card px-4 py-2 text-sm font-medium text-primary hover:bg-muted/50"
-            >
-              Review Learn theory
-            </Link>
-          )}
+          <div className="flex flex-wrap items-center gap-3">
+            {previousReviewAttemptId && !unlockedResult && (
+              <Link
+                href={`/history/${previousReviewAttemptId}`}
+                className="text-sm font-medium text-primary underline underline-offset-4"
+              >
+                View previous completed review
+              </Link>
+            )}
+            {linkedLessonId && (
+              <Link
+                href={`/learn/exercises/${linkedLessonId}`}
+                className="inline-flex min-h-10 items-center rounded-xl border bg-card px-4 py-2 text-sm font-medium text-primary hover:bg-muted/50"
+              >
+                Review Learn theory
+              </Link>
+            )}
+          </div>
         </div>
         {payload.instructions && <p className="text-sm text-muted-foreground">{payload.instructions}</p>}
       </header>
+
+      <div className="rounded-xl border bg-card p-4 space-y-2 text-sm">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="font-medium">
+            Progress: {savedPartIds.length} of {gradableParts.length} sections saved
+          </p>
+          {allSectionsSaved && !unlockedResult && (
+            <Button type="button" disabled={pending} onClick={handleFinalizeAll}>
+              {pending ? "Finalizing…" : "Finalize & unlock review"}
+            </Button>
+          )}
+        </div>
+        {!unlockedResult && remainingParts.length > 0 && (
+          <p className="text-xs text-muted-foreground">
+            Remaining sections to unlock answer review:{" "}
+            {remainingParts.map((part) => part.title.replace(/^G01\s+/, "")).join(", ")}
+          </p>
+        )}
+      </div>
 
       <nav aria-label="Grammar sections" className="flex flex-wrap gap-2">
         {payload.parts.map((part) => {
           const count = payload.items.filter((item) => item.partId === part.id).length;
           const isActive = part.id === activePart?.id;
+          const isSaved = savedPartIds.includes(part.id);
           return (
             <Button
               key={part.id}
@@ -78,7 +204,7 @@ export function GrammarBankWorkspace({
               variant={isActive ? "default" : "outline"}
               onClick={() => setActivePartId(part.id)}
             >
-              {part.title.replace(/^G01\s+/, "")} ({count})
+              {part.title.replace(/^G01\s+/, "")} ({count}){isSaved ? " ✓" : ""}
             </Button>
           );
         })}
@@ -90,7 +216,9 @@ export function GrammarBankWorkspace({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-xl font-semibold">{activePart.title}</h2>
               <span className="rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
-                {activePart.metadata.autoGraded === false ? "Self-check (model answers after response)" : "Auto-graded"}
+                {activePart.metadata.autoGraded === false
+                  ? "Self-check (model answers after full completion)"
+                  : "Auto-graded"}
               </span>
             </div>
             {activePart.instructions && (
@@ -98,10 +226,10 @@ export function GrammarBankWorkspace({
             )}
           </div>
 
-          <form onSubmit={handleSubmitPart} className="space-y-4">
+          <form onSubmit={handleSaveSection} className="space-y-4">
             {partItems.map((item, idx) => {
-              const graded = activeResult?.ok
-                ? activeResult.items.find((entry) => entry.exerciseItemId === item.id)
+              const graded = unlockedResult
+                ? unlockedResult.items.find((entry) => entry.exerciseItemId === item.id)
                 : undefined;
 
               if (item.content.kind !== "short_text" && item.content.kind !== "self_check") {
@@ -122,6 +250,7 @@ export function GrammarBankWorkspace({
                     <input
                       type="text"
                       value={responses[item.id] ?? ""}
+                      disabled={Boolean(unlockedResult)}
                       onChange={(event) =>
                         setResponses((prev) => ({ ...prev, [item.id]: event.target.value }))
                       }
@@ -147,24 +276,16 @@ export function GrammarBankWorkspace({
 
                   {graded && graded.feedback.mode === "self_check" && (
                     <div className="rounded-md bg-muted/40 p-3 text-xs space-y-1">
-                      {graded.feedback.modelAnswers.length > 0 ? (
-                        <>
-                          <p className="font-semibold">
-                            Reviewed model answers (self-check — excluded from automatic accuracy):
-                          </p>
-                          <ul className="list-disc pl-4 space-y-0.5">
-                            {graded.feedback.modelAnswers.map((model, mIdx) => (
-                              <li key={mIdx}>{model}</li>
-                            ))}
-                          </ul>
-                          {graded.feedback.rubric && (
-                            <p className="text-muted-foreground">{graded.feedback.rubric}</p>
-                          )}
-                        </>
-                      ) : (
-                        <p className="text-muted-foreground">
-                          Write a response and submit to reveal the reviewed model answer.
-                        </p>
+                      <p className="font-semibold">
+                        Reviewed model answers (self-check — excluded from automatic accuracy):
+                      </p>
+                      <ul className="list-disc pl-4 space-y-0.5">
+                        {graded.feedback.modelAnswers.map((model, mIdx) => (
+                          <li key={mIdx}>{model}</li>
+                        ))}
+                      </ul>
+                      {graded.feedback.rubric && (
+                        <p className="text-muted-foreground">{graded.feedback.rubric}</p>
                       )}
                     </div>
                   )}
@@ -172,26 +293,48 @@ export function GrammarBankWorkspace({
               );
             })}
 
-            <Button type="submit" disabled={pending}>
-              {pending ? "Submitting…" : "Submit section"}
-            </Button>
+            {!unlockedResult && (
+              <div className="flex flex-wrap items-center gap-3">
+                <Button type="submit" disabled={pending}>
+                  {pending ? "Saving…" : "Save section"}
+                </Button>
+                {allSectionsSaved && (
+                  <Button type="button" variant="outline" disabled={pending} onClick={handleFinalizeAll}>
+                    Finalize & unlock review
+                  </Button>
+                )}
+              </div>
+            )}
           </form>
 
-          {activeResult && !activeResult.ok && (
+          {sectionError && (
             <p role="alert" className="rounded-lg bg-destructive/10 p-3 text-sm text-destructive">
-              {activeResult.error}
+              {sectionError}
             </p>
           )}
-          {activeResult && activeResult.ok && (
-            <div role="status" className="rounded-lg bg-primary/10 p-4 text-sm space-y-1">
+          {sectionNotice && !unlockedResult && (
+            <p role="status" className="rounded-lg bg-primary/10 p-3 text-sm">
+              {sectionNotice}
+            </p>
+          )}
+          {finalResult && !finalResult.ok && (
+            <p role="alert" className="rounded-lg bg-destructive/10 p-3 text-sm text-destructive">
+              {finalResult.error}
+            </p>
+          )}
+          {unlockedResult && (
+            <div role="status" className="rounded-lg bg-primary/10 p-4 text-sm space-y-3">
               <p className="font-semibold">
-                {activeResult.maxScore > 0
-                  ? `Section saved: ${activeResult.score} / ${activeResult.maxScore}`
-                  : "Self-check responses saved (excluded from automatic accuracy)."}
+                Exercise completed: {unlockedResult.score} / {unlockedResult.maxScore}
               </p>
-              <Link href={`/history/${activeResult.attemptId}`} className="text-primary underline">
-                View saved result
-              </Link>
+              <div className="flex flex-wrap items-center gap-4">
+                <Link href={`/history/${unlockedResult.attemptId}`} className="text-primary underline">
+                  View saved result
+                </Link>
+                <Button type="button" variant="outline" size="sm" onClick={handleStartRetry}>
+                  Practice again
+                </Button>
+              </div>
             </div>
           )}
         </section>

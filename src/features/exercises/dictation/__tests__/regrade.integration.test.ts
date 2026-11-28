@@ -35,6 +35,7 @@ const configSchema = z.object({ mode: z.literal("word_accuracy"), ignoreCase: z.
 type PersistedRow = { position: number; score: number | null; response: string; transcript: string; config: z.infer<typeof configSchema>; feedback: unknown };
 let admin: SupabaseClient<Database>;
 let userId = "";
+let courseId = "";
 let skillId = "";
 let exerciseId = "";
 let attemptId = "";
@@ -50,10 +51,15 @@ beforeAll(async () => {
   const session = await getSupabaseServerClient();
   const login = await session.auth.signInWithPassword({ email, password });
   if (login.error) throw login.error;
+  const course = await admin.from("courses").insert({ slug: `regrade-course-${stamp}`, name: "Regrade Course", is_published: true }).select("id").single();
+  if (course.error) throw course.error;
+  courseId = course.data.id;
   const skill = await admin.from("skills").insert({ code: `REGRADE-${stamp}`, name: "Regrade fixture" }).select("id").single();
   if (skill.error) throw skill.error;
   skillId = skill.data.id;
-  const exercise = await admin.from("exercises").insert({ skill_id: skillId, slug: `regrade-${stamp}`, title: "Regrade fixture", exercise_type: "dictation", is_published: false }).select("id").single();
+  await admin.from("course_skills").insert({ course_id: courseId, skill_id: skillId });
+  await admin.from("enrollments").insert({ user_id: userId, course_id: courseId, status: "active" });
+  const exercise = await admin.from("exercises").insert({ course_id: courseId, skill_id: skillId, slug: `regrade-${stamp}`, title: "Regrade fixture", exercise_type: "dictation", is_published: false }).select("id").single();
   if (exercise.error) throw exercise.error;
   exerciseId = exercise.data.id;
   const items = await admin.from("exercise_items").insert(fixtures.map((_, i) => ({ exercise_id: exerciseId, position: i + 1, content: {} }))).select("id, position").order("position");
@@ -70,10 +76,10 @@ beforeAll(async () => {
   expect(conflicting.ok).toBe(false);
   const count = await admin.from("attempts").select("id", { count: "exact", head: true }).eq("id", request.submissionId);
   expect(count.count).toBe(1);
-  const sessionRpc = await session.rpc("save_dictation_submission", { p_submission_id: crypto.randomUUID(), p_user_id: userId, p_exercise_id: exerciseId, p_assignment_id: null, p_request: [], p_result: {}, p_answers: [], p_expected: [] });
+  const sessionRpc = await session.rpc("save_dictation_submission", { p_submission_id: crypto.randomUUID(), p_user_id: userId, p_exercise_id: exerciseId, p_assignment_id: null as unknown as string, p_request: [], p_result: {}, p_answers: [], p_expected: [] });
   expect(sessionRpc.error).not.toBeNull();
   const brokenId = crypto.randomUUID();
-  const broken = await admin.rpc("save_dictation_submission", { p_submission_id: brokenId, p_user_id: userId, p_exercise_id: exerciseId, p_assignment_id: null, p_request: [], p_result: { score: 1 }, p_answers: [{ exercise_item_id: "invalid" }], p_expected: items.data.map(item => ({ id: item.id, answer: { transcript: fixtures[item.position - 1].transcript }, config })) });
+  const broken = await admin.rpc("save_dictation_submission", { p_submission_id: brokenId, p_user_id: userId, p_exercise_id: exerciseId, p_assignment_id: null as unknown as string, p_request: [], p_result: { score: 1 }, p_answers: [{ exercise_item_id: "invalid" }], p_expected: items.data.map(item => ({ id: item.id, answer: { transcript: fixtures[item.position - 1].transcript }, config })) });
   expect(broken.error).not.toBeNull();
   const rolledBack = await admin.from("attempts").select("id").eq("id", brokenId);
   expect(rolledBack.data).toEqual([]);
@@ -86,15 +92,20 @@ beforeAll(async () => {
   attemptScore = attempt.data.score;
   const saved = await admin.from("attempt_answers").select("exercise_item_id, response, score, feedback").eq("attempt_id", attemptId);
   if (saved.error) throw saved.error;
+  const savedReviews = await admin.from("attempt_item_reviews").select("exercise_item_id, feedback").eq("attempt_id", attemptId);
+  if (savedReviews.error) throw savedReviews.error;
   const savedKeys = await admin.from("answer_keys").select("exercise_item_id, answer, scoring_config").in("exercise_item_id", items.data.map(item => item.id));
   if (savedKeys.error) throw savedKeys.error;
   expect(saved.data).toHaveLength(fixtures.length);
+  expect(saved.data.every(row => row.feedback === null)).toBe(true);
+  expect(savedReviews.data).toHaveLength(fixtures.length);
   expect(savedKeys.data).toHaveLength(fixtures.length);
   rows = saved.data.map(row => {
     const item = items.data.find(value => value.id === row.exercise_item_id);
+    const review = savedReviews.data.find(value => value.exercise_item_id === row.exercise_item_id);
     const key = savedKeys.data.find(value => value.exercise_item_id === row.exercise_item_id);
-    if (!item || !key) throw new Error("Missing persisted item or answer key");
-    return { position: item.position, score: row.score, response: responseSchema.parse(row.response).text, transcript: answerSchema.parse(key.answer).transcript, config: configSchema.parse(key.scoring_config), feedback: row.feedback };
+    if (!item || !review || !key) throw new Error("Missing persisted item, review, or answer key");
+    return { position: item.position, score: row.score, response: responseSchema.parse(row.response).text, transcript: answerSchema.parse(key.answer).transcript, config: configSchema.parse(key.scoring_config), feedback: review.feedback };
   });
 }, 60_000);
 
@@ -105,6 +116,7 @@ afterAll(async () => {
   if (userId) { const result = await admin.auth.admin.deleteUser(userId); if (result.error) errors.push(result.error); }
   if (exerciseId) { const result = await admin.from("exercises").delete().eq("id", exerciseId); if (result.error) errors.push(result.error); }
   if (skillId) { const result = await admin.from("skills").delete().eq("id", skillId); if (result.error) errors.push(result.error); }
+  if (courseId) { const result = await admin.from("courses").delete().eq("id", courseId); if (result.error) errors.push(result.error); }
   cookies.clear();
   if (errors.length) throw new AggregateError(errors, "Fixture cleanup failed");
 }, 60_000);
@@ -139,6 +151,10 @@ describe.skipIf(!run)("persisted dictation regrading", () => {
     try {
       const seeded = await seedWorkflow(store, { content, wav, timings });
       seedExerciseId = String(seeded.exerciseId);
+      const seededCourse = await store.find("courses", { slug: courseSlug });
+      if (!seededCourse) throw new Error("Missing seeded course");
+      const enrolled = await admin.from("enrollments").insert({ user_id: userId, course_id: String(seededCourse.id), status: "active" });
+      if (enrolled.error) throw enrolled.error;
       const item = await store.find("exercise_items", { exercise_id: seedExerciseId, position: 1 });
       if (!item) throw new Error("Missing seeded item");
       const submitted = await submitDictation({ exerciseId: seedExerciseId, answers: [{ exerciseItemId: String(item.id), response: "one" }] });

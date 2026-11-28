@@ -197,7 +197,7 @@ async function signIn(page: Page, email: string, password = PASSWORD) {
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Password").fill(password);
   await page.getByRole("button", { name: "Sign in" }).click();
-  await expect(page).toHaveURL(/\/dashboard$/, SERVER_ROUND_TRIP);
+  await expect(page).toHaveURL(/\/(dashboard|teacher)$/, SERVER_ROUND_TRIP);
 }
 
 /**
@@ -397,10 +397,9 @@ test.beforeAll(async () => {
   // course this run's skill is the only one, so the cascade always lands on a populated `<select>` and
   // `audio-exercise` is never the `<p>` branch the form falls back to.
   //
-  // Nothing here is published at the course level, and that is not an oversight: course publication
-  // gates student visibility of the catalog, and the student in this suite never reads the catalog —
-  // the media policy in spec §8.1 asks only about `exercises.is_published`, which is set per
-  // exercise below.
+  // Published at the course level with active student enrollment so course-scoped authorization
+  // admits the student to published exercises, while `exercises.is_published` below separates the
+  // published fixture exercise from the draft one.
   const stamp = `${Date.now()}-${Math.floor(Math.random() * 1e6)}`;
 
   fixtureCourseSlug = `a-e2e-media-${stamp}`;
@@ -408,7 +407,7 @@ test.beforeAll(async () => {
 
   const { data: course, error: courseError } = await admin
     .from("courses")
-    .insert({ slug: fixtureCourseSlug, name: "E2E media fixture course" })
+    .insert({ slug: fixtureCourseSlug, name: "E2E media fixture course", is_published: true })
     .select("id")
     .single();
   if (courseError) throw courseError;
@@ -432,20 +431,21 @@ test.beforeAll(async () => {
     .insert({ course_id: ids.course, skill_id: ids.skill });
   if (linkError) throw linkError;
 
-  // Publication is the only difference between these two, and the draft half is what the playback
-  // denial test is made of: an assertion that a draft is refused is only meaningful next to a
-  // published exercise that is not.
-  //
-  // The `a-`/`b-` slugs are load-bearing rather than decorative. `readUploadCatalog` orders exercises
-  // by slug and `firstUploadableSelection` picks `exercises[0]` as its default, so "draft" before
-  // "published" would make the form's default file the *first* recording under the draft exercise
-  // while the test attaches it to the published item. Both would still work — visibility follows the
-  // item, not the object key — but a fixture whose key names the opposite exercise to its segment is
-  // one a reader would have to reason about before they could trust it.
+  const { error: tcError } = await admin
+    .from("teacher_courses")
+    .insert({ teacher_id: ids.teacher, course_id: ids.course });
+  if (tcError) throw tcError;
+
+  const { error: enrollError } = await admin
+    .from("enrollments")
+    .insert({ user_id: ids.student, course_id: ids.course, status: "active" });
+  if (enrollError) throw enrollError;
+
   const { data: exercises, error: exerciseError } = await admin
     .from("exercises")
     .insert([
       {
+        course_id: ids.course,
         skill_id: ids.skill,
         slug: `e2e-media-a-published-${stamp}`,
         title: "E2E media fixture (published)",
@@ -454,6 +454,7 @@ test.beforeAll(async () => {
         is_published: false,
       },
       {
+        course_id: ids.course,
         skill_id: ids.skill,
         slug: `e2e-media-b-draft-${stamp}`,
         title: "E2E media fixture (draft)",
@@ -462,6 +463,7 @@ test.beforeAll(async () => {
         is_published: false,
       },
       {
+        course_id: ids.course,
         skill_id: ids.skill,
         slug: `e2e-media-a-published-${stamp}`,
         title: "E2E media fixture (other type)",
@@ -828,7 +830,7 @@ test.describe("audio upload, attach and playback", () => {
     await expect(home).not.toHaveAttribute("tabindex", /.+/);
 
     // Still styled as a button, or the fix would have been to drop the styling instead.
-    await expect(home).toHaveAttribute("href", "/");
+    await expect(home).toHaveAttribute("href", "/dashboard");
     await expect(home).toHaveClass(/group\/button/);
   });
 });

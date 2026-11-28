@@ -34,6 +34,7 @@ type TimedTestRunnerProps = {
   payload: StructuredExercisePayload;
   initialState: TimedTestInitialState;
   assignmentId?: string | null;
+  previousReviewAttemptId?: string | null;
 };
 
 type RunnerViewState =
@@ -128,6 +129,7 @@ export function TimedTestRunner({
   payload,
   initialState,
   assignmentId = null,
+  previousReviewAttemptId = null,
 }: TimedTestRunnerProps) {
   const exerciseType =
     payload.exerciseType === "listening_test" ? "listening_test" : "reading_test";
@@ -390,6 +392,14 @@ export function TimedTestRunner({
             <h1 className="text-3xl font-semibold tracking-tight">{payload.title}</h1>
             {payload.instructions && (
               <p className="text-sm text-muted-foreground">{payload.instructions}</p>
+            )}
+            {previousReviewAttemptId && (
+              <Link
+                href={`/history/${previousReviewAttemptId}`}
+                className="inline-block text-xs font-medium text-primary underline underline-offset-4"
+              >
+                View previous completed review
+              </Link>
             )}
           </div>
 

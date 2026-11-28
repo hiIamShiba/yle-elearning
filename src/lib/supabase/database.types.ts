@@ -67,15 +67,40 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
-                },"attempts": {
+                },"attempt_item_reviews": {
                   Row: {
-                    "assignment_id": string | null,"exercise_id": string,"expires_at": string | null,"finalization_reason": string | null,"id": string,"max_score": number | null,"metadata": Json | null,"score": number | null,"started_at": string,"submitted_at": string | null,"user_id": string
+                    "attempt_id": string,"created_at": string,"exercise_item_id": string,"feedback": NonNullable<Json>
                   }
                   Insert: {
-                    "assignment_id"?: string | null,"exercise_id": string,"expires_at"?: string | null,"finalization_reason"?: string | null,"id"?: string,"max_score"?: number | null,"metadata"?: Json | null,"score"?: number | null,"started_at"?: string,"submitted_at"?: string | null,"user_id": string
+                    "attempt_id": string,"created_at"?: string,"exercise_item_id": string,"feedback": NonNullable<Json>
                   }
                   Update: {
-                    "assignment_id"?: string | null,"exercise_id"?: string,"expires_at"?: string | null,"finalization_reason"?: string | null,"id"?: string,"max_score"?: number | null,"metadata"?: Json | null,"score"?: number | null,"started_at"?: string,"submitted_at"?: string | null,"user_id"?: string
+                    "attempt_id"?: string,"created_at"?: string,"exercise_item_id"?: string,"feedback"?: NonNullable<Json>
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "attempt_item_reviews_attempt_id_fkey"
+      columns: ["attempt_id"]
+isOneToOne: false
+      referencedRelation: "attempts"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "attempt_item_reviews_exercise_item_id_fkey"
+      columns: ["exercise_item_id"]
+isOneToOne: false
+      referencedRelation: "exercise_items"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"attempts": {
+                  Row: {
+                    "assignment_id": string | null,"completion_evidence": Json | null,"course_id": string | null,"exercise_id": string,"exercise_version": number,"expires_at": string | null,"finalization_reason": string | null,"id": string,"is_completed": boolean,"max_score": number | null,"metadata": Json | null,"review_unlocked": boolean,"score": number | null,"started_at": string,"submitted_at": string | null,"user_id": string
+                  }
+                  Insert: {
+                    "assignment_id"?: string | null,"completion_evidence"?: Json | null,"course_id"?: string | null,"exercise_id": string,"exercise_version"?: number,"expires_at"?: string | null,"finalization_reason"?: string | null,"id"?: string,"is_completed"?: boolean,"max_score"?: number | null,"metadata"?: Json | null,"review_unlocked"?: boolean,"score"?: number | null,"started_at"?: string,"submitted_at"?: string | null,"user_id": string
+                  }
+                  Update: {
+                    "assignment_id"?: string | null,"completion_evidence"?: Json | null,"course_id"?: string | null,"exercise_id"?: string,"exercise_version"?: number,"expires_at"?: string | null,"finalization_reason"?: string | null,"id"?: string,"is_completed"?: boolean,"max_score"?: number | null,"metadata"?: Json | null,"review_unlocked"?: boolean,"score"?: number | null,"started_at"?: string,"submitted_at"?: string | null,"user_id"?: string
                   }
                   Relationships: [
                     {
@@ -83,6 +108,12 @@ isOneToOne: false
       columns: ["assignment_id"]
 isOneToOne: false
       referencedRelation: "classroom_assignments"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "attempts_course_id_fkey"
+      columns: ["course_id"]
+isOneToOne: false
+      referencedRelation: "courses"
       referencedColumns: ["id"]
     },{
       foreignKeyName: "attempts_exercise_id_fkey"
@@ -125,16 +156,22 @@ isOneToOne: false
                   ]
                 },"classroom_groups": {
                   Row: {
-                    "created_at": string,"id": string,"name": string,"teacher_id": string
+                    "course_id": string,"created_at": string,"id": string,"name": string,"teacher_id": string
                   }
                   Insert: {
-                    "created_at"?: string,"id"?: string,"name": string,"teacher_id": string
+                    "course_id": string,"created_at"?: string,"id"?: string,"name": string,"teacher_id": string
                   }
                   Update: {
-                    "created_at"?: string,"id"?: string,"name"?: string,"teacher_id"?: string
+                    "course_id"?: string,"created_at"?: string,"id"?: string,"name"?: string,"teacher_id"?: string
                   }
                   Relationships: [
                     {
+      foreignKeyName: "classroom_groups_course_id_fkey"
+      columns: ["course_id"]
+isOneToOne: false
+      referencedRelation: "courses"
+      referencedColumns: ["id"]
+    },{
       foreignKeyName: "classroom_groups_teacher_id_fkey"
       columns: ["teacher_id"]
 isOneToOne: false
@@ -267,6 +304,49 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"exercise_completions": {
+                  Row: {
+                    "completed_at": string,"course_id": string | null,"exercise_id": string,"exercise_version": number,"first_attempt_id": string,"id": string,"latest_attempt_id": string,"updated_at": string,"user_id": string
+                  }
+                  Insert: {
+                    "completed_at"?: string,"course_id"?: string | null,"exercise_id": string,"exercise_version": number,"first_attempt_id": string,"id"?: string,"latest_attempt_id": string,"updated_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "completed_at"?: string,"course_id"?: string | null,"exercise_id"?: string,"exercise_version"?: number,"first_attempt_id"?: string,"id"?: string,"latest_attempt_id"?: string,"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "exercise_completions_course_id_fkey"
+      columns: ["course_id"]
+isOneToOne: false
+      referencedRelation: "courses"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "exercise_completions_exercise_id_fkey"
+      columns: ["exercise_id"]
+isOneToOne: false
+      referencedRelation: "exercises"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "exercise_completions_first_attempt_id_fkey"
+      columns: ["first_attempt_id"]
+isOneToOne: false
+      referencedRelation: "attempts"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "exercise_completions_latest_attempt_id_fkey"
+      columns: ["latest_attempt_id"]
+isOneToOne: false
+      referencedRelation: "attempts"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "exercise_completions_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"exercise_items": {
                   Row: {
                     "content": NonNullable<Json>,"created_at": string,"exercise_id": string,"id": string,"item_kind": string,"media_segment_id": string | null,"part_id": string | null,"position": number,"prompt": string | null,"source_ref": Json | null,"stable_key": string | null
@@ -354,6 +434,43 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"exercise_reports": {
+                  Row: {
+                    "acknowledged_at": string | null,"course_id": string | null,"created_at": string,"exercise_id": string,"id": string,"reason": string,"recipient_id": string,"request_key": string | null,"resolution_note": string | null,"resolved_at": string | null,"sender_id": string | null,"status": string,"updated_at": string
+                  }
+                  Insert: {
+                    "acknowledged_at"?: string | null,"course_id"?: string | null,"created_at"?: string,"exercise_id": string,"id"?: string,"reason": string,"recipient_id": string,"request_key"?: string | null,"resolution_note"?: string | null,"resolved_at"?: string | null,"sender_id"?: string | null,"status"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "acknowledged_at"?: string | null,"course_id"?: string | null,"created_at"?: string,"exercise_id"?: string,"id"?: string,"reason"?: string,"recipient_id"?: string,"request_key"?: string | null,"resolution_note"?: string | null,"resolved_at"?: string | null,"sender_id"?: string | null,"status"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "exercise_reports_course_id_fkey"
+      columns: ["course_id"]
+isOneToOne: false
+      referencedRelation: "courses"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "exercise_reports_exercise_id_fkey"
+      columns: ["exercise_id"]
+isOneToOne: false
+      referencedRelation: "exercises"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "exercise_reports_recipient_id_fkey"
+      columns: ["recipient_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "exercise_reports_sender_id_fkey"
+      columns: ["sender_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"exercise_submission_receipts": {
                   Row: {
                     "assignment_id": string | null,"exercise_id": string,"request": NonNullable<Json>,"result": NonNullable<Json>,"submission_id": string,"user_id": string
@@ -393,16 +510,22 @@ isOneToOne: false
                   ]
                 },"exercises": {
                   Row: {
-                    "attribution": string | null,"content_version": string | null,"created_at": string,"created_by": string | null,"difficulty": string | null,"exercise_type": string,"external_code": string | null,"id": string,"instructions": string | null,"is_published": boolean,"permission_status": string,"settings": NonNullable<Json>,"skill_id": string,"slug": string,"source_provider": string,"source_url": string | null,"title": string,"updated_at": string
+                    "attribution": string | null,"content_revision": number,"content_version": string | null,"course_id": string,"created_at": string,"created_by": string | null,"difficulty": string | null,"exercise_type": string,"external_code": string | null,"id": string,"instructions": string | null,"is_published": boolean,"permission_status": string,"settings": NonNullable<Json>,"skill_id": string,"slug": string,"source_provider": string,"source_url": string | null,"title": string,"updated_at": string
                   }
                   Insert: {
-                    "attribution"?: string | null,"content_version"?: string | null,"created_at"?: string,"created_by"?: string | null,"difficulty"?: string | null,"exercise_type": string,"external_code"?: string | null,"id"?: string,"instructions"?: string | null,"is_published"?: boolean,"permission_status"?: string,"settings"?: NonNullable<Json>,"skill_id": string,"slug": string,"source_provider"?: string,"source_url"?: string | null,"title": string,"updated_at"?: string
+                    "attribution"?: string | null,"content_revision"?: number,"content_version"?: string | null,"course_id": string,"created_at"?: string,"created_by"?: string | null,"difficulty"?: string | null,"exercise_type": string,"external_code"?: string | null,"id"?: string,"instructions"?: string | null,"is_published"?: boolean,"permission_status"?: string,"settings"?: NonNullable<Json>,"skill_id": string,"slug": string,"source_provider"?: string,"source_url"?: string | null,"title": string,"updated_at"?: string
                   }
                   Update: {
-                    "attribution"?: string | null,"content_version"?: string | null,"created_at"?: string,"created_by"?: string | null,"difficulty"?: string | null,"exercise_type"?: string,"external_code"?: string | null,"id"?: string,"instructions"?: string | null,"is_published"?: boolean,"permission_status"?: string,"settings"?: NonNullable<Json>,"skill_id"?: string,"slug"?: string,"source_provider"?: string,"source_url"?: string | null,"title"?: string,"updated_at"?: string
+                    "attribution"?: string | null,"content_revision"?: number,"content_version"?: string | null,"course_id"?: string,"created_at"?: string,"created_by"?: string | null,"difficulty"?: string | null,"exercise_type"?: string,"external_code"?: string | null,"id"?: string,"instructions"?: string | null,"is_published"?: boolean,"permission_status"?: string,"settings"?: NonNullable<Json>,"skill_id"?: string,"slug"?: string,"source_provider"?: string,"source_url"?: string | null,"title"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
+      foreignKeyName: "exercises_course_id_fkey"
+      columns: ["course_id"]
+isOneToOne: false
+      referencedRelation: "courses"
+      referencedColumns: ["id"]
+    },{
       foreignKeyName: "exercises_created_by_fkey"
       columns: ["created_by"]
 isOneToOne: false
@@ -505,6 +628,68 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"teacher_courses": {
+                  Row: {
+                    "assigned_by": string | null,"course_id": string,"created_at": string,"id": string,"teacher_id": string
+                  }
+                  Insert: {
+                    "assigned_by"?: string | null,"course_id": string,"created_at"?: string,"id"?: string,"teacher_id": string
+                  }
+                  Update: {
+                    "assigned_by"?: string | null,"course_id"?: string,"created_at"?: string,"id"?: string,"teacher_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "teacher_courses_assigned_by_fkey"
+      columns: ["assigned_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "teacher_courses_course_id_fkey"
+      columns: ["course_id"]
+isOneToOne: false
+      referencedRelation: "courses"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "teacher_courses_teacher_id_fkey"
+      columns: ["teacher_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"vocab_game_sessions": {
+                  Row: {
+                    "attempt_id": string,"created_at": string,"exercise_id": string,"game_mode": string,"option_mappings": NonNullable<Json>,"prompt_item_ids": (string)[],"user_id": string
+                  }
+                  Insert: {
+                    "attempt_id": string,"created_at"?: string,"exercise_id": string,"game_mode": string,"option_mappings"?: NonNullable<Json>,"prompt_item_ids": (string)[],"user_id": string
+                  }
+                  Update: {
+                    "attempt_id"?: string,"created_at"?: string,"exercise_id"?: string,"game_mode"?: string,"option_mappings"?: NonNullable<Json>,"prompt_item_ids"?: (string)[],"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "vocab_game_sessions_attempt_id_fkey"
+      columns: ["attempt_id"]
+isOneToOne: true
+      referencedRelation: "attempts"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "vocab_game_sessions_exercise_id_fkey"
+      columns: ["exercise_id"]
+isOneToOne: false
+      referencedRelation: "exercises"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "vocab_game_sessions_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 }
           }
           Views: {
@@ -514,6 +699,11 @@ isOneToOne: false
             "add_classroom_member":
 { Args: { "p_group_id": string,"p_student_email": string }; Returns: boolean
                            },
+"classroom_course_results":
+{ Args: { "p_course_id"?: string,"p_group_id"?: string }; Returns: {
+              "assignment_id": string,"attempt_id": string,"course_id": string,"course_name": string,"exercise_id": string,"exercise_title": string,"exercise_type": string,"group_id": string,"group_name": string,"is_completed": boolean,"max_score": number,"occurred_at": string,"result_id": string,"review_unlocked": boolean,"score": number,"source_kind": string,"student_id": string,"student_name": string
+            }[]
+                           },
 "classroom_group_roster":
 { Args: { "p_group_id": string }; Returns: {
               "display_name": string,"student_id": string
@@ -521,8 +711,14 @@ isOneToOne: false
                            },
 "classroom_roster":
 { Args: { "p_assignment_id": string }; Returns: {
-              "display_name": string,"max_score": number,"score": number,"student_id": string,"submitted_at": string
+              "display_name": string,"is_completed": boolean,"latest_attempt_id": string,"max_score": number,"score": number,"student_id": string,"study_completed_at": string,"submitted_at": string
             }[]
+                           },
+"classroom_student_attempt_detail":
+{ Args: { "p_attempt_id": string }; Returns: Json
+                           },
+"commit_structured_attempt_finalization":
+{ Args: { "p_answers": Json,"p_attempt_id": string,"p_expected": Json,"p_max_score": number,"p_result": Json,"p_score": number,"p_user_id": string }; Returns: Json
                            },
 "commit_timed_attempt_finalization":
 { Args: { "p_answers": Json,"p_attempt_id": string,"p_expected": Json,"p_expected_latest_save"?: string,"p_finalization_reason": string,"p_max_score": number,"p_now"?: string,"p_result": Json,"p_score": number,"p_user_id": string }; Returns: Json
@@ -534,16 +730,19 @@ isOneToOne: false
 { Args: { "exercise_id": string }; Returns: Json
                            },
 "get_dictation_submission":
-{ Args: { "p_assignment_id": string | null,"p_exercise_id": string,"p_request": Json,"p_submission_id": string,"p_user_id": string }; Returns: Json
+{ Args: { "p_assignment_id": string,"p_exercise_id": string,"p_request": Json,"p_submission_id": string,"p_user_id": string }; Returns: Json
                            },
 "get_exercise_submission":
-{ Args: { "p_assignment_id": string | null,"p_exercise_id": string,"p_request": Json,"p_submission_id": string,"p_user_id": string }; Returns: Json
+{ Args: { "p_assignment_id": string,"p_exercise_id": string,"p_request": Json,"p_submission_id": string,"p_user_id": string }; Returns: Json
                            },
 "import_exercise_draft":
-{ Args: { "p_actor_id": string,"p_actor_role": string,"p_exercise": Json,"p_items": Json,"p_media_links": Json,"p_parts": Json,"p_skill_id": string }; Returns: Json
+{ Args: { "p_actor_id": string,"p_actor_role": string,"p_course_id": string,"p_exercise": Json,"p_items": Json,"p_media_links": Json,"p_parts": Json,"p_skill_id": string }; Returns: Json
+                           },
+"load_active_structured_attempt":
+{ Args: { "p_assignment_id"?: string,"p_exercise_id": string,"p_user_id": string }; Returns: Json
                            },
 "load_active_timed_attempt":
-{ Args: { "p_exercise_id": string,"p_now"?: string | null,"p_user_id": string }; Returns: Json
+{ Args: { "p_assignment_id"?: string,"p_exercise_id": string,"p_now"?: string,"p_user_id": string }; Returns: Json
                            },
 "publish_dictation_snapshot":
 { Args: { "exercise_id": string,"expected_snapshot": Json }; Returns: boolean
@@ -552,16 +751,19 @@ isOneToOne: false
 { Args: { "exercise_id": string,"expected_snapshot": Json }; Returns: boolean
                            },
 "save_dictation_submission":
-{ Args: { "p_answers": Json,"p_assignment_id": string | null,"p_exercise_id": string,"p_expected": Json,"p_request": Json,"p_result": Json,"p_submission_id": string,"p_user_id": string }; Returns: Json
+{ Args: { "p_answers": Json,"p_assignment_id": string,"p_exercise_id": string,"p_expected": Json,"p_request": Json,"p_result": Json,"p_submission_id": string,"p_user_id": string }; Returns: Json
                            },
 "save_exercise_submission":
-{ Args: { "p_answers": Json,"p_assignment_id": string | null,"p_exercise_id": string,"p_expected": Json,"p_finalization_reason": string,"p_max_score": number,"p_metadata": Json,"p_request": Json,"p_result": Json,"p_score": number,"p_submission_id": string,"p_user_id": string }; Returns: Json
+{ Args: { "p_answers": Json,"p_assignment_id": string,"p_exercise_id": string,"p_expected": Json,"p_finalization_reason": string,"p_max_score": number,"p_metadata": Json,"p_request": Json,"p_result": Json,"p_score": number,"p_submission_id": string,"p_user_id": string }; Returns: Json
+                           },
+"save_structured_section_progress":
+{ Args: { "p_answers": Json,"p_assignment_id": string,"p_exercise_id": string,"p_part_id": string,"p_user_id": string }; Returns: Json
                            },
 "save_timed_attempt_answers":
-{ Args: { "p_answers": Json,"p_attempt_id": string,"p_now"?: string | null,"p_user_id": string }; Returns: Json
+{ Args: { "p_answers": Json,"p_attempt_id": string,"p_now"?: string,"p_user_id": string }; Returns: Json
                            },
 "start_timed_attempt":
-{ Args: { "p_assignment_id": string | null,"p_duration_minutes": number | null,"p_exercise_id": string,"p_now"?: string | null,"p_user_id": string }; Returns: Json
+{ Args: { "p_assignment_id": string,"p_duration_minutes": number,"p_exercise_id": string,"p_now"?: string,"p_user_id": string }; Returns: Json
                            }
           }
           Enums: {

@@ -215,9 +215,11 @@ function baseAdminTables(): Tables {
     courses: [{ id: COURSE_ID, slug: COURSE_SLUG }],
     skills: [{ id: SKILL_ID, code: SKILL_CODE }],
     course_skills: [{ course_id: COURSE_ID, skill_id: SKILL_ID }],
+    teacher_courses: [{ teacher_id: TEACHER_ID, course_id: COURSE_ID }],
     exercises: [
       {
         id: EXERCISE_ID,
+        course_id: COURSE_ID,
         skill_id: SKILL_ID,
         slug: EXERCISE_SLUG,
         exercise_type: "dictation",
@@ -297,8 +299,8 @@ beforeEach(() => {
 // ---------------------------------------------------------------------------
 
 describe("media content ownership", () => {
-  it("refuses uploading under another teacher's exercise before signing or inserting", async () => {
-    adminTables.exercises[0].created_by = STUDENT_ID;
+  it("refuses uploading under another course the teacher is not assigned to before signing or inserting", async () => {
+    adminTables.teacher_courses = [];
     expect(await requestUploadUrl(VALID_UPLOAD)).toMatchObject({ ok: false });
     expect(presignUploadUrlMock).not.toHaveBeenCalled();
     expect(adminTables.media_assets).toEqual([]);
@@ -310,8 +312,11 @@ describe("media content ownership", () => {
     expect(assetRow()?.upload_state).toBe("pending");
   });
   it.each(["foreign exercise", "foreign asset", "published exercise"])("refuses attachment to %s without writing a segment", async (reason) => {
-    addAsset({ created_by: reason === "foreign asset" ? STUDENT_ID : TEACHER_ID });
-    if (reason === "foreign exercise") adminTables.exercises[0].created_by = STUDENT_ID;
+    addAsset({
+      created_by: reason === "foreign asset" ? STUDENT_ID : TEACHER_ID,
+      ...(reason === "foreign asset" ? { object_key: "courses/other-course/LISTENING/other/audio/x.mp3" } : {}),
+    });
+    if (reason === "foreign exercise") adminTables.teacher_courses = [];
     if (reason === "published exercise") adminTables.exercises[0].is_published = true;
     expect(await attachMediaToItem({mediaAssetId: ASSET_ID, exerciseItemId: ITEM_ID})).toMatchObject({ok: false});
     expect(adminTables.media_segments).toEqual([]);
@@ -409,6 +414,7 @@ describe("requestUploadUrl", () => {
     adminTables.exercises = [
       {
         id: EXERCISE_ID,
+        course_id: COURSE_ID,
         created_by: TEACHER_ID,
         skill_id: SKILL_ID,
         slug: EXERCISE_SLUG,
@@ -417,6 +423,7 @@ describe("requestUploadUrl", () => {
       },
       {
         id: CLOZE_EXERCISE_ID,
+        course_id: COURSE_ID,
         skill_id: SKILL_ID,
         slug: EXERCISE_SLUG,
         exercise_type: "cloze",

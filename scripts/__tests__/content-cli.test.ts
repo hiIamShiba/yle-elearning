@@ -11,10 +11,11 @@ const input = {
   items: [{position: 1, startMs: 0, endMs: 1500, transcript: "A short sentence.", scoring: {mode: "word_accuracy", ignoreCase: true, ignorePunctuation: true}}],
 };
 
-function fixture(options: {role?: string; owner?: string; duration?: number; duplicate?: boolean; pending?: boolean} = {}) {
+function fixture(options: {role?: string; owner?: string; duration?: number; duplicate?: boolean; pending?: boolean; unassignedCourse?: boolean} = {}) {
   const writes: {table: string; rows: unknown}[] = [];
   const rows: Record<string, unknown> = {
     profiles: {id: actorId, role: options.role ?? "teacher"}, courses: {id: "course"}, skills: {id: "skill"}, course_skills: {course_id: "course"},
+    teacher_courses: options.unassignedCourse ? [] : [{course_id: "course", teacher_id: actorId}],
     media_assets: {id: "asset", upload_state: options.pending ? "pending" : "ready", duration_ms: options.duration ?? 2000, created_by: options.owner ?? actorId},
   };
   const db = {from(table: string) {

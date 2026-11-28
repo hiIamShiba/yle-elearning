@@ -32,7 +32,7 @@ export const EXERCISE_REGISTRY: Record<ExerciseType, ExerciseTypeMeta> = {
   vocab_deck: {
     label: "Vocabulary",
     allowedSkillCodes: ["VOCABULARY"],
-    supportsClassroomAssignment: false,
+    supportsClassroomAssignment: true,
     hasStudyMode: true,
     hasScoredMode: true,
     retryBehavior: "direct",
@@ -40,7 +40,7 @@ export const EXERCISE_REGISTRY: Record<ExerciseType, ExerciseTypeMeta> = {
   grammar_lesson: {
     label: "Grammar Learn",
     allowedSkillCodes: ["GRAMMAR"],
-    supportsClassroomAssignment: false,
+    supportsClassroomAssignment: true,
     hasStudyMode: true,
     hasScoredMode: true,
     retryBehavior: "direct",
@@ -48,7 +48,7 @@ export const EXERCISE_REGISTRY: Record<ExerciseType, ExerciseTypeMeta> = {
   grammar_bank: {
     label: "Grammar Exercise",
     allowedSkillCodes: ["GRAMMAR"],
-    supportsClassroomAssignment: false,
+    supportsClassroomAssignment: true,
     hasStudyMode: false,
     hasScoredMode: true,
     retryBehavior: "direct",
@@ -56,7 +56,7 @@ export const EXERCISE_REGISTRY: Record<ExerciseType, ExerciseTypeMeta> = {
   reading_test: {
     label: "Reading Test",
     allowedSkillCodes: ["READING"],
-    supportsClassroomAssignment: false,
+    supportsClassroomAssignment: true,
     hasStudyMode: false,
     hasScoredMode: true,
     retryBehavior: "direct",
@@ -64,7 +64,7 @@ export const EXERCISE_REGISTRY: Record<ExerciseType, ExerciseTypeMeta> = {
   listening_test: {
     label: "Listening Test",
     allowedSkillCodes: ["LISTENING"],
-    supportsClassroomAssignment: false,
+    supportsClassroomAssignment: true,
     hasStudyMode: false,
     hasScoredMode: true,
     retryBehavior: "direct",

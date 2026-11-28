@@ -1,26 +1,34 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { Icon } from "@/components/ui/icon";
 import { RetryDictationLink } from "@/features/exercises/dictation/RetryDictationLink";
 import { studentAssignments } from "@/features/classroom/queries";
 import { getProfile } from "@/lib/auth/get-profile";
 import { requireAuth } from "@/lib/auth/require-auth";
+import { getRoleHome } from "@/lib/auth/workspace-home";
 import { loadLearning } from "@/features/learning/loader";
-import { attemptPercentage, summarizeProgress } from "@/features/learning/progress";
+import { attemptPercentage, isAttemptCompleted, summarizeProgress } from "@/features/learning/progress";
 import { actionClass, AttemptList, CourseList, PageHeading } from "@/features/learning/components";
 
 export default async function DashboardPage() {
   const user = await requireAuth();
-  const [profile, data, assignments] = await Promise.all([getProfile(), loadLearning(), studentAssignments()]);
+  const profile = await getProfile();
+  if (profile && profile.role !== "student") {
+    redirect(getRoleHome(profile.role));
+  }
+  const [data, assignments] = await Promise.all([loadLearning(), studentAssignments()]);
   const progress = summarizeProgress(data.attempts);
   const next = data.exercises.find(exercise => !progress.byExercise.get(exercise.id)?.completed) ?? data.exercises[0];
   const latestByAssignment = new Map<string, (typeof data.attempts)[number]>();
   for (const attempt of data.attempts) {
-    if (!attempt.assignment_id || !attempt.submitted_at) continue;
+    if (!attempt.assignment_id || !isAttemptCompleted(attempt) || !attempt.submitted_at) continue;
     const previous = latestByAssignment.get(attempt.assignment_id);
     if (!previous?.submitted_at || attempt.submitted_at > previous.submitted_at) {
       latestByAssignment.set(attempt.assignment_id, attempt);
     }
   }
+  const studyByExercise = new Set(data.studyCompletions.map(item => item.exercise_id));
+
   return <div>
     <PageHeading title="Dashboard"><p>Welcome back{profile?.display_name ? `, ${profile.display_name}` : ""}. A little practice goes a long way.</p></PageHeading>
     <div className="learning-workspace">
@@ -31,12 +39,21 @@ export default async function DashboardPage() {
       <ul className="divide-y rounded-xl border bg-card">
         {assignments.map(assignment => {
           const latest = latestByAssignment.get(assignment.id);
+          const studiedOnly = !latest && studyByExercise.has(assignment.exercise_id);
+          const statusLabel = latest
+            ? `Submitted · ${attemptPercentage(latest)}%`
+            : studiedOnly
+              ? "Study completed (scored check awaiting)"
+              : "Awaiting submission";
+          const actionLabel = latest ? "Retry assignment" : "Start assignment";
           return <li key={assignment.id} className="flex flex-wrap items-center justify-between gap-4 p-5">
             <div>
               <p className="font-medium">{assignment.title ?? "Exercise withdrawn"}</p>
-              <p className="text-sm text-muted-foreground">{latest ? `Submitted · ${attemptPercentage(latest)}%` : "Awaiting submission"}</p>
+              <p className="text-sm text-muted-foreground">{statusLabel}</p>
             </div>
-            {assignment.title && (latest ? <RetryDictationLink href={`/assignments/${assignment.id}`} className={actionClass}>Retry assignment</RetryDictationLink> : <Link href={`/assignments/${assignment.id}`} className={actionClass}>Start assignment</Link>)}
+            {assignment.title && (latest && assignment.exercise_type === "dictation"
+              ? <RetryDictationLink href={`/assignments/${assignment.id}`} className={actionClass}>{actionLabel}</RetryDictationLink>
+              : <Link href={`/assignments/${assignment.id}`} className={actionClass}>{actionLabel}</Link>)}
             {latest && <Link href={`/history/${latest.id}`} className="text-sm text-primary underline">View saved result</Link>}
           </li>;
         })}
@@ -46,7 +63,7 @@ export default async function DashboardPage() {
     </div>
     <aside className="min-w-0 space-y-8" aria-label="Learning summary">
       <section className="rounded-xl border bg-card p-6" aria-label="Learning progress"><h2 className="mb-5 flex items-center gap-3 text-base font-semibold"><Icon name="overview" className="size-[18px] text-primary" />Your progress</h2><dl className="divide-y">{[{ label: "Exercises completed", value: progress.completed }, { label: "Average accuracy", value: progress.average === null ? "—" : `${progress.average}%` }, { label: "Submitted attempts", value: progress.submitted }].map(stat => <div key={stat.label} className="flex items-center justify-between gap-4 py-4 first:pt-0 last:pb-0"><dt className="text-sm text-muted-foreground">{stat.label}</dt><dd className="text-xl font-semibold tabular-nums">{stat.value}</dd></div>)}</dl></section>
-      <section className="activity-rail"><div className="mb-4 flex items-center justify-between gap-3"><h2 className="text-base font-semibold">Recent activity</h2><Icon name="history" className="size-[18px] text-muted-foreground" /></div><AttemptList attempts={data.attempts.slice(0, 3)} exercises={data.exercises} /><Link href="/history" className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary hover:underline">View all attempts<Icon name="arrow" className="size-4" /></Link></section>
+      <section className="activity-rail"><div className="mb-4 flex items-center justify-between gap-3"><h2 className="text-base font-semibold">Recent activity</h2><Icon name="history" className="size-[18px] text-muted-foreground" /></div><AttemptList attempts={data.attempts.slice(0, 3)} exercises={data.exercises} historicalExerciseMeta={data.historicalExerciseMeta} /><Link href="/history" className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary hover:underline">View all attempts<Icon name="arrow" className="size-4" /></Link></section>
     </aside>
     </div>
     <footer className="mt-10 flex flex-wrap items-start justify-between gap-4 border-t pt-5 text-xs text-muted-foreground"><div className="min-w-0"><p className="break-all">Signed in as {user.email}</p><dl className="mt-2 flex flex-wrap gap-x-5 gap-y-2"><div className="flex gap-2"><dt>Display name</dt><dd data-testid="display-name">{profile?.display_name ?? "—"}</dd></div><div className="flex gap-2"><dt>Role</dt><dd data-testid="role">{profile?.role ?? "—"}</dd></div></dl></div>{(profile?.role === "teacher" || profile?.role === "admin") && <Link className="inline-flex min-h-11 items-center gap-2 font-medium text-primary hover:underline" href="/teacher">Open teacher workspace<Icon name="arrow" className="size-4" /></Link>}</footer>

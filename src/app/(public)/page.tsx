@@ -1,10 +1,11 @@
 import { redirect } from "next/navigation";
+import { getProfile } from "@/lib/auth/get-profile";
+import { getRoleHome } from "@/lib/auth/workspace-home";
 
 /**
- * The login page is the default landing page. Public registration is closed, so there
- * is nothing useful to show an anonymous visitor before they authenticate. The platform
- * description lives at /about for anyone who wants the background.
+ * Signed-in visitors go straight to their role home. Signed-out visitors go to /login.
  */
-export default function HomePage() {
-  redirect("/login");
+export default async function HomePage() {
+  const profile = await getProfile();
+  redirect(profile ? getRoleHome(profile.role) : "/login");
 }

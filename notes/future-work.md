@@ -21,14 +21,6 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
 
 ## Phase 02 design decisions deferred
 
-- **`exercises.course_id`.** Phase 02 deliberately did not add it: the object key is
-  validated as course + (course, skill) link + exercise by (skill, slug, type), which needs no
-  new column. The cost is that an exercise cannot be traced to a course, so playback
-  cannot be enrollment-gated. Phase 04 owns the fix; the unique key
-  `(skill_id, slug, exercise_type)` may need a course-aware replacement.
-- **Enrollment-gated playback.** Deferred for the same reason. Until then a published
-  exercise's audio is playable by any signed-in user, which matches the existing RLS
-  posture (published `exercises`/`exercise_items` are already readable by `anon`).
 - **Reaping abandoned uploads.** `upload_state = 'pending'` rows are orphaned sign
   attempts. Nothing reads them as playable, so they are inert for now, but they
   accumulate. A cleanup needs both a reaper and probably a partial index on
@@ -78,10 +70,7 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
   hosted target; apply and verify it separately when local development resumes.
 - **Regrade fixture cleanup:** improve cleanup when fixture seeding fails partway through; this is
   a nonblocking test reliability follow-up, not an atomicity guarantee.
-- **Cleanup diagnostics:** a creator-less tracked original/owned seed asset triggers a misleading
-  unreachable-object warning despite its live references. Preserve it and improve the warning; do
-  not infer that all creator-less rows are test debris. Node's `MODULE_TYPELESS_PACKAGE_JSON`
-  warnings also remain; investigate narrowly rather than changing package semantics broadly.
+- **Cleanup diagnostics:** Node's `MODULE_TYPELESS_PACKAGE_JSON` warnings remain; investigate narrowly rather than changing package semantics broadly.
 - **Optional seeded-teacher E2E:** `role gate` / `admits the seeded teacher account` needs both
   `E2E_TEACHER_EMAIL` and `E2E_TEACHER_PASSWORD`; provisioned student and teacher role tests ran.
 - **Seed item removal is refused.** Obsolete positions require a history-preserving atomic workflow;
@@ -200,6 +189,11 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
   completion note.
 
 ## Resolved
+
+- **Creator-less `media_assets` cleanup diagnostic (`scripts/cleanup-media.ts`):** `countCreatorlessAssets` now checks `exercise_media_links` and `media_segments` -> `exercise_items` so live system-seeded recordings with `created_by IS NULL` are preserved quietly via info log while only truly unreferenced creator-less assets emit the unreachable-orphan warning.
+
+- **Role Workspaces, course-scoped authorization & delayed answer release (`20261128100000`–`20261128140000`):**
+  `exercises.course_id` and `classroom_groups.course_id` are now required and indexed via `exercises_course_skill_slug_type_key`, playback and catalog reads enforce student enrollment / teacher assignment / staff role, answer keys are withheld until attempt completion, `/signup` is closed to self-registration, and dedicated Student/Teacher/Admin workspaces (plus staff preview, reports inbox, and teacher results) are live. See `notes/role-workspaces-completion.md`.
 
 - **Phase 03 hosted live acceptance:** the graded-answer migration was applied to the intended
   hosted target; 58 integration tests, the seed and no-op rerun, real playback/submission, all nine

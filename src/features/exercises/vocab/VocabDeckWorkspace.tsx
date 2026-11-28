@@ -5,35 +5,46 @@ import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from
 import { Button } from "@/components/ui/button";
 import type { StructuredExercisePayload } from "@/features/exercises/contracts/types";
 import { recordStudyCompletion } from "@/features/exercises/structured/actions";
-import { submitVocabGameResult, type SubmitVocabResult } from "@/features/exercises/vocab/actions";
+import type { VocabWorkspaceMeta } from "@/features/exercises/structured/loader";
 import {
-  buildChooseMeaningRound,
-  buildTypeWordRound,
-  checkTypedVocabAnswer,
+  startVocabGameRoundAction,
+  submitVocabGameResult,
+  type StartVocabRoundResult,
+  type SubmitVocabResult,
+} from "@/features/exercises/vocab/actions";
+import {
   extractVocabCards,
-  normalizeMeaning,
   paginateFlashcards,
-  type ChooseMeaningRound,
-  type TypeWordQuestion,
   type VocabCard,
 } from "@/features/exercises/vocab/games";
 
 export type VocabMode = "flashcards" | "choose-meaning" | "type-word";
 
 const BATCH_SIZE = 10;
-const ROUND_SIZE = 10;
 
 export function VocabDeckWorkspace({
   payload,
+  vocabMeta,
   initialMode = "flashcards",
+  initialRound = null,
+  assignmentId = null,
+  previousReviewAttemptId = null,
 }: {
-  payload: StructuredExercisePayload;
+  payload?: StructuredExercisePayload;
+  vocabMeta?: VocabWorkspaceMeta;
   initialMode?: VocabMode;
+  initialRound?: StartVocabRoundResult | null;
+  assignmentId?: string | null;
+  previousReviewAttemptId?: string | null;
 }) {
-  const allCards = useMemo(() => extractVocabCards(payload.items), [payload.items]);
+  const exerciseId = payload?.exerciseId ?? vocabMeta?.exerciseId ?? "";
+  const title = payload?.title ?? vocabMeta?.title ?? "Vocabulary";
+  const instructions = payload?.instructions ?? vocabMeta?.instructions ?? null;
+  const totalWords = payload ? extractVocabCards(payload.items).length : (vocabMeta?.totalWords ?? 0);
+
+  const allCards = useMemo(() => (payload ? extractVocabCards(payload.items) : []), [payload]);
   const batches = useMemo(() => paginateFlashcards(allCards, BATCH_SIZE), [allCards]);
 
-  const [mode, setMode] = useState<VocabMode>(initialMode);
   const [pending, startTransition] = useTransition();
 
   // Flashcards state
@@ -46,31 +57,21 @@ export function VocabDeckWorkspace({
   const [flashDone, setFlashDone] = useState(false);
   const [studyNotice, setStudyNotice] = useState<string | null>(null);
 
-  // Choose-meaning state
-  const [chooseRound, setChooseRound] = useState<ChooseMeaningRound>(() =>
-    buildChooseMeaningRound(allCards, { roundSize: ROUND_SIZE }),
-  );
+  // Server-backed scored game state
+  const [round, setRound] = useState<StartVocabRoundResult | null>(initialRound);
   const [chooseIdx, setChooseIdx] = useState(0);
-  const [chooseSelectedCardId, setChooseSelectedCardId] = useState<string | null>(null);
-  const [chooseAnswers, setChooseAnswers] = useState<
-    Array<{ exerciseItemId: string; selectedCardId: string; isCorrect: boolean }>
-  >([]);
-  const [chooseDone, setChooseDone] = useState(false);
+  const [chooseSelections, setChooseSelections] = useState<Record<string, string>>({});
   const [chooseSaved, setChooseSaved] = useState<SubmitVocabResult | null>(null);
 
-  // Type-word state
-  const [typeQuestions, setTypeQuestions] = useState<TypeWordQuestion[]>(() =>
-    buildTypeWordRound(allCards, { roundSize: ROUND_SIZE }),
-  );
   const [typeIdx, setTypeIdx] = useState(0);
   const [typeInput, setTypeInput] = useState("");
-  const [typeChecked, setTypeChecked] = useState<boolean | null>(null);
-  const [typeAnswers, setTypeAnswers] = useState<
-    Array<{ exerciseItemId: string; text: string; isCorrect: boolean }>
-  >([]);
-  const [typeDone, setTypeDone] = useState(false);
+  const [typeResponses, setTypeResponses] = useState<Record<string, string>>({});
   const [typeSaved, setTypeSaved] = useState<SubmitVocabResult | null>(null);
   const typeInputRef = useRef<HTMLInputElement>(null);
+
+  const baseHref = assignmentId
+    ? `/assignments/${assignmentId}`
+    : `/learn/exercises/${exerciseId}`;
 
   const activeFlashCards = replayCards ?? batches[batchIndex] ?? [];
   const currentFlashCard = activeFlashCards[cardIndex];
@@ -106,7 +107,7 @@ export function VocabDeckWorkspace({
       setFlashDone(true);
       startTransition(async () => {
         const res = await recordStudyCompletion({
-          exerciseId: payload.exerciseId,
+          exerciseId,
           mode: "flashcards",
           progress: {
             batchIndex,
@@ -115,7 +116,11 @@ export function VocabDeckWorkspace({
             reviewCount: nextReview.length,
           },
         });
-        setStudyNotice(res.ok ? "Batch recorded in study progress (does not alter scored accuracy)." : res.error);
+        setStudyNotice(
+          res.ok
+            ? "Batch recorded in study progress (does not alter scored accuracy)."
+            : res.error,
+        );
       });
     },
     [
@@ -124,121 +129,120 @@ export function VocabDeckWorkspace({
       batches.length,
       cardIndex,
       currentFlashCard,
+      exerciseId,
       flashDone,
       knownIds,
-      payload.exerciseId,
       revealed,
       reviewIds,
     ],
   );
 
-  const startChooseRound = useCallback(
-    (cardIds?: string[]) => {
-      setChooseRound(buildChooseMeaningRound(allCards, { cardIds, roundSize: ROUND_SIZE }));
-      setChooseIdx(0);
-      setChooseSelectedCardId(null);
-      setChooseAnswers([]);
-      setChooseDone(false);
-      setChooseSaved(null);
+  const startServerRound = useCallback(
+    (gameMode: "choose_meaning" | "type_word", cardIds?: string[]) => {
+      startTransition(async () => {
+        const nextRound = await startVocabGameRoundAction({
+          exerciseId,
+          assignmentId,
+          gameMode,
+          cardIds,
+        });
+        setRound(nextRound);
+        setChooseIdx(0);
+        setChooseSelections({});
+        setChooseSaved(null);
+        setTypeIdx(0);
+        setTypeInput("");
+        setTypeResponses({});
+        setTypeSaved(null);
+      });
     },
-    [allCards],
+    [assignmentId, exerciseId],
   );
 
+  const activeChooseRound =
+    initialMode === "choose-meaning" &&
+    round?.ok &&
+    round.eligible &&
+    round.gameMode === "choose_meaning"
+      ? round
+      : null;
+
+  const activeTypeRound =
+    initialMode === "type-word" &&
+    round?.ok &&
+    round.eligible &&
+    round.gameMode === "type_word"
+      ? round
+      : null;
+
   const handleSelectMeaning = useCallback(
-    (selectedCardId: string) => {
-      if (!chooseRound.eligible || chooseDone || chooseSelectedCardId !== null) return;
-      const question = chooseRound.questions[chooseIdx];
-      const chosenOption = question.options.find((opt) => opt.cardId === selectedCardId);
-      if (!chosenOption) return;
-      const isCorrect =
-        normalizeMeaning(chosenOption.meaningVi) === normalizeMeaning(question.correctMeaningVi);
-      setChooseSelectedCardId(selectedCardId);
-      setChooseAnswers((prev) => [
-        ...prev,
-        { exerciseItemId: question.itemId, selectedCardId, isCorrect },
-      ]);
+    (selectedOptionId: string) => {
+      if (!activeChooseRound || chooseSaved) return;
+      const prompt = activeChooseRound.prompts[chooseIdx];
+      if (!prompt) return;
+      setChooseSelections((prev) => ({ ...prev, [prompt.exerciseItemId]: selectedOptionId }));
     },
-    [chooseDone, chooseIdx, chooseRound, chooseSelectedCardId],
+    [activeChooseRound, chooseIdx, chooseSaved],
   );
 
   const advanceChoose = useCallback(() => {
-    if (!chooseRound.eligible || chooseSelectedCardId === null) return;
-    if (chooseIdx + 1 < chooseRound.questions.length) {
+    if (!activeChooseRound || chooseSaved) return;
+    const prompt = activeChooseRound.prompts[chooseIdx];
+    if (!prompt || !chooseSelections[prompt.exerciseItemId]) return;
+
+    if (chooseIdx + 1 < activeChooseRound.prompts.length) {
       setChooseIdx((prev) => prev + 1);
-      setChooseSelectedCardId(null);
       return;
     }
-    setChooseDone(true);
-    const snapshot = chooseAnswers;
+
+    const attemptId = activeChooseRound.attemptId;
+    const responses = activeChooseRound.prompts.map((entry) => ({
+      exerciseItemId: entry.exerciseItemId,
+      selectedOptionId: chooseSelections[entry.exerciseItemId],
+    }));
+
     startTransition(async () => {
-      const saved = await submitVocabGameResult({
-        exerciseId: payload.exerciseId,
-        gameMode: "choose_meaning",
-        responses: snapshot.map((entry) => ({
-          exerciseItemId: entry.exerciseItemId,
-          selectedCardId: entry.selectedCardId,
-        })),
-      });
+      const saved = await submitVocabGameResult({ attemptId, responses });
       setChooseSaved(saved);
     });
-  }, [chooseAnswers, chooseIdx, chooseRound, chooseSelectedCardId, payload.exerciseId]);
+  }, [activeChooseRound, chooseIdx, chooseSaved, chooseSelections]);
 
-  const startTypeRound = useCallback(
-    (cardIds?: string[]) => {
-      setTypeQuestions(buildTypeWordRound(allCards, { cardIds, roundSize: ROUND_SIZE }));
-      setTypeIdx(0);
-      setTypeInput("");
-      setTypeChecked(null);
-      setTypeAnswers([]);
-      setTypeDone(false);
-      setTypeSaved(null);
-    },
-    [allCards],
-  );
-
-  const handleCheckTyped = useCallback(
+  const handleAdvanceTyped = useCallback(
     (event?: React.FormEvent) => {
       event?.preventDefault();
-      const question = typeQuestions[typeIdx];
-      if (!question || typeDone) return;
-      if (typeChecked !== null) {
-        if (typeIdx + 1 < typeQuestions.length) {
-          setTypeIdx((prev) => prev + 1);
-          setTypeInput("");
-          setTypeChecked(null);
-        } else {
-          setTypeDone(true);
-          const snapshot = typeAnswers;
-          startTransition(async () => {
-            const saved = await submitVocabGameResult({
-              exerciseId: payload.exerciseId,
-              gameMode: "type_word",
-              responses: snapshot.map((entry) => ({
-                exerciseItemId: entry.exerciseItemId,
-                text: entry.text,
-              })),
-            });
-            setTypeSaved(saved);
-          });
-        }
+      if (!activeTypeRound || typeSaved) return;
+      const prompt = activeTypeRound.prompts[typeIdx];
+      if (!prompt || !typeInput.trim()) return;
+
+      const updated = { ...typeResponses, [prompt.exerciseItemId]: typeInput };
+      setTypeResponses(updated);
+
+      if (typeIdx + 1 < activeTypeRound.prompts.length) {
+        const nextPrompt = activeTypeRound.prompts[typeIdx + 1];
+        setTypeIdx((prev) => prev + 1);
+        setTypeInput(updated[nextPrompt.exerciseItemId] ?? "");
         return;
       }
 
-      const isCorrect = checkTypedVocabAnswer(typeInput, question.acceptedAnswers);
-      setTypeChecked(isCorrect);
-      setTypeAnswers((prev) => [
-        ...prev,
-        { exerciseItemId: question.itemId, text: typeInput, isCorrect },
-      ]);
+      const attemptId = activeTypeRound.attemptId;
+      const responses = activeTypeRound.prompts.map((entry) => ({
+        exerciseItemId: entry.exerciseItemId,
+        text: updated[entry.exerciseItemId] ?? "",
+      }));
+
+      startTransition(async () => {
+        const saved = await submitVocabGameResult({ attemptId, responses });
+        setTypeSaved(saved);
+      });
     },
-    [payload.exerciseId, typeAnswers, typeChecked, typeDone, typeIdx, typeInput, typeQuestions],
+    [activeTypeRound, typeIdx, typeInput, typeResponses, typeSaved],
   );
 
   useEffect(() => {
-    if (mode === "type-word" && !typeDone && typeChecked === null) {
+    if (initialMode === "type-word" && activeTypeRound && !typeSaved) {
       typeInputRef.current?.focus();
     }
-  }, [mode, typeChecked, typeDone, typeIdx]);
+  }, [activeTypeRound, initialMode, typeIdx, typeSaved]);
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -250,7 +254,7 @@ export function VocabDeckWorkspace({
         return;
       }
 
-      if (mode === "flashcards" && !flashDone && currentFlashCard) {
+      if (initialMode === "flashcards" && !flashDone && currentFlashCard) {
         if (!revealed && (event.key === " " || event.key === "Enter")) {
           event.preventDefault();
           setRevealed(true);
@@ -261,14 +265,14 @@ export function VocabDeckWorkspace({
           event.preventDefault();
           handleFlashVerdict(false);
         }
-      } else if (mode === "choose-meaning" && chooseRound.eligible && !chooseDone) {
-        const question = chooseRound.questions[chooseIdx];
-        if (!question) return;
+      } else if (initialMode === "choose-meaning" && activeChooseRound && !chooseSaved) {
+        const prompt = activeChooseRound.prompts[chooseIdx];
+        if (!prompt) return;
         const digit = Number(event.key);
-        if (chooseSelectedCardId === null && digit >= 1 && digit <= question.options.length) {
+        if (digit >= 1 && digit <= prompt.options.length) {
           event.preventDefault();
-          handleSelectMeaning(question.options[digit - 1].cardId);
-        } else if (chooseSelectedCardId !== null && event.key === "Enter") {
+          handleSelectMeaning(prompt.options[digit - 1].optionId);
+        } else if (chooseSelections[prompt.exerciseItemId] && event.key === "Enter") {
           event.preventDefault();
           advanceChoose();
         }
@@ -277,28 +281,28 @@ export function VocabDeckWorkspace({
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [
+    activeChooseRound,
     advanceChoose,
-    chooseDone,
     chooseIdx,
-    chooseRound,
-    chooseSelectedCardId,
+    chooseSaved,
+    chooseSelections,
     currentFlashCard,
     flashDone,
     handleFlashVerdict,
     handleSelectMeaning,
-    mode,
+    initialMode,
     revealed,
   ]);
 
-  const switchMode = (nextMode: VocabMode) => {
-    setMode(nextMode);
-    if (nextMode === "choose-meaning") startChooseRound();
-    if (nextMode === "type-word") startTypeRound();
-  };
-
   const missedFlashCards = activeFlashCards.filter((card) => reviewIds.includes(card.id));
-  const chooseMissedIds = chooseAnswers.filter((entry) => !entry.isCorrect).map((entry) => entry.exerciseItemId);
-  const typeMissedIds = typeAnswers.filter((entry) => !entry.isCorrect).map((entry) => entry.exerciseItemId);
+  const chooseMissedIds =
+    chooseSaved && chooseSaved.ok
+      ? chooseSaved.items.filter((item) => !item.isCorrect).map((item) => item.exerciseItemId)
+      : [];
+  const typeMissedIds =
+    typeSaved && typeSaved.ok
+      ? typeSaved.items.filter((item) => !item.isCorrect).map((item) => item.exerciseItemId)
+      : [];
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
@@ -307,10 +311,18 @@ export function VocabDeckWorkspace({
           ← Back to courses
         </Link>
         <div className="flex flex-wrap items-baseline justify-between gap-3">
-          <h1 className="text-3xl font-semibold tracking-tight">{payload.title}</h1>
-          <span className="text-xs text-muted-foreground">{allCards.length} word(s)</span>
+          <h1 className="text-3xl font-semibold tracking-tight">{title}</h1>
+          <span className="text-xs text-muted-foreground">{totalWords} word(s)</span>
         </div>
-        {payload.instructions && <p className="text-sm text-muted-foreground">{payload.instructions}</p>}
+        {instructions && <p className="text-sm text-muted-foreground">{instructions}</p>}
+        {previousReviewAttemptId && (
+          <Link
+            href={`/history/${previousReviewAttemptId}`}
+            className="inline-block text-xs font-medium text-primary underline underline-offset-4"
+          >
+            View previous completed review
+          </Link>
+        )}
       </header>
 
       <nav aria-label="Vocabulary practice mode" className="flex flex-wrap gap-2 border-b pb-4">
@@ -321,18 +333,21 @@ export function VocabDeckWorkspace({
             ["type-word", "Type the word"],
           ] as const
         ).map(([key, label]) => (
-          <Button
+          <Link
             key={key}
-            type="button"
-            variant={mode === key ? "default" : "outline"}
-            onClick={() => switchMode(key)}
+            href={`${baseHref}?mode=${key}`}
+            className={`inline-flex min-h-10 items-center justify-center rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
+              initialMode === key
+                ? "bg-primary text-primary-foreground"
+                : "border bg-background hover:bg-muted/60"
+            }`}
           >
             {label}
-          </Button>
+          </Link>
         ))}
       </nav>
 
-      {mode === "flashcards" && (
+      {initialMode === "flashcards" && (
         <section className="space-y-5" aria-label="Flashcards">
           {batches.length > 1 && !replayCards && (
             <div className="flex flex-wrap items-center gap-2" aria-label="Flashcard batches">
@@ -426,117 +441,160 @@ export function VocabDeckWorkspace({
                   </Button>
                 )}
                 {missedFlashCards.length > 0 && (
-                  <Button type="button" variant="outline" onClick={() => startBatch(batchIndex, missedFlashCards)}>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => startBatch(batchIndex, missedFlashCards)}
+                  >
                     Replay missed words ({missedFlashCards.length})
                   </Button>
                 )}
-                <Button type="button" variant="outline" onClick={() => switchMode("choose-meaning")}>
+                <Link
+                  href={`${baseHref}?mode=choose-meaning`}
+                  className="inline-flex min-h-10 items-center rounded-lg border px-4 py-2 text-sm font-medium hover:bg-muted/60"
+                >
                   Choose the meaning
-                </Button>
-                <Button type="button" variant="outline" onClick={() => switchMode("type-word")}>
+                </Link>
+                <Link
+                  href={`${baseHref}?mode=type-word`}
+                  className="inline-flex min-h-10 items-center rounded-lg border px-4 py-2 text-sm font-medium hover:bg-muted/60"
+                >
                   Type the word
-                </Button>
+                </Link>
               </div>
             </section>
           )}
         </section>
       )}
 
-      {mode === "choose-meaning" && (
+      {initialMode === "choose-meaning" && (
         <section className="space-y-5" aria-label="Choose the meaning">
-          {!chooseRound.eligible ? (
+          {round && !round.ok && (
+            <p role="alert" className="rounded-lg bg-destructive/10 p-4 text-sm text-destructive">
+              {round.error}
+            </p>
+          )}
+
+          {round && round.ok && !round.eligible && (
             <div className="rounded-xl border bg-card p-6 space-y-4">
-              <p className="text-sm text-muted-foreground">{chooseRound.reason}</p>
+              <p className="text-sm text-muted-foreground">{round.reason}</p>
               <div className="flex flex-wrap gap-3">
-                <Button type="button" variant="outline" onClick={() => switchMode("flashcards")}>
+                <Link
+                  href={`${baseHref}?mode=flashcards`}
+                  className="inline-flex min-h-10 items-center rounded-lg border px-4 py-2 text-sm font-medium"
+                >
                   Open Flashcards
-                </Button>
-                <Button type="button" onClick={() => switchMode("type-word")}>
+                </Link>
+                <Link
+                  href={`${baseHref}?mode=type-word`}
+                  className="inline-flex min-h-10 items-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+                >
                   Open Type the word
-                </Button>
+                </Link>
               </div>
             </div>
-          ) : !chooseDone ? (
-            (() => {
-              const question = chooseRound.questions[chooseIdx];
-              const answeredEntry =
-                chooseSelectedCardId !== null
-                  ? chooseAnswers[chooseAnswers.length - 1]
-                  : undefined;
-              return (
-                <article className="rounded-xl border bg-card p-6 space-y-5">
-                  <div className="flex items-center justify-between text-xs text-muted-foreground">
-                    <span>Choose the meaning</span>
-                    <span>
-                      Question {chooseIdx + 1} of {chooseRound.questions.length}
-                    </span>
-                  </div>
-                  <div className="space-y-1">
-                    <h2 className="text-2xl font-semibold">{question.headword}</h2>
-                    {question.ipa && <p className="font-mono text-xs text-muted-foreground">{question.ipa}</p>}
-                  </div>
-                  <div className="grid gap-3">
-                    {question.options.map((option, idx) => {
-                      const chosen = chooseSelectedCardId === option.cardId;
-                      const isTarget =
-                        normalizeMeaning(option.meaningVi) === normalizeMeaning(question.correctMeaningVi);
-                      let style = "border bg-background hover:bg-muted/50";
-                      if (chooseSelectedCardId !== null) {
-                        if (isTarget) style = "border-primary bg-primary/10";
-                        else if (chosen) style = "border-destructive bg-destructive/10";
-                      }
-                      return (
-                        <button
-                          key={option.cardId}
-                          type="button"
-                          disabled={chooseSelectedCardId !== null}
-                          onClick={() => handleSelectMeaning(option.cardId)}
-                          className={`flex items-center gap-3 rounded-lg p-3.5 text-left text-sm transition-colors ${style}`}
-                        >
-                          <span className="font-mono text-xs text-muted-foreground">{idx + 1}.</span>
-                          <span>{option.meaningVi}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                  {answeredEntry && (
-                    <div className="space-y-3 border-t pt-4">
-                      <p role="status" className="text-sm font-medium">
-                        {answeredEntry.isCorrect
-                          ? "Correct!"
-                          : `Incorrect — meaning: ${question.correctMeaningVi}`}
-                      </p>
-                      <Button type="button" onClick={advanceChoose}>
-                        {chooseIdx + 1 < chooseRound.questions.length ? "Next word" : "Finish round"}
-                      </Button>
-                    </div>
-                  )}
-                </article>
-              );
-            })()
-          ) : (
-            <section className="rounded-xl border bg-card p-6 space-y-4">
-              <h2 className="text-xl font-semibold">Round complete</h2>
-              <p className="text-sm text-muted-foreground">
-                Score: {chooseAnswers.filter((entry) => entry.isCorrect).length} / {chooseAnswers.length}
-              </p>
-              {pending && <p className="text-xs text-muted-foreground">Saving result…</p>}
-              {chooseSaved && !chooseSaved.ok && (
-                <p role="alert" className="text-sm text-destructive">
-                  {chooseSaved.error}
-                </p>
-              )}
-              {chooseSaved && chooseSaved.ok && (
-                <Link href={`/history/${chooseSaved.attemptId}`} className="inline-block text-sm text-primary underline">
+          )}
+
+          {activeChooseRound && (!chooseSaved || !chooseSaved.ok) && (() => {
+            const prompt = activeChooseRound.prompts[chooseIdx];
+            if (!prompt) return null;
+            const selectedOptionId = chooseSelections[prompt.exerciseItemId] ?? null;
+            return (
+              <article className="rounded-xl border bg-card p-6 space-y-5">
+                <div className="flex items-center justify-between text-xs text-muted-foreground">
+                  <span>Choose the meaning</span>
+                  <span>
+                    Question {chooseIdx + 1} of {activeChooseRound.prompts.length}
+                  </span>
+                </div>
+                <div className="space-y-1">
+                  <h2 className="text-2xl font-semibold">{prompt.headword}</h2>
+                  {prompt.ipa && <p className="font-mono text-xs text-muted-foreground">{prompt.ipa}</p>}
+                </div>
+                <div className="grid gap-3">
+                  {prompt.options.map((option, idx) => {
+                    const chosen = selectedOptionId === option.optionId;
+                    return (
+                      <button
+                        key={option.optionId}
+                        type="button"
+                        disabled={pending}
+                        onClick={() => handleSelectMeaning(option.optionId)}
+                        className={`flex items-center gap-3 rounded-lg border p-3.5 text-left text-sm transition-colors ${
+                          chosen ? "border-primary bg-primary/10" : "bg-background hover:bg-muted/50"
+                        }`}
+                      >
+                        <span className="font-mono text-xs text-muted-foreground">{idx + 1}.</span>
+                        <span>{option.meaningVi}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+                {chooseSaved && !chooseSaved.ok && (
+                  <p role="alert" className="text-sm text-destructive">
+                    {chooseSaved.error}
+                  </p>
+                )}
+                <div className="flex items-center justify-between gap-3 border-t pt-4">
+                  <p className="text-xs text-muted-foreground">
+                    Answers are graded when you finish all prompts in the round.
+                  </p>
+                  <Button
+                    type="button"
+                    disabled={pending || !selectedOptionId}
+                    onClick={advanceChoose}
+                  >
+                    {pending
+                      ? "Grading…"
+                      : chooseIdx + 1 < activeChooseRound.prompts.length
+                        ? "Next word"
+                        : "Finish round"}
+                  </Button>
+                </div>
+              </article>
+            );
+          })()}
+
+          {chooseSaved && chooseSaved.ok && activeChooseRound && (
+            <section className="rounded-xl border bg-card p-6 space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-xl font-semibold">Round complete</h2>
+                  <p className="text-sm text-muted-foreground">
+                    Score: {chooseSaved.score} / {chooseSaved.maxScore}
+                  </p>
+                </div>
+                <Link
+                  href={`/history/${chooseSaved.attemptId}`}
+                  className="text-sm font-medium text-primary underline"
+                >
                   View saved result
                 </Link>
-              )}
+              </div>
+              <ul className="space-y-2 text-sm">
+                {chooseSaved.items.map((item) => {
+                  const prompt = activeChooseRound.prompts.find((p) => p.exerciseItemId === item.exerciseItemId);
+                  return (
+                    <li key={item.exerciseItemId} className="rounded-lg border bg-background p-3">
+                      <p className="font-medium">
+                        {prompt?.headword ?? "Word"} — {item.isCorrect ? "Correct" : "Incorrect"}
+                      </p>
+                      <p className="text-xs text-muted-foreground">Meaning: {item.expectedLabel}</p>
+                    </li>
+                  );
+                })}
+              </ul>
               <div className="flex flex-wrap gap-3">
-                <Button type="button" onClick={() => startChooseRound()}>
+                <Button type="button" disabled={pending} onClick={() => startServerRound("choose_meaning")}>
                   Play new round
                 </Button>
                 {chooseMissedIds.length > 0 && (
-                  <Button type="button" variant="outline" onClick={() => startChooseRound(chooseMissedIds)}>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    disabled={pending}
+                    onClick={() => startServerRound("choose_meaning", chooseMissedIds)}
+                  >
                     Retry misses ({chooseMissedIds.length})
                   </Button>
                 )}
@@ -546,81 +604,109 @@ export function VocabDeckWorkspace({
         </section>
       )}
 
-      {mode === "type-word" && (
+      {initialMode === "type-word" && (
         <section className="space-y-5" aria-label="Type the word">
-          {!typeDone && typeQuestions[typeIdx] ? (
-            (() => {
-              const question = typeQuestions[typeIdx];
-              const lastEntry = typeChecked !== null ? typeAnswers[typeAnswers.length - 1] : undefined;
-              return (
-                <form onSubmit={handleCheckTyped} className="rounded-xl border bg-card p-6 space-y-5">
-                  <div className="flex items-center justify-between text-xs text-muted-foreground">
-                    <span>Type the English word</span>
-                    <span>
-                      Word {typeIdx + 1} of {typeQuestions.length}
-                    </span>
-                  </div>
-                  <div className="space-y-1">
-                    <p className="text-xl font-semibold">{question.meaningVi}</p>
-                    {question.partOfSpeech && (
-                      <p className="text-xs uppercase tracking-wide text-muted-foreground">
-                        {question.partOfSpeech}
-                        {question.irregularForms ? " (type base form V1)" : ""}
-                      </p>
-                    )}
-                  </div>
-                  <label className="block space-y-2 text-sm">
-                    <span className="font-medium">English word</span>
-                    <input
-                      ref={typeInputRef}
-                      type="text"
-                      value={typeInput}
-                      disabled={typeChecked !== null}
-                      onChange={(event) => setTypeInput(event.target.value)}
-                      placeholder="Type the matching English word..."
-                      className="w-full rounded-lg border border-input bg-background px-3 py-2.5 text-sm"
-                    />
-                  </label>
-                  {lastEntry && (
-                    <p role="status" className="text-sm font-medium">
-                      {lastEntry.isCorrect
-                        ? `Correct! (${question.acceptedAnswers.join(" / ")})`
-                        : `Incorrect — accepted: ${question.acceptedAnswers.join(" / ")}`}
+          {round && !round.ok && (
+            <p role="alert" className="rounded-lg bg-destructive/10 p-4 text-sm text-destructive">
+              {round.error}
+            </p>
+          )}
+
+          {activeTypeRound && (!typeSaved || !typeSaved.ok) && (() => {
+            const prompt = activeTypeRound.prompts[typeIdx];
+            if (!prompt) return null;
+            return (
+              <form onSubmit={handleAdvanceTyped} className="rounded-xl border bg-card p-6 space-y-5">
+                <div className="flex items-center justify-between text-xs text-muted-foreground">
+                  <span>Type the English word</span>
+                  <span>
+                    Word {typeIdx + 1} of {activeTypeRound.prompts.length}
+                  </span>
+                </div>
+                <div className="space-y-1">
+                  <p className="text-xl font-semibold">{prompt.meaningVi}</p>
+                  {prompt.partOfSpeech && (
+                    <p className="text-xs uppercase tracking-wide text-muted-foreground">
+                      {prompt.partOfSpeech}
+                      {prompt.hasIrregularForms ? " (type base form V1)" : ""}
                     </p>
                   )}
-                  <Button type="submit">
-                    {typeChecked === null
-                      ? "Check answer"
-                      : typeIdx + 1 < typeQuestions.length
+                </div>
+                <label className="block space-y-2 text-sm">
+                  <span className="font-medium">English word</span>
+                  <input
+                    ref={typeInputRef}
+                    type="text"
+                    value={typeInput}
+                    disabled={pending}
+                    onChange={(event) => setTypeInput(event.target.value)}
+                    placeholder="Type the matching English word..."
+                    className="w-full rounded-lg border border-input bg-background px-3 py-2.5 text-sm"
+                  />
+                </label>
+                {typeSaved && !typeSaved.ok && (
+                  <p role="alert" className="text-sm text-destructive">
+                    {typeSaved.error}
+                  </p>
+                )}
+                <div className="flex items-center justify-between gap-3">
+                  <p className="text-xs text-muted-foreground">
+                    Answers are checked on the server when the round finishes.
+                  </p>
+                  <Button type="submit" disabled={pending || !typeInput.trim()}>
+                    {pending
+                      ? "Grading…"
+                      : typeIdx + 1 < activeTypeRound.prompts.length
                         ? "Next word"
                         : "Finish round"}
                   </Button>
-                </form>
-              );
-            })()
-          ) : (
-            <section className="rounded-xl border bg-card p-6 space-y-4">
-              <h2 className="text-xl font-semibold">Round complete</h2>
-              <p className="text-sm text-muted-foreground">
-                Score: {typeAnswers.filter((entry) => entry.isCorrect).length} / {typeAnswers.length}
-              </p>
-              {pending && <p className="text-xs text-muted-foreground">Saving result…</p>}
-              {typeSaved && !typeSaved.ok && (
-                <p role="alert" className="text-sm text-destructive">
-                  {typeSaved.error}
-                </p>
-              )}
-              {typeSaved && typeSaved.ok && (
-                <Link href={`/history/${typeSaved.attemptId}`} className="inline-block text-sm text-primary underline">
+                </div>
+              </form>
+            );
+          })()}
+
+          {typeSaved && typeSaved.ok && activeTypeRound && (
+            <section className="rounded-xl border bg-card p-6 space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-xl font-semibold">Round complete</h2>
+                  <p className="text-sm text-muted-foreground">
+                    Score: {typeSaved.score} / {typeSaved.maxScore}
+                  </p>
+                </div>
+                <Link
+                  href={`/history/${typeSaved.attemptId}`}
+                  className="text-sm font-medium text-primary underline"
+                >
                   View saved result
                 </Link>
-              )}
+              </div>
+              <ul className="space-y-2 text-sm">
+                {typeSaved.items.map((item) => {
+                  const prompt = activeTypeRound.prompts.find((p) => p.exerciseItemId === item.exerciseItemId);
+                  return (
+                    <li key={item.exerciseItemId} className="rounded-lg border bg-background p-3">
+                      <p className="font-medium">
+                        {prompt?.meaningVi ?? "Word"} — {item.isCorrect ? "Correct" : "Incorrect"}
+                      </p>
+                      <p className="text-xs text-muted-foreground">
+                        Accepted: {item.acceptedAnswers.join(" / ")}
+                      </p>
+                    </li>
+                  );
+                })}
+              </ul>
               <div className="flex flex-wrap gap-3">
-                <Button type="button" onClick={() => startTypeRound()}>
+                <Button type="button" disabled={pending} onClick={() => startServerRound("type_word")}>
                   Play new round
                 </Button>
                 {typeMissedIds.length > 0 && (
-                  <Button type="button" variant="outline" onClick={() => startTypeRound(typeMissedIds)}>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    disabled={pending}
+                    onClick={() => startServerRound("type_word", typeMissedIds)}
+                  >
                     Retry misses ({typeMissedIds.length})
                   </Button>
                 )}

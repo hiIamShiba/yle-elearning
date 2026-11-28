@@ -9,6 +9,7 @@ import {
   type AuthActionState,
 } from "@/lib/auth/schemas";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
+import { sanitizeReturnTo } from "@/lib/auth/workspace-home";
 
 const UNKNOWN_CREDENTIALS = "Invalid email or password.";
 
@@ -32,15 +33,24 @@ export async function signIn(
   }
 
   const supabase = await getSupabaseServerClient();
-  const { error } = await supabase.auth.signInWithPassword(parsed.data);
+  const { data, error } = await supabase.auth.signInWithPassword(parsed.data);
 
-  if (error) {
+  if (error || !data.user) {
     return { error: UNKNOWN_CREDENTIALS, notice: null };
   }
 
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("role")
+    .eq("id", data.user.id)
+    .maybeSingle();
+
+  const rawNext = formData.get("next");
+  const destination = sanitizeReturnTo(typeof rawNext === "string" ? rawNext : null, profile?.role ?? "student");
+
   // Outside any try/catch: redirect signals by throwing, and swallowing it here
   // would leave the caller on a half-rendered page.
-  redirect("/dashboard");
+  redirect(destination);
 }
 
 /**

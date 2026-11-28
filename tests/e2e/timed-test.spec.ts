@@ -104,6 +104,9 @@ test.describe("timed reading and listening test runner", () => {
       if (link.error) throw link.error;
     }
 
+    await db.from("teacher_courses").insert({ teacher_id: teacherId, course_id: courseId });
+    await db.from("enrollments").insert({ user_id: studentId, course_id: courseId, status: "active" });
+
     const fixturesDir = join(process.cwd(), "src", "features", "exercises", "contracts", "fixtures");
     const readingFixture = JSON.parse(
       readFileSync(join(fixturesDir, "reading-test.example.json"), "utf8"),

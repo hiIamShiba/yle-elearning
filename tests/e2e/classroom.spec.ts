@@ -11,7 +11,7 @@ async function login(page: Page, email: string) {
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Password").fill(password);
   await page.getByRole("button", {name: "Sign in", exact: true}).click();
-  await expect(page).toHaveURL(/\/dashboard$/, {timeout: 30_000});
+  await expect(page).toHaveURL(/\/(dashboard|teacher)$/, {timeout: 30_000});
 }
 async function fillAnswers(page: Page, correct: boolean) {
   for (let i = 0; i < fixture.transcripts.length; i++) await page.getByLabel(`Your answer for item ${i + 1}`).fill(correct ? fixture.transcripts[i] : "incorrect answer");
@@ -32,7 +32,7 @@ test.describe("classroom live rehearsal", () => {
     const db = getSupabaseAdminClient();
     const skill = await db.from("skills").select("id").eq("code", "LISTENING").single();
     if (skill.error) throw skill.error;
-    const exercise = await db.from("exercises").select("id, title").eq("skill_id", skill.data.id).eq("slug", "listening-dictation-001").eq("exercise_type", "dictation").eq("source_provider", "original").eq("permission_status", "owned").eq("is_published", true).single();
+    const exercise = await db.from("exercises").select("id, title, course_id").eq("skill_id", skill.data.id).eq("slug", "listening-dictation-001").eq("exercise_type", "dictation").eq("source_provider", "original").eq("permission_status", "owned").eq("is_published", true).single();
     if (exercise.error) throw exercise.error;
     fixture.exerciseId = exercise.data.id;
     fixture.exerciseTitle = exercise.data.title;
@@ -53,6 +53,11 @@ test.describe("classroom live rehearsal", () => {
       fixture.users.push({id: user.data.user.id, email, name});
       const profile = await db.from("profiles").update({role: index === 0 ? "teacher" : "student", display_name: name}).eq("id", user.data.user.id);
       if (profile.error) throw profile.error;
+      if (index === 0) {
+        await db.from("teacher_courses").insert({ teacher_id: user.data.user.id, course_id: exercise.data.course_id });
+      } else {
+        await db.from("enrollments").insert({ user_id: user.data.user.id, course_id: exercise.data.course_id, status: "active" });
+      }
     }
   });
   test.afterAll(async () => {
@@ -86,11 +91,11 @@ test.describe("classroom live rehearsal", () => {
       await expect(teacher).toHaveURL(/\/teacher\/groups\/[0-9a-f-]+$/, {timeout: 30_000});
       fixture.groupId = teacher.url().split("/").pop()!;
       for (const user of fixture.users.slice(1)) {
-        await teacher.getByLabel("Provisioned student email").fill(user.email);
+        await teacher.getByLabel("Enrolled student email").fill(user.email);
         await teacher.getByRole("button", {name: "Add student"}).click();
         await expect(teacher.getByText(user.name, {exact: true})).toBeVisible({timeout: 30_000});
       }
-      await teacher.getByLabel("Published dictation").selectOption(fixture.exerciseId);
+      await teacher.getByLabel("Published exercise").selectOption(fixture.exerciseId);
       await teacher.getByRole("button", {name: "Assign exercise"}).click();
       await expect(teacher).toHaveURL(/\/teacher\/assignments\/[0-9a-f-]+$/, {timeout: 30_000});
       fixture.assignmentId = teacher.url().split("/").pop()!;
@@ -124,7 +129,7 @@ test.describe("classroom live rehearsal", () => {
       expect(renewals).toBeGreaterThan(0);
       await Promise.all(pages.slice(0, -1).map(page => submit(page, false)));
       await teacher.reload();
-      await expect(teacher.locator("tbody").getByText("Submitted", {exact: true})).toHaveCount(count - 1);
+      await expect(teacher.locator("tbody").getByText("Completed", {exact: true})).toHaveCount(count - 1);
       await expect(teacher.getByText("Awaiting submission", {exact: true})).toHaveCount(1);
       if (count === 10) {
         await Promise.all(pages.slice(0, -1).map(page => page.getByRole("button", {name: "Try again"}).click()));
@@ -162,10 +167,10 @@ test.describe("classroom live rehearsal", () => {
       await pages[0].screenshot({path: ".tmp/qa/classroom-student-mobile.png", fullPage: true});
       expect(await pages[0].evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       await teacher.reload();
-      await expect(teacher.locator("tbody").getByText("Submitted", {exact: true})).toHaveCount(count);
+      await expect(teacher.locator("tbody").getByText("Completed", {exact: true})).toHaveCount(count);
       for (const [index, user] of fixture.users.slice(1).entries()) {
         const row = teacher.getByRole("row").filter({hasText: user.name});
-        await expect(row).toContainText("Submitted");
+        await expect(row).toContainText("Completed");
         await expect(row).toContainText(index === 0 ? "100%" : "0%");
       }
     } finally { await Promise.all(contexts.map(context => context.close())); }

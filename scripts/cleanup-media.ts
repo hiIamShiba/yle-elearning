@@ -56,6 +56,8 @@
 import { cleanupClassrooms } from "./cleanup-classrooms.ts";
 import { DeleteObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 
 /**
  * The fewest characters a prefix may have and still be a deliberate choice.
@@ -298,22 +300,74 @@ async function deleteMatchingIds(
 }
 
 /**
- * Assets whose creator has been deleted from auth.
+ * Counts creator-less assets (`created_by IS NULL`), separating rows still
+ * referenced by live exercise content from unreferenced orphans.
  *
- * Counted, never touched. `created_by` is `on delete set null`, so this number is exactly the
- * amount of audio this script structurally cannot reach: the rows belong to users who no longer
- * exist, and nothing in the schema records what those users' addresses were. Reporting it is the
- * whole point -- it is the only signal that a recording has been orphaned by something that
- * deleted its creator first, and silence would leave that looking like a clean sweep.
+ * Neither group is deleted automatically: system-seeded recordings intentionally
+ * have `created_by = NULL` when attached to exercises via `media_segments` /
+ * `exercise_items` or `exercise_media_links`, while genuinely unreferenced
+ * creator-less rows indicate an account deleted before its uploads were swept.
  */
-async function countOrphanedAssets(supabase: SupabaseClient): Promise<number> {
-  const { count, error } = await supabase
+export async function countCreatorlessAssets(
+  supabase: SupabaseClient,
+): Promise<{ unreferenced: number; referenced: number }> {
+  const { data, error } = await supabase
     .from("media_assets")
-    .select("id", { count: "exact", head: true })
+    .select("id")
     .is("created_by", null);
 
   if (error) throw error;
-  return count ?? 0;
+
+  const creatorlessIds = idsOf(data);
+  if (creatorlessIds.length === 0) {
+    return { unreferenced: 0, referenced: 0 };
+  }
+
+  const referencedAssetIds = new Set<string>();
+
+  for (const batch of batches(creatorlessIds)) {
+    const { data: linkRows, error: linkError } = await supabase
+      .from("exercise_media_links")
+      .select("media_asset_id")
+      .in("media_asset_id", batch);
+
+    if (linkError) throw linkError;
+    for (const row of (linkRows ?? []) as { media_asset_id: string }[]) {
+      referencedAssetIds.add(row.media_asset_id);
+    }
+
+    const { data: segmentRows, error: segmentError } = await supabase
+      .from("media_segments")
+      .select("id, media_asset_id")
+      .in("media_asset_id", batch);
+
+    if (segmentError) throw segmentError;
+    const segmentToAsset = new Map<string, string>();
+    for (const row of (segmentRows ?? []) as { id: string; media_asset_id: string }[]) {
+      segmentToAsset.set(row.id, row.media_asset_id);
+    }
+
+    if (segmentToAsset.size > 0) {
+      for (const segmentBatch of batches([...segmentToAsset.keys()])) {
+        const { data: itemRows, error: itemError } = await supabase
+          .from("exercise_items")
+          .select("media_segment_id")
+          .in("media_segment_id", segmentBatch);
+
+        if (itemError) throw itemError;
+        for (const row of (itemRows ?? []) as { media_segment_id: string | null }[]) {
+          if (!row.media_segment_id) continue;
+          const assetId = segmentToAsset.get(row.media_segment_id);
+          if (assetId) referencedAssetIds.add(assetId);
+        }
+      }
+    }
+  }
+
+  return {
+    unreferenced: creatorlessIds.length - referencedAssetIds.size,
+    referenced: referencedAssetIds.size,
+  };
 }
 
 async function main() {
@@ -402,10 +456,15 @@ async function main() {
       `${totals.exercises} exercise(s).`,
   );
 
-  const orphaned = await countOrphanedAssets(supabase);
-  if (orphaned > 0) {
+  const { unreferenced, referenced } = await countCreatorlessAssets(supabase);
+  if (referenced > 0) {
+    console.log(
+      `Preserved ${referenced} creator-less media_assets row(s) referenced by live exercise content.`,
+    );
+  }
+  if (unreferenced > 0) {
     console.warn(
-      `Warning: ${orphaned} media_assets row(s) have no creator and were left alone. ` +
+      `Warning: ${unreferenced} unreferenced media_assets row(s) have no creator and were left alone. ` +
         "The objects behind them are unreachable by anything in this project: there is no account " +
         "left to trace them to, and this script will not delete a row it cannot attribute. " +
         "pnpm test:e2e:cleanup:all runs media before accounts precisely so this cannot happen " +
@@ -422,7 +481,17 @@ async function main() {
   }
 }
 
-main().catch((error: unknown) => {
-  console.error(message(error));
-  process.exitCode = 1;
-});
+function isDirectExecution(): boolean {
+  if (!process.argv[1]) return false;
+  const entryUrl = pathToFileURL(resolve(process.argv[1])).href;
+  return process.platform === "win32"
+    ? entryUrl.toLowerCase() === import.meta.url.toLowerCase()
+    : entryUrl === import.meta.url;
+}
+
+if (isDirectExecution()) {
+  main().catch((error: unknown) => {
+    console.error(message(error));
+    process.exitCode = 1;
+  });
+}

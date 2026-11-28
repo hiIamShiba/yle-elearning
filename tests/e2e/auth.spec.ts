@@ -67,10 +67,10 @@ async function signIn(page: import("@playwright/test").Page, email: string, pass
 test.describe("registration is closed", () => {
   test.skip(!RUN, "Set E2E_AUTH=1 to run auth tests against a live project");
 
-  test("the signup page directs users to their teacher", async ({ page }) => {
+  test("the signup page directs users to their administrator", async ({ page }) => {
     await page.goto("/signup");
     await expect(
-      page.getByRole("heading", { name: /Accounts are created by your teacher/ }),
+      page.getByRole("heading", { name: /Accounts are created by an administrator/ }),
     ).toBeVisible();
     await expect(page.getByRole("button", { name: "Create account" })).toHaveCount(0);
   });
@@ -202,21 +202,21 @@ test.describe("role gate", () => {
     ).toBeVisible();
   });
 
-  test("admits a provisioned teacher", async ({ page }) => {
+  test("admits a provisioned teacher and redirects them to /teacher", async ({ page }) => {
     const email = await provision("teacher", "teacher");
 
     await signIn(page, email);
-    await expect(page).toHaveURL(/\/dashboard$/);
-
-    await page.goto("/teacher");
     await expect(page).toHaveURL(/\/teacher$/);
     await expect(page.getByTestId("role")).toHaveText("teacher");
+
+    await page.goto("/dashboard");
+    await expect(page).toHaveURL(/\/teacher$/);
   });
 
   test("teaching navigation identifies the current tool on desktop and mobile", async ({ page }) => {
     test.setTimeout(90_000);
     await signIn(page, await provision("navigation", "teacher"));
-    await expect(page).toHaveURL(/\/dashboard$/);
+    await expect(page).toHaveURL(/\/teacher$/);
     const nav = page.getByRole("navigation", { name: "Main navigation", exact: true });
     for (const [route, label, title, capture] of [
       ["/teacher", "Teaching workspace", "Teacher area", "teacher"],
@@ -263,9 +263,6 @@ test.describe("role gate", () => {
     );
 
     await signIn(page, teacherEmail!, teacherPassword!);
-    await expect(page).toHaveURL(/\/dashboard$/);
-
-    await page.goto("/teacher");
     await expect(page).toHaveURL(/\/teacher$/);
   });
 });

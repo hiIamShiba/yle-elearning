@@ -45,7 +45,7 @@ describe.skipIf(!run)("dictation submission RPC permissions", () => {
         p_submission_id: randomUUID(),
         p_user_id: userId,
         p_exercise_id: randomUUID(),
-        p_assignment_id: null,
+        p_assignment_id: null as unknown as string,
         p_request: [],
       };
       const receipt = await db.rpc("get_dictation_submission", identity);
