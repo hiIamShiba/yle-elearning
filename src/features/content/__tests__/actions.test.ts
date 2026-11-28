@@ -9,7 +9,12 @@ vi.mock("next/cache", () => ({revalidatePath: vi.fn()}));
 import { importContent, saveCourse, saveExercise, saveItem, setPublication } from "@/features/content/actions";
 describe("content action authorization", () => {
   beforeEach(() => { vi.clearAllMocks(); role.mockRejectedValue(new Error("denied")); });
-  for (const [name, action] of Object.entries({saveCourse,saveExercise,saveItem,setPublication,importContent})) {
+  it("denies saveCourse unless admin before accessing the privileged client", async () => {
+    await expect(saveCourse({}, new FormData())).rejects.toThrow("denied");
+    expect(role).toHaveBeenCalledWith("admin");
+    expect(admin).not.toHaveBeenCalled();
+  });
+  for (const [name, action] of Object.entries({saveExercise,saveItem,setPublication,importContent})) {
     it(`denies ${name} before accessing the privileged client`, async () => { await expect(action({},new FormData())).rejects.toThrow("denied"); expect(role).toHaveBeenCalledWith("teacher","admin"); expect(admin).not.toHaveBeenCalled(); });
   }
 });

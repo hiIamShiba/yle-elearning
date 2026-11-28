@@ -10,7 +10,13 @@ import {
   type SubmitStructuredResult,
 } from "@/features/exercises/structured/actions";
 
-export function StructuredExerciseRunner({ payload }: { payload: StructuredExercisePayload }) {
+export function StructuredExerciseRunner({
+  payload,
+  assignmentId = null,
+}: {
+  payload: StructuredExercisePayload;
+  assignmentId?: string | null;
+}) {
   const [responses, setResponses] = useState<Record<string, { optionId?: string; text?: string }>>({});
   const [revealedCards, setRevealedCards] = useState<Record<string, boolean>>({});
   const [studyStatus, setStudyStatus] = useState<string | null>(null);
@@ -49,7 +55,7 @@ export function StructuredExerciseRunner({ payload }: { payload: StructuredExerc
     startTransition(async () => {
       const submission = await submitStructuredExercise({
         exerciseId: payload.exerciseId,
-        finalizationReason: "manual",
+        assignmentId: assignmentId ?? undefined,
         responses: gradableItems.map((item) => ({
           exerciseItemId: item.id,
           ...(responses[item.id] ?? {}),

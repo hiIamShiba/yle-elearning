@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/card";
 
 /**
- * Registration is closed. Accounts are provisioned by a teacher or administrator
+ * Registration is closed. Accounts are provisioned by an administrator
  * through the service-role client, so the signup endpoint is disabled on the project
  * and there is no form here to submit.
  */
@@ -19,7 +19,7 @@ export default function SignupPage() {
       <Card className="w-full max-w-sm">
         <CardHeader>
           <CardTitle role="heading" aria-level={1}>
-            Accounts are created by your teacher
+            Accounts are created by an administrator
           </CardTitle>
           <CardDescription>
             Self-registration is closed for this platform.
@@ -27,8 +27,8 @@ export default function SignupPage() {
         </CardHeader>
         <CardContent className="space-y-4">
           <p className="text-sm text-muted-foreground">
-            Ask your teacher or administrator to create an account for you. They will
-            give you an email address and password to sign in with.
+            Ask your administrator to create an account and enroll you in your courses. They will
+            give you sign-in credentials or an onboarding link.
           </p>
           <p className="text-sm text-muted-foreground">
             If you already have credentials,{" "}

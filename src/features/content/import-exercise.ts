@@ -2,6 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { importDictation, validateDictationImport } from "@/features/content/import-dictation";
 import { structuredExerciseImportSchema } from "@/features/exercises/contracts/schemas";
 import type { StructuredExerciseImport } from "@/features/exercises/contracts/types";
+import { canStaffManageCourse } from "@/lib/auth/course-access";
 import type { Database, Json } from "@/lib/supabase/database.types";
 
 type Actor = { id: string; role: string };
@@ -9,6 +10,7 @@ type Actor = { id: string; role: string };
 export type ValidatedStructuredImport = {
   kind: "structured";
   input: StructuredExerciseImport;
+  courseId: string;
   skillId: string;
   mediaLinks: Array<{
     media_asset_id: string;
@@ -69,7 +71,7 @@ export async function validateExerciseImport(
   const input = structuredExerciseImportSchema.parse(raw);
 
   const [course, skill] = await Promise.all([
-    db.from("courses").select("id").eq("slug", input.courseSlug).maybeSingle(),
+    db.from("courses").select("id, slug").eq("slug", input.courseSlug).maybeSingle(),
     db.from("skills").select("id").eq("code", input.skillCode).maybeSingle(),
   ]);
   if (course.error || skill.error) {
@@ -77,6 +79,9 @@ export async function validateExerciseImport(
   }
   if (!course.data || !skill.data) {
     throw new Error("The course and skill must exist before importing.");
+  }
+  if (actor && !(await canStaffManageCourse(actor, course.data.id, db))) {
+    throw new Error("You are not assigned to this destination course.");
   }
 
   const link = await db
@@ -92,6 +97,7 @@ export async function validateExerciseImport(
   const { audioKeys, imageKeys } = collectMediaKeys(input);
   const allKeys = [...new Set([...audioKeys, ...imageKeys])];
   const assetByKey = new Map<string, { id: string; assetKind: string }>();
+  const coursePrefix = `courses/${course.data.slug}/`;
 
   if (allKeys.length > 0) {
     const assets = await db
@@ -106,30 +112,28 @@ export async function validateExerciseImport(
 
     for (const key of audioKeys) {
       const row = rowsByKey.get(key);
+      const matchesCourse = Boolean(row?.object_key?.startsWith(coursePrefix));
       if (
         !row ||
         row.upload_state !== "ready" ||
         row.asset_kind !== "audio" ||
-        (actor && actor.role !== "admin" && row.created_by !== actor.id)
+        (actor && actor.role !== "admin" && row.created_by !== actor.id && !matchesCourse)
       ) {
-        throw new Error(
-          `Upload and finalize ready audio before importing (${key}).`,
-        );
+        throw new Error(`Upload and finalize ready audio before importing (${key}).`);
       }
       assetByKey.set(key, { id: row.id, assetKind: row.asset_kind });
     }
 
     for (const key of imageKeys) {
       const row = rowsByKey.get(key);
+      const matchesCourse = Boolean(row?.object_key?.startsWith(coursePrefix));
       if (
         !row ||
         row.upload_state !== "ready" ||
         row.asset_kind !== "image" ||
-        (actor && actor.role !== "admin" && row.created_by !== actor.id)
+        (actor && actor.role !== "admin" && row.created_by !== actor.id && !matchesCourse)
       ) {
-        throw new Error(
-          `Upload and finalize ready image before importing (${key}).`,
-        );
+        throw new Error(`Upload and finalize ready image before importing (${key}).`);
       }
       assetByKey.set(key, { id: row.id, assetKind: row.asset_kind });
     }
@@ -175,7 +179,7 @@ export async function validateExerciseImport(
     }
   }
 
-  return { kind: "structured", input, skillId: skill.data.id, mediaLinks };
+  return { kind: "structured", input, courseId: course.data.id, skillId: skill.data.id, mediaLinks };
 }
 
 export type ImportExerciseResult = {
@@ -185,7 +189,9 @@ export type ImportExerciseResult = {
   itemCount: number;
 };
 
-function stripObjectKeysFromContent(content: StructuredExerciseImport["items"][number]["content"]): Json {
+function stripObjectKeysFromContent(
+  content: StructuredExerciseImport["items"][number]["content"],
+): Json {
   if (content.kind === "single_choice" || content.kind === "matching") {
     return {
       ...content,
@@ -217,7 +223,7 @@ export async function importExerciseDraft(
     };
   }
 
-  const { input, skillId, mediaLinks } = validated;
+  const { input, courseId, skillId, mediaLinks } = validated;
 
   const pExercise: Json = {
     slug: input.slug,
@@ -258,6 +264,7 @@ export async function importExerciseDraft(
   const rpc = await db.rpc("import_exercise_draft", {
     p_actor_id: actor.id,
     p_actor_role: actor.role,
+    p_course_id: courseId,
     p_skill_id: skillId,
     p_exercise: pExercise,
     p_parts: pParts,

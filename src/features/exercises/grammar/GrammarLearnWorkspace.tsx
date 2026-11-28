@@ -13,9 +13,13 @@ import {
 export function GrammarLearnWorkspace({
   payload,
   linkedBankId,
+  assignmentId = null,
+  previousReviewAttemptId = null,
 }: {
   payload: StructuredExercisePayload;
   linkedBankId: string | null;
+  assignmentId?: string | null;
+  previousReviewAttemptId?: string | null;
 }) {
   const theoryParts = payload.parts.filter((part) =>
     payload.items.some((item) => item.partId === part.id && item.itemKind === "theory_block"),
@@ -50,7 +54,7 @@ export function GrammarLearnWorkspace({
       const res = await submitStructuredExercise({
         exerciseId: payload.exerciseId,
         partId: checkpointPart.id,
-        finalizationReason: "manual",
+        assignmentId: assignmentId ?? undefined,
         metadata: { partKey: checkpointPart.partKey, partTitle: checkpointPart.title },
         responses: checkpointItems.map((item) => ({
           exerciseItemId: item.id,
@@ -79,6 +83,14 @@ export function GrammarLearnWorkspace({
           </Link>
         </div>
         {payload.instructions && <p className="text-sm text-muted-foreground">{payload.instructions}</p>}
+        {previousReviewAttemptId && (
+          <Link
+            href={`/history/${previousReviewAttemptId}`}
+            className="inline-block text-xs font-medium text-primary underline underline-offset-4"
+          >
+            View previous completed review
+          </Link>
+        )}
       </header>
 
       <nav aria-label="Lesson sections" className="flex flex-wrap gap-2 rounded-xl border bg-card p-4">

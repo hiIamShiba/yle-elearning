@@ -51,6 +51,7 @@ let admin: SupabaseClient<Database>;
 let anon: SupabaseClient<Database>;
 
 const ids = {
+  course: "",
   student: "",
   teacher: "",
   skill: "",
@@ -212,6 +213,13 @@ beforeAll(async () => {
   // Roles are never assignable through the UI, so promotion here is an operator act.
   await admin.from("profiles").update({ role: "teacher" }).eq("id", ids.teacher);
 
+  const { data: course } = await admin
+    .from("courses")
+    .insert({ slug: `media-rls-course-${stamp}`, name: "Media RLS course", is_published: true })
+    .select("id")
+    .single();
+  ids.course = course!.id;
+
   const { data: skill } = await admin
     .from("skills")
     .upsert({ code: `MEDIA-RLS-${stamp}`, name: "Media RLS fixture" }, { onConflict: "code" })
@@ -219,11 +227,16 @@ beforeAll(async () => {
     .single();
   ids.skill = skill!.id;
 
+  await admin.from("course_skills").insert({ course_id: ids.course, skill_id: ids.skill });
+  await admin.from("teacher_courses").insert({ teacher_id: ids.teacher, course_id: ids.course });
+  await admin.from("enrollments").insert({ user_id: ids.student, course_id: ids.course, status: "active" });
+
   // Publication is the only thing separating the two exercises, so both must exist for the
   // draft assertion to mean anything.
   const { data: published } = await admin
     .from("exercises")
     .insert({
+      course_id: ids.course,
       skill_id: ids.skill,
       slug: `media-rls-published-${stamp}`,
       title: "Published",
@@ -238,6 +251,7 @@ beforeAll(async () => {
   const { data: draft } = await admin
     .from("exercises")
     .insert({
+      course_id: ids.course,
       skill_id: ids.skill,
       slug: `media-rls-draft-${stamp}`,
       title: "Draft",
@@ -299,6 +313,7 @@ beforeAll(async () => {
   const { data: revoked } = await admin
     .from("exercises")
     .insert({
+      course_id: ids.course,
       skill_id: ids.skill,
       slug: `media-rls-revoked-${stamp}`,
       title: "Revocable",
@@ -372,6 +387,7 @@ afterAll(async () => {
   if (ids.draftExercise) await admin.from("exercises").delete().eq("id", ids.draftExercise);
   if (ids.revokedExercise) await admin.from("exercises").delete().eq("id", ids.revokedExercise);
   if (ids.skill) await admin.from("skills").delete().eq("id", ids.skill);
+  if (ids.course) await admin.from("courses").delete().eq("id", ids.course);
 
   for (const id of [
     ids.publishedAsset,

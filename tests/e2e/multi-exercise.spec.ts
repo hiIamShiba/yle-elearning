@@ -73,6 +73,9 @@ test.describe("multi-exercise learner and teacher flow", () => {
     const link = await db.from("course_skills").insert({ course_id: courseId, skill_id: skillId });
     if (link.error) throw link.error;
 
+    await db.from("teacher_courses").insert({ teacher_id: teacherId, course_id: courseId });
+    await db.from("enrollments").insert({ user_id: studentId, course_id: courseId, status: "active" });
+
     const fixturePath = join(
       process.cwd(),
       "src",

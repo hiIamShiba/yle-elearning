@@ -12,7 +12,11 @@ export default async function TeacherPage() {
   ];
   const tools = [
     { href: "/teacher/groups", label: "Class groups", description: "Manage students and assignments" },
-    { href: "/teacher/courses", label: "Manage courses & skills", description: "Organize your learning library" },
+    { href: "/teacher/results", label: "Student results", description: "Review classwork and group progress" },
+    ...(profile.role === "teacher"
+      ? [{ href: "/teacher/reports", label: "Reports inbox", description: "View and resolve admin exercise reports" }]
+      : [{ href: "/admin/reports", label: "Exercise reports", description: "Track reports sent to teachers" }]),
+    { href: "/teacher/courses", label: "Courses & skills", description: "View your assigned courses" },
     { href: "/teacher/audio", label: "Audio", description: "Upload and attach recordings" },
     { href: "/teacher/import", label: "Import JSON", description: "Bring in prepared content" },
   ];
@@ -78,7 +82,6 @@ export default async function TeacherPage() {
               </li>
             ))}
           </ul>
-          <Link href="/dashboard" className="mt-5 inline-flex min-h-11 items-center text-sm font-medium text-primary underline underline-offset-4">Student dashboard</Link>
         </nav>
       </div>
     </div>

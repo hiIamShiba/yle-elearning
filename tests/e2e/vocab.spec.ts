@@ -73,6 +73,9 @@ test.describe("vocabulary flashcards and review games", () => {
     const link = await db.from("course_skills").insert({ course_id: courseId, skill_id: skillId });
     if (link.error) throw link.error;
 
+    await db.from("teacher_courses").insert({ teacher_id: teacherId, course_id: courseId });
+    await db.from("enrollments").insert({ user_id: studentId, course_id: courseId, status: "active" });
+
     const coloursPath = join(
       process.cwd(),
       "content",
@@ -184,13 +187,13 @@ test.describe("vocabulary flashcards and review games", () => {
     // One-card deck: Flashcards and Type the word work; Choose the meaning explains cleanly.
     await page.goto(`/learn/exercises/${oneCardDeckId}?mode=choose-meaning`);
     await expect(page.getByText(/needs at least two distinct Vietnamese meanings/)).toBeVisible();
-    await page.getByRole("button", { name: "Open Type the word" }).click();
+    await page.getByRole("link", { name: "Open Type the word" }).click();
     await expect(page.getByText("Word 1 of 1")).toBeVisible();
+    await expect(page.getByText(/Accepted:/)).toHaveCount(0);
     await page.getByLabel("English word").fill("woolen");
-    await page.getByRole("button", { name: "Check answer" }).click();
-    await expect(page.getByRole("status")).toContainText("Correct!");
     await page.getByRole("button", { name: "Finish round" }).click();
     await expect(page.getByText("Score: 1 / 1")).toBeVisible();
+    await expect(page.getByText(/Accepted:.*woolen/)).toBeVisible();
     await page.getByRole("link", { name: "View saved result" }).click();
     await expect(page).toHaveURL(/\/history\/[a-f0-9-]+$/);
     await expect(page.getByText("100%", { exact: true })).toBeVisible();

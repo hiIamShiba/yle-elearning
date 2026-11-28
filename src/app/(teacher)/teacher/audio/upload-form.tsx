@@ -51,7 +51,7 @@ export function UploadForm({ catalog }: { catalog: UploadCatalog }) {
   // dropdown offering a skill `requestUploadUrl` will refuse with "that skill is not part of that
   // course". Derived means the options can only ever be consistent with what is selected.
   const skills = skillsInCourse(catalog, courseSlug);
-  const exercises = exercisesInSkill(catalog, skillCode);
+  const exercises = exercisesInSkill(catalog, skillCode, courseSlug);
 
   // Changing a level invalidates every level below it, and the levels below are re-derived through
   // the same function the initialiser uses, rather than patched inline: one place decides what a
@@ -64,7 +64,7 @@ export function UploadForm({ catalog }: { catalog: UploadCatalog }) {
   }
 
   function chooseSkill(nextSkillCode: string) {
-    const exercisesInNextSkill = exercisesInSkill(catalog, nextSkillCode);
+    const exercisesInNextSkill = exercisesInSkill(catalog, nextSkillCode, courseSlug);
     setSelection({
       courseSlug,
       skillCode: nextSkillCode,

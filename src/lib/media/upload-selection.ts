@@ -36,8 +36,16 @@ export function skillsInCourse(catalog: UploadCatalog, courseSlug: string): Cata
   return catalog.skills.filter((skill) => skill.courseSlugs.includes(courseSlug));
 }
 
-export function exercisesInSkill(catalog: UploadCatalog, skillCode: string): CatalogExercise[] {
-  return catalog.exercises.filter((exercise) => exercise.skillCode === skillCode);
+export function exercisesInSkill(
+  catalog: UploadCatalog,
+  skillCode: string,
+  courseSlug?: string,
+): CatalogExercise[] {
+  return catalog.exercises.filter(
+    (exercise) =>
+      exercise.skillCode === skillCode &&
+      (!courseSlug || !exercise.courseSlug || exercise.courseSlug === courseSlug),
+  );
 }
 
 /**
@@ -75,7 +83,7 @@ export function firstUploadableSelection(
 
   for (const course of courses) {
     for (const skill of skillsInCourse(catalog, course.slug)) {
-      const exercises = exercisesInSkill(catalog, skill.code);
+      const exercises = exercisesInSkill(catalog, skill.code, course.slug);
       if (exercises.length > 0) {
         return {
           courseSlug: course.slug,

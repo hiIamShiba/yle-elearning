@@ -30,7 +30,7 @@ test("sign-in retains keyboard access and closed registration", async ({ page })
   await page.keyboard.press("Tab");
   await expect(page.getByRole("button", { name: "Sign in", exact: true })).toBeFocused();
   await page.goto("/signup");
-  await expect(page.getByRole("heading", { name: "Accounts are created by your teacher" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Accounts are created by an administrator" })).toBeVisible();
   await expect(page.getByRole("textbox")).toHaveCount(0);
 });
 

@@ -37,14 +37,16 @@ test.describe("student learning and saved progress", () => {
     fixture.skill = skill.data.id;
     const link = await db.from("course_skills").insert({ course_id: fixture.course, skill_id: fixture.skill });
     if (link.error) throw link.error;
+    const enroll = await db.from("enrollments").insert({ user_id: fixture.users[0], course_id: fixture.course, status: "active" });
+    if (enroll.error) throw enroll.error;
     for (const published of [true, false]) {
-      const exercise = await db.from("exercises").insert({ skill_id: fixture.skill, slug: `${fixture.slug}-${published}`, title: published ? "E2E saved practice" : "E2E hidden practice", exercise_type: "dictation", is_published: published, created_by: fixture.users[0], permission_status: "owned" }).select("id").single();
+      const exercise = await db.from("exercises").insert({ course_id: fixture.course, skill_id: fixture.skill, slug: `${fixture.slug}-${published}`, title: published ? "E2E saved practice" : "E2E hidden practice", exercise_type: "dictation", is_published: published, created_by: fixture.users[0], permission_status: "owned" }).select("id").single();
       if (exercise.error) throw exercise.error;
       if (published) fixture.exercise = exercise.data.id; else fixture.hidden = exercise.data.id;
     }
     const attempts = await db.from("attempts").insert([
-      { user_id: fixture.users[0], exercise_id: fixture.exercise, score: 0.8, max_score: 1, submitted_at: new Date().toISOString() },
-      { user_id: fixture.users[0], exercise_id: fixture.exercise, score: 0.4, max_score: 1, submitted_at: new Date().toISOString() },
+      { user_id: fixture.users[0], exercise_id: fixture.exercise, course_id: fixture.course, score: 0.8, max_score: 1, submitted_at: new Date().toISOString(), is_completed: true, review_unlocked: true },
+      { user_id: fixture.users[0], exercise_id: fixture.exercise, course_id: fixture.course, score: 0.4, max_score: 1, submitted_at: new Date().toISOString(), is_completed: true, review_unlocked: true },
     ]).select("id");
     if (attempts.error) throw attempts.error;
     fixture.attempt = attempts.data[0].id;

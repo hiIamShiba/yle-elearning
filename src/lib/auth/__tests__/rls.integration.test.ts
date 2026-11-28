@@ -97,9 +97,20 @@ beforeAll(async () => {
     .single();
   ids.draftCourse = draft!.id;
 
+  const { data: linkRes } = await admin
+    .from("course_skills")
+    .insert({ course_id: ids.publishedCourse, skill_id: ids.skill })
+    .select("course_id")
+    .single();
+  void linkRes;
+
+  await admin.from("teacher_courses").insert({ teacher_id: ids.teacher, course_id: ids.publishedCourse });
+  await admin.from("enrollments").insert({ user_id: ids.studentA, course_id: ids.publishedCourse, status: "active" });
+
   const { data: exercise } = await admin
     .from("exercises")
     .insert({
+      course_id: ids.publishedCourse,
       skill_id: skill!.id,
       slug: `rls-${stamp}`,
       title: "RLS fixture exercise",
@@ -123,14 +134,14 @@ beforeAll(async () => {
 
   const { data: attemptA } = await admin
     .from("attempts")
-    .insert({ user_id: ids.studentA, exercise_id: ids.exercise })
+    .insert({ user_id: ids.studentA, exercise_id: ids.exercise, course_id: ids.publishedCourse })
     .select("id")
     .single();
   ids.attemptA = attemptA!.id;
 
   const { data: attemptB } = await admin
     .from("attempts")
-    .insert({ user_id: ids.studentB, exercise_id: ids.exercise })
+    .insert({ user_id: ids.studentB, exercise_id: ids.exercise, course_id: ids.publishedCourse })
     .select("id")
     .single();
   ids.attemptB = attemptB!.id;
@@ -160,15 +171,14 @@ afterAll(async () => {
 }, 60_000);
 
 describe.skipIf(!RUN)("RLS: anonymous access", () => {
-  it("reads a published course", async () => {
+  it("is denied courses and catalog tables outright", async () => {
     const { data, error } = await anon.from("courses").select("id").eq("id", ids.publishedCourse);
-    expect(error).toBeNull();
-    expect(data).toHaveLength(1);
-  });
+    expect(error).not.toBeNull();
+    expect(data).toBeNull();
 
-  it("cannot read an unpublished course", async () => {
-    const { data } = await anon.from("courses").select("id").eq("id", ids.draftCourse);
-    expect(data).toHaveLength(0);
+    const draftRes = await anon.from("courses").select("id").eq("id", ids.draftCourse);
+    expect(draftRes.error).not.toBeNull();
+    expect(draftRes.data).toBeNull();
   });
 
   // `anon` holds no SELECT grant on the tables below, so the request is refused by
@@ -293,22 +303,16 @@ describe.skipIf(!RUN)("RLS: teacher", () => {
     expect(data!.length).toBeGreaterThan(0);
   });
 
-  it("reads unpublished courses", async () => {
+  it("reads assigned unpublished courses only and cannot create courses", async () => {
     const teacher = await signInAs(`rls-t-${stamp}@example.com`, PASSWORD);
-    const { data } = await teacher.from("courses").select("id").eq("id", ids.draftCourse);
-    expect(data).toHaveLength(1);
-  });
+    const { data: unassigned } = await teacher.from("courses").select("id").eq("id", ids.draftCourse);
+    expect(unassigned).toHaveLength(0);
 
-  it("creates a course", async () => {
-    const teacher = await signInAs(`rls-t-${stamp}@example.com`, PASSWORD);
     const slug = `rls-teacher-${stamp}`;
     const { error } = await teacher
       .from("courses")
       .insert({ slug, name: "Teacher draft", is_published: false });
-    expect(error).toBeNull();
-
-    const { data } = await admin.from("courses").delete().eq("slug", slug).select("id");
-    expect(data).toHaveLength(1);
+    expect(error).not.toBeNull();
   });
 
   it("cannot delete a course", async () => {

@@ -88,6 +88,9 @@ describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
     const link = await admin.from("course_skills").insert({ course_id: courseId, skill_id: skillId });
     if (link.error) throw link.error;
 
+    await admin.from("teacher_courses").insert({ teacher_id: teacherId, course_id: courseId });
+    await admin.from("enrollments").insert({ user_id: studentAId, course_id: courseId, status: "active" });
+
     const fixturePath = join(
       process.cwd(),
       "src",

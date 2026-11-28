@@ -1,10 +1,20 @@
+import Link from "next/link";
+import { redirect } from "next/navigation";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { SignInForm } from "@/app/(auth)/login/sign-in-form";
-import Link from "next/link";
 import { Brand } from "@/components/brand";
 import { Icon } from "@/components/ui/icon";
+import { getProfile } from "@/lib/auth/get-profile";
+import { sanitizeReturnTo } from "@/lib/auth/workspace-home";
 
-export default function LoginPage() {
+export default async function LoginPage({ searchParams }: PageProps<"/login">) {
+  const resolvedSearch = await searchParams;
+  const next = typeof resolvedSearch.next === "string" ? resolvedSearch.next : null;
+  const profile = await getProfile();
+  if (profile) {
+    redirect(sanitizeReturnTo(next, profile.role));
+  }
+
   return (
     <main className="grid min-h-dvh lg:grid-cols-[.9fr_1.1fr]">
       <section className="login-story order-2 flex flex-col justify-between px-8 py-10 text-white lg:order-1 lg:px-12 lg:py-10 xl:px-16">
@@ -26,13 +36,13 @@ export default function LoginPage() {
             Sign in
           </CardTitle>
           <CardDescription>
-            Sign in with the credentials your teacher or administrator gave you.
+            Sign in with the credentials your administrator gave you.
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <SignInForm />
+          <SignInForm next={next} />
           <p className="mt-7 border-t pt-5 text-sm leading-6 text-muted-foreground">
-            No account yet? Accounts are created by your teacher or administrator.
+            No account yet? Accounts are created by an administrator.
           </p>
           <Link href="/about" className="mt-6 inline-block text-sm font-medium underline underline-offset-4">About the platform</Link>
         </CardContent>

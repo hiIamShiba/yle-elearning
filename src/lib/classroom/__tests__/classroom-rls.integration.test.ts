@@ -27,13 +27,22 @@ beforeAll(async () => {
     const signed = await clients[name].auth.signInWithPassword({ email, password });
     if (signed.error) throw signed.error;
   }
+  const course = await admin.from("courses").insert({ slug: `class-course-${stamp}`, name: "Classroom Course", is_published: true }).select("id").single();
+  if (course.error) throw course.error;
+  ids.course = course.data.id;
   const skill = await admin.from("skills").insert({ code: `CLASS-${stamp}`, name: "Classroom" }).select("id").single();
   if (skill.error) throw skill.error;
   ids.skill = skill.data.id;
-  const exercise = await admin.from("exercises").insert({ skill_id: ids.skill, slug: `class-${stamp}`, title: "Classroom", exercise_type: "dictation", created_by: ids.teacher }).select("id").single();
+  await admin.from("course_skills").insert({ course_id: ids.course, skill_id: ids.skill });
+  await admin.from("teacher_courses").insert({ teacher_id: ids.teacher, course_id: ids.course });
+  await admin.from("enrollments").insert([
+    { user_id: ids.student, course_id: ids.course, status: "active" },
+    { user_id: ids.waiting, course_id: ids.course, status: "active" },
+  ]);
+  const exercise = await admin.from("exercises").insert({ course_id: ids.course, skill_id: ids.skill, slug: `class-${stamp}`, title: "Classroom", exercise_type: "dictation", created_by: ids.teacher }).select("id").single();
   if (exercise.error) throw exercise.error;
   ids.exercise = exercise.data.id;
-  const unapproved = await admin.from("exercises").insert({ skill_id: ids.skill, slug: `class-unapproved-${stamp}`, title: "Unapproved", exercise_type: "dictation", created_by: ids.teacher }).select("id").single();
+  const unapproved = await admin.from("exercises").insert({ course_id: ids.course, skill_id: ids.skill, slug: `class-unapproved-${stamp}`, title: "Unapproved", exercise_type: "dictation", created_by: ids.teacher }).select("id").single();
   if (unapproved.error) throw unapproved.error;
   ids.unapproved = unapproved.data.id;
   const item = await admin.from("exercise_items").insert({ exercise_id: ids.exercise, position: 1, content: {} }).select("id").single();
@@ -43,7 +52,7 @@ beforeAll(async () => {
   if (key.error) throw key.error;
   const publication = await admin.from("exercises").update({ is_published: true }).eq("id", ids.exercise);
   if (publication.error) throw publication.error;
-  const group = await clients.teacher.from("classroom_groups").insert({ name: "Class", teacher_id: ids.teacher }).select("id").single();
+  const group = await clients.teacher.from("classroom_groups").insert({ name: "Class", teacher_id: ids.teacher, course_id: ids.course }).select("id").single();
   if (group.error) throw group.error;
   ids.group = group.data.id;
   for (const name of ["student", "waiting"]) {
@@ -55,8 +64,8 @@ beforeAll(async () => {
   if (assignment.error) throw assignment.error;
   ids.assignment = assignment.data.id;
   const attempts = await admin.from("attempts").insert([
-    { user_id: ids.student, exercise_id: ids.exercise, assignment_id: ids.assignment, submitted_at: "2026-01-01T00:00:00Z", score: 1, max_score: 2 },
-    { user_id: ids.student, exercise_id: ids.exercise, assignment_id: ids.assignment, submitted_at: "2026-01-02T00:00:00Z", score: 2, max_score: 2 },
+    { user_id: ids.student, exercise_id: ids.exercise, course_id: ids.course, assignment_id: ids.assignment, submitted_at: "2026-01-01T00:00:00Z", score: 1, max_score: 2, is_completed: true, review_unlocked: true },
+    { user_id: ids.student, exercise_id: ids.exercise, course_id: ids.course, assignment_id: ids.assignment, submitted_at: "2026-01-02T00:00:00Z", score: 2, max_score: 2, is_completed: true, review_unlocked: true },
   ]);
   if (attempts.error) throw attempts.error;
 }, 60_000);
@@ -71,6 +80,7 @@ afterAll(async () => {
   if (ids.exercise) await admin.from("exercises").delete().eq("id", ids.exercise);
   if (ids.unapproved) await admin.from("exercises").delete().eq("id", ids.unapproved);
   if (ids.skill) await admin.from("skills").delete().eq("id", ids.skill);
+  if (ids.course) await admin.from("courses").delete().eq("id", ids.course);
   for (const name of ["teacher", "otherTeacher", "student", "otherStudent", "waiting"]) {
     if (ids[name]) await admin.auth.admin.deleteUser(ids[name]);
   }

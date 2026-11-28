@@ -15,6 +15,57 @@ import { createPlaybackUrl } from "@/lib/media/actions";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 
+export type VocabWorkspaceMeta = {
+  exerciseId: string;
+  slug: string;
+  title: string;
+  instructions: string | null;
+  difficulty: string | null;
+  totalWords: number;
+};
+
+/**
+ * Loads minimal metadata for scored vocabulary game modes without shipping
+ * study_card meanings, headwords, or answer mappings to the browser.
+ */
+export async function loadVocabWorkspaceMeta(exerciseId: string): Promise<VocabWorkspaceMeta> {
+  await requireAuth();
+  if (!z.uuid().safeParse(exerciseId).success) notFound();
+
+  const supabase = await getSupabaseServerClient();
+  const { data: exercise, error: exerciseError } = await supabase
+    .from("exercises")
+    .select("id, slug, title, exercise_type, instructions, difficulty, is_published")
+    .eq("id", exerciseId)
+    .maybeSingle();
+
+  if (
+    exerciseError ||
+    !exercise ||
+    !exercise.is_published ||
+    exercise.exercise_type !== "vocab_deck"
+  ) {
+    notFound();
+  }
+
+  const { count, error: countError } = await supabase
+    .from("exercise_items")
+    .select("id", { count: "exact", head: true })
+    .eq("exercise_id", exercise.id)
+    .eq("item_kind", "study_card");
+
+  if (countError || !count) notFound();
+
+  return {
+    exerciseId: exercise.id,
+    slug: exercise.slug,
+    title: exercise.title,
+    instructions: exercise.instructions,
+    difficulty: exercise.difficulty,
+    totalWords: count,
+  };
+}
+
 export async function loadStructuredExercise(exerciseId: string): Promise<StructuredExercisePayload> {
   await requireAuth();
   if (!z.uuid().safeParse(exerciseId).success) notFound();

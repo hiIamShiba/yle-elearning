@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 type Row = Record<string, unknown>;
+const COURSE_ID = "00000000-0000-4000-8000-000000000001";
 const EX = "11111111-1111-4111-8111-111111111111";
 const A = "22222222-2222-4222-8222-222222222222";
 const B = "33333333-3333-4333-8333-333333333333";
@@ -43,26 +44,68 @@ function client(kind: string) {
   } };
 }
 const { submitDictation } = await import("@/features/exercises/dictation/actions");
-const submission = () => ({ exerciseId: EX, answers: [{ exerciseItemId: A, response: "one two" }] });
+const submission = () => ({
+  exerciseId: EX,
+  answers: [
+    { exerciseItemId: A, response: "one two" },
+    { exerciseItemId: B, response: "one two" },
+  ],
+});
 beforeEach(() => {
   vi.clearAllMocks(); auth.mockResolvedValue({ id: "session-user" }); writes = []; reads = []; failure = null; replay = null;
-  tables = { exercises: [{ id: EX, exercise_type: "dictation", is_published: true }], exercise_items: [{ id: B, exercise_id: EX, position: 2 }, { id: A, exercise_id: EX, position: 1 }], answer_keys: [A,B].map(id => ({ exercise_item_id: id, answer: { transcript: "one two" }, scoring_config: { mode: "word_accuracy", ignoreCase: true, ignorePunctuation: true } })) };
+  tables = {
+    exercises: [{ id: EX, course_id: COURSE_ID, exercise_type: "dictation", is_published: true }],
+    enrollments: [{ id: "enr-1", user_id: "session-user", course_id: COURSE_ID, status: "active" }],
+    exercise_items: [{ id: B, exercise_id: EX, position: 2 }, { id: A, exercise_id: EX, position: 1 }],
+    answer_keys: [A, B].map(id => ({ exercise_item_id: id, answer: { transcript: "one two" }, scoring_config: { mode: "word_accuracy", ignoreCase: true, ignorePunctuation: true } })),
+  };
 });
 describe("submitDictation", () => {
   it("propagates auth redirects before reads", async () => { auth.mockRejectedValue(new Error("REDIRECT")); await expect(submitDictation(submission())).rejects.toThrow("REDIRECT"); expect(reads).toEqual([]); });
   it("refuses foreign ids before service reads", async () => { const input = submission(); input.answers.push({exerciseItemId: FOREIGN, response: "x"}); expect((await submitDictation(input)).ok).toBe(false); expect(reads).not.toContain("admin:answer_keys"); expect(writes).toEqual([]); });
   it("grades all items in position order and persists only server grades and owner", async () => {
-    const input = {...submission(), user_id: "attacker", score: 999};
+    const input = {
+      exerciseId: EX,
+      answers: [
+        { exerciseItemId: A, response: "one two" },
+        { exerciseItemId: B, response: "one" },
+      ],
+      user_id: "attacker",
+      score: 999,
+    };
     const result = await submitDictation(input);
     expect(result.ok).toBe(true);
     if (!result.ok) return;
-    expect(result.score).toBe(0.5); expect(result.maxScore).toBe(1);
-    expect(result.items.map(i => [i.exerciseItemId,i.score,i.canonicalTranscript])).toEqual([[A,1,"one two"],[B,0,"one two"]]);
+    expect(result.score).toBe(0.75); expect(result.maxScore).toBe(1);
+    expect(result.items.map(i => [i.exerciseItemId,i.score,i.canonicalTranscript])).toEqual([[A,1,"one two"],[B,0.5,"one two"]]);
     expect(writes).toHaveLength(1);
     expect(writes[0]).toMatchObject({ operation: "rpc", table: "save_dictation_submission", value: {
-      p_user_id: "session-user", p_exercise_id: EX, p_result: { score: 0.5, maxScore: 1 },
-      p_answers: [{ exercise_item_id: A, response: {text: "one two"}, score: 1, is_correct: true, feedback: result.items[0].diff }, { exercise_item_id: B, response: {text: ""}, score: 0, is_correct: false, feedback: result.items[1].diff }],
+      p_user_id: "session-user", p_exercise_id: EX, p_result: { score: 0.75, maxScore: 1 },
+      p_answers: [
+        { exercise_item_id: A, response: {text: "one two"}, score: 1, is_correct: true, feedback: result.items[0].diff },
+        { exercise_item_id: B, response: {text: "one"}, score: 0.5, is_correct: false, feedback: result.items[1].diff },
+      ],
     } });
+  });
+  it("rejects missing or whitespace-only dictation items without revealing transcripts", async () => {
+    const input = submission();
+    input.answers[0].response = "   ";
+    const blankRes = await submitDictation(input);
+    expect(blankRes.ok).toBe(false);
+    expect(JSON.stringify(blankRes)).not.toContain("one two");
+    expect(writes).toEqual([]);
+
+    const partialRes = await submitDictation({ exerciseId: EX, answers: [{ exerciseItemId: A, response: "one two" }] });
+    expect(partialRes.ok).toBe(false);
+    expect(reads).not.toContain("admin:answer_keys");
+    expect(writes).toEqual([]);
+  });
+  it("requires active course enrollment before reading answer keys", async () => {
+    tables.enrollments = [];
+    const result = await submitDictation(submission());
+    expect(result.ok).toBe(false);
+    expect(reads).not.toContain("admin:answer_keys");
+    expect(writes).toEqual([]);
   });
   it("rejects inaccessible or mismatched assignments before reading answer keys", async () => {
     const request = { ...submission(), assignmentId: FOREIGN };
@@ -80,12 +123,16 @@ describe("submitDictation", () => {
     expect(await submitDictation({ ...submission(), submissionId: A })).toEqual(saved);
     expect(reads).not.toContain("admin:answer_keys");
   });
-  it("grades whitespace as zero", async () => { const input = submission(); input.answers[0].response = "   "; const r = await submitDictation(input); expect(r.ok && r.items[0].score).toBe(0); });
   it.each(["duplicate", "too long", "too many", "bad id"])("rejects %s input", async reason => { const input = submission(); if(reason === "duplicate") input.answers.push(input.answers[0]); if(reason === "too long") input.answers[0].response = "x".repeat(5001); if(reason === "too many") input.answers = Array(201).fill(input.answers[0]); if(reason === "bad id") input.exerciseId = "bad"; expect((await submitDictation(input)).ok).toBe(false); expect(writes).toEqual([]); });
   it.each(["invisible", "unpublished", "wrong type", "no items", "missing key", "invalid key", "invalid config"])("refuses %s", async reason => { if(reason === "invisible") tables.exercises = []; if(reason === "unpublished") tables.exercises[0].is_published = false; if(reason === "wrong type") tables.exercises[0].exercise_type = "other"; if(reason === "no items") tables.exercise_items = []; if(reason === "missing key") tables.answer_keys.pop(); if(reason === "invalid key") tables.answer_keys[0].answer = {}; if(reason === "invalid config") tables.answer_keys[0].scoring_config = {}; expect((await submitDictation(submission())).ok).toBe(false); expect(writes).toEqual([]); });
   it.each(["rpc"])("does not return transcripts on %s failure", async stage => { failure = stage; const result = await submitDictation(submission()); expect(result.ok).toBe(false); expect(JSON.stringify(result)).not.toContain("one two"); });
   it.each(["session:exercises", "session:exercise_items", "admin:answer_keys"])("refuses read failure at %s without writes", async stage => { failure = stage; const result = await submitDictation(submission()); expect(result.ok).toBe(false); expect(writes).toEqual([]); expect(JSON.stringify(result)).not.toContain("one two"); });
-  it("preserves full precision when averaging item grades", async () => { tables.answer_keys[0].answer = { transcript: "one two three" }; const result = await submitDictation(submission()); expect(result.ok && result.score).toBe((2 / 3) / 2); expect(writes[0].value).toMatchObject({ p_result: { score: (2 / 3) / 2 } }); });
+  it("preserves full precision when averaging item grades", async () => {
+    tables.answer_keys[0].answer = { transcript: "one two three" };
+    const result = await submitDictation(submission());
+    expect(result.ok && result.score).toBe((2 / 3 + 1) / 2);
+    expect(writes[0].value).toMatchObject({ p_result: { score: (2 / 3 + 1) / 2 } });
+  });
   it("logs save failures without responses or transcripts", async () => {
     const log = vi.spyOn(console, "error").mockImplementation(() => {});
     failure = "rpc";

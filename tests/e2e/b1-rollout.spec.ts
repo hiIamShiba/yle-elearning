@@ -133,6 +133,12 @@ test.describe("B1 Preliminary full rollout acceptance and isolation", () => {
       if (link.error) throw link.error;
     }
 
+    await db.from("teacher_courses").insert({ teacher_id: teacherId, course_id: courseId });
+    await db.from("enrollments").insert([
+      { user_id: learnerAId, course_id: courseId, status: "active" },
+      { user_id: learnerBId, course_id: courseId, status: "active" },
+    ]);
+
     const contentRoot = join(process.cwd(), "content", "b1-preliminary");
 
     // 1. Vocabulary deck (2 distinct cards for concise rollout coverage).
@@ -265,6 +271,7 @@ test.describe("B1 Preliminary full rollout acceptance and isolation", () => {
     const dictEx = await db
       .from("exercises")
       .insert({
+        course_id: courseId,
         skill_id: skillMap.get("LISTENING")!,
         created_by: teacherId,
         slug: `e2e-rollout-dictation-${stamp}`,
@@ -308,9 +315,12 @@ test.describe("B1 Preliminary full rollout acceptance and isolation", () => {
       .insert({
         user_id: learnerAId,
         exercise_id: legacyDictationId,
+        course_id: courseId,
         score: 2,
         max_score: 2,
         submitted_at: new Date(Date.now() - 60_000).toISOString(),
+        is_completed: true,
+        review_unlocked: true,
       })
       .select("id")
       .single();
@@ -323,9 +333,15 @@ test.describe("B1 Preliminary full rollout acceptance and isolation", () => {
       response: { text: "Hello world." },
       is_correct: true,
       score: 1,
-      feedback: { referenceWords: 2, correctWords: 2, matchedWords: 2 },
+      feedback: null,
     });
     if (legacyAns.error) throw legacyAns.error;
+
+    await db.from("attempt_item_reviews").insert({
+      attempt_id: legacyAttemptId,
+      exercise_item_id: dictItem.data.id,
+      feedback: [{ type: "correct", expected: "Hello" }, { type: "correct", expected: "world." }],
+    });
   });
 
   test.afterAll(async () => {
@@ -348,6 +364,7 @@ test.describe("B1 Preliminary full rollout acceptance and isolation", () => {
   test("navigates all 4 B1 skills, preserves legacy dictation & dashboard accuracy, and isolates learners", async ({
     page,
   }) => {
+    test.setTimeout(90_000);
     const wavBytes = createSilentWavBuffer(4);
     await page.route(new RegExp(`(${listeningSlug}|${courseSlug}).*\\.png(\\?|$)`, "i"), async (route) => {
       await route.fulfill({
