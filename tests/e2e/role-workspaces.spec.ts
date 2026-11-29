@@ -261,6 +261,7 @@ test.describe("role workspaces, admin rosters, reports, preview, and B1 assignme
     await expect(page.getByRole("cell", { name: "Assignment", exact: true }).first()).toBeVisible();
     await page.getByRole("link", { name: "Inspect" }).first().click();
     await expect(page).toHaveURL(new RegExp(`/teacher/results/${attemptId}$`));
+    await expect(page.getByText("Option: opt-b")).toBeVisible();
 
     // Unrelated Teacher B cannot see Course Alpha's results or open that attempt detail
     await page.context().clearCookies();

@@ -23,5 +23,6 @@ export const provisionStudentSchema = z.object({
 
 export const retryEnrollmentSchema = z.object({
   userId: z.uuid(),
+  email: z.string().trim().email("Enter a valid email address.").max(254).optional(),
   courseIds: z.array(z.uuid()).min(1, "Select at least one remaining course."),
 });

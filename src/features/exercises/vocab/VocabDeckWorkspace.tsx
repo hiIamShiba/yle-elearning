@@ -58,7 +58,20 @@ export function VocabDeckWorkspace({
   const [studyNotice, setStudyNotice] = useState<string | null>(null);
 
   // Server-backed scored game state
-  const [round, setRound] = useState<StartVocabRoundResult | null>(initialRound);
+  const [round, setRound] = useState<StartVocabRoundResult | null>(() => {
+    if (initialRound) return initialRound;
+    if (initialMode === "choose-meaning" && vocabMeta && !vocabMeta.chooseMeaningEligible) {
+      return {
+        ok: true,
+        eligible: false,
+        reason:
+          vocabMeta.chooseMeaningReason ??
+          "This deck needs at least two distinct Vietnamese meanings for Choose the meaning. Use Flashcards or Type the word instead.",
+      };
+    }
+    return null;
+  });
+  const autoStartedRef = useRef(false);
   const [chooseIdx, setChooseIdx] = useState(0);
   const [chooseSelections, setChooseSelections] = useState<Record<string, string>>({});
   const [chooseSaved, setChooseSaved] = useState<SubmitVocabResult | null>(null);
@@ -237,6 +250,17 @@ export function VocabDeckWorkspace({
     },
     [activeTypeRound, typeIdx, typeInput, typeResponses, typeSaved],
   );
+
+  useEffect(() => {
+    if (
+      (initialMode === "choose-meaning" || initialMode === "type-word") &&
+      round === null &&
+      !autoStartedRef.current
+    ) {
+      autoStartedRef.current = true;
+      startServerRound(initialMode === "choose-meaning" ? "choose_meaning" : "type_word");
+    }
+  }, [initialMode, round, startServerRound]);
 
   useEffect(() => {
     if (initialMode === "type-word" && activeTypeRound && !typeSaved) {
@@ -469,6 +493,19 @@ export function VocabDeckWorkspace({
 
       {initialMode === "choose-meaning" && (
         <section className="space-y-5" aria-label="Choose the meaning">
+          {!round && (
+            <div className="rounded-xl border bg-card p-6 flex items-center justify-between gap-4">
+              <p className="text-sm text-muted-foreground">
+                {pending ? "Starting round…" : "Ready to begin this vocabulary round."}
+              </p>
+              {!pending && (
+                <Button type="button" onClick={() => startServerRound("choose_meaning")}>
+                  Start round
+                </Button>
+              )}
+            </div>
+          )}
+
           {round && !round.ok && (
             <p role="alert" className="rounded-lg bg-destructive/10 p-4 text-sm text-destructive">
               {round.error}
@@ -606,6 +643,19 @@ export function VocabDeckWorkspace({
 
       {initialMode === "type-word" && (
         <section className="space-y-5" aria-label="Type the word">
+          {!round && (
+            <div className="rounded-xl border bg-card p-6 flex items-center justify-between gap-4">
+              <p className="text-sm text-muted-foreground">
+                {pending ? "Starting round…" : "Ready to begin this vocabulary round."}
+              </p>
+              {!pending && (
+                <Button type="button" onClick={() => startServerRound("type_word")}>
+                  Start round
+                </Button>
+              )}
+            </div>
+          )}
+
           {round && !round.ok && (
             <p role="alert" className="rounded-lg bg-destructive/10 p-4 text-sm text-destructive">
               {round.error}

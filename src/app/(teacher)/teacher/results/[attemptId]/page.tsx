@@ -9,7 +9,10 @@ function formatStudentResponse(response: unknown): string {
   if (!response || typeof response !== "object") return "—";
   const record = response as Record<string, unknown>;
   if (typeof record.text === "string") return record.text || "—";
-  if (typeof record.selectedOptionId === "string") return `Option: ${record.selectedOptionId}`;
+  if (typeof record.optionId === "string" && record.optionId.trim()) return `Option: ${record.optionId}`;
+  if (typeof record.selectedOptionId === "string" && record.selectedOptionId.trim()) {
+    return `Option: ${record.selectedOptionId}`;
+  }
   if (typeof record.selectedLabel === "string") return record.selectedLabel;
   return JSON.stringify(response);
 }

@@ -114,13 +114,11 @@ export async function updateReportStatusAction(
   }
 
   const session = await getSupabaseServerClient();
-  const nowIso = new Date().toISOString();
   const updateFields =
     parsed.data.status === "acknowledged"
-      ? { status: "acknowledged", acknowledged_at: nowIso }
+      ? { status: "acknowledged" }
       : {
           status: "resolved",
-          resolved_at: nowIso,
           ...(parsed.data.resolutionNote ? { resolution_note: parsed.data.resolutionNote } : {}),
         };
 

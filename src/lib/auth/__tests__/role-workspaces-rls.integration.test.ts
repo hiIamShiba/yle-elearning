@@ -369,24 +369,41 @@ describe.skipIf(!RUN)("role workspaces & course-scoped RLS", () => {
     expect((await teacherB.from("exercise_reports").select("id").eq("id", ids.reportA)).data).toEqual([]);
     expect((await teacherB.from("exercise_reports").update({ status: "acknowledged" }).eq("id", ids.reportA).select("id")).data).toEqual([]);
 
-    // Intended teacher acknowledges and resolves.
+    // Direct updates to timestamp columns are denied by column-level UPDATE grants (42501).
+    const forgedAckTs = await teacherA1
+      .from("exercise_reports")
+      .update({ acknowledged_at: "2020-01-01T00:00:00Z" })
+      .eq("id", ids.reportA);
+    expect(forgedAckTs.error?.code).toBe("42501");
+
+    const forgedResTs = await adminUser
+      .from("exercise_reports")
+      .update({ resolved_at: "2020-01-01T00:00:00Z" })
+      .eq("id", ids.reportA);
+    expect(forgedResTs.error?.code).toBe("42501");
+
+    // Intended teacher acknowledges and resolves; trigger populates acknowledged_at and resolved_at.
     const ackRes = await teacherA1
       .from("exercise_reports")
       .update({ status: "acknowledged" })
       .eq("id", ids.reportA)
-      .select("status")
+      .select("status, acknowledged_at, resolved_at")
       .single();
     expect(ackRes.error).toBeNull();
     expect(ackRes.data?.status).toBe("acknowledged");
+    expect(ackRes.data?.acknowledged_at).toBeTruthy();
+    expect(ackRes.data?.resolved_at).toBeNull();
 
     const resRes = await teacherA1
       .from("exercise_reports")
       .update({ status: "resolved", resolution_note: "Fixed typo." })
       .eq("id", ids.reportA)
-      .select("status")
+      .select("status, acknowledged_at, resolved_at")
       .single();
     expect(resRes.error).toBeNull();
     expect(resRes.data?.status).toBe("resolved");
+    expect(resRes.data?.acknowledged_at).toBeTruthy();
+    expect(resRes.data?.resolved_at).toBeTruthy();
   });
 
   it("scopes classroom_course_results and classroom_student_attempt_detail across courses and roles", async () => {

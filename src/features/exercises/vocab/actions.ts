@@ -13,15 +13,18 @@ import {
   normalizeMeaning,
   type VocabCard,
 } from "@/features/exercises/vocab/games";
+import { getCompletedExerciseVersionAttempt } from "@/lib/auth/course-access";
 import { requireAuth } from "@/lib/auth/require-auth";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 import type { Json } from "@/lib/supabase/database.types";
+
+const ROUND_SIZE = 10;
 
 const startRoundSchema = z.object({
   exerciseId: z.uuid(),
   assignmentId: z.uuid().nullable().optional(),
   gameMode: z.enum(["choose_meaning", "type_word"]),
-  cardIds: z.array(z.uuid()).max(100).optional(),
+  cardIds: z.array(z.uuid()).min(1).max(100).optional(),
 });
 
 const submitRoundSchema = z.object({
@@ -171,7 +174,12 @@ export async function startVocabGameRoundAction(input: unknown): Promise<StartVo
       .select("id, exercise_id, group_id, classroom_groups!inner(course_id)")
       .eq("id", assignmentId)
       .maybeSingle();
-    if (!assignment || assignment.exercise_id !== exercise.id) {
+    const groupCourseId = assignment?.classroom_groups
+      ? Array.isArray(assignment.classroom_groups)
+        ? assignment.classroom_groups[0]?.course_id
+        : assignment.classroom_groups.course_id
+      : undefined;
+    if (!assignment || assignment.exercise_id !== exercise.id || groupCourseId !== exercise.course_id) {
       return { ok: false, error: "Assignment unavailable." };
     }
     const { data: member } = await admin
@@ -188,8 +196,32 @@ export async function startVocabGameRoundAction(input: unknown): Promise<StartVo
   const cards = await loadVocabCardsAsService(admin, exercise.id);
   if (!cards?.length) return { ok: false, error: "Vocabulary deck has invalid card data." };
 
+  let uniqueCardIds: string[] | undefined;
+  if (cardIds) {
+    uniqueCardIds = [...new Set(cardIds)];
+    const cardIdSet = new Set(cards.map((card) => card.id));
+    if (uniqueCardIds.some((id) => !cardIdSet.has(id))) {
+      return { ok: false, error: "Invalid vocabulary cards selected." };
+    }
+    const requiredRoundSize = Math.min(cards.length, ROUND_SIZE);
+    if (uniqueCardIds.length < requiredRoundSize) {
+      const priorCompletion = await getCompletedExerciseVersionAttempt(
+        user.id,
+        exercise.id,
+        exercise.content_revision,
+        admin,
+      );
+      if (!priorCompletion) {
+        return {
+          ok: false,
+          error: `Select at least ${requiredRoundSize} card(s) to complete a full round first.`,
+        };
+      }
+    }
+  }
+
   if (gameMode === "choose_meaning") {
-    const round = buildChooseMeaningRound(cards, { cardIds, roundSize: 10 });
+    const round = buildChooseMeaningRound(cards, { cardIds: uniqueCardIds, roundSize: ROUND_SIZE });
     if (!round.eligible) {
       return { ok: true, eligible: false, reason: round.reason };
     }
@@ -253,7 +285,7 @@ export async function startVocabGameRoundAction(input: unknown): Promise<StartVo
     };
   }
 
-  const questions = buildTypeWordRound(cards, { cardIds, roundSize: 10 });
+  const questions = buildTypeWordRound(cards, { cardIds: uniqueCardIds, roundSize: ROUND_SIZE });
   if (!questions.length) {
     return { ok: false, error: "No vocabulary cards available for this round." };
   }
@@ -406,17 +438,11 @@ export async function submitVocabGameResult(input: unknown): Promise<SubmitVocab
         : {};
 
     const gradedItems: GradedVocabItem[] = [];
-    const answerRows: Array<{
-      attempt_id: string;
+    const rpcAnswers: Array<{
       exercise_item_id: string;
       response: Exclude<Json, null>;
       score: number;
       is_correct: boolean;
-      feedback: null;
-    }> = [];
-    const reviewRows: Array<{
-      attempt_id: string;
-      exercise_item_id: string;
       feedback: Exclude<Json, null>;
     }> = [];
 
@@ -442,17 +468,11 @@ export async function submitVocabGameResult(input: unknown): Promise<SubmitVocab
           expectedLabel: promptCard.meaningVi,
           acceptedAnswers: [promptCard.meaningVi],
         });
-        answerRows.push({
-          attempt_id: attemptId,
+        rpcAnswers.push({
           exercise_item_id: promptCard.id,
           response: { optionId: chosenCard.meaningVi },
           score,
           is_correct: isCorrect,
-          feedback: null,
-        });
-        reviewRows.push({
-          attempt_id: attemptId,
-          exercise_item_id: promptCard.id,
           feedback: {
             mode: "exact_option",
             selectedOptionId: chosenCard.meaningVi,
@@ -475,17 +495,11 @@ export async function submitVocabGameResult(input: unknown): Promise<SubmitVocab
           expectedLabel: promptCard.headword,
           acceptedAnswers,
         });
-        answerRows.push({
-          attempt_id: attemptId,
+        rpcAnswers.push({
           exercise_item_id: promptCard.id,
           response: { text: rawText },
           score,
           is_correct: isCorrect,
-          feedback: null,
-        });
-        reviewRows.push({
-          attempt_id: attemptId,
-          exercise_item_id: promptCard.id,
           feedback: {
             mode: "normalized_text",
             responseText: rawText,
@@ -506,66 +520,23 @@ export async function submitVocabGameResult(input: unknown): Promise<SubmitVocab
       items: gradedItems,
     };
 
-    const { error: ansError } = await admin
-      .from("attempt_answers")
-      .upsert(answerRows, { onConflict: "attempt_id,exercise_item_id" });
-    if (ansError) return failure("Could not save your vocabulary round.");
+    const { data: committed, error: rpcError } = await admin.rpc("commit_vocab_game_submission", {
+      p_attempt_id: attemptId,
+      p_user_id: user.id,
+      p_request: { gameMode: session.game_mode, responses } as Exclude<Json, null>,
+      p_result: result as Exclude<Json, null>,
+      p_answers: rpcAnswers as unknown as Json,
+      p_score: score,
+      p_max_score: maxScore,
+    });
 
-    const { error: revError } = await admin
-      .from("attempt_item_reviews")
-      .upsert(reviewRows, { onConflict: "attempt_id,exercise_item_id" });
-    if (revError) return failure("Could not save your vocabulary round.");
-
-    const nowIso = new Date().toISOString();
-    const { error: updError } = await admin
-      .from("attempts")
-      .update({
-        course_id: exercise.course_id,
-        submitted_at: nowIso,
-        score,
-        max_score: maxScore,
-        finalization_reason: "manual",
-        is_completed: true,
-        review_unlocked: true,
-        completion_evidence: {
-          mode: "vocab_game",
-          gameMode: session.game_mode,
-          roundCount: requiredIds.length,
-        } as Json,
-      })
-      .eq("id", attemptId)
-      .is("submitted_at", null);
-
-    if (updError) return failure("Could not save your vocabulary round.");
-
-    await admin.from("exercise_completions").upsert(
-      {
-        user_id: user.id,
-        exercise_id: exercise.id,
-        course_id: exercise.course_id,
-        exercise_version: attempt.exercise_version || exercise.content_revision,
-        first_attempt_id: attemptId,
-        latest_attempt_id: attemptId,
-        completed_at: nowIso,
-      },
-      { onConflict: "user_id,exercise_id,exercise_version" },
-    );
-
-    await admin.from("exercise_submission_receipts").upsert(
-      {
-        submission_id: attemptId,
-        user_id: user.id,
-        exercise_id: exercise.id,
-        assignment_id: attempt.assignment_id,
-        request: { gameMode: session.game_mode, responses } as Exclude<Json, null>,
-        result: result as Exclude<Json, null>,
-      },
-      { onConflict: "submission_id" },
-    );
+    if (rpcError) {
+      return failure("Could not save your vocabulary round.");
+    }
 
     revalidatePath("/dashboard");
     revalidatePath("/history");
-    return result;
+    return (committed ?? result) as Extract<SubmitVocabResult, { ok: true }>;
   } catch {
     return failure("Could not save your vocabulary round.");
   }

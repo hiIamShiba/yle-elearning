@@ -15,7 +15,6 @@ import {
 import { TimedTestRunner } from "@/features/exercises/test-runner/TimedTestRunner";
 import { loadActiveTimedAttempt } from "@/features/exercises/test-runner/lifecycle";
 import { VocabDeckWorkspace, type VocabMode } from "@/features/exercises/vocab/VocabDeckWorkspace";
-import { startVocabGameRoundAction } from "@/features/exercises/vocab/actions";
 import { getCompletedExerciseVersionAttempt } from "@/lib/auth/course-access";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
@@ -99,18 +98,12 @@ export async function renderExerciseRunner(args: {
     }
 
     const vocabMeta = await loadVocabWorkspaceMeta(args.exerciseId);
-    const initialRound = await startVocabGameRoundAction({
-      exerciseId: exercise.id,
-      assignmentId: args.assignmentId ?? null,
-      gameMode: mode === "choose-meaning" ? "choose_meaning" : "type_word",
-    });
 
     return (
       <VocabDeckWorkspace
         key={`${exercise.id}:${mode}`}
         vocabMeta={vocabMeta}
         initialMode={mode}
-        initialRound={initialRound}
         assignmentId={args.assignmentId ?? null}
         previousReviewAttemptId={previousReviewAttemptId}
       />

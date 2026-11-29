@@ -25,6 +25,7 @@ let courseId = "";
 let skillListening = "";
 let skillGrammar = "";
 let skillReading = "";
+let skillVocabulary = "";
 const createdSkills: string[] = [];
 
 let dictationExId = "";
@@ -39,6 +40,9 @@ let lessonItemId = "";
 
 let readingExId = "";
 let readingItems: string[] = [];
+
+let vocabExId = "";
+let vocabItems: string[] = [];
 
 async function ensureSkill(code: string, name: string): Promise<string> {
   const existing = await db.from("skills").select("id").eq("code", code).maybeSingle();
@@ -84,11 +88,13 @@ beforeAll(async () => {
   skillListening = await ensureSkill("LISTENING", "Listening");
   skillGrammar = await ensureSkill("GRAMMAR", "Grammar");
   skillReading = await ensureSkill("READING", "Reading");
+  skillVocabulary = await ensureSkill("VOCABULARY", "Vocabulary");
 
   await db.from("course_skills").insert([
     { course_id: courseId, skill_id: skillListening },
     { course_id: courseId, skill_id: skillGrammar },
     { course_id: courseId, skill_id: skillReading },
+    { course_id: courseId, skill_id: skillVocabulary },
   ]);
   await db.from("teacher_courses").insert({ teacher_id: teacherId, course_id: courseId });
   await db.from("enrollments").insert({ user_id: studentId, course_id: courseId, status: "active" });
@@ -302,12 +308,70 @@ beforeAll(async () => {
     })),
   );
   await db.from("exercises").update({ is_published: true }).eq("id", readingExId);
+
+  // 5. Scored vocab_deck (3 study_card items)
+  const vocabRes = await db
+    .from("exercises")
+    .insert({
+      course_id: courseId,
+      skill_id: skillVocabulary,
+      slug: `r6-vocab-${stamp}`,
+      title: "R6 Vocab Deck",
+      exercise_type: "vocab_deck",
+      permission_status: "owned",
+      source_provider: "original",
+      created_by: teacherId,
+      is_published: false,
+    })
+    .select("id")
+    .single();
+  if (vocabRes.error) throw vocabRes.error;
+  vocabExId = vocabRes.data.id;
+  const vPart = await db
+    .from("exercise_parts")
+    .insert({ exercise_id: vocabExId, part_key: "deck", position: 1, title: "Deck", stimulus: { kind: "none" } })
+    .select("id")
+    .single();
+  if (vPart.error) throw vPart.error;
+  const vItems = await db
+    .from("exercise_items")
+    .insert([
+      {
+        exercise_id: vocabExId,
+        part_id: vPart.data.id,
+        stable_key: "v-1",
+        position: 1,
+        item_kind: "study_card",
+        content: { kind: "study_card", headword: "apple", meaningVi: "táo" },
+      },
+      {
+        exercise_id: vocabExId,
+        part_id: vPart.data.id,
+        stable_key: "v-2",
+        position: 2,
+        item_kind: "study_card",
+        content: { kind: "study_card", headword: "book", meaningVi: "sách" },
+      },
+      {
+        exercise_id: vocabExId,
+        part_id: vPart.data.id,
+        stable_key: "v-3",
+        position: 3,
+        item_kind: "study_card",
+        content: { kind: "study_card", headword: "cat", meaningVi: "mèo" },
+      },
+    ])
+    .select("id, position")
+    .order("position");
+  if (vItems.error) throw vItems.error;
+  vocabItems = vItems.data.map((i) => i.id);
+  await db.from("exercises").update({ is_published: true }).eq("id", vocabExId);
 }, 60_000);
 
 afterAll(async () => {
   if (!RUN || !db) return;
   if (studentId) await db.from("attempts").delete().eq("user_id", studentId);
-  for (const exId of [dictationExId, bankExId, lessonExId, readingExId].filter(Boolean)) {
+  for (const exId of [dictationExId, bankExId, lessonExId, readingExId, vocabExId].filter(Boolean)) {
     await db.from("exercises").delete().eq("id", exId);
   }
   if (courseId) await db.from("courses").delete().eq("id", courseId);
@@ -549,5 +613,120 @@ describe.skipIf(!RUN)("R6 first completion & answer release", () => {
     expect(finRes.error).toBeNull();
     expect((await studentClient.from("attempt_item_reviews").select("exercise_item_id").eq("attempt_id", attemptId)).data).toHaveLength(1);
     expect((await studentClient.from("exercise_completions").select("exercise_version").eq("exercise_id", readingExId)).data).toEqual([{ exercise_version: readingRev }]);
+  });
+
+  it("commits scored vocab rounds atomically via commit_vocab_game_submission and preserves first_attempt_id", async () => {
+    const vocabRev = (await db.from("exercises").select("content_revision").eq("id", vocabExId).single()).data!.content_revision;
+
+    const createRound = async (promptIds: string[]) => {
+      const att = await db
+        .from("attempts")
+        .insert({
+          user_id: studentId,
+          exercise_id: vocabExId,
+          course_id: courseId,
+          exercise_version: vocabRev,
+          is_completed: false,
+          review_unlocked: false,
+          metadata: { runner: "vocab_game", gameMode: "type_word" },
+        })
+        .select("id")
+        .single();
+      if (att.error) throw att.error;
+      const sess = await db.from("vocab_game_sessions").insert({
+        attempt_id: att.data.id,
+        user_id: studentId,
+        exercise_id: vocabExId,
+        game_mode: "type_word",
+        prompt_item_ids: promptIds,
+        option_mappings: {},
+      });
+      if (sess.error) throw sess.error;
+      return att.data.id;
+    };
+
+    const attempt1Id = await createRound(vocabItems);
+    const partialCommit = await db.rpc("commit_vocab_game_submission", {
+      p_attempt_id: attempt1Id,
+      p_user_id: studentId,
+      p_request: { gameMode: "type_word" } as Json,
+      p_result: { ok: true, attemptId: attempt1Id, score: 1, maxScore: 3, items: [] } as Json,
+      p_answers: [
+        {
+          exercise_item_id: vocabItems[0],
+          response: { text: "apple" },
+          score: 1,
+          is_correct: true,
+          feedback: { mode: "normalized_text" },
+        },
+      ] as Json,
+      p_score: 1,
+      p_max_score: 3,
+    });
+    expect(partialCommit.error).not.toBeNull();
+    expect((await studentClient.from("attempt_item_reviews").select("exercise_item_id").eq("attempt_id", attempt1Id)).data).toEqual([]);
+
+    const fullAnswers = vocabItems.map((id) => ({
+      exercise_item_id: id,
+      response: { text: "answer" },
+      score: 1,
+      is_correct: true,
+      feedback: { mode: "normalized_text", acceptedAnswers: ["answer"] },
+    }));
+    const receipt1 = { ok: true, attemptId: attempt1Id, score: 3, maxScore: 3, items: [] };
+
+    const commit1 = await db.rpc("commit_vocab_game_submission", {
+      p_attempt_id: attempt1Id,
+      p_user_id: studentId,
+      p_request: { gameMode: "type_word" } as Json,
+      p_result: receipt1 as Json,
+      p_answers: fullAnswers as Json,
+      p_score: 3,
+      p_max_score: 3,
+    });
+    expect(commit1.error).toBeNull();
+    expect(commit1.data).toEqual(receipt1);
+
+    // Replay returns saved receipt idempotently
+    const replay1 = await db.rpc("commit_vocab_game_submission", {
+      p_attempt_id: attempt1Id,
+      p_user_id: studentId,
+      p_request: { gameMode: "type_word" } as Json,
+      p_result: { ok: true, attemptId: attempt1Id, score: 0, maxScore: 3, items: [] } as Json,
+      p_answers: fullAnswers as Json,
+      p_score: 0,
+      p_max_score: 3,
+    });
+    expect(replay1.error).toBeNull();
+    expect(replay1.data).toEqual(receipt1);
+
+    // attempt_answers.feedback stays null & studentClient can read unlocked attempt_item_reviews
+    const rawAns = await db.from("attempt_answers").select("feedback").eq("attempt_id", attempt1Id);
+    expect(rawAns.data?.every((row) => row.feedback === null)).toBe(true);
+    expect((await studentClient.from("attempt_item_reviews").select("exercise_item_id").eq("attempt_id", attempt1Id)).data).toHaveLength(3);
+
+    // Second completed round preserves first_attempt_id and updates latest_attempt_id
+    const attempt2Id = await createRound([vocabItems[0]]);
+    const commit2 = await db.rpc("commit_vocab_game_submission", {
+      p_attempt_id: attempt2Id,
+      p_user_id: studentId,
+      p_request: { gameMode: "type_word" } as Json,
+      p_result: { ok: true, attemptId: attempt2Id, score: 1, maxScore: 1, items: [] } as Json,
+      p_answers: [fullAnswers[0]] as Json,
+      p_score: 1,
+      p_max_score: 1,
+    });
+    expect(commit2.error).toBeNull();
+
+    const comp = await studentClient
+      .from("exercise_completions")
+      .select("first_attempt_id, latest_attempt_id, exercise_version")
+      .eq("exercise_id", vocabExId)
+      .single();
+    expect(comp.data).toEqual({
+      first_attempt_id: attempt1Id,
+      latest_attempt_id: attempt2Id,
+      exercise_version: vocabRev,
+    });
   });
 });

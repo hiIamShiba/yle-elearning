@@ -61,4 +61,30 @@ describe("isQualifyingLegacyAttempt", () => {
       }),
     ).toBe(true);
   });
+
+  it("accepts both optionId and selectedOptionId for legacy MCQ responses and rejects blank values", () => {
+    expect(
+      isQualifyingLegacyAttempt({
+        submittedAt: "2026-11-28T06:17:43Z",
+        exerciseType: "grammar_bank",
+        requiredItemIds: ["item-1", "item-2"],
+        answers: [
+          { exercise_item_id: "item-1", response: { optionId: "opt-a" }, feedback: {} },
+          { exercise_item_id: "item-2", response: { selectedOptionId: "opt-b" }, feedback: {} },
+        ],
+      }),
+    ).toBe(true);
+
+    expect(
+      isQualifyingLegacyAttempt({
+        submittedAt: "2026-11-28T06:17:43Z",
+        exerciseType: "grammar_bank",
+        requiredItemIds: ["item-1", "item-2"],
+        answers: [
+          { exercise_item_id: "item-1", response: { optionId: "   " }, feedback: {} },
+          { exercise_item_id: "item-2", response: { selectedOptionId: "" }, feedback: {} },
+        ],
+      }),
+    ).toBe(false);
+  });
 });
