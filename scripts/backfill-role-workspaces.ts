@@ -75,9 +75,11 @@ export function isQualifyingLegacyAttempt(args: {
       return false;
     }
     const r = ans.response as Record<string, unknown>;
-    const hasOption = typeof r.optionId === "string" && r.optionId.trim().length > 0;
+    const hasOptionId = typeof r.optionId === "string" && r.optionId.trim().length > 0;
+    const hasSelectedOptionId =
+      typeof r.selectedOptionId === "string" && r.selectedOptionId.trim().length > 0;
     const hasText = typeof r.text === "string" && r.text.trim().length > 0;
-    return hasOption || hasText;
+    return hasOptionId || hasSelectedOptionId || hasText;
   });
 }
 
@@ -98,6 +100,7 @@ export async function runRoleWorkspacesBackfill(
     attemptsRes,
     answersRes,
     reviewsRes,
+    completionsRes,
   ] = await Promise.all([
     db.from("courses").select("id, slug, name, is_published"),
     db.from("course_skills").select("course_id, skill_id"),
@@ -111,6 +114,7 @@ export async function runRoleWorkspacesBackfill(
     db.from("attempts").select("id, user_id, exercise_id, course_id, submitted_at, is_completed, review_unlocked, exercise_version"),
     db.from("attempt_answers").select("attempt_id, exercise_item_id, response, feedback"),
     db.from("attempt_item_reviews").select("attempt_id, exercise_item_id"),
+    db.from("exercise_completions").select("id, user_id, exercise_id, exercise_version, first_attempt_id"),
   ]);
 
   for (const res of [
@@ -126,6 +130,7 @@ export async function runRoleWorkspacesBackfill(
     attemptsRes,
     answersRes,
     reviewsRes,
+    completionsRes,
   ]) {
     if (res.error) throw res.error;
   }
@@ -142,6 +147,7 @@ export async function runRoleWorkspacesBackfill(
   const attempts = attemptsRes.data ?? [];
   const answers = answersRes.data ?? [];
   const existingReviews = reviewsRes.data ?? [];
+  const existingCompletions = completionsRes.data ?? [];
 
   const defaultCourse =
     courses.find((c) => c.slug === "b1-preliminary") ?? (courses.length === 1 ? courses[0] : undefined);
@@ -298,12 +304,21 @@ export async function runRoleWorkspacesBackfill(
   }
 
   const existingReviewKeys = new Set(existingReviews.map((r) => `${r.attempt_id}:${r.exercise_item_id}`));
+  const completionByKey = new Map(
+    existingCompletions.map((c) => [`${c.user_id}:${c.exercise_id}:${c.exercise_version}`, c]),
+  );
   const exerciseById = new Map(exercises.map((e) => [e.id, e]));
+  const chronologicalAttempts = [...attempts].sort((a, b) => {
+    const aTime = a.submitted_at ? Date.parse(a.submitted_at) : Number.MAX_SAFE_INTEGER;
+    const bTime = b.submitted_at ? Date.parse(b.submitted_at) : Number.MAX_SAFE_INTEGER;
+    if (aTime !== bTime) return aTime - bTime;
+    return a.id.localeCompare(b.id);
+  });
 
   let attemptsQualifyingLegacy = 0;
   let attemptsPartialLegacy = 0;
 
-  for (const attempt of attempts) {
+  for (const attempt of chronologicalAttempts) {
     const ex = exerciseById.get(attempt.exercise_id);
     const resolvedCourseId = attempt.course_id ?? exerciseCourseMap.get(attempt.exercise_id) ?? null;
     const attemptAnswers = answersByAttempt.get(attempt.id) ?? [];
@@ -357,19 +372,34 @@ export async function runRoleWorkspacesBackfill(
           existingReviewKeys.add(`${attempt.id}:${ans.exercise_item_id}`);
         }
 
-        const { error: compErr } = await db.from("exercise_completions").upsert(
-          {
-            user_id: attempt.user_id,
-            exercise_id: attempt.exercise_id,
-            course_id: resolvedCourseId,
-            exercise_version: nextVersion,
-            first_attempt_id: attempt.id,
-            latest_attempt_id: attempt.id,
-            completed_at: attempt.submitted_at ?? new Date().toISOString(),
-          },
-          { onConflict: "user_id,exercise_id,exercise_version" },
-        );
-        if (compErr) throw compErr;
+        const compKey = `${attempt.user_id}:${attempt.exercise_id}:${nextVersion}`;
+        const existingComp = completionByKey.get(compKey);
+        if (existingComp) {
+          const { error: compErr } = await db
+            .from("exercise_completions")
+            .update({
+              course_id: resolvedCourseId,
+              latest_attempt_id: attempt.id,
+            })
+            .eq("id", existingComp.id);
+          if (compErr) throw compErr;
+        } else {
+          const { data: insertedComp, error: compErr } = await db
+            .from("exercise_completions")
+            .insert({
+              user_id: attempt.user_id,
+              exercise_id: attempt.exercise_id,
+              course_id: resolvedCourseId,
+              exercise_version: nextVersion,
+              first_attempt_id: attempt.id,
+              latest_attempt_id: attempt.id,
+              completed_at: attempt.submitted_at ?? new Date().toISOString(),
+            })
+            .select("id, user_id, exercise_id, exercise_version, first_attempt_id")
+            .single();
+          if (compErr) throw compErr;
+          if (insertedComp) completionByKey.set(compKey, insertedComp);
+        }
       }
     }
   }

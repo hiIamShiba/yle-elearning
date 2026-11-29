@@ -337,8 +337,10 @@ export async function retryStudentEnrollmentsAction(
 ): Promise<AdminRosterState> {
   await requireRole("admin");
 
+  const rawEmail = String(formData.get("email") ?? "").trim();
   const parsed = retryEnrollmentSchema.safeParse({
     userId: formData.get("userId"),
+    ...(rawEmail ? { email: rawEmail } : {}),
     courseIds: [...new Set(formData.getAll("courseIds").map((entry) => String(entry)))],
   });
   if (!parsed.success) {
@@ -374,7 +376,7 @@ export async function retryStudentEnrollmentsAction(
       error: "Some enrollments still failed. Please retry.",
       partial: {
         userId: parsed.data.userId,
-        email: String(formData.get("email") ?? ""),
+        email: parsed.data.email ?? "",
         enrolledCourseIds,
         failedCourseIds,
       },

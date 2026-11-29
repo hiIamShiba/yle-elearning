@@ -45,7 +45,7 @@ export default async function TeacherPage() {
         <section aria-labelledby="exercise-library-heading" className="min-w-0">
           <div className="mb-4">
             <h2 id="exercise-library-heading" className="text-xl font-semibold tracking-tight">Exercise library</h2>
-            <p className="mt-1 text-sm text-muted-foreground">{profile.role === "admin" ? "All exercises" : "Exercises you created"}. Drafts are visible only to staff.</p>
+            <p className="mt-1 text-sm text-muted-foreground">{profile.role === "admin" ? "All exercises" : "Exercises in your assigned courses"}. Drafts are visible only to staff.</p>
           </div>
           {exercises.length ? (
             <ul className="divide-y overflow-hidden rounded-xl border bg-card">

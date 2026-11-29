@@ -10,6 +10,7 @@ import type {
   StructuredExercisePayload,
 } from "@/features/exercises/contracts/types";
 import { isKnownExerciseType, type StructuredExerciseType } from "@/features/exercises/registry";
+import { normalizeMeaning } from "@/features/exercises/vocab/games";
 import { requireAuth } from "@/lib/auth/require-auth";
 import { createPlaybackUrl } from "@/lib/media/actions";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
@@ -22,6 +23,8 @@ export type VocabWorkspaceMeta = {
   instructions: string | null;
   difficulty: string | null;
   totalWords: number;
+  chooseMeaningEligible: boolean;
+  chooseMeaningReason: string | null;
 };
 
 /**
@@ -48,13 +51,25 @@ export async function loadVocabWorkspaceMeta(exerciseId: string): Promise<VocabW
     notFound();
   }
 
-  const { count, error: countError } = await supabase
+  const { data: rawItems, error: itemsError } = await supabase
     .from("exercise_items")
-    .select("id", { count: "exact", head: true })
+    .select("id, content")
     .eq("exercise_id", exercise.id)
     .eq("item_kind", "study_card");
 
-  if (countError || !count) notFound();
+  if (itemsError || !rawItems?.length) notFound();
+
+  const distinctMeanings = new Set<string>();
+  for (const row of rawItems) {
+    const parsed = itemContentSchema.safeParse(row.content);
+    if (parsed.success && parsed.data.kind === "study_card") {
+      distinctMeanings.add(normalizeMeaning(parsed.data.meaningVi));
+    }
+  }
+  const chooseMeaningEligible = distinctMeanings.size >= 2;
+  const chooseMeaningReason = chooseMeaningEligible
+    ? null
+    : "This deck needs at least two distinct Vietnamese meanings for Choose the meaning. Use Flashcards or Type the word instead.";
 
   return {
     exerciseId: exercise.id,
@@ -62,7 +77,9 @@ export async function loadVocabWorkspaceMeta(exerciseId: string): Promise<VocabW
     title: exercise.title,
     instructions: exercise.instructions,
     difficulty: exercise.difficulty,
-    totalWords: count,
+    totalWords: rawItems.length,
+    chooseMeaningEligible,
+    chooseMeaningReason,
   };
 }
 
