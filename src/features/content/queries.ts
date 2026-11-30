@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { cache } from "react";
 import { canStaffManageCourse, getAuthorizedCourseIds } from "@/lib/auth/course-access";
 import { requireRole } from "@/lib/auth/require-role";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
@@ -6,7 +7,7 @@ import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 export async function contentCatalog() {
   const profile = await requireRole("teacher", "admin");
   const db = getSupabaseAdminClient();
-  const assignedCourseIds = await getAuthorizedCourseIds(profile, db);
+  const assignedCourseIds = profile.role === "teacher" ? await getAuthorizedCourseIds(profile, db) : [];
 
   if (profile.role === "teacher" && !assignedCourseIds.length) {
     const skills = await db.from("skills").select("id, code, name").order("name");
@@ -60,13 +61,13 @@ export async function contentCatalog() {
   };
 }
 
-export async function managedExercise(exerciseId: string) {
+export const managedExercise = cache(async (exerciseId: string) => {
   const profile = await requireRole("teacher", "admin");
   const db = getSupabaseAdminClient();
   const { data: exercise, error } = await db
     .from("exercises")
     .select(
-      "id, title, slug, course_id, skill_id, exercise_type, instructions, difficulty, source_provider, source_url, permission_status, content_version, attribution, content_revision, is_published, created_by",
+      "id, title, slug, course_id, skill_id, exercise_type, instructions, difficulty, source_provider, source_url, permission_status, content_version, attribution, content_revision, is_published, created_by, courses(name), skills(name)",
     )
     .eq("id", exerciseId)
     .maybeSingle();
@@ -74,7 +75,7 @@ export async function managedExercise(exerciseId: string) {
   if (error) throw new Error("Exercise could not be loaded.");
   if (!exercise || !(await canStaffManageCourse(profile, exercise.course_id, db))) notFound();
   return { profile, db, exercise };
-}
+});
 
 export async function structuredExerciseSummary(exerciseId: string) {
   const { db, exercise } = await managedExercise(exerciseId);

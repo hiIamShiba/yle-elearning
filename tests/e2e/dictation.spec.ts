@@ -362,21 +362,23 @@ test.describe("dictation against live services", () => {
       a.play = () => { tracked.playCalls++; return realPlay(); };
       Object.assign(window, { detachedDictationAudio: tracked });
     });
-    await interceptActions(page, async route => { held = true; await gate.wait; await route.continue().catch(() => {}); });
+    const delivered = barrier();
+    await interceptActions(page, async route => {
+      const response = await route.fetch();
+      held = true;
+      await gate.wait;
+      // Navigation may cancel the original request before the renewal response arrives.
+      await route.fulfill({ response }).catch(() => {});
+      delivered.release();
+    });
     try {
       await page.getByRole("button", { name: "Play", exact: true }).first().click();
       await expect.poll(() => held, { timeout: 30_000 }).toBe(true);
-      // Next exposes its real App Router for debugging in the configured dev server.
-      // The retained audio reference also proves this is the same document, not a reload.
-      await page.evaluate(() => {
-        const next = (window as unknown as { next?: { router?: { push: (url: string) => void } } }).next;
-        if (!next?.router) throw new Error("Next dev App Router unavailable for client navigation");
-        next.router.push("/dashboard");
-      });
+      await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Overview" }).click();
       await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible({ timeout: 30_000 });
       await expect(page.locator("audio")).toHaveCount(0);
-      const response = page.waitForResponse(r => r.request().method() === "POST" && !!r.request().headers()["next-action"]);
-      gate.release(); await (await response).finished();
+      gate.release();
+      await delivered.wait;
       const state = await page.evaluate(async () => {
         await new Promise(resolve => setTimeout(resolve, 600));
         await new Promise(requestAnimationFrame);

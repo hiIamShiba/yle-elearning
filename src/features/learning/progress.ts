@@ -8,7 +8,46 @@ export type LearningAttempt = {
   is_completed?: boolean;
   review_unlocked?: boolean;
   exercise_version?: number;
+  assignment_id?: string | null;
 };
+
+export type LearningExerciseCompletion = {
+  exercise_id: string;
+  exercise_version: number;
+  latest_attempt_id: string;
+};
+
+export function summarizeExercisePractice(
+  attempts: LearningAttempt[],
+  completions: LearningExerciseCompletion[],
+  exerciseVersions: ReadonlyMap<string, number>,
+) {
+  const completionIds = new Set(completions.map((completion) => completion.latest_attempt_id));
+  const practice = new Map<string, { latestResult?: LearningAttempt; latestDraft?: LearningAttempt }>();
+
+  for (const attempt of attempts) {
+    if (attempt.exercise_version !== exerciseVersions.get(attempt.exercise_id)) continue;
+    const state = practice.get(attempt.exercise_id) ?? {};
+    practice.set(attempt.exercise_id, state);
+
+    if (isAttemptCompleted(attempt) && attempt.review_unlocked && attempt.submitted_at) {
+      const latest = state.latestResult;
+      if (
+        !latest?.submitted_at || attempt.submitted_at > latest.submitted_at ||
+        (attempt.submitted_at === latest.submitted_at && completionIds.has(attempt.id))
+      ) {
+        state.latestResult = attempt;
+      }
+    } else if (
+      !attempt.assignment_id && !attempt.submitted_at &&
+      (!state.latestDraft || attempt.started_at > state.latestDraft.started_at)
+    ) {
+      state.latestDraft = attempt;
+    }
+  }
+
+  return practice;
+}
 
 export function isAttemptCompleted(attempt: Pick<LearningAttempt, "submitted_at" | "is_completed">): boolean {
   if (typeof attempt.is_completed === "boolean") {

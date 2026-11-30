@@ -442,8 +442,14 @@ test.describe("B1 Preliminary full rollout acceptance and isolation", () => {
     await page.getByRole("button", { name: "Start test" }).click();
     await page.getByLabel("A. Anton has to check his sister knows about the arrangements for getting home.").check();
     await page.getByRole("button", { name: "Submit test" }).first().click();
-    await page.getByRole("link", { name: "View saved result" }).click();
+    await page.getByRole("link", { name: "View latest result" }).click();
     await expect(page).toHaveURL(/\/history\/[a-f0-9-]+$/);
+    const resultStimulus = page.locator("details").filter({ hasText: "Part 1: Signs, Notices & Short Messages" });
+    await expect(resultStimulus).toBeVisible();
+    await resultStimulus.locator("summary").click();
+    await expect(resultStimulus).toContainText("From: Mum · To: Anton");
+    const firstAnswer = page.getByRole("article").filter({ has: page.getByRole("heading", { name: "Item 1", exact: true }) });
+    await expect(firstAnswer.getByText("A. Anton has to check his sister knows about the arrangements for getting home.", { exact: true })).toHaveCount(2);
     const learnerAReadingHistoryUrl = page.url();
     const learnerAReadingAttemptId = learnerAReadingHistoryUrl.split("/").pop()!;
 

@@ -99,6 +99,27 @@ test.describe("student learning and saved progress", () => {
     await expect(page.getByText("80%", { exact: true })).toBeVisible();
   });
 
+  test("can reach older attempts beyond the first history page", async ({ page }) => {
+    const db = admin();
+    const inserted = await db.from("attempts").insert(Array.from({ length: 31 }, () => ({
+      user_id: fixture.users[1], exercise_id: fixture.exercise, course_id: fixture.course,
+      submitted_at: new Date().toISOString(), is_completed: true, score: 1, max_score: 1,
+    }))).select("id");
+    if (inserted.error) throw inserted.error;
+    try {
+      await login(page, 1);
+      await page.goto("/history");
+      await expect(page.getByRole("link", { name: "View result" })).toHaveCount(30);
+      await page.getByRole("link", { name: "Older attempts" }).click();
+      await expect(page.getByRole("link", { name: "View result" })).toHaveCount(1);
+      await page.getByRole("link", { name: "Newer attempts" }).click();
+      await expect(page.getByRole("link", { name: "View result" })).toHaveCount(30);
+    } finally {
+      const removed = await db.from("attempts").delete().in("id", inserted.data.map(row => row.id));
+      if (removed.error) throw removed.error;
+    }
+  });
+
   test("keeps another student's history private", async ({ page }) => {
     await login(page, 1);
     await page.goto("/history");

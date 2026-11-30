@@ -641,6 +641,38 @@ export async function findVisibleAsset(
   return row ? { id: row.id, durationMs: row.duration_ms } : null;
 }
 
+// Cap filter size so large exercises keep the PostgREST request URL within proxy limits.
+const MEDIA_READ_BATCH_SIZE = 100;
+
+async function readAssetBatches<T>(
+  assetIds: readonly string[],
+  query: (ids: string[]) => PromiseLike<PostgrestResponse<T>>,
+): Promise<T[]> {
+  const ids = [...new Set(assetIds)];
+  const rows: T[] = [];
+  for (let start = 0; start < ids.length; start += MEDIA_READ_BATCH_SIZE) {
+    const { data, error } = await query(ids.slice(start, start + MEDIA_READ_BATCH_SIZE));
+    if (error) throw error;
+    rows.push(...data);
+  }
+  return rows;
+}
+
+export async function findVisibleAssets(assetIds: readonly string[]) {
+  const db = await getSupabaseServerClient();
+  return readAssetBatches(assetIds, (ids) =>
+    db.from("media_assets").select("id, duration_ms").in("id", ids),
+  );
+}
+
+/** The caller must authorize every supplied ID before using the service role. */
+export async function readPlaybackAssetsAsService(assetIds: readonly string[]) {
+  const admin = getSupabaseAdminClient();
+  return readAssetBatches(assetIds, (ids) =>
+    admin.from("media_assets").select("id, object_key, duration_ms, upload_state").in("id", ids),
+  );
+}
+
 /**
  * Reads an asset's finalize columns through the **service role**.
  *

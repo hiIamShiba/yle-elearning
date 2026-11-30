@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { PendingLink as Link } from "@/components/pending-link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import type {
@@ -398,7 +398,7 @@ export function TimedTestRunner({
                 href={`/history/${previousReviewAttemptId}`}
                 className="inline-block text-xs font-medium text-primary underline underline-offset-4"
               >
-                View previous completed review
+                View latest result
               </Link>
             )}
           </div>
@@ -522,7 +522,7 @@ export function TimedTestRunner({
               href={`/history/${result.attemptId}`}
               className="inline-flex min-h-10 items-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90"
             >
-              View saved result
+              View latest result
             </Link>
             <Button
               type="button"

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { attemptPercentage, progressLabel, summarizeProgress, summarizeStudyProgress, type LearningAttempt } from "@/features/learning/progress";
+import { attemptPercentage, progressLabel, summarizeExercisePractice, summarizeProgress, summarizeStudyProgress, type LearningAttempt } from "@/features/learning/progress";
 
 function attempt(exercise: string, score: number | null, submitted = true): LearningAttempt {
   return { id: crypto.randomUUID(), exercise_id: exercise, score, max_score: 1, started_at: "2026-11-01T12:00:00Z", submitted_at: submitted ? "2026-11-01T12:01:00Z" : null };
@@ -42,5 +42,20 @@ describe("saved learning progress", () => {
     });
     expect(progressLabel(undefined, true)).toBe("Studied");
     expect(summarizeProgress([{ ...attempt("self-check-only", 0, true), max_score: 0 }]).average).toBeNull();
+  });
+
+  it("preserves the latest verified result beside a newer retry for the same revision", () => {
+    const legacy = { ...attempt("lesson", 1), id: "legacy", exercise_version: 2, review_unlocked: true };
+    const latest = { ...legacy, id: "latest", submitted_at: "2026-11-01T12:02:00Z", assignment_id: "assignment" };
+    const draft = { ...attempt("lesson", null, false), exercise_version: 2, started_at: "2026-11-01T12:03:00Z" };
+    const assignedDraft = { ...draft, id: "assigned-draft", assignment_id: "assignment", started_at: "2026-11-01T12:04:00Z" };
+    const locked = { ...latest, id: "locked", review_unlocked: false, submitted_at: "2026-11-01T12:05:00Z" };
+    const completions = [{ exercise_id: "lesson", exercise_version: 2, latest_attempt_id: locked.id }];
+    const rows = [latest, draft, assignedDraft, legacy, locked];
+
+    expect(summarizeExercisePractice([legacy], [], new Map([["lesson", 2]])).get("lesson")?.latestResult).toEqual(legacy);
+    expect(summarizeExercisePractice(rows, completions, new Map([["lesson", 2], ["study-only", 1 as const]])))
+      .toEqual(new Map([["lesson", { latestResult: latest, latestDraft: draft }]]));
+    expect(summarizeExercisePractice(rows, completions, new Map([["lesson", 3]]))).toEqual(new Map());
   });
 });

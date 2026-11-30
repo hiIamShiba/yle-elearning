@@ -182,6 +182,12 @@ answered_at TIMESTAMPTZ
 UNIQUE (attempt_id, exercise_item_id)
 ```
 
+### Saved answer reviews
+
+Grading writes private per-item feedback to `attempt_item_reviews.feedback` in the same transaction that finalizes the attempt. New reviews can include the original question, exercise position, choices, shared part stimulus and media identifiers. Dictation reviews retain the transcript and word-level differences. Vocabulary reviews use the options generated for the learner's round. Media identifiers are resolved to short-lived URLs under the current session when a review opens.
+
+The saved result page checks ownership, completion and review release before loading this context. A legacy review can use verifiable text from the matching published revision. When original context is missing, the page preserves the saved response and grading evidence.
+
 ## 2. Ownership and authorization
 
 Students can read only their own:

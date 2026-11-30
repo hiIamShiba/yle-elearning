@@ -131,7 +131,23 @@ test.describe("role workspaces, admin rosters, reports, preview, and B1 assignme
     for (const uid of createdUserIds) await db.auth.admin.deleteUser(uid);
   });
 
-  test("admin assigns teacher, enrolls & provisions student, sends exercise report, and previews read-only", async ({ page }) => {
+  test("About links each role to its workspace", async ({ page }) => {
+    for (const [email, home] of [[adminEmail, "/admin"], [teacherAEmail, "/teacher"], [existingStudentEmail, "/dashboard"]]) {
+      await signIn(page, email);
+      await expect(page).toHaveURL(new RegExp(home + "$"));
+      await page.goto("/about");
+      await expect(page.locator("header a")).toHaveAttribute("href", home);
+      const back = page.getByRole("link", { name: "Back to workspace" });
+      await expect(back).toHaveAttribute("href", home);
+      await back.click();
+      await page.getByRole("button", { name: "Sign out" }).click();
+      await expect(page).toHaveURL(/\/login$/);
+    }
+    await page.goto("/about");
+    await expect(page.getByRole("link", { name: "Sign in" })).toBeVisible();
+  });
+
+  test("admin assigns teacher, enrolls & provisions student, sends exercise report, and previews read-only", async ({ page, browser }) => {
     test.setTimeout(120_000);
     await signIn(page, adminEmail);
     await expect(page).toHaveURL(/\/admin$/, { timeout: 30_000 });
@@ -168,10 +184,20 @@ test.describe("role workspaces, admin rosters, reports, preview, and B1 assignme
     await expect(page.getByText(new RegExp(`Student account ${provisionedEmail} created and enrolled`))).toBeVisible();
 
     // Admin submits exercise report for Teacher A without altering publication
+    const teacherSession = await browser.newContext({ baseURL: new URL(page.url()).origin });
+    const teacherPage = await teacherSession.newPage();
+    await signIn(teacherPage, teacherAEmail);
+    await expect(teacherPage).toHaveURL(/\/teacher$/);
+    const teacherNav = teacherPage.getByRole("navigation", { name: "Main navigation" });
+    await expect(teacherNav.getByRole("link", { name: "Reports inbox", exact: true })).toBeVisible();
     await page.goto(`/teacher/exercises/${readingExId}`);
     await page.getByLabel("Reason for report").fill("Check passage 1 punctuation");
     await page.getByRole("button", { name: "Send report to teacher" }).click();
     await expect(page.getByText("Report sent to the teacher's inbox.")).toBeVisible();
+    await teacherPage.bringToFront();
+    await teacherPage.evaluate(() => window.dispatchEvent(new Event("focus")));
+    await expect(teacherNav.getByRole("link", { name: /Reports inbox.*1 unresolved report/ })).toBeVisible();
+    await teacherSession.close();
 
     // Admin staff preview: grading key hidden by default, toggle reveals key, zero learner rows
     await page.getByRole("link", { name: "Open staff preview" }).click();
@@ -186,6 +212,15 @@ test.describe("role workspaces, admin rosters, reports, preview, and B1 assignme
     expect(attCount).toBe(0);
   });
 
+  test("another teacher's report is excluded from the inbox badge", async ({ page }) => {
+    const countResponse = page.waitForResponse(response =>
+      response.request().method() === "HEAD" && new URL(response.url()).pathname.endsWith("/exercise_reports"),
+    );
+    await signIn(page, teacherBEmail);
+    expect((await countResponse).ok()).toBe(true);
+    await expect(page.getByRole("navigation").getByRole("link", { name: "Reports inbox", exact: true })).toBeVisible();
+  });
+
   test("teacher resolves report, creates course-scoped assignment, student completes with R6 release, and staff inspect results", async ({ page }) => {
     test.setTimeout(120_000);
     // Sign in as Teacher A -> lands on /teacher, blocked from /admin
@@ -196,14 +231,23 @@ test.describe("role workspaces, admin rosters, reports, preview, and B1 assignme
 
     // Acknowledge and resolve report in /teacher/reports
     await page.goto("/teacher/reports");
+    const nav = page.getByRole("navigation", { name: "Main navigation" });
+    const badge = nav.getByRole("link", { name: /Reports inbox.*1 unresolved report/ });
+    await expect(badge).toBeVisible();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await nav.getByRole("button", { name: "Navigation menu" }).click();
+    await expect(badge).toBeVisible();
+    await page.setViewportSize({ width: 1280, height: 900 });
     await expect(page.getByText("Check passage 1 punctuation")).toBeVisible();
     await page.getByRole("link", { name: "Open", exact: true }).first().click();
     await expect(page).toHaveURL(/\/teacher\/reports\/[a-f0-9-]+$/);
     await page.getByRole("button", { name: "Acknowledge report" }).click();
     await expect(page.getByText(/acknowledged/i).first()).toBeVisible();
+    await expect(badge).toBeVisible();
     await page.getByLabel(/Resolution note/).fill("Verified passage punctuation");
     await page.getByRole("button", { name: "Mark resolved" }).click();
     await expect(page.getByText("This report is resolved.")).toBeVisible();
+    await expect(nav.getByRole("link", { name: "Reports inbox", exact: true })).toBeVisible();
 
     // Teacher creates a course group in Course Alpha, adds provisioned student, assigns B1 Reading exercise
     await page.goto("/teacher/groups");
@@ -244,8 +288,8 @@ test.describe("role workspaces, admin rosters, reports, preview, and B1 assignme
     await page.getByRole("button", { name: "Submit test" }).first().click();
 
     // Review unlocks and persists across reload & saved result view
-    await expect(page.getByRole("link", { name: "View saved result" })).toBeVisible({ timeout: 30_000 });
-    await page.getByRole("link", { name: "View saved result" }).click();
+    await expect(page.getByRole("link", { name: "View latest result" })).toBeVisible({ timeout: 30_000 });
+    await page.getByRole("link", { name: "View latest result" }).click();
     await expect(page).toHaveURL(/\/history\/[a-f0-9-]+$/);
     const attemptUrl = page.url();
     const attemptId = attemptUrl.split("/").pop()!;

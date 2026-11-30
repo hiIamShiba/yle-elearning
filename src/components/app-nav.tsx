@@ -1,12 +1,13 @@
 "use client";
 
-import Link from "next/link";
+import { PendingLink as Link } from "@/components/pending-link";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 import { Icon, type IconName } from "@/components/ui/icon";
 import type { Role } from "@/types/common";
+import { ReportCount } from "@/features/reports/report-count";
 
-export function AppNav({ role }: { role: Role }) {
+export function AppNav({ role, userId }: { role: Role; userId: string }) {
   const pathname = usePathname();
   const [menu, setMenu] = useState({ open: false, pathname });
   const toggle = useRef<HTMLButtonElement>(null);
@@ -106,6 +107,7 @@ export function AppNav({ role }: { role: Role }) {
                 >
                   <Icon name={icon} className="size-[18px]" />
                   {label}
+                  {href === "/teacher/reports" && <ReportCount key={userId} recipientId={userId} />}
                 </Link>
               ))}
             </div>

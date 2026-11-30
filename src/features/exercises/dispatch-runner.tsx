@@ -15,7 +15,6 @@ import {
 import { TimedTestRunner } from "@/features/exercises/test-runner/TimedTestRunner";
 import { loadActiveTimedAttempt } from "@/features/exercises/test-runner/lifecycle";
 import { VocabDeckWorkspace, type VocabMode } from "@/features/exercises/vocab/VocabDeckWorkspace";
-import { getCompletedExerciseVersionAttempt } from "@/lib/auth/course-access";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -62,16 +61,26 @@ export async function renderExerciseRunner(args: {
   if (error || !exercise || !exercise.is_published || !exercise.course_id) notFound();
 
   const admin = getSupabaseAdminClient();
-  const previousCompletion = await getCompletedExerciseVersionAttempt(
-    args.userId,
-    exercise.id,
-    exercise.content_revision,
-    admin,
-  );
-  const previousReviewAttemptId = previousCompletion?.latestAttemptId ?? null;
+  const reviewQuery = supabase
+    .from("attempts")
+    .select("id")
+    .eq("user_id", args.userId)
+    .eq("exercise_id", exercise.id)
+    .eq("exercise_version", exercise.content_revision)
+    .eq("is_completed", true)
+    .eq("review_unlocked", true)
+    .not("submitted_at", "is", null)
+    .order("submitted_at", { ascending: false })
+    .order("id")
+    .limit(1);
+  const previousReview = (args.assignmentId
+    ? reviewQuery.eq("assignment_id", args.assignmentId)
+    : reviewQuery).maybeSingle().then(({ data }) => data?.id ?? null);
 
   if (exercise.exercise_type === "dictation") {
-    const payload = await loadDictationExercise(args.exerciseId);
+    const [payload, previousReviewAttemptId] = await Promise.all([
+      loadDictationExercise(args.exerciseId), previousReview,
+    ]);
     return (
       <DictationExercise
         payload={payload}
@@ -85,7 +94,9 @@ export async function renderExerciseRunner(args: {
   if (exercise.exercise_type === "vocab_deck") {
     const mode = parseVocabMode(args.modeParam);
     if (mode === "flashcards") {
-      const payload = await loadStructuredExercise(args.exerciseId);
+      const [payload, previousReviewAttemptId] = await Promise.all([
+        loadStructuredExercise(args.exerciseId), previousReview,
+      ]);
       return (
         <VocabDeckWorkspace
           key={`${exercise.id}:${mode}`}
@@ -97,7 +108,9 @@ export async function renderExerciseRunner(args: {
       );
     }
 
-    const vocabMeta = await loadVocabWorkspaceMeta(args.exerciseId);
+    const [vocabMeta, previousReviewAttemptId] = await Promise.all([
+      loadVocabWorkspaceMeta(args.exerciseId), previousReview,
+    ]);
 
     return (
       <VocabDeckWorkspace
@@ -110,7 +123,25 @@ export async function renderExerciseRunner(args: {
     );
   }
 
-  const payload = await loadStructuredExercise(args.exerciseId);
+  const [payload, previousReviewAttemptId] = await Promise.all([
+    loadStructuredExercise(args.exerciseId), previousReview,
+  ]);
+
+  if (exercise.exercise_type === "reading_test" || exercise.exercise_type === "listening_test") {
+    const initialState = await loadActiveTimedAttempt(admin, {
+      userId: args.userId,
+      exerciseId: exercise.id,
+      assignmentId: args.assignmentId ?? null,
+    });
+    return (
+      <TimedTestRunner
+        payload={payload}
+        initialState={initialState}
+        assignmentId={args.assignmentId ?? null}
+        previousReviewAttemptId={previousReviewAttemptId}
+      />
+    );
+  }
 
   if (exercise.exercise_type === "grammar_lesson") {
     const linkedBankId = await resolveSiblingExerciseId(
@@ -154,22 +185,6 @@ export async function renderExerciseRunner(args: {
         payload={payload}
         linkedLessonId={linkedLessonId}
         initialDraft={rawDraft}
-        assignmentId={args.assignmentId ?? null}
-        previousReviewAttemptId={previousReviewAttemptId}
-      />
-    );
-  }
-
-  if (exercise.exercise_type === "reading_test" || exercise.exercise_type === "listening_test") {
-    const initialState = await loadActiveTimedAttempt(admin, {
-      userId: args.userId,
-      exerciseId: exercise.id,
-      assignmentId: args.assignmentId ?? null,
-    });
-    return (
-      <TimedTestRunner
-        payload={payload}
-        initialState={initialState}
         assignmentId={args.assignmentId ?? null}
         previousReviewAttemptId={previousReviewAttemptId}
       />

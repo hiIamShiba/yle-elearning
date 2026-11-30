@@ -7,6 +7,7 @@ import {
   gradeStructuredSubmission,
   type GradedStructuredItem,
 } from "@/features/exercises/grading/grade-item";
+import { loadStructuredReviewContexts, reviewItemColumns } from "@/features/learning/review-context-loader";
 import { requireAuth } from "@/lib/auth/require-auth";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 import type { Json } from "@/lib/supabase/database.types";
@@ -136,14 +137,14 @@ export async function submitStructuredExercise(input: unknown): Promise<SubmitSt
 
     const { data: items, error: itemsError } = await session
       .from("exercise_items")
-      .select("id, part_id, position, item_kind")
+      .select(reviewItemColumns)
       .eq("exercise_id", exercise.id)
       .order("position")
       .order("id");
     if (itemsError || !items?.length) return failure("Exercise unavailable.");
 
     const allGradableItems = items.filter(
-      (item): item is { id: string; part_id: string | null; position: number; item_kind: "question" | "self_check" } =>
+      (item): item is typeof item & { item_kind: "question" | "self_check" } =>
         item.item_kind === "question" || item.item_kind === "self_check",
     );
     if (!allGradableItems.length) {
@@ -210,6 +211,7 @@ export async function submitStructuredExercise(input: unknown): Promise<SubmitSt
       };
     });
 
+    const contexts = await loadStructuredReviewContexts(admin, exercise.id, items);
     const pAnswers = graded.items.map((item) => {
       const raw = responseMap.get(item.exerciseItemId);
       return {
@@ -220,7 +222,7 @@ export async function submitStructuredExercise(input: unknown): Promise<SubmitSt
         },
         score: item.score,
         is_correct: item.isCorrect,
-        feedback: item.feedback,
+        feedback: { ...item.feedback, context: contexts.get(item.exerciseItemId) },
       };
     });
 
@@ -360,7 +362,7 @@ export async function finalizeStructuredAttemptAction(
       await Promise.all([
         admin
           .from("exercise_items")
-          .select("id, part_id, position, item_kind")
+          .select(reviewItemColumns)
           .eq("exercise_id", exerciseId)
           .order("position")
           .order("id"),
@@ -390,7 +392,7 @@ export async function finalizeStructuredAttemptAction(
     }
 
     const gradableItems = items.filter(
-      (item): item is { id: string; part_id: string | null; position: number; item_kind: "question" | "self_check" } =>
+      (item): item is typeof item & { item_kind: "question" | "self_check" } =>
         item.item_kind === "question" || item.item_kind === "self_check",
     );
 
@@ -444,12 +446,13 @@ export async function finalizeStructuredAttemptAction(
       };
     });
 
+    const contexts = await loadStructuredReviewContexts(admin, exerciseId, items);
     const pAnswers = graded.items.map((item) => ({
       exercise_item_id: item.exerciseItemId,
       response: savedMap.get(item.exerciseItemId) ?? {},
       score: item.score,
       is_correct: item.isCorrect,
-      feedback: item.feedback,
+      feedback: { ...item.feedback, context: contexts.get(item.exerciseItemId) },
     }));
 
     const { data: committed, error: commitError } = await admin.rpc(

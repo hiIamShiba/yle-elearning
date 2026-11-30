@@ -205,7 +205,11 @@ describe.skipIf(!run)("persisted dictation regrading", () => {
     expect(grades.map(grade => grade.score)).toEqual([1 / 2, 1 / 2, 1 / 6]);
     grades.forEach((grade, index) => {
       expect(grade.score).toBe(ordered[index].score);
-      expect(grade.diff).toEqual(ordered[index].feedback);
+      expect(ordered[index].feedback).toMatchObject({
+        mode: "dictation",
+        diff: grade.diff,
+        context: { position: index + 1 },
+      });
     });
     expect(grades.reduce((sum, grade) => sum + grade.score, 0) / grades.length).toBe(attemptScore);
   });

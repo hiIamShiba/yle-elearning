@@ -43,7 +43,7 @@ export function UploadForm({ catalog }: { catalog: UploadCatalog }) {
 
   const [status, setStatus] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [pending, setPending] = useState(false);
+  const [phase, setPhase] = useState<string | null>(null);
   const [measuredDurationMs, setMeasuredDurationMs] = useState<number | null>(null);
 
   // Cascading filters, derived rather than stored. A second piece of state for "the skills in this
@@ -140,7 +140,7 @@ export function UploadForm({ catalog }: { catalog: UploadCatalog }) {
     // how that happens, so it is typed once.
     const mimeType = file.type;
 
-    setPending(true);
+    setPhase("Preparing upload…");
     setError(null);
     setStatus(null);
     setMeasuredDurationMs(null);
@@ -163,6 +163,7 @@ export function UploadForm({ catalog }: { catalog: UploadCatalog }) {
       // Straight to the bucket. No `credentials`, because the presigned query string is the
       // authorization and cookies must not travel to a third-party origin; no redirect follow,
       // because a redirect would replay the body against a URL that was not signed.
+      setPhase("Uploading recording…");
       const put = await fetch(requested.uploadUrl, {
         method: "PUT",
         headers: { "Content-Type": mimeType },
@@ -184,6 +185,7 @@ export function UploadForm({ catalog }: { catalog: UploadCatalog }) {
 
       const durationMs = await measureDurationMs(file);
 
+      setPhase("Finalizing recording…");
       const finalized = await finalizeUpload(
         requested.mediaAssetId,
         durationMs === null ? undefined : durationMs,
@@ -212,7 +214,7 @@ export function UploadForm({ catalog }: { catalog: UploadCatalog }) {
       // act on (spec §9).
       fail("The upload could not be completed. Please try again.");
     } finally {
-      setPending(false);
+      setPhase(null);
     }
   }
 
@@ -337,10 +339,10 @@ export function UploadForm({ catalog }: { catalog: UploadCatalog }) {
         data-testid="audio-submit"
         // Disabled rather than letting the submit reach the server when no exercise can be chosen:
         // the sentence above already says what is missing, and the round trip would only restate it.
-        disabled={pending || exerciseSlug === ""}
+        disabled={phase !== null || exerciseSlug === ""}
         className="w-full"
       >
-        {pending ? "Uploading…" : "Upload"}
+        {phase ?? "Upload"}
       </Button>
     </form>
   );

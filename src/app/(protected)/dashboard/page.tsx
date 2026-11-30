@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { PendingLink as Link } from "@/components/pending-link";
 import { redirect } from "next/navigation";
 import { Icon } from "@/components/ui/icon";
 import { RetryDictationLink } from "@/features/exercises/dictation/RetryDictationLink";
@@ -19,12 +19,27 @@ export default async function DashboardPage() {
   const [data, assignments] = await Promise.all([loadLearning(), studentAssignments()]);
   const progress = summarizeProgress(data.attempts);
   const next = data.exercises.find(exercise => !progress.byExercise.get(exercise.id)?.completed) ?? data.exercises[0];
-  const latestByAssignment = new Map<string, (typeof data.attempts)[number]>();
+  type Attempt = (typeof data.attempts)[number];
+  const latestByAssignment = new Map<string, Attempt>();
+  const latestReviewByAssignment = new Map<string, Attempt>();
+  const draftByAssignment = new Map<string, Attempt>();
+  const exerciseVersions = new Map(data.exercises.map(exercise => [exercise.id, exercise.content_revision]));
   for (const attempt of data.attempts) {
-    if (!attempt.assignment_id || !isAttemptCompleted(attempt) || !attempt.submitted_at) continue;
-    const previous = latestByAssignment.get(attempt.assignment_id);
-    if (!previous?.submitted_at || attempt.submitted_at > previous.submitted_at) {
-      latestByAssignment.set(attempt.assignment_id, attempt);
+    const assignmentId = attempt.assignment_id;
+    if (!assignmentId) continue;
+    const matchesVersion = exerciseVersions.get(attempt.exercise_id) === attempt.exercise_version;
+    if (isAttemptCompleted(attempt) && attempt.submitted_at) {
+      const previous = latestByAssignment.get(assignmentId);
+      if (!previous?.submitted_at || attempt.submitted_at > previous.submitted_at) {
+        latestByAssignment.set(assignmentId, attempt);
+      }
+      const priorReview = latestReviewByAssignment.get(assignmentId);
+      if ((matchesVersion || !exerciseVersions.has(attempt.exercise_id)) && attempt.review_unlocked &&
+        (!priorReview?.submitted_at || attempt.submitted_at > priorReview.submitted_at)) {
+        latestReviewByAssignment.set(assignmentId, attempt);
+      }
+    } else if (matchesVersion && !attempt.submitted_at && !draftByAssignment.has(assignmentId)) {
+      draftByAssignment.set(assignmentId, attempt);
     }
   }
   const studyByExercise = new Set(data.studyCompletions.map(item => item.exercise_id));
@@ -39,22 +54,26 @@ export default async function DashboardPage() {
       <ul className="divide-y rounded-xl border bg-card">
         {assignments.map(assignment => {
           const latest = latestByAssignment.get(assignment.id);
+          const review = latestReviewByAssignment.get(assignment.id);
+          const draft = draftByAssignment.get(assignment.id);
+          const continuing = Boolean(draft && (!latest?.submitted_at || draft.started_at > latest.submitted_at));
+          const percentage = latest ? attemptPercentage(latest) : null;
           const studiedOnly = !latest && studyByExercise.has(assignment.exercise_id);
           const statusLabel = latest
-            ? `Submitted · ${attemptPercentage(latest)}%`
+            ? percentage === null ? "Submitted" : `Submitted · ${percentage}%`
             : studiedOnly
               ? "Study completed (scored check awaiting)"
               : "Awaiting submission";
-          const actionLabel = latest ? "Retry assignment" : "Start assignment";
+          const actionLabel = continuing ? "Continue assignment" : latest ? "Retry assignment" : "Start assignment";
           return <li key={assignment.id} className="flex flex-wrap items-center justify-between gap-4 p-5">
             <div>
               <p className="font-medium">{assignment.title ?? "Exercise withdrawn"}</p>
               <p className="text-sm text-muted-foreground">{statusLabel}</p>
             </div>
-            {assignment.title && (latest && assignment.exercise_type === "dictation"
+            {assignment.title && (latest && !continuing && assignment.exercise_type === "dictation"
               ? <RetryDictationLink href={`/assignments/${assignment.id}`} className={actionClass}>{actionLabel}</RetryDictationLink>
               : <Link href={`/assignments/${assignment.id}`} className={actionClass}>{actionLabel}</Link>)}
-            {latest && <Link href={`/history/${latest.id}`} className="text-sm text-primary underline">View saved result</Link>}
+            {review && <Link href={`/history/${review.id}`} className="text-sm text-primary underline">View latest result</Link>}
           </li>;
         })}
       </ul>

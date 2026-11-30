@@ -14,6 +14,7 @@ import {
   type VocabCard,
 } from "@/features/exercises/vocab/games";
 import { getCompletedExerciseVersionAttempt } from "@/lib/auth/course-access";
+import type { ReviewContext } from "@/features/learning/review-context";
 import { requireAuth } from "@/lib/auth/require-auth";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 import type { Json } from "@/lib/supabase/database.types";
@@ -386,7 +387,7 @@ export async function submitVocabGameResult(input: unknown): Promise<SubmitVocab
       .eq("attempt_id", attemptId)
       .maybeSingle();
 
-    if (sessionError || !session || session.user_id !== user.id) {
+    if (sessionError || !session || session.user_id !== user.id || session.exercise_id !== attempt.exercise_id) {
       return failure("Vocabulary round session not found.");
     }
 
@@ -403,6 +404,10 @@ export async function submitVocabGameResult(input: unknown): Promise<SubmitVocab
       exercise.exercise_type !== "vocab_deck"
     ) {
       return failure("Vocabulary deck unavailable.");
+    }
+
+    if (exercise.content_revision !== attempt.exercise_version) {
+      return failure("This deck was updated after your round started. Start a new round.");
     }
 
     const { data: enrollment } = await admin
@@ -446,13 +451,24 @@ export async function submitVocabGameResult(input: unknown): Promise<SubmitVocab
       feedback: Exclude<Json, null>;
     }> = [];
 
-    for (const itemId of requiredIds) {
+    for (const [index, itemId] of requiredIds.entries()) {
       const promptCard = cardById.get(itemId);
       const entry = responseByItem.get(itemId)!;
       if (!promptCard) return failure("Invalid item in vocabulary round.");
 
+      const context: ReviewContext = {
+        position: index + 1,
+        prompt: session.game_mode === "choose_meaning" ? "Choose the meaning" : "Type the English word",
+        stem: session.game_mode === "choose_meaning" ? promptCard.headword : promptCard.meaningVi,
+        guidance: promptCard.partOfSpeech,
+      };
+
       if (session.game_mode === "choose_meaning") {
         const mapping = optionMappings[itemId] ?? {};
+        context.options = Object.entries(mapping).flatMap(([id, cardId]) => {
+          const card = cardById.get(cardId);
+          return card ? [{ id, label: card.meaningVi }] : [];
+        });
         const mappedCardId = entry.selectedOptionId ? mapping[entry.selectedOptionId] : undefined;
         const chosenCard = mappedCardId ? cardById.get(mappedCardId) : undefined;
         if (!chosenCard) {
@@ -478,6 +494,7 @@ export async function submitVocabGameResult(input: unknown): Promise<SubmitVocab
             selectedOptionId: chosenCard.meaningVi,
             correctOptionId: promptCard.meaningVi,
             explanation: promptCard.headword,
+            context,
           },
         });
       } else {
@@ -505,6 +522,7 @@ export async function submitVocabGameResult(input: unknown): Promise<SubmitVocab
             responseText: rawText,
             acceptedAnswers,
             explanation: promptCard.meaningVi,
+            context,
           },
         });
       }

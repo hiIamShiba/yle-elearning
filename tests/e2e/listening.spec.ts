@@ -303,7 +303,7 @@ test.describe("L01 listening paper end-to-end flow", () => {
     await expect(page.getByText("3 / 25")).toBeVisible();
     await expect(page.getByText("Answered: 3 · Unanswered: 22")).toBeVisible();
 
-    await page.getByRole("link", { name: "View saved result" }).click();
+    await page.getByRole("link", { name: "View latest result" }).click();
     await expect(page).toHaveURL(/\/history\/[a-f0-9-]+$/);
     await expect(page.getByText("12%", { exact: true })).toBeVisible();
   });

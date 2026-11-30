@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { PendingLink as Link } from "@/components/pending-link";
 import { contentCatalog } from "@/features/content/queries";
 import { exerciseTypeLabel } from "@/features/exercises/registry";
 

@@ -126,9 +126,19 @@ test.describe("multi-exercise learner and teacher flow", () => {
     await page.getByRole("button", { name: "Submit test" }).first().click();
 
     await expect(page.getByText("3 / 3")).toBeVisible();
-    await page.getByRole("link", { name: "View saved result" }).click();
+    await page.getByRole("link", { name: "View latest result" }).click();
     await expect(page).toHaveURL(/\/history\/[a-f0-9-]+$/);
     await expect(page.getByText("100%", { exact: true })).toBeVisible();
-    await expect(page.getByText("Correct")).toHaveCount(3);
+    await expect(page.getByText("Correct", { exact: true })).toHaveCount(3);
+    const db = admin();
+    const unpublished = await db.from("exercises").update({ is_published: false }).eq("id", exerciseId);
+    if (unpublished.error) throw unpublished.error;
+    const edited = await db.from("exercise_items").update({ prompt: "Revised draft prompt" })
+      .eq("exercise_id", exerciseId).eq("position", 1);
+    if (edited.error) throw edited.error;
+    await page.reload();
+    await expect(page.getByText("What must visitors do in the Quiet Study Room?", { exact: true })).toBeVisible();
+    await expect(page.getByText("Revised draft prompt")).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "Practice again" })).toHaveCount(0);
   });
 });

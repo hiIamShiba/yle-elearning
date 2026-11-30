@@ -255,7 +255,8 @@
       },
       "answerKey": {
         "answer": {
-          "correctOptionId": "opt-a"
+          "correctOptionId": "opt-a",
+          "explanation": "Mum asks Anton to make sure his sister remembers that Dad is collecting her. Her phone being off explains why Mum asks Anton to pass on the message."
         },
         "scoringConfig": {
           "mode": "exact_option"
@@ -295,7 +296,8 @@
       },
       "answerKey": {
         "answer": {
-          "correctOptionId": "opt-c"
+          "correctOptionId": "opt-c",
+          "explanation": "The poster says the film comes from a famous novel. The bear is the subject of the story, and all ages are welcome."
         },
         "scoringConfig": {
           "mode": "exact_option"
@@ -335,7 +337,8 @@
       },
       "answerKey": {
         "answer": {
-          "correctOptionId": "opt-c"
+          "correctOptionId": "opt-c",
+          "explanation": "Students can keep the books over the summer by speaking to someone at the library desk."
         },
         "scoringConfig": {
           "mode": "exact_option"
@@ -375,7 +378,8 @@
       },
       "answerKey": {
         "answer": {
-          "correctOptionId": "opt-b"
+          "correctOptionId": "opt-b",
+          "explanation": "Nicola thinks she knows who owns the earring that Tina found and asks Tina to bring it so she can return it."
         },
         "scoringConfig": {
           "mode": "exact_option"
@@ -415,7 +419,8 @@
       },
       "answerKey": {
         "answer": {
-          "correctOptionId": "opt-a"
+          "correctOptionId": "opt-a",
+          "explanation": "The sign says children's bicycles must be booked in advance, so families who arrive without a booking may only find adult bicycles available."
         },
         "scoringConfig": {
           "mode": "exact_option"
@@ -438,7 +443,8 @@
       },
       "answerKey": {
         "answer": {
-          "correctOptionId": "opt-b"
+          "correctOptionId": "opt-b",
+          "explanation": "Art Attack teaches students to illustrate their own writing without technology and make a short book. The work can also help with further art study."
         },
         "scoringConfig": {
           "mode": "exact_option"
@@ -461,7 +467,8 @@
       },
       "answerKey": {
         "answer": {
-          "correctOptionId": "opt-h"
+          "correctOptionId": "opt-h",
+          "explanation": "The Studio teaches digital design and lets students upload work and exchange feedback on the studio website."
         },
         "scoringConfig": {
           "mode": "exact_option"
@@ -484,7 +491,8 @@
       },
       "answerKey": {
         "answer": {
-          "correctOptionId": "opt-d"
+          "correctOptionId": "opt-d",
+          "explanation": "Create includes painting in the park, gallery visits and opportunities to try different styles and methods."
         },
         "scoringConfig": {
           "mode": "exact_option"
@@ -507,7 +515,8 @@
       },
       "answerKey": {
         "answer": {
-          "correctOptionId": "opt-f"
+          "correctOptionId": "opt-f",
+          "explanation": "Art Workshop teaches simple printing methods students can repeat at home and shows them how to transfer designs to cotton and silk."
         },
         "scoringConfig": {
           "mode": "exact_option"
@@ -530,7 +539,8 @@
       },
       "answerKey": {
         "answer": {
-          "correctOptionId": "opt-a"
+          "correctOptionId": "opt-a",
+          "explanation": "Get Artistic lets students bring their own material to make portraits and offers one-to-one sessions."
         },
         "scoringConfig": {
           "mode": "exact_option"
@@ -575,7 +585,8 @@
       },
       "answerKey": {
         "answer": {
-          "correctOptionId": "opt-d"
+          "correctOptionId": "opt-d",
+          "explanation": "The website says the road will not be an easy drive because of its sharp bends, so the text directly gives a challenging route as the reason for taking the bus. The family also wanted Dad to enjoy the views, but that is an additional consideration rather than the website's warning."
         },
         "scoringConfig": {
           "mode": "exact_option"
@@ -620,7 +631,8 @@
       },
       "answerKey": {
         "answer": {
-          "correctOptionId": "opt-a"
+          "correctOptionId": "opt-a",
+          "explanation": "Donna says she felt nervous when the kangaroo seemed likely to come towards her."
         },
         "scoringConfig": {
           "mode": "exact_option"
@@ -665,7 +677,8 @@
       },
       "answerKey": {
         "answer": {
-          "correctOptionId": "opt-c"
+          "correctOptionId": "opt-c",
+          "explanation": "Donna expected koalas to be rare and was surprised to learn how many lived in the area."
         },
         "scoringConfig": {
           "mode": "exact_option"
@@ -710,7 +723,8 @@
       },
       "answerKey": {
         "answer": {
-          "correctOptionId": "opt-b"
+          "correctOptionId": "opt-b",
+          "explanation": "The campsite was close enough to walk to the rock formations and other places the family wanted to visit."
         },
         "scoringConfig": {
           "mode": "exact_option"
@@ -755,7 +769,8 @@
       },
       "answerKey": {
         "answer": {
-          "correctOptionId": "opt-d"
+          "correctOptionId": "opt-d",
+          "explanation": "Donna worried about the sounds of wild animals at the campsite and later felt embarrassed when she learned they came from frogs."
         },
         "scoringConfig": {
           "mode": "exact_option"
@@ -820,7 +835,8 @@
       },
       "answerKey": {
         "answer": {
-          "correctOptionId": "opt-d"
+          "correctOptionId": "opt-d",
+          "explanation": "The grass explains the unexpected state of the site and gives a clear reference for “remove it all” in the next sentence."
         },
         "scoringConfig": {
           "mode": "exact_option"
@@ -885,7 +901,8 @@
       },
       "answerKey": {
         "answer": {
-          "correctOptionId": "opt-f"
+          "correctOptionId": "opt-f",
+          "explanation": "The team had just learned that the most important pots could only be reached by digging deeper. This is the news that disappointed some of them."
         },
         "scoringConfig": {
           "mode": "exact_option"
@@ -950,7 +967,8 @@
       },
       "answerKey": {
         "answer": {
-          "correctOptionId": "opt-c"
+          "correctOptionId": "opt-c",
+          "explanation": "“That way” refers to removing small amounts of soil carefully. This method helps the team spot small finds."
         },
         "scoringConfig": {
           "mode": "exact_option"
@@ -1015,7 +1033,8 @@
       },
       "answerKey": {
         "answer": {
-          "correctOptionId": "opt-g"
+          "correctOptionId": "opt-g",
+          "explanation": "“They” refers to Kate's friends. Their idea of valuable finds sets up the following point that the team was looking for everyday objects."
         },
         "scoringConfig": {
           "mode": "exact_option"
@@ -1080,7 +1099,8 @@
       },
       "answerKey": {
         "answer": {
-          "correctOptionId": "opt-a"
+          "correctOptionId": "opt-a",
+          "explanation": "The sentence identifies the strangely shaped stone as a horse figure. The next sentence explains why this handmade object mattered."
         },
         "scoringConfig": {
           "mode": "exact_option"
@@ -1125,7 +1145,8 @@
       },
       "answerKey": {
         "answer": {
-          "correctOptionId": "opt-c"
+          "correctOptionId": "opt-c",
+          "explanation": "“Common” describes something that happens or appears often. The pattern “it is common to find” fits this description of city parks."
         },
         "scoringConfig": {
           "mode": "exact_option"
@@ -1170,7 +1191,8 @@
       },
       "answerKey": {
         "answer": {
-          "correctOptionId": "opt-b"
+          "correctOptionId": "opt-b",
+          "explanation": "A temperature “rises” when it goes up. Warmer weather causes the ice sculptures to melt."
         },
         "scoringConfig": {
           "mode": "exact_option"
@@ -1215,7 +1237,8 @@
       },
       "answerKey": {
         "answer": {
-          "correctOptionId": "opt-a"
+          "correctOptionId": "opt-a",
+          "explanation": "“Located near” describes the position of the lake in relation to the sculpture park."
         },
         "scoringConfig": {
           "mode": "exact_option"
@@ -1260,7 +1283,8 @@
       },
       "answerKey": {
         "answer": {
-          "correctOptionId": "opt-d"
+          "correctOptionId": "opt-d",
+          "explanation": "The text gives the distance through the ice, so “thick” describes the dimension being measured."
         },
         "scoringConfig": {
           "mode": "exact_option"
@@ -1305,7 +1329,8 @@
       },
       "answerKey": {
         "answer": {
-          "correctOptionId": "opt-c"
+          "correctOptionId": "opt-c",
+          "explanation": "“Have the opportunity to” means to have a chance to do something. The classes give visitors that chance."
         },
         "scoringConfig": {
           "mode": "exact_option"
@@ -1350,7 +1375,8 @@
       },
       "answerKey": {
         "answer": {
-          "correctOptionId": "opt-b"
+          "correctOptionId": "opt-b",
+          "explanation": "“Absolutely everything” is an emphatic way to say that all the objects in the park are made of ice."
         },
         "scoringConfig": {
           "mode": "exact_option"
@@ -1377,7 +1403,8 @@
         "answer": {
           "acceptedAnswers": [
             "not"
-          ]
+          ],
+          "explanation": "“Believe it or not” is a fixed expression used to introduce a surprising fact."
         },
         "scoringConfig": {
           "mode": "normalized_text",
@@ -1407,7 +1434,8 @@
         "answer": {
           "acceptedAnswers": [
             "in"
-          ]
+          ],
+          "explanation": "To “hand in” a project means to submit it. With a pronoun, the phrase is “hand it in.”"
         },
         "scoringConfig": {
           "mode": "normalized_text",
@@ -1437,7 +1465,8 @@
         "answer": {
           "acceptedAnswers": [
             "where"
-          ]
+          ],
+          "explanation": "“Where” introduces a relative clause about what the museum keeps in that section."
         },
         "scoringConfig": {
           "mode": "normalized_text",
@@ -1467,7 +1496,8 @@
         "answer": {
           "acceptedAnswers": [
             "did"
-          ]
+          ],
+          "explanation": "The phrase is “do research.” The surrounding verbs describe completed actions, so the past tense “did” fits."
         },
         "scoringConfig": {
           "mode": "normalized_text",
@@ -1497,7 +1527,8 @@
         "answer": {
           "acceptedAnswers": [
             "why"
-          ]
+          ],
+          "explanation": "“Why don't we” introduces a suggestion, here to visit the museum together."
         },
         "scoringConfig": {
           "mode": "normalized_text",
@@ -1527,7 +1558,8 @@
         "answer": {
           "acceptedAnswers": [
             "have"
-          ]
+          ],
+          "explanation": "The statement is negative and uses the present perfect, so the question tag uses the positive auxiliary “have.”"
         },
         "scoringConfig": {
           "mode": "normalized_text",

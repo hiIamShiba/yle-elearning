@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
-import type { ReactNode } from "react";
+import { useTransition, type ReactNode } from "react";
+import { PendingLink } from "@/components/pending-link";
 
 export function RetryDictationLink({ href, className, children }: {
   href: string;
@@ -10,8 +10,9 @@ export function RetryDictationLink({ href, className, children }: {
   children: ReactNode;
 }) {
   const router = useRouter();
-  return <Link href={href} className={className} onNavigate={event => {
+  const [pending, startTransition] = useTransition();
+  return <PendingLink href={href} className={className} pending={pending} onNavigate={event => {
     event.preventDefault();
-    router.push(`${href}?retry=${crypto.randomUUID()}`);
-  }}>{children}</Link>;
+    startTransition(() => router.push(`${href}?retry=${crypto.randomUUID()}`));
+  }}>{children}</PendingLink>;
 }

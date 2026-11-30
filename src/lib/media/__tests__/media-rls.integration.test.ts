@@ -1,6 +1,8 @@
 import { randomUUID } from "node:crypto";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { isUrlExpiringSoon } from "@/features/exercises/test-runner/audio-state";
+import { PLAYBACK_URL_TTL_SECONDS } from "@/lib/media/limits";
 
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 import type { Database } from "@/lib/supabase/database.types";
@@ -40,8 +42,14 @@ vi.mock("next/navigation", () => ({
   },
 }));
 
+vi.mock("server-only", () => ({}));
+
+const sessionClient = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/supabase/server", () => ({ getSupabaseServerClient: sessionClient }));
+
 // Imported after the mocks, which are hoisted above every static import by the Vitest transform.
 const { attachMediaToItem } = await import("@/lib/media/actions");
+const { loadVisibleMediaPlayback } = await import("@/lib/media/playback");
 
 const RUN = process.env.RUN_INTEGRATION === "1";
 const stamp = `${Date.now()}-${Math.floor(Math.random() * 1e6)}`;
@@ -432,6 +440,25 @@ describe.skipIf(!RUN)("RLS: student media read", () => {
 
     expect(error).toBeNull();
     expect(data).toHaveLength(0);
+  });
+
+  it("signs the authorized members of a mixed batch once with short-lived URLs", async () => {
+    const student = await signInAs(`media-rls-s-${stamp}@example.com`, PASSWORD);
+    sessionClient.mockResolvedValue(student);
+    const before = Date.now();
+    const urls = await loadVisibleMediaPlayback([
+      ids.draftAsset, ids.publishedAsset, ids.pendingAsset, ids.publishedAsset, ids.revokedAsset, randomUUID(),
+    ]);
+
+    expect(new Set(urls.keys())).toEqual(new Set([ids.publishedAsset, ids.revokedAsset]));
+    for (const [assetId, { url, expiresAt }] of urls) {
+      const signed = new URL(url);
+      expect(signed.pathname.endsWith(`/${mintedKeys.get(assetId)}`)).toBe(true);
+      expect(signed.searchParams.get("X-Amz-Expires")).toBe(String(PLAYBACK_URL_TTL_SECONDS));
+      expect(isUrlExpiringSoon(expiresAt, before)).toBe(false);
+      expect(isUrlExpiringSoon(expiresAt, Date.parse(expiresAt) + 1)).toBe(true);
+    }
+    await expect(loadVisibleMediaPlayback([ids.draftAsset, ids.pendingAsset])).resolves.toEqual(new Map());
   });
 
   // The column grant is what denies this, not RLS: row policies limit rows, not columns, so
