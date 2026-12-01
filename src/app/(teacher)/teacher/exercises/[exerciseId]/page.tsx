@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { PendingLink as Link } from "@/components/pending-link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import {
@@ -17,15 +17,16 @@ export default async function EditExercisePage({ params }: { params: Promise<{ e
   const { exerciseId } = await params;
   if (!z.uuid().safeParse(exerciseId).success) notFound();
   const { profile, exercise } = await managedExercise(exerciseId);
-  const { courses, skills } = await contentCatalog();
   const isAdmin = profile.role === "admin";
-  const reportInfo = isAdmin ? await resolveReportTarget(exerciseId) : null;
-  const existingReports = isAdmin ? await listExerciseReportsForAdmin(exerciseId) : [];
+  const reports = Promise.all([
+    isAdmin ? resolveReportTarget(exerciseId) : null,
+    isAdmin ? listExerciseReportsForAdmin(exerciseId) : [],
+  ]);
 
   if (exercise.exercise_type !== "dictation") {
-    const summary = await structuredExerciseSummary(exerciseId);
-    const skillName = skills.find((skill) => skill.id === exercise.skill_id)?.name ?? "Unknown skill";
-    const courseName = courses.find((course) => course.id === exercise.course_id)?.name ?? "Unknown course";
+    const [summary, [reportInfo, existingReports]] = await Promise.all([structuredExerciseSummary(exerciseId), reports]);
+    const skillName = exercise.skills?.name ?? "Unknown skill";
+    const courseName = exercise.courses?.name ?? "Unknown course";
 
     return (
       <div className="mx-auto max-w-4xl space-y-8">
@@ -149,8 +150,12 @@ export default async function EditExercisePage({ params }: { params: Promise<{ e
     );
   }
 
-  const { items } = await exerciseEditor(exerciseId);
-  const preview = await exerciseAudioPreview(exerciseId);
+  const [{ items }, preview, { courses, skills }, [reportInfo, existingReports]] = await Promise.all([
+    exerciseEditor(exerciseId),
+    exerciseAudioPreview(exerciseId),
+    contentCatalog(),
+    reports,
+  ]);
 
   return (
     <div className="mx-auto max-w-4xl space-y-8">

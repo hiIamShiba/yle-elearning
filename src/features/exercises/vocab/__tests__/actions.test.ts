@@ -415,4 +415,21 @@ describe("vocab game server actions", () => {
     ).toEqual(replayReceipt);
     expect(replayDb.rpcCalls).toEqual([]);
   });
+
+  it("does not grade an open round with cards from a newer deck revision", async () => {
+    const revised = buildMockAdmin({
+      exercise: { id: EXERCISE_ID, course_id: COURSE_ID, exercise_type: "vocab_deck", is_published: true, content_revision: 2 },
+      session: {
+        attempt_id: ATTEMPT_ID, user_id: USER_ID, exercise_id: EXERCISE_ID,
+        game_mode: "type_word", prompt_item_ids: [CARD_1], option_mappings: {},
+      },
+    });
+    getSupabaseAdminClientMock.mockReturnValue(revised.db);
+
+    await expect(submitVocabGameResult({
+      attemptId: ATTEMPT_ID,
+      responses: [{ exerciseItemId: CARD_1, text: "apple" }],
+    })).resolves.toEqual({ ok: false, error: "This deck was updated after your round started. Start a new round." });
+    expect(revised.rpcCalls).toEqual([]);
+  });
 });

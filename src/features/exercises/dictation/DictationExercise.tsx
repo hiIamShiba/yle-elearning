@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, useTransition } from "react";
-import Link from "next/link";
+import { PendingLink as Link } from "@/components/pending-link";
 
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
@@ -101,7 +101,7 @@ export function DictationExercise({
                   href={`/history/${previousReviewAttemptId}`}
                   className="font-medium text-primary underline underline-offset-4"
                 >
-                  View previous completed review
+                  View latest result
                 </Link>
               </>
             )}
@@ -133,6 +133,9 @@ export function DictationExercise({
                   >
                     Try again
                   </Button>
+                  <Link href={`/history/${result.attemptId}`} className="self-center text-sm font-medium text-primary underline">
+                    View latest result
+                  </Link>
                   <Link href="/history" className="self-center text-sm font-medium underline">
                     View attempt history
                   </Link>

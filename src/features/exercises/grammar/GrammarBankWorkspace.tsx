@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { PendingLink as Link } from "@/components/pending-link";
 import { useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
 import type { StructuredExercisePayload } from "@/features/exercises/contracts/types";
@@ -156,7 +156,7 @@ export function GrammarBankWorkspace({
                 href={`/history/${previousReviewAttemptId}`}
                 className="text-sm font-medium text-primary underline underline-offset-4"
               >
-                View previous completed review
+                View latest result
               </Link>
             )}
             {linkedLessonId && (
@@ -329,7 +329,7 @@ export function GrammarBankWorkspace({
               </p>
               <div className="flex flex-wrap items-center gap-4">
                 <Link href={`/history/${unlockedResult.attemptId}`} className="text-primary underline">
-                  View saved result
+                  View latest result
                 </Link>
                 <Button type="button" variant="outline" size="sm" onClick={handleStartRetry}>
                   Practice again

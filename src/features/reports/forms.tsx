@@ -8,6 +8,7 @@ import {
   type ReportActionState,
 } from "@/features/reports/actions";
 import type { ReportCandidateTeacher } from "@/features/reports/queries";
+import { reportsChanged } from "@/features/reports/report-count";
 
 const control =
   "mt-1 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-primary";
@@ -104,7 +105,11 @@ export function ReportStatusForm({
   reportId: string;
   currentStatus: string;
 }) {
-  const [state, action, pending] = useActionState(updateReportStatusAction, {});
+  const [state, action, pending] = useActionState(async (prev: ReportActionState, data: FormData) => {
+    const next = await updateReportStatusAction(prev, data);
+    if (next.success) window.dispatchEvent(new Event(reportsChanged));
+    return next;
+  }, {});
 
   if (currentStatus === "resolved") {
     return (

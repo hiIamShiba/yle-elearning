@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { PendingLink as Link } from "@/components/pending-link";
 import { Icon } from "@/components/ui/icon";
 import { RetryDictationLink } from "@/features/exercises/dictation/RetryDictationLink";
 import { exerciseTypeLabel } from "@/features/exercises/registry";
@@ -8,7 +8,9 @@ import {
   progressLabel,
   summarizeProgress,
   summarizeStudyProgress,
+  summarizeExercisePractice,
   type LearningAttempt,
+  type LearningExerciseCompletion,
   type LearningStudyCompletion,
 } from "@/features/learning/progress";
 import type { LearningData } from "@/features/learning/loader";
@@ -123,13 +125,20 @@ export function ExerciseList({
   exercises,
   attempts,
   studyCompletions = [],
+  exerciseCompletions = [],
 }: {
   exercises: LearningData["exercises"];
   attempts: LearningAttempt[];
   studyCompletions?: LearningStudyCompletion[];
+  exerciseCompletions?: LearningExerciseCompletion[];
 }) {
   const progress = summarizeProgress(attempts);
   const studied = summarizeStudyProgress(studyCompletions);
+  const practice = summarizeExercisePractice(
+    attempts,
+    exerciseCompletions,
+    new Map(exercises.map((exercise) => [exercise.id, exercise.content_revision])),
+  );
   if (!exercises.length) {
     return (
       <EmptyState title="No exercises yet">
@@ -145,10 +154,14 @@ export function ExerciseList({
         const done = Boolean(saved?.completed || isStudied);
         const isDictation = exercise.exercise_type === "dictation";
         const isVocab = exercise.exercise_type === "vocab_deck";
-        const actionLabel = saved?.completed
-          ? "Practice again"
-          : saved?.attempts
-            ? "Continue practice"
+        const { latestResult, latestDraft } = practice.get(exercise.id) ?? {};
+        const continuePractice = Boolean(
+          latestDraft && (!latestResult?.submitted_at || latestDraft.started_at > latestResult.submitted_at),
+        );
+        const actionLabel = continuePractice
+          ? "Continue practice"
+          : latestResult || saved?.completed
+            ? "Practice again"
             : isStudied
               ? "Review or practice"
               : "Start practice";
@@ -173,33 +186,43 @@ export function ExerciseList({
                 {saved?.best !== null && saved?.best !== undefined ? ` · Best ${saved.best}%` : ""}
               </p>
             </div>
-            {isVocab ? (
-              <div className="flex flex-wrap gap-2">
-                <Link className={actionClass} href={`/learn/exercises/${exercise.id}?mode=flashcards`}>
-                  Flashcards
+            <div className="ml-14 flex min-w-0 flex-wrap items-center gap-3 sm:ml-0 sm:justify-end">
+              {isVocab ? (
+                <>
+                  <Link className={actionClass} href={`/learn/exercises/${exercise.id}?mode=flashcards`}>
+                    Flashcards
+                  </Link>
+                  <Link
+                    className="inline-flex min-h-11 items-center justify-center rounded-xl border bg-background px-4 py-2 text-sm font-medium hover:bg-muted/60"
+                    href={`/learn/exercises/${exercise.id}?mode=choose-meaning`}
+                  >
+                    Choose the meaning
+                  </Link>
+                  <Link
+                    className="inline-flex min-h-11 items-center justify-center rounded-xl border bg-background px-4 py-2 text-sm font-medium hover:bg-muted/60"
+                    href={`/learn/exercises/${exercise.id}?mode=type-word`}
+                  >
+                    Type the word
+                  </Link>
+                </>
+              ) : isDictation && saved?.completed && !continuePractice ? (
+                <RetryDictationLink className={actionClass} href={`/learn/exercises/${exercise.id}`}>
+                  {actionLabel}
+                </RetryDictationLink>
+              ) : (
+                <Link className={actionClass} href={`/learn/exercises/${exercise.id}`}>
+                  {actionLabel}
                 </Link>
+              )}
+              {latestResult && (
                 <Link
-                  className="inline-flex min-h-11 items-center justify-center rounded-xl border bg-background px-4 py-2 text-sm font-medium hover:bg-muted/60"
-                  href={`/learn/exercises/${exercise.id}?mode=choose-meaning`}
+                  className="inline-flex min-h-11 items-center text-sm font-medium text-primary underline underline-offset-4"
+                  href={`/history/${latestResult.id}`}
                 >
-                  Choose the meaning
+                  View latest result
                 </Link>
-                <Link
-                  className="inline-flex min-h-11 items-center justify-center rounded-xl border bg-background px-4 py-2 text-sm font-medium hover:bg-muted/60"
-                  href={`/learn/exercises/${exercise.id}?mode=type-word`}
-                >
-                  Type the word
-                </Link>
-              </div>
-            ) : isDictation && saved?.completed ? (
-              <RetryDictationLink className={actionClass} href={`/learn/exercises/${exercise.id}`}>
-                {actionLabel}
-              </RetryDictationLink>
-            ) : (
-              <Link className={actionClass} href={`/learn/exercises/${exercise.id}`}>
-                {actionLabel}
-              </Link>
-            )}
+              )}
+            </div>
           </article>
         );
       })}
@@ -213,7 +236,7 @@ export function AttemptList({
   historicalExerciseMeta = [],
 }: {
   attempts: LearningAttempt[];
-  exercises: LearningData["exercises"];
+  exercises: { id: string; title: string }[];
   historicalExerciseMeta?: LearningData["historicalExerciseMeta"];
 }) {
   const names = new Map<string, string>();

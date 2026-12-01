@@ -34,7 +34,7 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
             </Button>
           </form>
         </div>
-        <AppNav role={role} />
+        <AppNav role={role} userId={user.id} />
         <div className="mt-auto hidden border-t pt-5 lg:block">
           <div className="flex items-center gap-3">
             <span

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { PendingLink as Link } from "@/components/pending-link";
 import { notFound } from "next/navigation";
 import { EmptyState, PageHeading } from "@/features/learning/components";
 import { loadLearning } from "@/features/learning/loader";

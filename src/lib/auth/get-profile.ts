@@ -1,4 +1,5 @@
 import { getUser } from "@/lib/auth/get-user";
+import { cache } from "react";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 import type { Database } from "@/lib/supabase/database.types";
 
@@ -20,7 +21,7 @@ const PROFILE_COLUMNS = "id, role, display_name, created_at, updated_at";
  * `on_auth_user_created` trigger creates one at signup, so a null profile means the
  * signup predates the trigger or the row was removed -- not that the user is anonymous.
  */
-export async function getProfile(): Promise<Profile | null> {
+export const getProfile = cache(async (): Promise<Profile | null> => {
   const user = await getUser();
 
   if (!user) {
@@ -39,4 +40,4 @@ export async function getProfile(): Promise<Profile | null> {
   }
 
   return data;
-}
+});

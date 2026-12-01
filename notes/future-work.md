@@ -313,3 +313,16 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
   1. Upload the 100 Listening media objects (16 MP3s including `A34`/`A44` derivatives + 84 Part 1 PNGs) and register `media_assets` via `node --import ./scripts/content-loader.mjs --env-file-if-exists=.env.local scripts/upload-listening-media.ts --actor <teacher-or-admin-uuid>`.
   2. Import and publish all 34 exercises under `b1-preliminary` via `node --import ./scripts/content-loader.mjs --env-file-if-exists=.env.local scripts/seed-b1-preliminary.ts --actor <teacher-or-admin-uuid> --publish`.
   3. Finalize printed source attribution strings (`source.attribution`) for `V01`, `G01`, `R01`–`R04`, and `L01`–`L04` once supplied.
+
+## Saved result explanation review (30 November 2026)
+
+The canonical B1 files were checked across the six exercise types. Reading Test 1 now has a draft explanation for each of its 32 scored items. A content reviewer should verify the wording before updating the published paper. In particular, Question 11 also mentions Dad being able to enjoy the views, so verify the intended distinction between options A and D against the source key.
+
+| Canonical content | Remaining explanation coverage |
+|---|---|
+| Reading Tests 2–4 | 96 scored items lack item-level explanations. |
+| Listening Tests 1–4 | 100 scored items lack explanations. Use the approved recordings or transcripts to check the evidence for each answer. |
+| Relative Clauses Bank | 64 of 124 auto-scored items have explanations. All 80 self-check items have rubrics. |
+| Relative Clauses Learn | All five scored checkpoint items have explanations. |
+| Vocabulary decks | Scored rounds generate feedback from card meanings and headwords. The study cards have no separate rationale field. |
+| Dictation sample | The three segments have canonical transcripts. Word-level feedback identifies differences in the learner’s transcription. |

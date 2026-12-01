@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { PendingLink as Link } from "@/components/pending-link";
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
 import type { StructuredExercisePayload } from "@/features/exercises/contracts/types";
@@ -344,7 +344,7 @@ export function VocabDeckWorkspace({
             href={`/history/${previousReviewAttemptId}`}
             className="inline-block text-xs font-medium text-primary underline underline-offset-4"
           >
-            View previous completed review
+            View latest result
           </Link>
         )}
       </header>
@@ -605,7 +605,7 @@ export function VocabDeckWorkspace({
                   href={`/history/${chooseSaved.attemptId}`}
                   className="text-sm font-medium text-primary underline"
                 >
-                  View saved result
+                  View latest result
                 </Link>
               </div>
               <ul className="space-y-2 text-sm">
@@ -728,7 +728,7 @@ export function VocabDeckWorkspace({
                   href={`/history/${typeSaved.attemptId}`}
                   className="text-sm font-medium text-primary underline"
                 >
-                  View saved result
+                  View latest result
                 </Link>
               </div>
               <ul className="space-y-2 text-sm">

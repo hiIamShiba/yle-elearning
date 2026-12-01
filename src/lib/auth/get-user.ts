@@ -1,4 +1,5 @@
 import type { User } from "@supabase/supabase-js";
+import { cache } from "react";
 
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -12,7 +13,7 @@ import { getSupabaseServerClient } from "@/lib/supabase/server";
  * the cookie, which is client-supplied data, while `getUser()` revalidates the
  * token with the auth server.
  */
-export async function getUser(): Promise<User | null> {
+export const getUser = cache(async (): Promise<User | null> => {
   const supabase = await getSupabaseServerClient();
   const { data, error } = await supabase.auth.getUser();
 
@@ -21,4 +22,4 @@ export async function getUser(): Promise<User | null> {
   }
 
   return data.user ?? null;
-}
+});

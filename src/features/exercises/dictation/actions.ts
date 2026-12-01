@@ -5,6 +5,7 @@ import { z } from "zod";
 import { normalizeForScoring } from "@/features/exercises/dictation/normalization";
 import { gradeDictation } from "@/features/exercises/dictation/scoring";
 import type { SubmitDictationResult } from "@/features/exercises/dictation/types";
+import { dictationReviewItemColumns, loadDictationReviewContexts } from "@/features/learning/review-context-loader";
 import { requireAuth } from "@/lib/auth/require-auth";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
@@ -22,7 +23,7 @@ const submissionSchema = z.object({
     .array(z.object({ exerciseItemId: z.uuid(), response: z.string().max(MAX_RESPONSE_CHARS) }))
     .max(MAX_ITEMS),
 });
-const answerSchema = z.object({ transcript: z.string().min(1) });
+const answerSchema = z.object({ transcript: z.string().min(1), explanation: z.string().nullable().optional() });
 const configSchema = z.object({
   mode: z.literal("word_accuracy"),
   ignoreCase: z.boolean(),
@@ -97,7 +98,7 @@ export async function submitDictation(input: unknown): Promise<SubmitDictationRe
 
     const { data: items, error: itemsError } = await session
       .from("exercise_items")
-      .select("id, position")
+      .select(dictationReviewItemColumns)
       .eq("exercise_id", exercise.id)
       .order("position");
     if (itemsError || !items?.length || items.length > MAX_ITEMS) return failure("Exercise unavailable.");
@@ -151,6 +152,8 @@ export async function submitDictation(input: unknown): Promise<SubmitDictationRe
     const score = gradedItems.reduce((sum, item) => sum + item.score, 0) / gradedItems.length;
     const result = { ok: true as const, attemptId: submissionId, score, maxScore: 1, items: gradedItems };
 
+    const contextByItem = await loadDictationReviewContexts(admin, items);
+
     const { data: saved, error: saveError } = await admin.rpc("save_dictation_submission", {
       p_submission_id: submissionId,
       p_user_id: user.id,
@@ -168,7 +171,13 @@ export async function submitDictation(input: unknown): Promise<SubmitDictationRe
         score: item.score,
         is_correct: item.isCorrect,
         feedback: item.diff,
-        review_feedback: item.diff,
+        review_feedback: {
+          mode: "dictation",
+          context: contextByItem.get(item.exerciseItemId),
+          transcript: item.canonicalTranscript,
+          diff: item.diff,
+          explanation: answerSchema.safeParse(keyMap.get(item.exerciseItemId)?.answer).data?.explanation ?? null,
+        },
       })),
     });
 

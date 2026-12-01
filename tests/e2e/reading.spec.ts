@@ -149,8 +149,16 @@ test.describe("R01 reading paper end-to-end flow", () => {
     await expect(page.getByText("8 / 32")).toBeVisible();
     await expect(page.getByText("Answered: 8 · Unanswered: 24")).toBeVisible();
 
-    await page.getByRole("link", { name: "View saved result" }).click();
+    await page.getByRole("link", { name: "View latest result" }).click();
     await expect(page).toHaveURL(/\/history\/[a-f0-9-]+$/);
     await expect(page.getByText("25%", { exact: true })).toBeVisible();
+    const saved = page.locator("article");
+    await expect(saved.nth(0)).toContainText("Question 1 (Mum's message to Anton)");
+    await expect(saved.nth(0)).toContainText("A. Anton has to check his sister knows about the arrangements for getting home.");
+    await expect(saved.nth(0)).toContainText("Mum asks Anton to make sure his sister remembers that Dad is collecting her.");
+    await expect(saved.nth(1)).toContainText("No response");
+    await expect(saved.nth(5)).toContainText("Art Attack! — Learn how to create pictures");
+    await page.getByText("Part 1: Signs, Notices & Short Messages (Q1–5)", { exact: true }).click();
+    await expect(page.getByText("From: Mum · To: Anton", { exact: true })).toBeVisible();
   });
 });

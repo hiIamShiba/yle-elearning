@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const managedExerciseMock = vi.hoisted(() => vi.fn());
 const getSupabaseAdminClientMock = vi.hoisted(() => vi.fn());
-const readObjectKeyAsServiceMock = vi.hoisted(() => vi.fn());
+const getSupabaseServerClientMock = vi.hoisted(() => vi.fn());
 const presignDownloadUrlMock = vi.hoisted(() => vi.fn());
 const notFoundMock = vi.hoisted(() =>
   vi.fn(() => {
@@ -14,7 +14,7 @@ vi.mock("server-only", () => ({}));
 vi.mock("next/navigation", () => ({ notFound: notFoundMock }));
 vi.mock("@/features/content/queries", () => ({ managedExercise: managedExerciseMock }));
 vi.mock("@/lib/supabase/admin", () => ({ getSupabaseAdminClient: getSupabaseAdminClientMock }));
-vi.mock("@/lib/media/register", () => ({ readObjectKeyAsService: readObjectKeyAsServiceMock }));
+vi.mock("@/lib/supabase/server", () => ({ getSupabaseServerClient: getSupabaseServerClientMock }));
 vi.mock("@/lib/media/storage", () => ({ presignDownloadUrl: presignDownloadUrlMock }));
 
 import { loadStaffExercisePreview } from "@/features/preview/loader";
@@ -34,12 +34,14 @@ const SEG_PENDING = "77777777-7777-4777-8777-777777777772";
 type Row = Record<string, unknown>;
 
 function makePreviewDb(tables: Record<string, Row[]>) {
+  const reads: string[] = [];
   const writes: Array<{ table: string; op: string }> = [];
   const db = {
     from(table: string) {
       let rows = [...(tables[table] ?? [])];
       const builder = {
         select() {
+          reads.push(table);
           return builder;
         },
         eq(col: string, val: unknown) {
@@ -78,7 +80,7 @@ function makePreviewDb(tables: Record<string, Row[]>) {
       return builder;
     },
   };
-  return { db, writes };
+  return { db, reads, writes };
 }
 
 describe("loadStaffExercisePreview", () => {
@@ -103,7 +105,7 @@ describe("loadStaffExercisePreview", () => {
   });
 
   it("loads draft dictation preview, presigns only ready assets, and creates zero learner rows", async () => {
-    const { db, writes } = makePreviewDb({
+    const { db, reads, writes } = makePreviewDb({
       exercises: [
         {
           id: EX_ID,
@@ -166,12 +168,11 @@ describe("loadStaffExercisePreview", () => {
         { id: SEG_PENDING, media_asset_id: ASSET_PENDING, start_ms: 0, end_ms: 1500 },
       ],
       media_assets: [
-        { id: ASSET_READY, upload_state: "ready", duration_ms: 2500 },
+        { id: ASSET_READY, upload_state: "ready", object_key: "courses/b1/LISTENING/draft-dict/audio/a.mp3", duration_ms: 2500 },
         { id: ASSET_PENDING, upload_state: "pending", duration_ms: null },
       ],
     });
     getSupabaseAdminClientMock.mockReturnValue(db);
-    readObjectKeyAsServiceMock.mockResolvedValue("courses/b1/LISTENING/draft-dict/audio/a.mp3");
     presignDownloadUrlMock.mockResolvedValue({
       url: "https://r2.example.test/signed.mp3",
       expiresAt: "2026-11-29T01:00:00Z",
@@ -191,8 +192,8 @@ describe("loadStaffExercisePreview", () => {
       audioUrl: null,
       mediaState: "pending",
     });
-    expect(readObjectKeyAsServiceMock).toHaveBeenCalledTimes(1);
-    expect(readObjectKeyAsServiceMock).toHaveBeenCalledWith(ASSET_READY);
+    expect(reads.filter((table) => table === "media_assets")).toHaveLength(1);
+    expect(getSupabaseServerClientMock).not.toHaveBeenCalled();
     expect(writes).toEqual([]);
   });
 
@@ -299,10 +300,9 @@ describe("loadStaffExercisePreview", () => {
         },
       ],
       media_segments: [],
-      media_assets: [{ id: ASSET_READY, upload_state: "ready", duration_ms: 4000 }],
+      media_assets: [{ id: ASSET_READY, upload_state: "ready", object_key: "courses/b1/LISTENING/draft-dict/audio/a.mp3", duration_ms: 4000 }],
     });
     getSupabaseAdminClientMock.mockReturnValue(db);
-    readObjectKeyAsServiceMock.mockResolvedValue("courses/b1/GRAMMAR/grammar-check/audio/a.mp3");
     presignDownloadUrlMock.mockResolvedValue({
       url: "https://r2.example.test/part.mp3",
       expiresAt: "2026-11-29T01:00:00Z",

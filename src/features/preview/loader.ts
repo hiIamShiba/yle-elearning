@@ -15,9 +15,7 @@ import type {
   ItemContent,
 } from "@/features/exercises/contracts/types";
 import { isKnownExerciseType, type ExerciseType } from "@/features/exercises/registry";
-import type { MediaObjectKey } from "@/lib/media/object-key";
-import { readObjectKeyAsService } from "@/lib/media/register";
-import { presignDownloadUrl } from "@/lib/media/storage";
+import { loadStaffPreviewMedia } from "@/lib/media/playback";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 
 export type PreviewDictationItem = {
@@ -143,21 +141,6 @@ function summarizeAnswerKey(
   };
 }
 
-async function tryPresignReadyAsset(
-  mediaAssetId: string,
-  assetInfo: { upload_state: string; duration_ms: number | null } | undefined,
-): Promise<{ url: string; expiresAt: string; durationMs: number | null } | null> {
-  if (!assetInfo || assetInfo.upload_state !== "ready") return null;
-  try {
-    const objectKey = await readObjectKeyAsService(mediaAssetId);
-    if (!objectKey) return null;
-    const signed = await presignDownloadUrl(objectKey as MediaObjectKey);
-    return { url: signed.url, expiresAt: signed.expiresAt, durationMs: assetInfo.duration_ms };
-  } catch {
-    return null;
-  }
-}
-
 /**
  * Loads full read-only staff preview (including drafts and grading keys) for an authorized
  * teacher or admin without creating or mutating any learner attempt or study completion rows.
@@ -218,24 +201,10 @@ export async function loadStaffExercisePreview(
       : Promise.resolve({ data: [] }),
   ]);
 
-  const allAssetIds = [
-    ...new Set([
-      ...(rawLinks ?? []).map((link) => link.media_asset_id),
-      ...(rawSegments ?? []).map((seg) => seg.media_asset_id),
-    ]),
-  ];
-
-  const { data: rawAssets } = allAssetIds.length
-    ? await admin.from("media_assets").select("id, upload_state, duration_ms").in("id", allAssetIds)
-    : { data: [] };
-
-  const assetMap = new Map((rawAssets ?? []).map((asset) => [asset.id, asset]));
-  const signedMap = new Map<string, { url: string; expiresAt: string; durationMs: number | null }>();
-
-  for (const assetId of allAssetIds) {
-    const signed = await tryPresignReadyAsset(assetId, assetMap.get(assetId));
-    if (signed) signedMap.set(assetId, signed);
-  }
+  const { stateById, playback: signedMap } = await loadStaffPreviewMedia([
+    ...(rawLinks ?? []).map((link) => link.media_asset_id),
+    ...(rawSegments ?? []).map((seg) => seg.media_asset_id),
+  ]);
 
   const keyMap = new Map((rawKeys ?? []).map((key) => [key.exercise_item_id, key]));
   const segmentMap = new Map((rawSegments ?? []).map((seg) => [seg.id, seg]));
@@ -245,7 +214,6 @@ export async function loadStaffExercisePreview(
       ? items.map((item) => {
           const segment = item.media_segment_id ? segmentMap.get(item.media_segment_id) : undefined;
           const signed = segment ? signedMap.get(segment.media_asset_id) : undefined;
-          const asset = segment ? assetMap.get(segment.media_asset_id) : undefined;
           const key = keyMap.get(item.id);
           const ansObj =
             key?.answer && typeof key.answer === "object" && !Array.isArray(key.answer)
@@ -266,7 +234,7 @@ export async function loadStaffExercisePreview(
             audioUrl: signed?.url ?? null,
             startMs: segment?.start_ms ?? null,
             endMs: segment?.end_ms ?? null,
-            mediaState: asset?.upload_state ?? (segment ? "missing" : "unattached"),
+            mediaState: segment ? stateById.get(segment.media_asset_id) ?? "missing" : "unattached",
           };
         })
       : [];

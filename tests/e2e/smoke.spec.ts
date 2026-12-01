@@ -8,6 +8,7 @@ test("home page redirects to the login page", async ({ page }) => {
 
 test("about page is reachable and describes the platform", async ({ page }) => {
   await page.goto("/about");
+  await expect(page.getByRole("link", { name: "Sign in" })).toHaveAttribute("href", "/login");
   await expect(
     page.getByRole("heading", { name: "English Learning Platform" }),
   ).toBeVisible();

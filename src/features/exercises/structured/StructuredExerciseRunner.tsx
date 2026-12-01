@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { PendingLink as Link } from "@/components/pending-link";
 import { useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
 import type { StructuredExercisePayload } from "@/features/exercises/contracts/types";
@@ -362,7 +362,7 @@ export function StructuredExerciseRunner({
             Score: {result.score} / {result.maxScore}
           </p>
           <Link href={`/history/${result.attemptId}`} className="inline-block text-sm font-medium text-primary underline">
-            View saved result
+            View latest result
           </Link>
         </section>
       )}

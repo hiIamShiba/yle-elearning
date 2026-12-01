@@ -12,7 +12,7 @@ import type {
 import { isKnownExerciseType, type StructuredExerciseType } from "@/features/exercises/registry";
 import { normalizeMeaning } from "@/features/exercises/vocab/games";
 import { requireAuth } from "@/lib/auth/require-auth";
-import { createPlaybackUrl } from "@/lib/media/actions";
+import { loadVisibleMediaPlayback } from "@/lib/media/playback";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -140,22 +140,8 @@ export async function loadStructuredExercise(exerciseId: string): Promise<Struct
     if (keyError || !keys || keys.length !== gradedIds.length) notFound();
   }
 
-  const uniqueAssetIds = [...new Set(rawLinks.map((link) => link.media_asset_id))];
-  const resolvedUrls = new Map<string, { url: string; expiresAt: string; durationMs: number | null }>();
-  for (const assetId of uniqueAssetIds) {
-    let playback: Awaited<ReturnType<typeof createPlaybackUrl>>;
-    try {
-      playback = await createPlaybackUrl(assetId);
-    } catch {
-      notFound();
-    }
-    if (!playback.ok) notFound();
-    resolvedUrls.set(assetId, {
-      url: playback.url,
-      expiresAt: playback.expiresAt,
-      durationMs: playback.durationMs,
-    });
-  }
+  const resolvedUrls = await loadVisibleMediaPlayback(rawLinks.map((link) => link.media_asset_id))
+    .catch(() => notFound());
 
   const resolvedLinks: Array<{
     partId: string | null;

@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { itemAnswerKeySchema } from "@/features/exercises/contracts/schemas";
 import { gradeStructuredSubmission } from "@/features/exercises/grading/grade-item";
+import { loadStructuredReviewContexts, reviewItemColumns } from "@/features/learning/review-context-loader";
 import {
   resolveMaxDurationMinutes,
   validateTestDurationMinutes,
@@ -342,7 +343,7 @@ export async function finalizeTimedAttempt(
   const [{ data: items, error: itemsError }, { data: keys, error: keyError }] = await Promise.all([
     admin
       .from("exercise_items")
-      .select("id, position, item_kind")
+      .select(reviewItemColumns)
       .eq("exercise_id", attemptRow.exercise_id)
       .order("position")
       .order("id"),
@@ -389,6 +390,7 @@ export async function finalizeTimedAttempt(
     };
   });
 
+  const reviewContexts = await loadStructuredReviewContexts(admin, attemptRow.exercise_id, items);
   for (let pass = 0; pass < 2; pass += 1) {
     const { data: persistedRows, error: persistedError } = await admin
       .from("attempt_answers")
@@ -456,7 +458,7 @@ export async function finalizeTimedAttempt(
         answered_at: saved?.answeredAt ?? attemptRow.started_at,
         score: gradedItem.score,
         is_correct: gradedItem.isCorrect,
-        feedback: gradedItem.feedback,
+        feedback: { ...gradedItem.feedback, context: reviewContexts.get(gradedItem.exerciseItemId) },
       };
     });
 
