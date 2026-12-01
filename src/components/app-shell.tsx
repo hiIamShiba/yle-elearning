@@ -3,6 +3,7 @@ import { AppNav, WorkspaceLocation } from "@/components/app-nav";
 import { Brand } from "@/components/brand";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
+import { ReportCount } from "@/features/reports/report-count";
 import { signOut } from "@/lib/auth/actions";
 import { getProfile } from "@/lib/auth/get-profile";
 import { requireAuth } from "@/lib/auth/require-auth";
@@ -34,7 +35,10 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
             </Button>
           </form>
         </div>
-        <AppNav role={role} userId={user.id} />
+        <AppNav
+          role={role}
+          reportsBadge={role === "teacher" ? <ReportCount key={user.id} recipientId={user.id} /> : null}
+        />
         <div className="mt-auto hidden border-t pt-5 lg:block">
           <div className="flex items-center gap-3">
             <span

@@ -2,12 +2,11 @@
 
 import { PendingLink as Link } from "@/components/pending-link";
 import { usePathname } from "next/navigation";
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { Icon, type IconName } from "@/components/ui/icon";
 import type { Role } from "@/types/common";
-import { ReportCount } from "@/features/reports/report-count";
 
-export function AppNav({ role, userId }: { role: Role; userId: string }) {
+export function AppNav({ role, reportsBadge }: { role: Role; reportsBadge?: ReactNode }) {
   const pathname = usePathname();
   const [menu, setMenu] = useState({ open: false, pathname });
   const toggle = useRef<HTMLButtonElement>(null);
@@ -98,7 +97,7 @@ export function AppNav({ role, userId }: { role: Role; userId: string }) {
                   href={href}
                   aria-current={current === href ? "page" : undefined}
                   onClick={() => {
-                    if (mobileOpen) {
+                    if (mobileOpen && pathname === href) {
                       setMenu({ open: false, pathname });
                       toggle.current?.focus();
                     }
@@ -107,7 +106,7 @@ export function AppNav({ role, userId }: { role: Role; userId: string }) {
                 >
                   <Icon name={icon} className="size-[18px]" />
                   {label}
-                  {href === "/teacher/reports" && <ReportCount key={userId} recipientId={userId} />}
+                  {href === "/teacher/reports" && reportsBadge}
                 </Link>
               ))}
             </div>
