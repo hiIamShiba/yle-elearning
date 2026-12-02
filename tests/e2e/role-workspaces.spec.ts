@@ -197,6 +197,8 @@ test.describe("role workspaces, admin rosters, reports, preview, and B1 assignme
     await teacherPage.bringToFront();
     await teacherPage.evaluate(() => window.dispatchEvent(new Event("focus")));
     await expect(teacherNav.getByRole("link", { name: /Reports inbox.*1 unresolved report/ })).toBeVisible();
+    await teacherPage.goto("/history");
+    await expect(teacherNav.getByRole("link", { name: /Reports inbox.*1 unresolved report/ })).toBeVisible();
     await teacherSession.close();
 
     // Admin staff preview: grading key hidden by default, toggle reveals key, zero learner rows

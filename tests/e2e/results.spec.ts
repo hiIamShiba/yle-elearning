@@ -10,6 +10,8 @@ const fixture = {
   course: "",
   skill: "",
   exercise: "",
+  asset: "",
+  segment: "",
   item: "",
   firstAttempt: "",
   latestAttempt: "",
@@ -17,6 +19,27 @@ const fixture = {
   slug: `e2e-results-${randomUUID()}`,
   skillCode: `E2E_RESULTS_${randomUUID()}`,
 };
+
+function createSilentWavBuffer(durationSeconds = 3): Buffer {
+  const sampleRate = 8000;
+  const numSamples = sampleRate * durationSeconds;
+  const buffer = Buffer.alloc(44 + numSamples);
+  buffer.write("RIFF", 0);
+  buffer.writeUInt32LE(36 + numSamples, 4);
+  buffer.write("WAVE", 8);
+  buffer.write("fmt ", 12);
+  buffer.writeUInt32LE(16, 16); // PCM chunk size
+  buffer.writeUInt16LE(1, 20); // PCM format
+  buffer.writeUInt16LE(1, 22); // mono
+  buffer.writeUInt32LE(sampleRate, 24);
+  buffer.writeUInt32LE(sampleRate, 28); // byte rate
+  buffer.writeUInt16LE(1, 32); // block align
+  buffer.writeUInt16LE(8, 34); // 8-bit
+  buffer.write("data", 36);
+  buffer.writeUInt32LE(numSamples, 40);
+  buffer.fill(128, 44); // 8-bit PCM silence
+  return buffer;
+}
 
 function admin() {
   return createClient(
@@ -95,6 +118,33 @@ test.describe("saved result shortcut and pending navigation", () => {
     if (exercise.error) throw exercise.error;
     fixture.exercise = exercise.data.id;
 
+    const asset = await db
+      .from("media_assets")
+      .insert({
+        object_key: `courses/${fixture.slug}/${fixture.skillCode}/audio/${randomUUID()}.wav`,
+        created_by: fixture.user,
+        mime_type: "audio/wav",
+        upload_state: "ready",
+        duration_ms: 3000,
+      })
+      .select("id")
+      .single();
+    if (asset.error) throw asset.error;
+    fixture.asset = asset.data.id;
+
+    const segment = await db
+      .from("media_segments")
+      .insert({
+        media_asset_id: fixture.asset,
+        start_ms: 1000,
+        end_ms: 2000,
+        position: 1,
+      })
+      .select("id")
+      .single();
+    if (segment.error) throw segment.error;
+    fixture.segment = segment.data.id;
+
     const item = await db
       .from("exercise_items")
       .insert({
@@ -102,6 +152,7 @@ test.describe("saved result shortcut and pending navigation", () => {
         position: 1,
         prompt: "Listen for the sentence.",
         content: {},
+        media_segment_id: fixture.segment,
       })
       .select("id")
       .single();
@@ -176,7 +227,12 @@ test.describe("saved result shortcut and pending navigation", () => {
       exercise_item_id: fixture.item,
       feedback: {
         mode: "dictation",
-        context: { position: 1, prompt: "Listen for the sentence.", sourceSentence: null },
+        context: {
+          position: 1,
+          prompt: "Listen for the sentence.",
+          sourceSentence: null,
+          segment: { assetId: fixture.asset, startMs: 1000, endMs: 2000 },
+        },
         transcript: "Mina collects blue stones.",
         diff: [
           { type: "correct", expected: "Mina" },
@@ -210,6 +266,14 @@ test.describe("saved result shortcut and pending navigation", () => {
     if (fixture.exercise) {
       const exercise = await db.from("exercises").delete().eq("id", fixture.exercise);
       if (exercise.error) throw exercise.error;
+    }
+    if (fixture.segment) {
+      const segment = await db.from("media_segments").delete().eq("id", fixture.segment);
+      if (segment.error) throw segment.error;
+    }
+    if (fixture.asset) {
+      const asset = await db.from("media_assets").delete().eq("id", fixture.asset);
+      if (asset.error) throw asset.error;
     }
     if (fixture.course) {
       const course = await db.from("courses").delete().eq("id", fixture.course);
@@ -251,5 +315,67 @@ test.describe("saved result shortcut and pending navigation", () => {
     await expect(page.getByText(/Mina collects blue shells\./)).toBeVisible();
     await expect(page.getByText(/Mina collects blue stones\./)).toBeVisible();
     await expect(page.getByText("The recording says stones, not shells.", { exact: true })).toBeVisible();
+  });
+
+  test("lets the learner retry saved review audio after a failed renewal", async ({ page }) => {
+    const wavBytes = createSilentWavBuffer(3);
+    let renewalCalls = 0;
+
+    await page.route(`**/history/${fixture.latestAttempt}*`, async (route) => {
+      if (route.request().method() === "POST" && route.request().headers()["next-action"]) {
+        renewalCalls += 1;
+        if (renewalCalls === 1) {
+          await route.abort("failed");
+          return;
+        }
+        // Ensure presigned timestamp advances by at least 1s so the renewed URL is distinct.
+        await new Promise((resolve) => setTimeout(resolve, 1100));
+        await route.continue();
+        return;
+      }
+      await route.continue();
+    });
+
+    await page.route(
+      (url) => url.pathname.endsWith(".wav") && url.searchParams.has("X-Amz-Signature"),
+      async (route) => {
+        if (renewalCalls < 2) {
+          await route.fulfill({ status: 403, body: "Expired" });
+          return;
+        }
+        await route.fulfill({
+          status: 200,
+          contentType: "audio/wav",
+          headers: { "access-control-allow-origin": "*", "accept-ranges": "bytes" },
+          body: wavBytes,
+        });
+      },
+    );
+
+    await login(page);
+    await page.goto(`/history/${fixture.latestAttempt}`);
+
+    const audio = page.getByLabel("Segment recording", { exact: true });
+    await expect(audio).toBeVisible();
+    const initialSrc = await audio.getAttribute("src");
+    expect(initialSrc).toContain("#t=1,2");
+
+    await audio.evaluate((node) => {
+      void (node as HTMLAudioElement).play().catch(() => {});
+    });
+
+    const alert = page.getByRole("alert").filter({ hasText: "Couldn’t load this recording." });
+    await expect(alert).toBeVisible({ timeout: 30_000 });
+    await expect(audio).toBeVisible();
+    await expect.poll(() => renewalCalls).toBe(1);
+
+    const retryButton = alert.getByRole("button", { name: "Retry", exact: true });
+    await retryButton.click();
+
+    await expect(alert).toBeHidden({ timeout: 30_000 });
+    await expect.poll(() => renewalCalls).toBe(2);
+    const renewedSrc = await audio.getAttribute("src");
+    expect(renewedSrc).toContain("#t=1,2");
+    expect(renewedSrc).not.toBe(initialSrc);
   });
 });

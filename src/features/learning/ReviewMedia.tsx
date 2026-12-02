@@ -1,7 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { isReviewMediaExpiring, withMediaFragment } from "@/features/learning/review-media";
+import {
+  createMediaRenewer,
+  isReviewMediaExpiring,
+  withMediaFragment,
+  type RenewedMedia,
+} from "@/features/learning/review-media";
 import { createPlaybackUrl } from "@/lib/media/actions";
 
 export function ReviewMedia({
@@ -21,11 +26,13 @@ export function ReviewMedia({
 }) {
   const [url, setUrl] = useState(src);
   const [failed, setFailed] = useState(false);
+  const [retryError, setRetryError] = useState(false);
+  const [retrying, setRetrying] = useState(false);
   const expiry = useRef(expiresAt);
-  const retriedRef = useRef(false);
-  const renewingRef = useRef<Promise<string | null> | null>(null);
   const mountedRef = useRef(false);
+  const wantPlayRef = useRef(false);
   const audioRef = useRef<HTMLAudioElement>(null);
+  const renewerRef = useRef<ReturnType<typeof createMediaRenewer> | null>(null);
 
   useEffect(() => {
     mountedRef.current = true;
@@ -34,62 +41,109 @@ export function ReviewMedia({
     };
   }, []);
 
-  async function renewUrl(): Promise<string | null> {
-    if (!assetId || retriedRef.current) return null;
-    if (renewingRef.current) return renewingRef.current;
+  function getRenewer() {
+    renewerRef.current ??= createMediaRenewer();
+    return renewerRef.current;
+  }
 
-    const promise = (async () => {
-      retriedRef.current = true;
-      const result = await createPlaybackUrl(assetId);
-      if (!mountedRef.current || !result.ok) return null;
-      expiry.current = result.expiresAt;
-      setUrl(result.url);
-      return result.url;
-    })();
+  function applyRenewedMedia(renewed: RenewedMedia, shouldPlay: boolean) {
+    expiry.current = renewed.expiresAt;
+    setFailed(false);
+    setRetryError(false);
+    setUrl(renewed.url);
 
-    renewingRef.current = promise;
-    try {
-      return await promise;
-    } finally {
-      if (renewingRef.current === promise) {
-        renewingRef.current = null;
+    if (kind === "audio") {
+      const currentAudio = audioRef.current;
+      if (currentAudio) {
+        currentAudio.src = withMediaFragment(renewed.url, fragment);
+        currentAudio.load();
+        if (shouldPlay) {
+          void currentAudio.play().catch(() => {});
+        }
       }
     }
   }
 
+  async function renewUrl(explicitRetry = false): Promise<string | null> {
+    if (!assetId) return null;
+    const targetAssetId = assetId;
+    const fetcher = async () => {
+      const result = await createPlaybackUrl(targetAssetId);
+      if (!mountedRef.current || !result.ok) return null;
+      return { url: result.url, expiresAt: result.expiresAt };
+    };
+    const renewer = getRenewer();
+    const renewed = await (explicitRetry ? renewer.retry(fetcher) : renewer.renewOnce(fetcher));
+    if (!mountedRef.current || !renewed) return null;
+    applyRenewedMedia(renewed, kind === "audio" && wantPlayRef.current);
+    return renewed.url;
+  }
+
   function handleLoaded() {
-    retriedRef.current = false;
+    getRenewer().markLoaded();
+    setRetryError(false);
+    wantPlayRef.current = false;
   }
 
   async function handleError() {
-    const fresh = await renewUrl();
+    if (!assetId) {
+      if (mountedRef.current) setFailed(true);
+      return;
+    }
+    const fresh = await renewUrl(false);
     if (!fresh && mountedRef.current) {
-      setFailed(true);
+      setRetryError(true);
     }
   }
 
   async function handleAudioPlay() {
+    wantPlayRef.current = true;
     const audio = audioRef.current;
-    if (!audio || !assetId || !isReviewMediaExpiring(expiry.current) || retriedRef.current) {
+    if (!audio || !assetId || !isReviewMediaExpiring(expiry.current)) {
       return;
     }
     audio.pause();
-    const fresh = await renewUrl();
-    if (!mountedRef.current) return;
-    if (!fresh) {
-      setFailed(true);
-      return;
+    const fresh = await renewUrl(false);
+    if (!fresh && mountedRef.current) {
+      setRetryError(true);
     }
-    audio.src = withMediaFragment(fresh, fragment);
-    audio.load();
-    void audio.play().catch(() => {});
+  }
+
+  async function handleRetry() {
+    if (!assetId) return;
+    setRetrying(true);
+    const fresh = await renewUrl(true);
+    if (mountedRef.current) {
+      setRetrying(false);
+      if (!fresh) {
+        setRetryError(true);
+      }
+    }
   }
 
   const effectiveSrc = url ? withMediaFragment(url, fragment) : undefined;
-  if (failed || !effectiveSrc) {
+  if (failed || (!effectiveSrc && !assetId)) {
     return <p className="text-sm text-muted-foreground">{label} is unavailable.</p>;
   }
   if (kind === "image") {
+    if (retryError || !effectiveSrc) {
+      return (
+        <p role="alert" className="text-sm text-muted-foreground">
+          Couldn’t load {label}.{" "}
+          <button
+            type="button"
+            onClick={() => {
+              void handleRetry();
+            }}
+            disabled={retrying}
+            className="font-medium text-primary underline underline-offset-4 disabled:opacity-50"
+          >
+            Retry
+          </button>
+          .
+        </p>
+      );
+    }
     return (
       // Direct access keeps private, short-lived media URLs out of the shared image cache.
       // eslint-disable-next-line @next/next/no-img-element
@@ -106,20 +160,38 @@ export function ReviewMedia({
     );
   }
   return (
-    <audio
-      ref={audioRef}
-      src={effectiveSrc}
-      aria-label={label}
-      preload="none"
-      controls
-      className="max-w-full"
-      onLoadedData={handleLoaded}
-      onPlay={() => {
-        void handleAudioPlay();
-      }}
-      onError={() => {
-        void handleError();
-      }}
-    />
+    <div className="space-y-1.5">
+      <audio
+        ref={audioRef}
+        src={effectiveSrc}
+        aria-label={label}
+        preload="none"
+        controls
+        className="max-w-full"
+        onLoadedData={handleLoaded}
+        onPlay={() => {
+          void handleAudioPlay();
+        }}
+        onError={() => {
+          void handleError();
+        }}
+      />
+      {retryError && (
+        <p role="alert" className="text-sm text-muted-foreground">
+          Couldn’t load this recording.{" "}
+          <button
+            type="button"
+            onClick={() => {
+              void handleRetry();
+            }}
+            disabled={retrying}
+            className="font-medium text-primary underline underline-offset-4 disabled:opacity-50"
+          >
+            Retry
+          </button>
+          .
+        </p>
+      )}
+    </div>
   );
 }
