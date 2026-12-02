@@ -158,7 +158,7 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
   Node 22 gate is reproducible without touching the system install.
 - **Manual-test fixtures are still in the hosted database.** Two exercises
   (`manual-test-published`, `manual-test-draft`, each with one item) and three accounts
-  (`teacher-dev@`, `admin-dev@`, `student-dev@example.com`, password `dev-only-password`) were
+  (`teacher-dev@`, `admin-dev@`, `student-dev@example.com`, password `<previous seed password>`) were
   provisioned for manual testing after Phase 02. `scripts/cleanup-media.ts` will not remove them —
   it selects by `created_by` against the `e2e-` email prefix, and these belong to real accounts.
   Remove them before Phase 03 or they will read as authored course content; Phase 03 also needs
