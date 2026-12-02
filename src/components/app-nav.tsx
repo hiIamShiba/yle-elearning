@@ -1,17 +1,28 @@
 "use client";
 
 import { PendingLink as Link } from "@/components/pending-link";
-import { usePathname } from "next/navigation";
-import { useRef, useState } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
+import { lazy, Suspense, useRef, useState } from "react";
 import { Icon, type IconName } from "@/components/ui/icon";
 import type { Role } from "@/types/common";
-import { ReportCount } from "@/features/reports/report-count";
+
+const ReportCount = lazy(() =>
+  import("@/features/reports/report-count").then((mod) => ({ default: mod.ReportCount })),
+);
 
 export function AppNav({ role, userId }: { role: Role; userId: string }) {
   const pathname = usePathname();
-  const [menu, setMenu] = useState({ open: false, pathname });
+  const searchParams = useSearchParams();
+  const search = searchParams.toString();
+  const currentUrl = search ? `${pathname}?${search}` : pathname;
+  const [prevUrl, setPrevUrl] = useState(currentUrl);
+  const [mobileOpen, setMobileOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
-  const mobileOpen = menu.open && menu.pathname === pathname;
+
+  if (prevUrl !== currentUrl) {
+    setPrevUrl(currentUrl);
+    setMobileOpen(false);
+  }
 
   const sections: { label: string; links: { href: string; label: string; icon: IconName }[] }[] =
     role === "student"
@@ -66,7 +77,7 @@ export function AppNav({ role, userId }: { role: Role; userId: string }) {
       data-open={mobileOpen}
       onKeyDown={(event) => {
         if (event.key === "Escape" && mobileOpen) {
-          setMenu({ open: false, pathname });
+          setMobileOpen(false);
           toggle.current?.focus();
         }
       }}
@@ -77,7 +88,7 @@ export function AppNav({ role, userId }: { role: Role; userId: string }) {
         aria-label="Navigation menu"
         aria-expanded={mobileOpen}
         aria-controls="workspace-links"
-        onClick={() => setMenu({ open: !mobileOpen, pathname })}
+        onClick={() => setMobileOpen(!mobileOpen)}
         className="flex min-h-11 w-full items-center gap-3 rounded-lg bg-muted px-3 text-sm font-medium lg:hidden"
       >
         <Icon name="menu" className="size-[18px] text-primary" />
@@ -98,8 +109,8 @@ export function AppNav({ role, userId }: { role: Role; userId: string }) {
                   href={href}
                   aria-current={current === href ? "page" : undefined}
                   onClick={() => {
-                    if (mobileOpen) {
-                      setMenu({ open: false, pathname });
+                    if (mobileOpen && currentUrl === href) {
+                      setMobileOpen(false);
                       toggle.current?.focus();
                     }
                   }}
@@ -107,7 +118,11 @@ export function AppNav({ role, userId }: { role: Role; userId: string }) {
                 >
                   <Icon name={icon} className="size-[18px]" />
                   {label}
-                  {href === "/teacher/reports" && <ReportCount key={userId} recipientId={userId} />}
+                  {role === "teacher" && href === "/teacher/reports" && (
+                    <Suspense fallback={null}>
+                      <ReportCount key={userId} recipientId={userId} />
+                    </Suspense>
+                  )}
                 </Link>
               ))}
             </div>

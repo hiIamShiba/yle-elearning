@@ -1,24 +1,35 @@
-import { z } from "zod";
 import type { ReviewContext } from "@/features/learning/review-context";
 import { parseDictationReview, structuredFeedbackSchema } from "@/features/learning/review-feedback";
+import { resolveReviewResponse } from "@/features/learning/review-response";
 import { ReviewMedia } from "@/features/learning/ReviewMedia";
 import type { Json } from "@/lib/supabase/database.types";
 
-type Media = ReadonlyMap<string, { url: string }>;
+type Media = ReadonlyMap<string, { url: string; expiresAt: string }>;
 type Option = NonNullable<ReviewContext["options"]>[number];
 type Part = NonNullable<ReviewContext["part"]>;
 
 function ReviewOption({ option, media }: { option: Option; media: Media }) {
+  const imageMedia = option.image?.assetId ? media.get(option.image.assetId) : undefined;
   return (
     <>
       <p>{option.text ? `${option.label}. ${option.text}` : option.label}</p>
-      {option.image && <ReviewMedia kind="image" src={option.image.assetId ? media.get(option.image.assetId)?.url : undefined} label={option.image.alt ?? `Option ${option.label}`} />}
+      {option.image && (
+        <ReviewMedia
+          kind="image"
+          assetId={option.image.assetId}
+          src={imageMedia?.url}
+          expiresAt={imageMedia?.expiresAt}
+          label={option.image.alt ?? `Option ${option.label}`}
+        />
+      )}
     </>
   );
 }
 
 function PartContext({ part, media }: { part: Part; media: Media }) {
   const stimulus = part.stimulus;
+  const partImage = part.image?.assetId ? media.get(part.image.assetId) : undefined;
+  const partAudio = part.audio?.assetId ? media.get(part.audio.assetId) : undefined;
   return (
     <details className="rounded-xl border bg-muted/30 px-5 py-4">
       <summary className="cursor-pointer font-medium">{part.title}</summary>
@@ -41,14 +52,28 @@ function PartContext({ part, media }: { part: Part; media: Media }) {
           <ul>{stimulus.options.map(({ id, label, text }) => <li key={id}>{label}. {text}</li>)}</ul>
         </>}
         {stimulus?.kind === "theory" && stimulus.summary && <p>{stimulus.summary}</p>}
-        {part.image && <ReviewMedia kind="image" src={part.image.assetId ? media.get(part.image.assetId)?.url : undefined} label={part.image.alt ?? "Section illustration"} />}
-        {part.audio && <ReviewMedia kind="audio" src={part.audio.assetId ? media.get(part.audio.assetId)?.url : undefined} label={part.audio.alt ?? "Section audio"} />}
+        {part.image && (
+          <ReviewMedia
+            kind="image"
+            assetId={part.image.assetId}
+            src={partImage?.url}
+            expiresAt={partImage?.expiresAt}
+            label={part.image.alt ?? "Section illustration"}
+          />
+        )}
+        {part.audio && (
+          <ReviewMedia
+            kind="audio"
+            assetId={part.audio.assetId}
+            src={partAudio?.url}
+            expiresAt={partAudio?.expiresAt}
+            label={part.audio.alt ?? "Section audio"}
+          />
+        )}
       </div>
     </details>
   );
 }
-
-const responseSchema = z.object({ optionId: z.string().optional(), text: z.string().optional() });
 
 export function AnswerReview({ answer, context, feedback, part, media, index, reviewUnlocked, isDictation }: {
   answer: { response: Json; is_correct: boolean | null; score: number | null };
@@ -60,21 +85,19 @@ export function AnswerReview({ answer, context, feedback, part, media, index, re
   reviewUnlocked: boolean;
   isDictation: boolean;
 }) {
-  const parsedResponse = responseSchema.safeParse(answer.response);
-  const response = parsedResponse.data;
   const structured = reviewUnlocked ? structuredFeedbackSchema.safeParse(feedback).data : undefined;
   const dictation = reviewUnlocked && isDictation ? parseDictationReview(feedback) : undefined;
   const explanation = structured && "explanation" in structured ? structured.explanation : dictation?.explanation;
   const options = context?.options ?? (part?.stimulus?.kind === "option_bank" ? part.stimulus.options : []);
-  const selectedId = structured?.mode === "exact_option" ? structured.selectedOptionId : response?.optionId;
+  const { selectedId, displayResponse } = resolveReviewResponse(
+    answer.response,
+    structured?.mode === "exact_option" ? structured.selectedOptionId : undefined,
+  );
   const selected = options.find((option) => option.id === selectedId);
   const correctId = structured?.mode === "exact_option" ? structured.correctOptionId : undefined;
   const correct = options.find((option) => option.id === correctId);
-  const displayResponse = !parsedResponse.success
-    ? "Response unavailable"
-    : response?.text?.trim() ? response.text : selectedId || "No response";
   const segment = context?.segment;
-  const segmentUrl = segment && media.get(segment.assetId)?.url;
+  const segmentMedia = segment ? media.get(segment.assetId) : undefined;
   const verdict = !reviewUnlocked
     ? "Saved"
     : isDictation && answer.score !== null
@@ -100,7 +123,14 @@ export function AnswerReview({ answer, context, feedback, part, media, index, re
         </div>
         {segment && <div className="space-y-2">
           <p className="text-sm text-muted-foreground">Recording segment {segment.startMs / 1000}–{segment.endMs / 1000} seconds</p>
-          <ReviewMedia kind="audio" label="Segment recording" src={segmentUrl ? `${segmentUrl}#t=${segment.startMs / 1000},${segment.endMs / 1000}` : undefined} />
+          <ReviewMedia
+            kind="audio"
+            label="Segment recording"
+            assetId={segment.assetId}
+            src={segmentMedia?.url}
+            expiresAt={segmentMedia?.expiresAt}
+            fragment={`#t=${segment.startMs / 1000},${segment.endMs / 1000}`}
+          />
         </div>}
         <dl className="grid gap-4 border-t pt-4 text-sm leading-6 sm:grid-cols-2">
           <div>
