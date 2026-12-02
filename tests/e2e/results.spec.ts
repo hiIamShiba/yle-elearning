@@ -59,6 +59,7 @@ async function login(page: Page) {
 
 test.describe("saved result shortcut and pending navigation", () => {
   test.skip(!RUN, "Set E2E_AUTH=1 to run result tests against a live project");
+  test.describe.configure({ mode: "serial" });
 
   test.beforeAll(async () => {
     const db = admin();
@@ -370,6 +371,13 @@ test.describe("saved result shortcut and pending navigation", () => {
     await expect.poll(() => renewalCalls).toBe(1);
 
     const retryButton = alert.getByRole("button", { name: "Retry", exact: true });
+    await audio.evaluate((node) => {
+      const el = node as HTMLAudioElement & { __resumedPlaying?: boolean };
+      el.__resumedPlaying = false;
+      el.addEventListener("playing", () => {
+        el.__resumedPlaying = true;
+      });
+    });
     await retryButton.click();
 
     await expect(alert).toBeHidden({ timeout: 30_000 });
@@ -377,5 +385,124 @@ test.describe("saved result shortcut and pending navigation", () => {
     const renewedSrc = await audio.getAttribute("src");
     expect(renewedSrc).toContain("#t=1,2");
     expect(renewedSrc).not.toBe(initialSrc);
+    await expect
+      .poll(
+        () =>
+          audio.evaluate((node) => {
+            const el = node as HTMLAudioElement & { __resumedPlaying?: boolean };
+            return Boolean(el.__resumedPlaying) || (!el.paused && el.currentTime > 1);
+          }),
+        { timeout: 30_000 },
+      )
+      .toBe(true);
+  });
+
+  test("lets the learner retry saved review audio when the initial URL is missing", async ({ page }) => {
+    const db = admin();
+    const wavBytes = createSilentWavBuffer(3);
+
+    await page.route(
+      (url) => url.pathname.endsWith(".wav") && url.searchParams.has("X-Amz-Signature"),
+      async (route) => {
+        await route.fulfill({
+          status: 200,
+          contentType: "audio/wav",
+          headers: { "access-control-allow-origin": "*", "accept-ranges": "bytes" },
+          body: wavBytes,
+        });
+      },
+    );
+
+    const pendingUpdate = await db.from("media_assets").update({ upload_state: "pending" }).eq("id", fixture.asset);
+    if (pendingUpdate.error) throw pendingUpdate.error;
+
+    try {
+      await login(page);
+      await page.goto(`/history/${fixture.latestAttempt}`);
+
+      const audio = page.getByLabel("Segment recording", { exact: true });
+      await expect(audio).toBeVisible();
+      expect(await audio.getAttribute("src")).toBeNull();
+
+      const alert = page.getByRole("alert").filter({ hasText: "Couldn’t load this recording." });
+      await expect(alert).toBeVisible();
+
+      const readyUpdate = await db.from("media_assets").update({ upload_state: "ready" }).eq("id", fixture.asset);
+      if (readyUpdate.error) throw readyUpdate.error;
+
+      await alert.getByRole("button", { name: "Retry", exact: true }).click();
+
+      await expect(alert).toBeHidden({ timeout: 30_000 });
+      await expect(audio).toHaveAttribute("src", /#t=1,2$/);
+      await expect
+        .poll(() => audio.evaluate((node) => (node as HTMLAudioElement).readyState), { timeout: 30_000 })
+        .toBeGreaterThanOrEqual(2);
+    } finally {
+      await db.from("media_assets").update({ upload_state: "ready" }).eq("id", fixture.asset);
+    }
+  });
+
+  test("keeps mobile navigation feedback visible during query-only navigation", async ({ page }) => {
+    const db = admin();
+    const extraAttempts = await db
+      .from("attempts")
+      .insert(
+        Array.from({ length: 29 }, (_, idx) => ({
+          user_id: fixture.user,
+          exercise_id: fixture.exercise,
+          course_id: fixture.course,
+          exercise_version: fixture.exerciseVersion,
+          started_at: new Date(Date.now() - (idx + 200) * 1000).toISOString(),
+          submitted_at: new Date(Date.now() - (idx + 199) * 1000).toISOString(),
+          score: 1,
+          max_score: 1,
+          is_completed: true,
+          review_unlocked: true,
+        })),
+      )
+      .select("id");
+    if (extraAttempts.error) throw extraAttempts.error;
+
+    try {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await login(page);
+      await page.goto("/history?page=2");
+      await expect(page).toHaveURL(/\/history\?page=2$/);
+
+      let release!: () => void;
+      const gate = new Promise<void>((resolve) => {
+        release = resolve;
+      });
+      await page.route(
+        (url) => url.pathname === "/history" && !url.searchParams.has("page"),
+        (route) => gate.then(() => route.continue()),
+      );
+
+      const nav = page.getByRole("navigation", { name: "Main navigation" });
+      await nav.getByRole("button", { name: "Navigation menu", exact: true }).click();
+      await expect(nav).toHaveAttribute("data-open", "true");
+
+      const historyLink = nav.locator('a[href="/history"]');
+      await historyLink.click();
+
+      try {
+        await expect(nav).toHaveAttribute("data-open", "true");
+        await expect(historyLink.locator('[data-navigation-pending="true"]')).toBeVisible();
+        await expect(nav.getByRole("status", { name: "Opening page…", exact: true })).toBeVisible();
+      } finally {
+        release();
+      }
+
+      await expect(page).toHaveURL(/\/history$/);
+      await expect(nav).toHaveAttribute("data-open", "false");
+    } finally {
+      await db
+        .from("attempts")
+        .delete()
+        .in(
+          "id",
+          extraAttempts.data.map((row) => row.id),
+        );
+    }
   });
 });

@@ -24,13 +24,14 @@ export function ReviewMedia({
   label: string;
   kind: "audio" | "image";
 }) {
-  const [url, setUrl] = useState(src);
+  const [media, setMedia] = useState({ url: src, revision: 0 });
   const [failed, setFailed] = useState(false);
   const [retryError, setRetryError] = useState(false);
   const [retrying, setRetrying] = useState(false);
   const expiry = useRef(expiresAt);
   const mountedRef = useRef(false);
   const wantPlayRef = useRef(false);
+  const pendingPlayRef = useRef(false);
   const audioRef = useRef<HTMLAudioElement>(null);
   const renewerRef = useRef<ReturnType<typeof createMediaRenewer> | null>(null);
 
@@ -41,6 +42,18 @@ export function ReviewMedia({
     };
   }, []);
 
+  useEffect(() => {
+    if (kind !== "audio" || media.revision === 0) return;
+    const audio = audioRef.current;
+    if (!audio) return;
+    // Reload and resume only after React commits the updated src attribute.
+    audio.load();
+    if (pendingPlayRef.current) {
+      pendingPlayRef.current = false;
+      void audio.play().catch(() => {});
+    }
+  }, [kind, media]);
+
   function getRenewer() {
     renewerRef.current ??= createMediaRenewer();
     return renewerRef.current;
@@ -48,20 +61,10 @@ export function ReviewMedia({
 
   function applyRenewedMedia(renewed: RenewedMedia, shouldPlay: boolean) {
     expiry.current = renewed.expiresAt;
+    pendingPlayRef.current = shouldPlay;
     setFailed(false);
     setRetryError(false);
-    setUrl(renewed.url);
-
-    if (kind === "audio") {
-      const currentAudio = audioRef.current;
-      if (currentAudio) {
-        currentAudio.src = withMediaFragment(renewed.url, fragment);
-        currentAudio.load();
-        if (shouldPlay) {
-          void currentAudio.play().catch(() => {});
-        }
-      }
-    }
+    setMedia((prev) => ({ url: renewed.url, revision: prev.revision + 1 }));
   }
 
   async function renewUrl(explicitRetry = false): Promise<string | null> {
@@ -121,7 +124,7 @@ export function ReviewMedia({
     }
   }
 
-  const effectiveSrc = url ? withMediaFragment(url, fragment) : undefined;
+  const effectiveSrc = media.url ? withMediaFragment(media.url, fragment) : undefined;
   if (failed || (!effectiveSrc && !assetId)) {
     return <p className="text-sm text-muted-foreground">{label} is unavailable.</p>;
   }
@@ -176,7 +179,7 @@ export function ReviewMedia({
           void handleError();
         }}
       />
-      {retryError && (
+      {(retryError || !effectiveSrc) && (
         <p role="alert" className="text-sm text-muted-foreground">
           Couldn’t load this recording.{" "}
           <button

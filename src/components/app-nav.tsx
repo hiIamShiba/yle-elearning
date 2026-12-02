@@ -1,7 +1,7 @@
 "use client";
 
 import { PendingLink as Link } from "@/components/pending-link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { lazy, Suspense, useRef, useState } from "react";
 import { Icon, type IconName } from "@/components/ui/icon";
 import type { Role } from "@/types/common";
@@ -12,12 +12,15 @@ const ReportCount = lazy(() =>
 
 export function AppNav({ role, userId }: { role: Role; userId: string }) {
   const pathname = usePathname();
-  const [prevPathname, setPrevPathname] = useState(pathname);
+  const searchParams = useSearchParams();
+  const search = searchParams.toString();
+  const currentUrl = search ? `${pathname}?${search}` : pathname;
+  const [prevUrl, setPrevUrl] = useState(currentUrl);
   const [mobileOpen, setMobileOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
 
-  if (prevPathname !== pathname) {
-    setPrevPathname(pathname);
+  if (prevUrl !== currentUrl) {
+    setPrevUrl(currentUrl);
     setMobileOpen(false);
   }
 
@@ -106,7 +109,7 @@ export function AppNav({ role, userId }: { role: Role; userId: string }) {
                   href={href}
                   aria-current={current === href ? "page" : undefined}
                   onClick={() => {
-                    if (mobileOpen && pathname === href) {
+                    if (mobileOpen && currentUrl === href) {
                       setMobileOpen(false);
                       toggle.current?.focus();
                     }

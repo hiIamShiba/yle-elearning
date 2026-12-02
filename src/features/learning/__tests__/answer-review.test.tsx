@@ -66,4 +66,31 @@ describe("AnswerReview", () => {
     expect(withIdOnly).toContain("opt-b");
     expect(withIdOnly).not.toContain("No response");
   });
+
+  it("offers Retry when an audio segment has an assetId but no initial URL", () => {
+    const html = renderToStaticMarkup(
+      <AnswerReview
+        answer={{ response: { text: "Mina collects blue stones." }, is_correct: true, score: 1 }}
+        context={{
+          position: 1,
+          prompt: "Listen for the sentence.",
+          segment: {
+            assetId: "11111111-1111-4111-8111-111111111111",
+            startMs: 1000,
+            endMs: 2000,
+          },
+        }}
+        feedback={undefined}
+        media={new Map()}
+        index={0}
+        reviewUnlocked={true}
+        isDictation={true}
+      />,
+    );
+
+    expect(html).toContain("<audio");
+    expect(html).toContain("Couldn’t load this recording.");
+    expect(html).toContain(">Retry</button>");
+    expect(html).not.toContain("is unavailable.");
+  });
 });
