@@ -45,6 +45,11 @@ test.describe("teacher content workspace",()=>{
         const item=await db.from("exercise_items").select("id").eq("exercise_id",found.data!.id).single(); if(item.error)throw item.error;
         await page.goto("/teacher/audio"); await page.getByTestId("attach-asset").fill(assetId); await page.getByTestId("attach-item").selectOption(item.data.id); await page.getByLabel("Start (ms)").fill("0"); await page.getByLabel("End (ms)").fill("1000"); await page.getByTestId("attach-submit").click(); await expect(page.getByTestId("attach-status")).toContainText("attached",{timeout:30000});
         await page.goto(`/teacher/exercises/${found.data!.id}`); await page.getByRole("button",{name:"Validate & publish"}).click(); await expect(page.getByRole("status")).toContainText("Published.",{timeout:30000});
+        await page.getByRole("checkbox", { name: /permission to share these transcripts/i }).check();
+        await page.getByRole("button", { name: "Publish study transcript" }).click();
+        await expect(page.getByText("Study transcript published.", { exact: true })).toBeVisible();
+        await page.getByRole("button", { name: "Pause study preview" }).click();
+        await expect(page.getByText("Study preview paused.", { exact: true })).toBeVisible();
         const studentEmail=`e2e-content-student-${stamp}@example.com`; const student=await db.auth.admin.createUser({email:studentEmail,password,email_confirm:true}); if(student.error || !student.data.user)throw student.error ?? new Error("No student"); studentId=student.data.user.id;
         await db.from("enrollments").insert({user_id:studentId,course_id:courseId,status:"active"});
         await page.getByRole("button",{name:"Sign out",exact:true}).click(); await expect(page).toHaveURL(/\/login$/); await page.getByLabel("Email").fill(studentEmail); await page.getByLabel("Password").fill(password); await page.getByRole("button",{name:"Sign in",exact:true}).click(); await expect(page).toHaveURL(/\/dashboard$/);

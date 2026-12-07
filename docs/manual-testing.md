@@ -6,13 +6,15 @@ Run `pnpm dev`, open <http://localhost:3000>, and sign in with your provisioned 
 
 1. Open **My learning** from the sidebar (or the mobile navigation).
 2. Open a course, choose **Listening**, and select **Start practice** on a dictation exercise.
-3. Play each recording, enter what you hear, and submit your answers. Review your overall score and word feedback.
+3. For a study-enabled dictation, open **Full transcript**, choose **Play all** or select a line, then choose **Start dictation**. Check one sentence, replay it with **Alt + R**, and revise it before selecting **Show sentence**. For a first listen without text, choose **Start without preview** from the exercise list. Other dictations collect all answers before submission.
 4. Open **Attempt history**, then **View result**. Your answers and saved score should remain after a browser refresh.
 5. Choose **Practice again** to make another attempt. The exercise list should keep your best score while history retains both attempts.
 6. Return to **Overview**. Completed exercise count, average accuracy, recent activity, and course completion should reflect saved attempts.
 7. Sign out, sign in again, and confirm your progress remains. A different student account should show its own progress only.
 
 If no course or exercise appears, a teacher needs to publish course content first. Empty states intentionally avoid displaying sample scores as real progress.
+
+For the B1 study pilot, try the first line with “shell” in place of “shells”. The cue points to the ending. Replay at 0.75× and correct the answer. Finish the session and open the saved result. Check the first-check count, the later correction and whether the transcript was opened. **Practise these again** begins a review of the difficult lines while preserving that result.
 
 ## Teacher workspace
 

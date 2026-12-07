@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import { z } from "zod";
 import { DictationExercise } from "@/features/exercises/dictation/DictationExercise";
 import { loadDictationExercise } from "@/features/exercises/dictation/loader";
+import { getPracticeAvailability } from "@/features/exercises/dictation/practice/loader";
+import { PracticeExercise } from "@/features/exercises/dictation/practice/PracticeExercise";
 import {
   GrammarBankWorkspace,
   type StructuredDraftState,
@@ -48,13 +50,14 @@ export async function renderExerciseRunner(args: {
   exerciseId: string;
   assignmentId?: string | null;
   modeParam?: string;
+  reviewAttemptId?: string;
 }) {
   if (!z.uuid().safeParse(args.exerciseId).success) notFound();
 
   const supabase = await getSupabaseServerClient();
   const { data: exercise, error } = await supabase
     .from("exercises")
-    .select("id, course_id, skill_id, exercise_type, is_published, content_revision")
+    .select("id, course_id, skill_id, exercise_type, is_published, content_revision, title, instructions")
     .eq("id", args.exerciseId)
     .maybeSingle();
 
@@ -78,9 +81,17 @@ export async function renderExerciseRunner(args: {
     : reviewQuery).maybeSingle().then(({ data }) => data?.id ?? null);
 
   if (exercise.exercise_type === "dictation") {
-    const [payload, previousReviewAttemptId] = await Promise.all([
-      loadDictationExercise(args.exerciseId), previousReview,
-    ]);
+    const study = args.assignmentId ? null : await getPracticeAvailability([exercise.id]);
+    if (study?.has(exercise.id)) {
+      return <PracticeExercise
+        key={`${exercise.id}:${exercise.content_revision}:${args.reviewAttemptId ?? "practice"}`}
+        payload={{ exerciseId: exercise.id, title: exercise.title, instructions: exercise.instructions }}
+        startWithoutPreview={args.modeParam === "dictation"}
+        reviewAttemptId={args.reviewAttemptId}
+        previousReviewAttemptId={await previousReview}
+      />;
+    }
+    const [payload, previousReviewAttemptId] = await Promise.all([loadDictationExercise(args.exerciseId), previousReview]);
     return (
       <DictationExercise
         payload={payload}

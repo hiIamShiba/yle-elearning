@@ -9,7 +9,33 @@ export type LearningAttempt = {
   review_unlocked?: boolean;
   exercise_version?: number;
   assignment_id?: string | null;
+  metadata?: unknown;
 };
+
+export function isDictationPracticeAttempt(attempt: Pick<LearningAttempt, "metadata">): boolean {
+  return (
+    typeof attempt.metadata === "object" &&
+    attempt.metadata !== null &&
+    !Array.isArray(attempt.metadata) &&
+    (attempt.metadata as { runner?: unknown }).runner === "dictation_practice"
+  );
+}
+
+export function summarizeExerciseScores(attempts: LearningAttempt[]) {
+  const byExercise = new Map<string, { standardBest: number | null; firstCheckBest: number | null }>();
+  for (const attempt of attempts) {
+    const percentage = attemptPercentage(attempt);
+    if (percentage === null) continue;
+    const previous = byExercise.get(attempt.exercise_id) ?? { standardBest: null, firstCheckBest: null };
+    if (isDictationPracticeAttempt(attempt)) {
+      previous.firstCheckBest = Math.max(previous.firstCheckBest ?? 0, percentage);
+    } else {
+      previous.standardBest = Math.max(previous.standardBest ?? 0, percentage);
+    }
+    byExercise.set(attempt.exercise_id, previous);
+  }
+  return byExercise;
+}
 
 export type LearningExerciseCompletion = {
   exercise_id: string;

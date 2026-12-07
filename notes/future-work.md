@@ -326,3 +326,7 @@ The canonical B1 files were checked across the six exercise types. Reading Test 
 | Relative Clauses Learn | All five scored checkpoint items have explanations. |
 | Vocabulary decks | Scored rounds generate feedback from card meanings and headwords. The study cards have no separate rationale field. |
 | Dictation sample | The three segments have canonical transcripts. Word-level feedback identifies differences in the learner’s transcription. |
+
+## Dictation study pilot
+
+Observe learners using the three-sentence pilot before expanding the recording library. Compare corrections made after replay for learners who opened the transcript first and those who began with a cold listen. Teacher-configurable preview on individual assignments and timed automatic replay are follow-ups in the [implementation plan](../specs/dictation-practice/plan.md).

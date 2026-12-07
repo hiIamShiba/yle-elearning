@@ -415,6 +415,357 @@ export type Database = {
         }
         Relationships: []
       }
+      dictation_practice_check_receipts: {
+        Row: {
+          exercise_item_id: string
+          feedback: NonNullable<Json>
+          request_id: string
+          response: NonNullable<Json>
+          session_id: string
+        }
+        Insert: {
+          exercise_item_id: string
+          feedback: NonNullable<Json>
+          request_id: string
+          response: NonNullable<Json>
+          session_id: string
+        }
+        Update: {
+          exercise_item_id?: string
+          feedback?: NonNullable<Json>
+          request_id?: string
+          response?: NonNullable<Json>
+          session_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "dictation_practice_check_recei_session_id_exercise_item_id_fkey"
+            columns: [
+              "session_id",
+              "exercise_item_id"
+            ]
+            isOneToOne: false
+            referencedRelation: "dictation_practice_items"
+            referencedColumns: [
+              "session_id",
+              "exercise_item_id"
+            ]
+          }
+        ]
+      }
+      dictation_practice_items: {
+        Row: {
+          check_count: number
+          corrected_after_replay: boolean
+          draft: string
+          exercise_item_id: string
+          first_checked_at: string | null
+          first_feedback: Json | null
+          first_response: Json | null
+          latest_checked_at: string | null
+          latest_feedback: Json | null
+          latest_response: Json | null
+          position: number
+          replayed_since_check: boolean
+          revealed_at: string | null
+          session_id: string
+        }
+        Insert: {
+          check_count?: number
+          corrected_after_replay?: boolean
+          draft?: string
+          exercise_item_id: string
+          first_checked_at?: string | null
+          first_feedback?: Json | null
+          first_response?: Json | null
+          latest_checked_at?: string | null
+          latest_feedback?: Json | null
+          latest_response?: Json | null
+          position: number
+          replayed_since_check?: boolean
+          revealed_at?: string | null
+          session_id: string
+        }
+        Update: {
+          check_count?: number
+          corrected_after_replay?: boolean
+          draft?: string
+          exercise_item_id?: string
+          first_checked_at?: string | null
+          first_feedback?: Json | null
+          first_response?: Json | null
+          latest_checked_at?: string | null
+          latest_feedback?: Json | null
+          latest_response?: Json | null
+          position?: number
+          replayed_since_check?: boolean
+          revealed_at?: string | null
+          session_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "dictation_practice_items_session_id_fkey"
+            columns: [
+              "session_id"
+            ]
+            isOneToOne: false
+            referencedRelation: "dictation_practice_sessions"
+            referencedColumns: [
+              "id"
+            ]
+          }
+        ]
+      }
+      dictation_practice_results: {
+        Row: {
+          content_revision: number
+          exercise_id: string
+          finished_at: string
+          id: string
+          session_id: string
+          summary: NonNullable<Json>
+          transcript_opened_at: string | null
+          user_id: string
+        }
+        Insert: {
+          content_revision: number
+          exercise_id: string
+          finished_at: string
+          id: string
+          session_id: string
+          summary: NonNullable<Json>
+          transcript_opened_at?: string | null
+          user_id: string
+        }
+        Update: {
+          content_revision?: number
+          exercise_id?: string
+          finished_at?: string
+          id?: string
+          session_id?: string
+          summary?: NonNullable<Json>
+          transcript_opened_at?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "dictation_practice_results_id_fkey"
+            columns: [
+              "id"
+            ]
+            isOneToOne: true
+            referencedRelation: "attempts"
+            referencedColumns: [
+              "id"
+            ]
+          },
+          {
+            foreignKeyName: "dictation_practice_results_session_id_fkey"
+            columns: [
+              "session_id"
+            ]
+            isOneToOne: true
+            referencedRelation: "dictation_practice_sessions"
+            referencedColumns: [
+              "id"
+            ]
+          },
+          {
+            foreignKeyName: "dictation_practice_results_user_id_fkey"
+            columns: [
+              "user_id"
+            ]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: [
+              "id"
+            ]
+          }
+        ]
+      }
+      dictation_practice_sessions: {
+        Row: {
+          active_item_id: string
+          active_tab: string
+          content_revision: number
+          course_id: string
+          exercise_id: string
+          finished_at: string | null
+          id: string
+          result_id: string | null
+          review_result_id: string | null
+          review_summary: Json | null
+          revision: number
+          started_at: string
+          transcript_opened_at: string | null
+          user_id: string
+        }
+        Insert: {
+          active_item_id: string
+          active_tab: string
+          content_revision: number
+          course_id: string
+          exercise_id: string
+          finished_at?: string | null
+          id?: string
+          result_id?: string | null
+          review_result_id?: string | null
+          review_summary?: Json | null
+          revision?: number
+          started_at?: string
+          transcript_opened_at?: string | null
+          user_id: string
+        }
+        Update: {
+          active_item_id?: string
+          active_tab?: string
+          content_revision?: number
+          course_id?: string
+          exercise_id?: string
+          finished_at?: string | null
+          id?: string
+          result_id?: string | null
+          review_result_id?: string | null
+          review_summary?: Json | null
+          revision?: number
+          started_at?: string
+          transcript_opened_at?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "dictation_practice_sessions_course_id_fkey"
+            columns: [
+              "course_id"
+            ]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: [
+              "id"
+            ]
+          },
+          {
+            foreignKeyName: "dictation_practice_sessions_exercise_id_content_revision_fkey"
+            columns: [
+              "exercise_id",
+              "content_revision"
+            ]
+            isOneToOne: false
+            referencedRelation: "dictation_study_revisions"
+            referencedColumns: [
+              "exercise_id",
+              "content_revision"
+            ]
+          },
+          {
+            foreignKeyName: "dictation_practice_sessions_result_id_fkey"
+            columns: [
+              "result_id"
+            ]
+            isOneToOne: true
+            referencedRelation: "attempts"
+            referencedColumns: [
+              "id"
+            ]
+          },
+          {
+            foreignKeyName: "dictation_practice_sessions_review_result_id_fkey"
+            columns: [
+              "review_result_id"
+            ]
+            isOneToOne: false
+            referencedRelation: "attempts"
+            referencedColumns: [
+              "id"
+            ]
+          },
+          {
+            foreignKeyName: "dictation_practice_sessions_user_id_fkey"
+            columns: [
+              "user_id"
+            ]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: [
+              "id"
+            ]
+          }
+        ]
+      }
+      dictation_study_lines: {
+        Row: {
+          content_revision: number
+          exercise_id: string
+          exercise_item_id: string
+          position: number
+          speaker_label: string | null
+          study_text: string
+        }
+        Insert: {
+          content_revision: number
+          exercise_id: string
+          exercise_item_id: string
+          position: number
+          speaker_label?: string | null
+          study_text: string
+        }
+        Update: {
+          content_revision?: number
+          exercise_id?: string
+          exercise_item_id?: string
+          position?: number
+          speaker_label?: string | null
+          study_text?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "dictation_study_lines_exercise_id_content_revision_fkey"
+            columns: [
+              "exercise_id",
+              "content_revision"
+            ]
+            isOneToOne: false
+            referencedRelation: "dictation_study_revisions"
+            referencedColumns: [
+              "exercise_id",
+              "content_revision"
+            ]
+          }
+        ]
+      }
+      dictation_study_revisions: {
+        Row: {
+          content_revision: number
+          enabled: boolean
+          exercise_id: string
+          published_at: string
+        }
+        Insert: {
+          content_revision: number
+          enabled?: boolean
+          exercise_id: string
+          published_at?: string
+        }
+        Update: {
+          content_revision?: number
+          enabled?: boolean
+          exercise_id?: string
+          published_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "dictation_study_revisions_exercise_id_fkey"
+            columns: [
+              "exercise_id"
+            ]
+            isOneToOne: false
+            referencedRelation: "exercises"
+            referencedColumns: [
+              "id"
+            ]
+          }
+        ]
+      }
       dictation_submission_receipts: {
         Row: {
           assignment_id: string | null
@@ -1348,6 +1699,13 @@ export type Database = {
         }
         Returns: Json
       }
+      dictation_practice_available_ids: {
+        Args: {
+          p_exercise_ids: string[]
+          p_user_id: string
+        }
+        Returns: string[]
+      }
       dictation_publication_snapshot: {
         Args: { exercise_id: string }
         Returns: Json
@@ -1406,9 +1764,27 @@ export type Database = {
         }
         Returns: Json
       }
+      mutate_dictation_practice: {
+        Args: {
+          p_input?: Json
+          p_operation: string
+          p_session_id: string
+          p_user_id: string
+        }
+        Returns: Json
+      }
       publish_dictation_snapshot: {
         Args: { exercise_id: string; expected_snapshot: Json }
         Returns: boolean
+      }
+      publish_dictation_study: {
+        Args: {
+          p_content_revision: number
+          p_enabled?: boolean
+          p_exercise_id: string
+          p_lines: Json
+        }
+        Returns: undefined
       }
       publish_exercise_snapshot: {
         Args: { exercise_id: string; expected_snapshot: Json }
@@ -1459,6 +1835,15 @@ export type Database = {
           p_answers: Json
           p_attempt_id: string
           p_now?: string
+          p_user_id: string
+        }
+        Returns: Json
+      }
+      start_dictation_practice: {
+        Args: {
+          p_exercise_id: string
+          p_review_result_id?: string
+          p_tab?: string
           p_user_id: string
         }
         Returns: Json

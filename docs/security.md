@@ -60,6 +60,14 @@ grant  update (display_name) on public.profiles to authenticated;
 
 Never rely on an RLS policy alone to prevent privilege escalation through an updatable column.
 
+## Independent study and assessed dictation
+
+Study transcript publication is an explicit, permission-checked staff operation scoped to a specific exercise revision. A student can open those lines only through the independent study flow for an eligible, published exercise in an actively enrolled course. Opening the transcript records exposure. A per-sentence reveal requires a recorded check. Ordinary exercise payloads and check receipts omit private grading keys and expected words. Classroom assignments use the existing completion and review-release rules.
+
+Teachers should choose a different recording for an unseen assessment if learners could already access the study transcript. Pausing study access cannot erase prior exposure.
+
+The server derives the learner ID from authentication. Practice RPCs check current course access, publication, revision, session owner and item membership. The service role owns writes. Authenticated users have owner-filtered reads of saved progress and results.
+
 ## Audio
 
 R2 bucket is private by default.

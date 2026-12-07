@@ -99,7 +99,7 @@ export function AssignmentForm({
   exercises,
 }: {
   groupId: string;
-  exercises: { id: string; title: string; exercise_type: string }[];
+  exercises: { id: string; title: string; exercise_type: string; studyTranscriptPublished: boolean }[];
 }) {
   const [state, action, pending] = useActionState(createAssignment, initialState);
   return (
@@ -121,9 +121,15 @@ export function AssignmentForm({
         {exercises.map((exercise) => (
           <option key={exercise.id} value={exercise.id}>
             {exercise.title} ({exerciseTypeLabel(exercise.exercise_type)})
+            {exercise.studyTranscriptPublished ? " · Transcript published for independent study" : ""}
           </option>
         ))}
       </select>
+      {exercises.some(exercise => exercise.studyTranscriptPublished) && (
+        <p className="text-sm text-muted-foreground">
+          Learners may have read transcripts marked for independent study. Choose a different recording for an unseen assessment.
+        </p>
+      )}
       <button className={buttonClass} disabled={pending || !exercises.length}>
         Assign exercise
       </button>

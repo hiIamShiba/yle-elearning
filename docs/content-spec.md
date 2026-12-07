@@ -63,6 +63,16 @@ Do not assume that publicly accessible exam material is automatically reusable.
 
 Store the canonical transcript as the answer key.
 
+### Optional study transcript
+
+After publishing a dictation, its authorized teacher or an administrator can choose **Publish study transcript** in the exercise editor and confirm permission to share the wording. Publication validates one approved study line per exercise item, in order, against the current revision. The study material supports optional speaker labels. Editing and republishing the exercise requires approving the new revision for study.
+
+For the tracked B1 pilot, apply the migrations and run `pnpm seed:content --publish-study` against the intended development environment. The operator command validates the existing seed recording and publishes the study copy for that revision. **Pause study preview** closes access to that revision's study workspace. Completed results stay in history.
+
+The full transcript tab serves published study lines. Each private grading key remains in `answer_keys`. An independent sentence check returns a cue and markings on the learner's own words. A first-check match requires an exact normalized word sequence. The exercise summary divides first-check matches by the number of practice sentences, including unresolved lines.
+
+### Whole-exercise grading
+
 Grading should normalize at least:
 
 - Unicode normalization;

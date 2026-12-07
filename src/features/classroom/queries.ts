@@ -154,7 +154,7 @@ export async function teacherGroup(id: string) {
       .order("created_at", { ascending: false }),
     db
       .from("exercises")
-      .select("id, title, exercise_type")
+      .select("id, title, exercise_type, content_revision")
       .eq("course_id", group.data.course_id)
       .in("exercise_type", [...CLASSROOM_SUPPORTED_EXERCISE_TYPES])
       .eq("is_published", true)
@@ -166,13 +166,20 @@ export async function teacherGroup(id: string) {
   check(assignments.error);
   check(exercises.error);
   check(course.error);
+  const dictations = (exercises.data ?? []).filter(row => row.exercise_type === "dictation");
+  const study = dictations.length ? await getSupabaseAdminClient().from("dictation_study_revisions")
+    .select("exercise_id, content_revision").in("exercise_id", dictations.map(row => row.id)) : null;
+  check(study?.error);
+  const previouslyPublished = new Set(study?.data?.map(row => `${row.exercise_id}:${row.content_revision}`));
 
   return {
     group: group.data,
     courseName: course.data?.name ?? "Course",
     roster: roster.data ?? [],
     assignments: assignments.data ?? [],
-    exercises: exercises.data ?? [],
+    exercises: (exercises.data ?? []).map(row => ({
+      ...row, studyTranscriptPublished: previouslyPublished.has(`${row.id}:${row.content_revision}`),
+    })),
   };
 }
 
