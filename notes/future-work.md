@@ -330,3 +330,15 @@ The canonical B1 files were checked across the six exercise types. Reading Test 
 ## Dictation study pilot
 
 Observe learners using the three-sentence pilot before expanding the recording library. Compare corrections made after replay for learners who opened the transcript first and those who began with a cold listen. Teacher-configurable preview on individual assignments and timed automatic replay are follow-ups in the [implementation plan](../specs/dictation-practice/plan.md).
+
+### Optional speaker label authoring (`dictation_study_lines.speaker_label`)
+
+- **Current state:** The database schema (`public.dictation_study_lines.speaker_label` with `check (length(btrim(speaker_label)) between 1 and 100)`), `public.publish_dictation_study` RPC (`p_lines[].speaker_label`), and learner UI ([`PracticeTranscript`](../src/features/exercises/dictation/practice/PracticeTranscript.tsx) and [`PracticeSentence`](../src/features/exercises/dictation/practice/PracticeSentence.tsx) reveal view) already support optional speaker names. However, `StudyPublicationForm` (`src/features/content/forms.tsx`), `setStudyPublication` (`src/features/content/actions.ts`), and `scripts/seed-content.ts` (`contentSchema` and `--publish-study` RPC call) do not accept or pass `speaker_label` yet.
+- **Decision needed:** Choose where authors supply speaker labels — per-line optional inputs in `StudyPublicationForm` at study-publish time, on `ItemForm` / `exercise_items`, or in canonical JSON imports only.
+- **Verification when implemented:** Add Zod validation unit tests (trim blank strings to `null`, enforce max 100 chars), an integration test confirming `publish_dictation_study` requires a new `content_revision` to change speaker labels on an already-published revision, and an E2E assertion in both **Full transcript** and **Show sentence** reveal.
+
+### Non-locking read path for `public.dictation_practice_available_ids`
+
+- **Current state:** In `supabase/migrations/20261207074932_dictation_practice.sql`, `public.dictation_practice_available_ids` delegates to `app_auth.eligible_dictation_practices`, which acquires `for share of e, c, n, p, r`. Those row locks are necessary for write transactions (`start_dictation_practice`, `mutate_dictation_practice`), but unnecessary on read-only catalog and history checks (`SkillPage`, `AttemptPage`, `renderExerciseRunner`).
+- **Concrete follow-up:** Add a new timestamped SQL migration (do not edit `20261207074932_dictation_practice.sql`, which is already applied) with `create or replace function public.dictation_practice_available_ids(p_user_id uuid, p_exercise_ids uuid[])` executing the same `security invoker set search_path = ''` eligibility joins without `for share`, preserving `revoke all ... from public, anon, authenticated` and `grant execute ... to service_role`.
+- **Verification when implemented:** Push the new migration with `supabase db push --yes` and run `RUN_INTEGRATION=1 pnpm test:integration` (`src/lib/supabase/__tests__/dictation-practice.integration.test.ts`).
