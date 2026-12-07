@@ -76,7 +76,7 @@ export function PracticeSentence({ item, number, total, rate, reveal, error, bus
 
   return (
     <section className="space-y-5 rounded-xl border bg-card p-4 sm:p-6" onKeyDown={(event) => {
-      if (event.altKey && event.key.toLowerCase() === "r" && !event.repeat && !event.nativeEvent.isComposing) {
+      if (event.altKey && (event.code === "KeyR" || event.key.toLowerCase() === "r") && !event.repeat && !event.nativeEvent.isComposing) {
         event.preventDefault();
         play();
       }
@@ -152,7 +152,10 @@ export function PracticeSentence({ item, number, total, rate, reveal, error, bus
             </div>
             <div className="min-w-0">
               <dt className="text-sm font-semibold text-muted-foreground">Transcript</dt>
-              <dd className="mt-1 wrap-anywhere">{reveal.text}</dd>
+              <dd className="mt-1 wrap-anywhere">
+                {reveal.speaker ? <strong className="mr-2 text-sm font-semibold">{reveal.speaker}</strong> : null}
+                {reveal.text}
+              </dd>
             </div>
           </dl>
         ) : null}

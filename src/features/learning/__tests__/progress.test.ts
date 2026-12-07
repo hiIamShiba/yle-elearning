@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { attemptPercentage, progressLabel, summarizeExercisePractice, summarizeProgress, summarizeStudyProgress, type LearningAttempt } from "@/features/learning/progress";
+import {
+  attemptPercentage,
+  isDictationPracticeAttempt,
+  progressLabel,
+  summarizeExercisePractice,
+  summarizeExerciseScores,
+  summarizeProgress,
+  summarizeStudyProgress,
+  type LearningAttempt,
+} from "@/features/learning/progress";
 
 function attempt(exercise: string, score: number | null, submitted = true): LearningAttempt {
   return { id: crypto.randomUUID(), exercise_id: exercise, score, max_score: 1, started_at: "2026-11-01T12:00:00Z", submitted_at: submitted ? "2026-11-01T12:01:00Z" : null };
@@ -57,5 +66,25 @@ describe("saved learning progress", () => {
     expect(summarizeExercisePractice(rows, completions, new Map([["lesson", 2], ["study-only", 1 as const]])))
       .toEqual(new Map([["lesson", { latestResult: latest, latestDraft: draft }]]));
     expect(summarizeExercisePractice(rows, completions, new Map([["lesson", 3]]))).toEqual(new Map());
+  });
+
+  it("distinguishes dictation practice first-check percentages from legacy word-match percentages", () => {
+    const legacy: LearningAttempt = { ...attempt("dictation", 4, true), max_score: 5 };
+    const practice: LearningAttempt = {
+      ...attempt("dictation", 2, true),
+      max_score: 3,
+      metadata: { runner: "dictation_practice" },
+    };
+    const standardOnly = attempt("other", 3, true);
+    standardOnly.max_score = 4;
+
+    expect(isDictationPracticeAttempt(practice)).toBe(true);
+    expect(isDictationPracticeAttempt(legacy)).toBe(false);
+    expect(summarizeExerciseScores([legacy, practice, standardOnly])).toEqual(
+      new Map([
+        ["dictation", { standardBest: 80, firstCheckBest: 67 }],
+        ["other", { standardBest: 75, firstCheckBest: null }],
+      ]),
+    );
   });
 });

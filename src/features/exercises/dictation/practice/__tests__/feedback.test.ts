@@ -27,7 +27,12 @@ describe("practice check feedback", () => {
     expect(feedback.gaps).toEqual([{ before: 2 }]);
     expect(feedback.words.every((word) => word.kind === "correct")).toBe(true);
     expect(feedback.exact).toBe(false);
+    expect(feedback.cue).toBe("Listen again to the middle of the sentence.");
     expect(JSON.stringify(feedback)).not.toContain("purple");
+
+    const missingEnd = grade("Jasper collects purple shells.", "Jasper collects purple");
+    expect(missingEnd.gaps).toEqual([{ before: 3 }]);
+    expect(missingEnd.cue).toBe("Listen again to the ending.");
   });
 
   it("treats an extra word as imperfect even with all expected words present", () => {

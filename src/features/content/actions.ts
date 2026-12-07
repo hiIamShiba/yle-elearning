@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
+import { redirect, unstable_rethrow } from "next/navigation";
 import { z } from "zod";
 import { canStaffManageCourse } from "@/lib/auth/course-access";
 import { requireRole } from "@/lib/auth/require-role";
@@ -191,6 +191,7 @@ export async function setStudyPublication(_previous: ContentFormState, data: For
     refresh();
     return { success: enable ? "Study transcript published." : "Study preview paused." };
   } catch (error) {
+    unstable_rethrow(error);
     return failed(error);
   }
 }

@@ -5,7 +5,9 @@ import { exerciseTypeLabel } from "@/features/exercises/registry";
 import {
   attemptPercentage,
   isAttemptCompleted,
+  isDictationPracticeAttempt,
   progressLabel,
+  summarizeExerciseScores,
   summarizeProgress,
   summarizeStudyProgress,
   summarizeExercisePractice,
@@ -135,6 +137,7 @@ export function ExerciseList({
   studyDictations?: ReadonlySet<string>;
 }) {
   const progress = summarizeProgress(attempts);
+  const scores = summarizeExerciseScores(attempts);
   const studied = summarizeStudyProgress(studyCompletions);
   const practice = summarizeExercisePractice(
     attempts,
@@ -152,6 +155,7 @@ export function ExerciseList({
     <div className="divide-y rounded-xl border bg-card">
       {exercises.map((exercise, index) => {
         const saved = progress.byExercise.get(exercise.id);
+        const exerciseScores = scores.get(exercise.id);
         const isStudied = studied.has(exercise.id);
         const done = Boolean(saved?.completed || isStudied);
         const isDictation = exercise.exercise_type === "dictation";
@@ -185,7 +189,12 @@ export function ExerciseList({
               </p>
               <p className="mt-2 text-xs text-muted-foreground">
                 {progressLabel(saved, isStudied)}
-                {saved?.best !== null && saved?.best !== undefined ? ` · Best ${saved.best}%` : ""}
+                {exerciseScores?.standardBest !== null && exerciseScores?.standardBest !== undefined
+                  ? ` · Best ${exerciseScores.standardBest}%`
+                  : null}
+                {exerciseScores?.firstCheckBest !== null && exerciseScores?.firstCheckBest !== undefined
+                  ? ` · Best first-check ${exerciseScores.firstCheckBest}%`
+                  : null}
               </p>
             </div>
             <div className="ml-14 flex min-w-0 flex-wrap items-center gap-3 sm:ml-0 sm:justify-end">
@@ -271,6 +280,7 @@ export function AttemptList({
       {attempts.map((attempt) => {
         const percentage = attemptPercentage(attempt);
         const completed = isAttemptCompleted(attempt);
+        const isPractice = isDictationPracticeAttempt(attempt);
         return (
           <article key={attempt.id} className="flex flex-wrap items-center justify-between gap-4 p-5">
             <div>
@@ -279,12 +289,13 @@ export function AttemptList({
               </Link>
               <p className="mt-1 text-xs text-muted-foreground">
                 {formatAttemptDate(attempt.submitted_at ?? attempt.started_at)} ·{" "}
-                {completed ? "Completed" : "In progress"}
+                {completed ? (isPractice ? "Completed · First-check sentences" : "Completed") : "In progress"}
               </p>
             </div>
             <div className="flex items-center gap-5">
               <span className="rounded-xl bg-primary/10 px-3 py-2 font-semibold text-primary tabular-nums">
                 {percentage === null ? "—" : `${percentage}%`}
+                {percentage !== null && isPractice ? <span className="sr-only"> first-check sentence accuracy</span> : null}
               </span>
               <Link href={`/history/${attempt.id}`} className="text-sm font-medium text-primary underline underline-offset-4">
                 View result

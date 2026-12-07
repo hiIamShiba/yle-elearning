@@ -96,6 +96,8 @@ function PracticeWorkspaceView({ initial, previousReviewAttemptId, onRepeat }: {
   const transcriptRequest = useRef<Promise<Awaited<ReturnType<typeof loadPracticeTranscript>> | null> | null>(null);
   const transcriptTab = useRef<HTMLButtonElement>(null);
   const dictationTab = useRef<HTMLButtonElement>(null);
+  const summaryRef = useRef<HTMLDivElement>(null);
+  const confirmHeadingRef = useRef<HTMLHeadingElement>(null);
   const { markDraft, run, flush, saveState } = usePracticePersistence(sessionId, initial.revision);
   const [items, setItems] = useState(initial.items);
   const [tab, setTab] = useState(initial.activeTab);
@@ -115,6 +117,14 @@ function PracticeWorkspaceView({ initial, previousReviewAttemptId, onRepeat }: {
   const index = items.findIndex((item) => item.id === activeItemId);
   const item = items[index];
   const unresolved = items.filter((sentence) => !sentence.revealedAt && !sentence.feedback?.exact);
+
+  useEffect(() => {
+    if (result) summaryRef.current?.focus();
+  }, [result]);
+
+  useEffect(() => {
+    if (confirmFinish) confirmHeadingRef.current?.focus();
+  }, [confirmFinish]);
 
   useEffect(() => {
     if (tab !== "transcript") return;
@@ -278,7 +288,7 @@ function PracticeWorkspaceView({ initial, previousReviewAttemptId, onRepeat }: {
         {initial.instructions ? <p className="text-sm text-muted-foreground">{initial.instructions}</p> : null}
       </header>
       {result ? (
-        <div tabIndex={-1} ref={(element) => element?.focus()} className="focus:outline-none">
+        <div tabIndex={-1} ref={summaryRef} className="focus:outline-none">
           <PracticeSummary result={result} showHistoryLink onPracticeAgain={result.reviewAttemptId ? onRepeat : undefined} />
         </div>
       ) : (
@@ -317,8 +327,7 @@ function PracticeWorkspaceView({ initial, previousReviewAttemptId, onRepeat }: {
           </div>
           {confirmFinish ? (
             <section aria-labelledby="practice-confirm" className="space-y-3 rounded-xl border bg-card p-4 sm:p-6">
-              <h2 id="practice-confirm" className="text-lg font-semibold" tabIndex={-1}
-                ref={(heading) => heading?.focus()}>Finish with unresolved sentences?</h2>
+              <h2 id="practice-confirm" className="text-lg font-semibold" tabIndex={-1} ref={confirmHeadingRef}>Finish with unresolved sentences?</h2>
               <p className="text-sm text-muted-foreground">Return to a sentence or finish and practise it again later.</p>
               <div className="flex flex-wrap gap-2">
                 {unresolved.map((sentence) => (

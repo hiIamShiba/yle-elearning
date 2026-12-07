@@ -5,10 +5,10 @@ import type { DictationScoringConfig } from "@/features/exercises/dictation/type
 
 const MAX_ALIGNMENT_CELLS = 1_000_000;
 
-function listenCue(index: number, wordCount: number): string {
+function listenCue(index: number, wordCount: number, isMissing: boolean): string {
   if (wordCount <= 1) return "Listen again to the whole sentence.";
   if (index === 0) return "Listen again to the beginning.";
-  if (index >= wordCount - 1) return "Listen again to the ending.";
+  if (isMissing ? index >= wordCount : index >= wordCount - 1) return "Listen again to the ending.";
   return "Listen again to the middle of the sentence.";
 }
 
@@ -38,8 +38,12 @@ export function gradePracticeSentence(input: {
   const gaps = new Set<number>();
   let responseIndex = 0;
   let firstIssue: number | undefined;
+  let firstIssueMissing = false;
   for (const entry of diff) {
-    if (entry.type !== "correct") firstIssue ??= responseIndex;
+    if (entry.type !== "correct" && firstIssue === undefined) {
+      firstIssue = responseIndex;
+      firstIssueMissing = entry.type === "missing";
+    }
     if (entry.type === "missing") {
       gaps.add(responseIndex);
     } else {
@@ -52,6 +56,6 @@ export function gradePracticeSentence(input: {
     exact: firstIssue === undefined,
     words,
     gaps: [...gaps].map((before) => ({ before })),
-    cue: firstIssue === undefined ? null : listenCue(firstIssue, words.length),
+    cue: firstIssue === undefined ? null : listenCue(firstIssue, words.length, firstIssueMissing),
   };
 }

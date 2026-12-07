@@ -6,7 +6,7 @@ vi.mock("@/features/content/queries", () => ({exerciseEditor: editor, managedExe
 vi.mock("@/lib/auth/require-role", () => ({requireRole: role}));
 vi.mock("@/lib/supabase/admin", () => ({getSupabaseAdminClient: admin}));
 vi.mock("next/cache", () => ({revalidatePath: vi.fn()}));
-import { importContent, saveCourse, saveExercise, saveItem, setPublication } from "@/features/content/actions";
+import { importContent, saveCourse, saveExercise, saveItem, setPublication, setStudyPublication } from "@/features/content/actions";
 describe("content action authorization", () => {
   beforeEach(() => { vi.clearAllMocks(); role.mockRejectedValue(new Error("denied")); });
   it("denies saveCourse unless admin before accessing the privileged client", async () => {
@@ -14,9 +14,17 @@ describe("content action authorization", () => {
     expect(role).toHaveBeenCalledWith("admin");
     expect(admin).not.toHaveBeenCalled();
   });
-  for (const [name, action] of Object.entries({saveExercise,saveItem,setPublication,importContent})) {
+  for (const [name, action] of Object.entries({saveExercise,saveItem,setPublication,setStudyPublication,importContent})) {
     it(`denies ${name} before accessing the privileged client`, async () => { await expect(action({},new FormData())).rejects.toThrow("denied"); expect(role).toHaveBeenCalledWith("teacher","admin"); expect(admin).not.toHaveBeenCalled(); });
   }
+  it("rethrows Next.js notFound errors from setStudyPublication", async () => {
+    const id = "11111111-1111-4111-8111-111111111111";
+    role.mockResolvedValue({ id, role: "teacher" });
+    editor.mockRejectedValue(Object.assign(new Error("NEXT_HTTP_ERROR_FALLBACK;404"), { digest: "NEXT_HTTP_ERROR_FALLBACK;404" }));
+    const form = new FormData();
+    for (const [key, value] of Object.entries({ id, revision: "1", intent: "pause" })) form.set(key, value);
+    await expect(setStudyPublication({}, form)).rejects.toThrow("NEXT_HTTP_ERROR_FALLBACK;404");
+  });
 });
 
 describe("existing item grading settings", () => {

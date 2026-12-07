@@ -44,7 +44,6 @@ test.describe("Sentence dictation practice", () => {
       const answer = page.getByRole("textbox", { name: "Your answer" });
       await expect(page.getByRole("tab", { name: "Full transcript" })).toHaveAttribute("aria-selected", "true");
       await expect(button("Play all")).toBeVisible();
-      await page.screenshot({ path: ".tmp/qa/dictation-study-transcript.png" });
       await button("Play all").click();
       await expect(page.getByText("Playing", { exact: true })).toBeVisible({ timeout: 30_000 });
       await expect(page.getByRole("button", { name: /Play sentence 2/ })).toContainText("Playing", { timeout: 15_000 });
@@ -61,7 +60,6 @@ test.describe("Sentence dictation practice", () => {
       await expect(answer).toHaveValue("Jasper collects purple shell");
       await answer.press("Enter");
       await expect(page.getByText(/Listen again to the ending/)).toBeVisible();
-      await page.screenshot({ path: ".tmp/qa/dictation-study-check-mobile.png", fullPage: true });
       await expect(page.getByText("Jasper collects purple shells.", { exact: true })).toHaveCount(0);
       await page.getByLabel("Speed").selectOption("0.75");
       await answer.press("Alt+r");

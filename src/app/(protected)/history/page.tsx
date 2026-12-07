@@ -18,7 +18,7 @@ export default async function HistoryPage({ searchParams }: PageProps<"/history"
   const start = (page - 1) * pageSize;
   const db = await getSupabaseServerClient();
   const { data, error } = await db.from("attempts")
-    .select("id, exercise_id, started_at, submitted_at, score, max_score, is_completed")
+    .select("id, exercise_id, started_at, submitted_at, score, max_score, is_completed, metadata")
     .eq("user_id", user.id)
     .order("started_at", { ascending: false }).order("id")
     .range(start, start + pageSize);

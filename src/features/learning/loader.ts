@@ -44,7 +44,7 @@ export const loadLearning = cache(async () => {
       db
         .from("attempts")
         .select(
-          "id, assignment_id, exercise_id, course_id, started_at, submitted_at, score, max_score, is_completed, review_unlocked, exercise_version",
+          "id, assignment_id, exercise_id, course_id, started_at, submitted_at, score, max_score, is_completed, review_unlocked, exercise_version, metadata",
         )
         .eq("user_id", user.id)
         .order("started_at", { ascending: false })

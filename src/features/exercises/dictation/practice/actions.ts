@@ -16,11 +16,11 @@ import { getUser } from "@/lib/auth/get-user";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 
 const identifier = z.uuid();
-const revision = z.number().int().nonnegative().max(2_147_483_647);
+const nonNegativeInt = z.number().int().nonnegative().max(2_147_483_647);
 const response = z.string().max(5000);
 const session = z.object({ sessionId: identifier });
 const item = session.extend({ itemId: identifier });
-const position = item.extend({ expectedRevision: revision });
+const position = item.extend({ expectedRevision: nonNegativeInt });
 const draft = position.extend({ draft: response });
 const start = z.object({
   exerciseId: identifier,
@@ -28,7 +28,7 @@ const start = z.object({
   reviewAttemptId: identifier.optional(),
 });
 const check = item.extend({ requestId: identifier, response, unheard: z.boolean().default(false) });
-const replay = item.extend({ checkCount: revision });
+const replay = item.extend({ checkCount: nonNegativeInt });
 const finish = session.extend({ confirmUnresolved: z.boolean().default(false) });
 
 const transcriptKey = z.object({ transcript: z.string().min(1) });
