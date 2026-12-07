@@ -12,6 +12,7 @@ import {
   toStudyLine,
 } from "@/features/exercises/dictation/practice/records";
 import type { PracticeActionResult } from "@/features/exercises/dictation/practice/types";
+import { dictationAnswerKeySchema, dictationScoringConfigSchema } from "@/features/exercises/dictation/schemas";
 import { getUser } from "@/lib/auth/get-user";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 
@@ -30,13 +31,6 @@ const start = z.object({
 const check = item.extend({ requestId: identifier, response, unheard: z.boolean().default(false) });
 const replay = item.extend({ checkCount: nonNegativeInt });
 const finish = session.extend({ confirmUnresolved: z.boolean().default(false) });
-
-const transcriptKey = z.object({ transcript: z.string().min(1) });
-const scoringConfig = z.object({
-  mode: z.literal("word_accuracy"),
-  ignoreCase: z.boolean(),
-  ignorePunctuation: z.boolean(),
-});
 
 async function run<Input, Output extends object>(
   operation: string,
@@ -111,8 +105,8 @@ export async function checkPracticeSentence(input: unknown) {
 
     const { data, error } = await getSupabaseAdminClient().from("answer_keys")
       .select("answer, scoring_config").eq("exercise_item_id", args.itemId).maybeSingle();
-    const expected = transcriptKey.safeParse(data?.answer);
-    const config = scoringConfig.safeParse(data?.scoring_config);
+    const expected = dictationAnswerKeySchema.safeParse(data?.answer);
+    const config = dictationScoringConfigSchema.safeParse(data?.scoring_config);
     if (error || !expected.success || !config.success) {
       throw new PracticeRequestError("This sentence is unavailable for practice.");
     }

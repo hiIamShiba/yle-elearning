@@ -16,8 +16,8 @@ export function isDictationPracticeAttempt(attempt: Pick<LearningAttempt, "metad
   return (
     typeof attempt.metadata === "object" &&
     attempt.metadata !== null &&
-    !Array.isArray(attempt.metadata) &&
-    (attempt.metadata as { runner?: unknown }).runner === "dictation_practice"
+    "runner" in attempt.metadata &&
+    attempt.metadata.runner === "dictation_practice"
   );
 }
 
