@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import { z } from "zod";
 import { PendingLink as Link } from "@/components/pending-link";
 import { RetryDictationLink } from "@/features/exercises/dictation/RetryDictationLink";
+import { getPracticeAvailability, loadPracticeResult } from "@/features/exercises/dictation/practice/loader";
+import { PracticeSummary } from "@/features/exercises/dictation/practice/PracticeSummary";
 import { AnswerReview } from "@/features/learning/AnswerReview";
 import { actionClass, formatAttemptDate, PageHeading } from "@/features/learning/components";
 import { attemptPercentage, isAttemptCompleted } from "@/features/learning/progress";
@@ -21,7 +23,7 @@ export default async function AttemptPage({ params }: PageProps<"/history/[attem
   const { data: attempt, error } = await db
     .from("attempts")
     .select(
-      "id, assignment_id, exercise_id, course_id, started_at, submitted_at, score, max_score, is_completed, review_unlocked, exercise_version",
+      "id, assignment_id, exercise_id, course_id, started_at, submitted_at, score, max_score, is_completed, review_unlocked, exercise_version, metadata",
     )
     .eq("id", attemptId)
     .eq("user_id", user.id)
@@ -31,6 +33,37 @@ export default async function AttemptPage({ params }: PageProps<"/history/[attem
   const completed = isAttemptCompleted(attempt);
   const reviewUnlocked = completed && attempt.review_unlocked;
   const admin = getSupabaseAdminClient();
+  if (reviewUnlocked && !attempt.assignment_id && z.object({ runner: z.literal("dictation_practice") }).safeParse(attempt.metadata).success) {
+    const [result, exercise, available, saved] = await Promise.all([
+      loadPracticeResult(attempt.id),
+      admin.from("exercises").select("title, content_revision").eq("id", attempt.exercise_id).maybeSingle(),
+      getPracticeAvailability([attempt.exercise_id]),
+      db.from("dictation_practice_items").select("position, first_response, latest_response, check_count")
+        .eq("session_id", attempt.id).order("position"),
+    ]);
+    if (!result || saved.error || exercise.error) throw new Error("Your saved practice result could not be loaded.");
+    const response = z.object({ text: z.string(), unheard: z.boolean() });
+    function savedText(raw: unknown) {
+      const parsed = response.safeParse(raw);
+      if (!parsed.success) return "No response checked";
+      return parsed.data.unheard ? "Couldn’t catch any words" : parsed.data.text;
+    }
+    return <>
+      <Link href="/history" className="mb-6 inline-block text-sm text-primary hover:underline">← Attempt history</Link>
+      <PageHeading title={exercise.data?.title ?? "Past dictation"}><p>{formatAttemptDate(attempt.submitted_at ?? attempt.started_at)}</p></PageHeading>
+      <PracticeSummary result={result} canReview={available.has(attempt.exercise_id) && exercise.data?.content_revision === attempt.exercise_version} />
+      <h2 className="mb-4 mt-8 text-xl font-semibold">Your answers</h2>
+      <ol className="divide-y rounded-xl border bg-card">
+        {saved.data.map(item => <li key={item.position} className="space-y-2 p-5">
+          <h3 className="font-semibold">Sentence {item.position}</h3>
+          <dl className="grid gap-3 text-sm sm:grid-cols-2">
+            <div><dt className="text-muted-foreground">First check</dt><dd className="wrap-anywhere">{savedText(item.first_response)}</dd></div>
+            {item.check_count > 1 && <div><dt className="text-muted-foreground">Last check</dt><dd className="wrap-anywhere">{savedText(item.latest_response)}</dd></div>}
+          </dl>
+        </li>)}
+      </ol>
+    </>;
+  }
   const [{ data: exercise }, answersResult, reviewsResult] = await Promise.all([
     admin
       .from("exercises")

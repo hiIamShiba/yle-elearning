@@ -182,6 +182,12 @@ answered_at TIMESTAMPTZ
 UNIQUE (attempt_id, exercise_item_id)
 ```
 
+### Independent dictation study
+
+`dictation_study_revisions` and `dictation_study_lines` hold opted-in study material. An open `dictation_practice_sessions` row identifies the learner, exercise revision and optional original result for a review run. Its `dictation_practice_items` preserve the draft, first and latest checks, and reveal and replay evidence. A monotonically increasing session revision protects concurrent draft saves. Check receipts deduplicate retried requests.
+
+Finishing an initial run records a completed independent attempt, exercise completion and immutable summary in `dictation_practice_results` together. Finishing a missed-sentence review stores its own summary on the review session. History reads the original saved result even after the learner loses course access.
+
 ### Saved answer reviews
 
 Grading writes private per-item feedback to `attempt_item_reviews.feedback` in the same transaction that finalizes the attempt. New reviews can include the original question, exercise position, choices, shared part stimulus and media identifiers. Dictation reviews retain the transcript and word-level differences. Vocabulary reviews use the options generated for the learner's round. Media identifiers are resolved to short-lived URLs under the current session when a review opens.

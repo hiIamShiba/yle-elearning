@@ -1,0 +1,17 @@
+# Acceptance tests
+
+| ID | Scenario | Expected result |
+| --- | --- | --- |
+| A1 | Open the opted-in exercise for the first time. Play all, select a difficult line, then start dictation. | Transcript opens first. Lines follow segment order. Selecting a line stops the previous player. Dictation opens on sentence 1 with the transcript folded away. |
+| A2 | Type half an answer, switch tabs, return, then refresh after the draft is saved. | The same sentence and draft return. A resumed session restores its last tab. History records that the transcript was opened. |
+| A3 | Enter “Jasper collects purple shell”, check, replay slowly, then correct the last word. | Feedback marks “shell” and withholds the expected word. The corrected answer enables Next. Summary records a later correction after replay. |
+| A4 | Try an omitted word, an extra word, and a completely incorrect response. | Each yields an actionable cue with no expected tokens in the check payload. An extra word still requires correction when the legacy word-match score is 100%. |
+| A5 | Try an empty Check, explicitly mark a line unheard, reveal it, and then enter the correct text. | Empty Check prompts for a choice. Explicitly unheard unlocks reveal. A subsequent match retains the revealed outcome. |
+| A6 | Skip a line, revisit it, then finish with another line unresolved. Begin missed-sentence practice. | Skipped drafts survive. Finish identifies unresolved lines. Each line contributes to one category. Review includes later corrections, reveals and unresolved lines and preserves the original result. |
+| A7 | Open a protected assigned exercise, an old result, and a non-opted-in independent exercise. | The existing flows work. Direct transcript/check calls cannot unlock protected assignment material. No new practice metrics are fabricated for old results. |
+| A8 | Attempt to access another learner's session, an unrelated item, an unpublished revision or a course after access is revoked. | Server operations deny access. Test database isolation as anon and authenticated users. Private keys and expected tokens are absent from protected HTML and serialized payloads. |
+| A9 | Retry a check or finish after a lost response. Submit an old draft after a newer save. Interrupt audio renewal by switching tabs. | One check and one completed result are recorded. The newer draft survives. Playback from the previous tab never starts late. |
+| A10 | Complete practice on a narrow viewport and with the keyboard. Try an audio failure and a draft-save failure. | Replay works while typing, cues have text equivalents, feedback is announced, and focus stays predictable. Failures offer retry and preserve the draft. |
+| A11 | Choose Start without preview from the exercise entry point. Check a sentence, then open Full transcript. | No study transcript is fetched before the tab opens. The first check predates transcript exposure. Returning to Dictation restores that sentence. |
+
+**Verification during implementation.** Add unit tests for safe feedback and outcome precedence, database integration tests for access and concurrent writes, and Playwright coverage for A1–A3 plus assignment regression and recovery. Run the project gate with Node 22 and pnpm: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:integration`, `pnpm build`, and `pnpm test:e2e`. Enable the documented dictation live-service suite for audio and authenticated flows.

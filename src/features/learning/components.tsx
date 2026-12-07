@@ -126,11 +126,13 @@ export function ExerciseList({
   attempts,
   studyCompletions = [],
   exerciseCompletions = [],
+  studyDictations,
 }: {
   exercises: LearningData["exercises"];
   attempts: LearningAttempt[];
   studyCompletions?: LearningStudyCompletion[];
   exerciseCompletions?: LearningExerciseCompletion[];
+  studyDictations?: ReadonlySet<string>;
 }) {
   const progress = summarizeProgress(attempts);
   const studied = summarizeStudyProgress(studyCompletions);
@@ -203,6 +205,14 @@ export function ExerciseList({
                     href={`/learn/exercises/${exercise.id}?mode=type-word`}
                   >
                     Type the word
+                  </Link>
+                </>
+              ) : studyDictations?.has(exercise.id) ? (
+                <>
+                  <Link className={actionClass} href={`/learn/exercises/${exercise.id}`}>{actionLabel}</Link>
+                  <Link className="inline-flex min-h-11 items-center text-sm font-medium text-primary underline underline-offset-4"
+                    href={`/learn/exercises/${exercise.id}?mode=dictation`}>
+                    Start without preview
                   </Link>
                 </>
               ) : isDictation && saved?.completed && !continuePractice ? (

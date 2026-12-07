@@ -168,6 +168,33 @@ export async function saveItem(_previous: ContentFormState, data: FormData): Pro
   }
 }
 
+export async function setStudyPublication(_previous: ContentFormState, data: FormData): Promise<ContentFormState> {
+  await requireRole("teacher", "admin");
+  try {
+    const id = z.uuid().parse(value(data, "id"));
+    const revision = z.coerce.number().int().positive().parse(value(data, "revision"));
+    const enable = z.enum(["enable", "pause"]).parse(value(data, "intent")) === "enable";
+    if (enable && data.get("permission") !== "on") {
+      return { error: "Confirm permission to share this transcript with enrolled learners." };
+    }
+    const { db, exercise, items } = await exerciseEditor(id);
+    if (exercise.exercise_type !== "dictation" || !exercise.is_published || exercise.content_revision !== revision) {
+      return { error: "Reload the published dictation before changing its study transcript." };
+    }
+    const { error } = await db.rpc("publish_dictation_study", {
+      p_exercise_id: id,
+      p_content_revision: revision,
+      p_enabled: enable,
+      p_lines: enable ? items.map(item => ({ position: item.position, study_text: item.transcript })) : [],
+    });
+    if (error) return { error: "Could not update the study transcript. Check content permission and the current revision." };
+    refresh();
+    return { success: enable ? "Study transcript published." : "Study preview paused." };
+  } catch (error) {
+    return failed(error);
+  }
+}
+
 export async function setPublication(_previous: ContentFormState, data: FormData): Promise<ContentFormState> {
   await requireRole("teacher", "admin");
   try {

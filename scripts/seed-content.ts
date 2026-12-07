@@ -190,6 +190,20 @@ async function main() {
   const db = createClient(pub.NEXT_PUBLIC_SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY, {auth:{persistSession:false, autoRefreshToken:false}});
   const r2 = new S3Client({region:"auto", endpoint:`https://${env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com`, credentials:{accessKeyId:env.R2_ACCESS_KEY_ID, secretAccessKey:env.R2_SECRET_ACCESS_KEY}});
   const result = await seedWorkflow(makeStore(db,r2,env.R2_BUCKET_NAME),input);
+  if (process.argv.includes("--publish-study")) {
+    const { data: exercise, error } = await db.from("exercises")
+      .select("content_revision").eq("id", result.exerciseId).single();
+    if (error) throw error;
+    const approved = contentSchema.parse(content);
+    const publication = await db.rpc("publish_dictation_study", {
+      p_exercise_id: result.exerciseId,
+      p_content_revision: exercise.content_revision,
+      p_enabled: true,
+      p_lines: approved.items.map(item => ({ position: item.position, study_text: item.transcript })),
+    });
+    if (publication.error) throw publication.error;
+    console.log("Published the study transcript for the current exercise revision.");
+  }
   console.log(`Exercise ${result.exerciseId}: ${content.items.length} items; ${result.changes} changes.`);
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main().catch((error:unknown) => { console.error(error && typeof error === "object" && "message" in error ? String(error.message) : String(error)); process.exitCode = 1; });

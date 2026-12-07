@@ -4,7 +4,7 @@ A classroom web application for B1 Preliminary English practice. Students can li
 
 ## Learning and teaching
 
-- **Dictation** pairs audio playback with word-level feedback. Students can revisit a submission, retry the exercise and compare their results over time.
+- **Dictation** offers transcript-first study and sentence-by-sentence checks on exercises with a published study transcript. Learners can replay, revise, reveal a sentence, and revisit difficult lines. Classroom assignments keep their whole-exercise grading flow.
 - **B1 practice** includes vocabulary flashcards, grammar exercises and reading and listening papers with configurable time limits.
 - **Classroom management** lets teachers create groups, assign published dictation exercises and review outstanding work and scores.
 - **Content authoring** lets teachers prepare drafts, attach recordings and validate lessons before publication. Imported exercises carry source and permission metadata.

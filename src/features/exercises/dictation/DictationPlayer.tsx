@@ -8,7 +8,8 @@ import { createPlaybackUrl } from "@/lib/media/actions";
 
 const RENEW_MARGIN_MS = 30_000;
 type Item = DictationExercisePayload["items"][number];
-type ActivePlayer = { cancel: () => void };
+export type ActivePlayer = { cancel: () => void };
+type Playback = ActivePlayer & { item: Item; seeking: boolean; onEnd?: () => void };
 
 // Seeking before metadata is available can be lost when the new resource loads.
 function waitForMetadata(audio: HTMLAudioElement, signal: AbortSignal): Promise<void> {
@@ -30,16 +31,14 @@ function waitForMetadata(audio: HTMLAudioElement, signal: AbortSignal): Promise<
   });
 }
 
-export function DictationPlayer({ item, activePlayerRef }: {
-  item: Item; activePlayerRef: RefObject<ActivePlayer | null>;
-}) {
+export function useDictationAudio(initialItem: Item | undefined, activePlayerRef: RefObject<ActivePlayer | null>) {
   const audioRef = useRef<HTMLAudioElement>(null);
-  const expiry = useRef(item.expiresAt);
+  const source = useRef(initialItem && { mediaAssetId: initialItem.mediaAssetId, expiresAt: initialItem.expiresAt });
   const needsReload = useRef(false);
-  const operation = useRef<ActivePlayer | null>(null);
+  const operation = useRef<Playback | null>(null);
   const mounted = useRef(false);
   const [pending, setPending] = useState(false);
-  const [playing, setPlaying] = useState(false);
+  const [playingItemId, setPlayingItemId] = useState<string | null>(null);
   const [played, setPlayed] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -65,31 +64,39 @@ export function DictationPlayer({ item, activePlayerRef }: {
     };
   }, []);
 
-  async function play() {
+  async function play(item: Item, { rate = 1, onStart, onEnd }: {
+    rate?: number; onStart?: () => void; onEnd?: () => void;
+  } = {}) {
     const audio = audioRef.current;
     if (!audio) return;
     // Cancel even a player still waiting for renewal or metadata, not just audible audio.
     activePlayerRef.current?.cancel();
     const controller = new AbortController();
-    const current: ActivePlayer = { cancel: () => {
+    const current: Playback = { item, seeking: true, onEnd, cancel: () => {
       controller.abort();
       audio.pause();
       if (operation.current === current) operation.current = null;
       if (activePlayerRef.current === current) activePlayerRef.current = null;
-      if (mounted.current) { setPending(false); setPlaying(false); }
+      if (mounted.current) { setPending(false); setPlayingItemId(null); }
     } };
     operation.current = current;
     activePlayerRef.current = current;
     setPending(true);
-    setPlaying(false);
+    setPlayingItemId(null);
     setError(null);
     try {
       let reload = needsReload.current || !!audio.error;
-      if (!Number.isFinite(Date.parse(expiry.current)) || Date.now() >= Date.parse(expiry.current) - RENEW_MARGIN_MS) {
+      if (source.current?.mediaAssetId !== item.mediaAssetId) {
+        source.current = { mediaAssetId: item.mediaAssetId, expiresAt: item.expiresAt };
+        if (item.audioUrl) audio.src = item.audioUrl;
+        reload = true;
+      }
+      const expiry = Date.parse(source.current.expiresAt);
+      if (!Number.isFinite(expiry) || Date.now() >= expiry - RENEW_MARGIN_MS) {
         const fresh = await createPlaybackUrl(item.mediaAssetId);
         if (controller.signal.aborted) return;
         if (!fresh.ok) { setError(fresh.error); current.cancel(); return; }
-        expiry.current = fresh.expiresAt;
+        source.current = { mediaAssetId: item.mediaAssetId, expiresAt: fresh.expiresAt };
         audio.src = fresh.url;
         reload = true;
       }
@@ -100,10 +107,13 @@ export function DictationPlayer({ item, activePlayerRef }: {
       await waitForMetadata(audio, controller.signal);
       if (controller.signal.aborted) return;
       audio.currentTime = item.startMs / 1000;
+      audio.playbackRate = rate;
+      current.seeking = false;
       await audio.play();
       if (controller.signal.aborted) return;
       setPlayed(true);
-      setPlaying(true);
+      setPlayingItemId(item.id);
+      onStart?.();
     } catch {
       if (!controller.signal.aborted) {
         needsReload.current = true;
@@ -115,33 +125,49 @@ export function DictationPlayer({ item, activePlayerRef }: {
     }
   }
 
+  function finishSegment(audio: HTMLAudioElement) {
+    const current = operation.current;
+    if (!current || current.seeking) return;
+    current.cancel();
+    audio.currentTime = current.item.startMs / 1000;
+    current.onEnd?.();
+  }
+
+  const audio = (
+    <audio ref={attachAudio} preload="metadata" src={initialItem?.audioUrl || undefined}
+      onError={(event) => handleLoadError(event.currentTarget)}
+      onEnded={(event) => {
+        if (event.currentTarget.ended) finishSegment(event.currentTarget);
+      }}
+      onTimeUpdate={(event) => {
+        const current = operation.current;
+        if (current && event.currentTarget.currentTime * 1000 >= current.item.endMs) {
+          finishSegment(event.currentTarget);
+        }
+      }}>
+      Your browser cannot play this recording.
+    </audio>
+  );
+
+  return { audio, play, stop: () => operation.current?.cancel(), pending, played, playingItemId, error };
+}
+
+export function DictationPlayer({ item, activePlayerRef }: {
+  item: Item; activePlayerRef: RefObject<ActivePlayer | null>;
+}) {
+  const player = useDictationAudio(item, activePlayerRef);
   return (
     <div className="space-y-2">
-      <audio ref={attachAudio} preload="metadata" src={item.audioUrl}
-        onError={(event) => handleLoadError(event.currentTarget)}
-        onEnded={(event) => {
-          operation.current?.cancel();
-          event.currentTarget.currentTime = item.startMs / 1000;
-        }}
-        onTimeUpdate={(event) => {
-          const audio = event.currentTarget;
-          if (audio.currentTime * 1000 >= item.endMs) {
-            operation.current?.cancel();
-            audio.pause();
-            audio.currentTime = item.startMs / 1000;
-          }
-        }}>
-        Your browser cannot play this recording.
-      </audio>
+      {player.audio}
       <div className="flex gap-2">
-        <Button type="button" variant="outline" onClick={play} disabled={pending}>
-          {pending ? "Loading audio…" : played ? "Replay" : "Play"}
+        <Button type="button" variant="outline" onClick={() => player.play(item)} disabled={player.pending}>
+          {player.pending ? "Loading audio…" : player.played ? "Replay" : "Play"}
         </Button>
-        <Button type="button" variant="outline" onClick={() => operation.current?.cancel()} disabled={!pending && !playing}>
+        <Button type="button" variant="outline" onClick={player.stop} disabled={!player.pending && !player.playingItemId}>
           Stop
         </Button>
       </div>
-      {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+      {player.error && <p role="alert" className="text-sm text-destructive">{player.error}</p>}
     </div>
   );
 }

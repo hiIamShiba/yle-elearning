@@ -194,7 +194,7 @@ test.describe("vocabulary flashcards and review games", () => {
     await page.getByRole("button", { name: "Finish round" }).click();
     await expect(page.getByText("Score: 1 / 1")).toBeVisible();
     await expect(page.getByText(/Accepted:.*woolen/)).toBeVisible();
-    await page.getByRole("link", { name: "View latest result" }).click();
+    await page.getByRole("region", { name: "Type the word" }).getByRole("link", { name: "View latest result" }).click();
     await expect(page).toHaveURL(/\/history\/[a-f0-9-]+$/);
     await expect(page.getByText("100%", { exact: true })).toBeVisible();
   });

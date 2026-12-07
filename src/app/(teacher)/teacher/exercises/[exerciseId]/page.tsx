@@ -8,7 +8,7 @@ import {
   managedExercise,
   structuredExerciseSummary,
 } from "@/features/content/queries";
-import { ExerciseForm, ItemForm, PublicationForm } from "@/features/content/forms";
+import { ExerciseForm, ItemForm, PublicationForm, StudyPublicationForm } from "@/features/content/forms";
 import { exerciseTypeLabel } from "@/features/exercises/registry";
 import { ReportExerciseForm } from "@/features/reports/forms";
 import { listExerciseReportsForAdmin, resolveReportTarget } from "@/features/reports/queries";
@@ -16,7 +16,7 @@ import { listExerciseReportsForAdmin, resolveReportTarget } from "@/features/rep
 export default async function EditExercisePage({ params }: { params: Promise<{ exerciseId: string }> }) {
   const { exerciseId } = await params;
   if (!z.uuid().safeParse(exerciseId).success) notFound();
-  const { profile, exercise } = await managedExercise(exerciseId);
+  const { profile, exercise, db } = await managedExercise(exerciseId);
   const isAdmin = profile.role === "admin";
   const reports = Promise.all([
     isAdmin ? resolveReportTarget(exerciseId) : null,
@@ -150,12 +150,15 @@ export default async function EditExercisePage({ params }: { params: Promise<{ e
     );
   }
 
-  const [{ items }, preview, { courses, skills }, [reportInfo, existingReports]] = await Promise.all([
+  const [{ items }, preview, { courses, skills }, [reportInfo, existingReports], study] = await Promise.all([
     exerciseEditor(exerciseId),
     exerciseAudioPreview(exerciseId),
     contentCatalog(),
     reports,
+    exercise.is_published ? db.from("dictation_study_revisions").select("enabled")
+      .eq("exercise_id", exercise.id).eq("content_revision", exercise.content_revision).maybeSingle() : null,
   ]);
+  if (study?.error) throw new Error("Study publication settings could not be loaded.");
 
   return (
     <div className="mx-auto max-w-4xl space-y-8">
@@ -185,6 +188,9 @@ export default async function EditExercisePage({ params }: { params: Promise<{ e
             Open staff preview
           </Link>
         </div>
+        {exercise.is_published && <StudyPublicationForm
+          id={exercise.id} revision={exercise.content_revision} enabled={Boolean(study?.data?.enabled)}
+        />}
       </section>
       <section className="rounded-xl border bg-card p-6">
         <h2 className="mb-5 text-lg font-semibold">Exercise details</h2>

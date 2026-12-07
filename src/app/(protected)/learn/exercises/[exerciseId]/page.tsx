@@ -10,5 +10,6 @@ export default async function ExercisePage({
   const resolvedSearch = await searchParams;
   const modeParam = typeof resolvedSearch.mode === "string" ? resolvedSearch.mode : undefined;
 
-  return renderExerciseRunner({ userId: user.id, exerciseId, modeParam });
+  const reviewAttemptId = typeof resolvedSearch.review === "string" ? resolvedSearch.review : undefined;
+  return renderExerciseRunner({ userId: user.id, exerciseId, modeParam, reviewAttemptId });
 }
