@@ -136,7 +136,10 @@ describe.skipIf(!run)("revision-scoped dictation practice database", () => {
     expect(permission.error).toBeTruthy();
     expect((await admin.rpc("publish_dictation_study", { ...publishArgs, p_lines: lines })).error).toBeNull();
     expect(required(await admin.rpc("dictation_practice_available_ids", availability))).toEqual([exerciseId]);
+    expect(required(await admin.rpc("dictation_practice_available_ids", { p_user_id: userId, p_exercise_ids: [] })))
+      .toEqual([]);
     expect((await learner.rpc("dictation_practice_available_ids", availability)).error).toBeTruthy();
+    expect((await anon.rpc("dictation_practice_available_ids", availability)).error).toBeTruthy();
 
     const starts = await Promise.all([
       admin.rpc("start_dictation_practice", { p_user_id: userId, p_exercise_id: exerciseId, p_tab: "dictation" }),
@@ -260,6 +263,9 @@ describe.skipIf(!run)("revision-scoped dictation practice database", () => {
   });
 
   it("blocks revoked enrollment, pausing and stale revisions while retaining completed owner history", async () => {
+    const available = () => admin.rpc("dictation_practice_available_ids", {
+      p_user_id: userId, p_exercise_ids: [exerciseId],
+    });
     const create = () => admin.rpc("start_dictation_practice", {
       p_user_id: userId, p_exercise_id: exerciseId, p_tab: "dictation",
     });
@@ -268,6 +274,7 @@ describe.skipIf(!run)("revision-scoped dictation practice database", () => {
       p_user_id: userId, p_session_id: id, p_operation: "load",
     });
     expect((await admin.from("enrollments").delete().eq("user_id", userId).eq("course_id", courseId)).error).toBeNull();
+    expect(required(await available())).toEqual([]);
     expect((await load()).error?.message).toBe("practice_unavailable");
     expect((await create()).error?.message).toBe("practice_unavailable");
     expect((await admin.from("enrollments").insert({ user_id: userId, course_id: courseId, status: "active" })).error).toBeNull();
@@ -275,9 +282,11 @@ describe.skipIf(!run)("revision-scoped dictation practice database", () => {
     expect((await admin.rpc("publish_dictation_study", {
       p_exercise_id: exerciseId, p_content_revision: contentRevision, p_lines: [], p_enabled: false,
     })).error).toBeNull();
+    expect(required(await available())).toEqual([]);
     expect((await load()).error?.message).toBe("practice_unavailable");
     expect((await create()).error?.message).toBe("practice_unavailable");
     expect((await admin.from("exercises").update({ is_published: false }).eq("id", exerciseId)).error).toBeNull();
+    expect(required(await available())).toEqual([]);
     const finishedResults = required(await learner.from("dictation_practice_results").select("id").eq("exercise_id", exerciseId));
     expect(finishedResults).toHaveLength(1);
     getUser.mockResolvedValueOnce({ id: userId });
@@ -301,6 +310,7 @@ describe.skipIf(!run)("revision-scoped dictation practice database", () => {
     expect((await admin.rpc("publish_dictation_study", {
       p_exercise_id: exerciseId, p_content_revision: nextRevision, p_lines: lines,
     })).error).toBeNull();
+    expect(required(await available())).toEqual([exerciseId]);
     expect(sessionOf(required(await create())).id).not.toBe(id);
     expect((await load()).error?.message).toBe("practice_unavailable");
   });

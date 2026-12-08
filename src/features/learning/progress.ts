@@ -16,8 +16,8 @@ export function isDictationPracticeAttempt(attempt: Pick<LearningAttempt, "metad
   return (
     typeof attempt.metadata === "object" &&
     attempt.metadata !== null &&
-    !Array.isArray(attempt.metadata) &&
-    (attempt.metadata as { runner?: unknown }).runner === "dictation_practice"
+    "runner" in attempt.metadata &&
+    attempt.metadata.runner === "dictation_practice"
   );
 }
 
@@ -101,7 +101,7 @@ export function summarizeProgress(attempts: LearningAttempt[]) {
     const completedNow = isAttemptCompleted(attempt);
     if (completedNow) submittedCount += 1;
     const percentage = attemptPercentage(attempt);
-    if (percentage !== null) percentages.push(percentage);
+    if (percentage !== null && !isDictationPracticeAttempt(attempt)) percentages.push(percentage);
     byExercise.set(attempt.exercise_id, {
       completed: previous.completed || completedNow,
       best: percentage === null ? previous.best : Math.max(previous.best ?? 0, percentage),
@@ -114,6 +114,28 @@ export function summarizeProgress(attempts: LearningAttempt[]) {
     completed: [...byExercise.values()].filter((value) => value.completed).length,
     submitted: submittedCount,
     average: percentages.length
+      ? Math.round(percentages.reduce((sum, percentage) => sum + percentage, 0) / percentages.length)
+      : null,
+  };
+}
+
+export function summarizeDictationPracticeProgress(attempts: LearningAttempt[]) {
+  const exercises = new Set<string>();
+  const percentages: number[] = [];
+  let completedSessions = 0;
+
+  for (const attempt of attempts) {
+    if (!isDictationPracticeAttempt(attempt) || !isAttemptCompleted(attempt)) continue;
+    completedSessions += 1;
+    exercises.add(attempt.exercise_id);
+    const percentage = attemptPercentage(attempt);
+    if (percentage !== null) percentages.push(percentage);
+  }
+
+  return {
+    completedExercises: exercises.size,
+    completedSessions,
+    averageFirstCheck: percentages.length
       ? Math.round(percentages.reduce((sum, percentage) => sum + percentage, 0) / percentages.length)
       : null,
   };

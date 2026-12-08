@@ -3,6 +3,7 @@
 import { z } from "zod";
 
 import { normalizeForScoring } from "@/features/exercises/dictation/normalization";
+import { dictationAnswerKeySchema, dictationScoringConfigSchema } from "@/features/exercises/dictation/schemas";
 import { gradeDictation } from "@/features/exercises/dictation/scoring";
 import type { SubmitDictationResult } from "@/features/exercises/dictation/types";
 import { dictationReviewItemColumns, loadDictationReviewContexts } from "@/features/learning/review-context-loader";
@@ -22,12 +23,6 @@ const submissionSchema = z.object({
   answers: z
     .array(z.object({ exerciseItemId: z.uuid(), response: z.string().max(MAX_RESPONSE_CHARS) }))
     .max(MAX_ITEMS),
-});
-const answerSchema = z.object({ transcript: z.string().min(1), explanation: z.string().nullable().optional() });
-const configSchema = z.object({
-  mode: z.literal("word_accuracy"),
-  ignoreCase: z.boolean(),
-  ignorePunctuation: z.boolean(),
 });
 const failure = (error: string): SubmitDictationResult => ({ ok: false, error });
 
@@ -125,8 +120,8 @@ export async function submitDictation(input: unknown): Promise<SubmitDictationRe
 
     for (const item of items) {
       const key = keyMap.get(item.id);
-      const answer = answerSchema.safeParse(key?.answer);
-      const config = configSchema.safeParse(key?.scoring_config);
+      const answer = dictationAnswerKeySchema.safeParse(key?.answer);
+      const config = dictationScoringConfigSchema.safeParse(key?.scoring_config);
       if (!answer.success || !config.success) {
         return failure("Exercise unavailable. Please notify your teacher.");
       }
@@ -176,7 +171,7 @@ export async function submitDictation(input: unknown): Promise<SubmitDictationRe
           context: contextByItem.get(item.exerciseItemId),
           transcript: item.canonicalTranscript,
           diff: item.diff,
-          explanation: answerSchema.safeParse(keyMap.get(item.exerciseItemId)?.answer).data?.explanation ?? null,
+          explanation: dictationAnswerKeySchema.safeParse(keyMap.get(item.exerciseItemId)?.answer).data?.explanation ?? null,
         },
       })),
     });

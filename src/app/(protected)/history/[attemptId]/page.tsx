@@ -3,6 +3,7 @@ import { z } from "zod";
 import { PendingLink as Link } from "@/components/pending-link";
 import { RetryDictationLink } from "@/features/exercises/dictation/RetryDictationLink";
 import { getPracticeAvailability, loadPracticeResult } from "@/features/exercises/dictation/practice/loader";
+import { practiceResponseSchema } from "@/features/exercises/dictation/practice/records";
 import { PracticeSummary } from "@/features/exercises/dictation/practice/PracticeSummary";
 import { AnswerReview } from "@/features/learning/AnswerReview";
 import { actionClass, formatAttemptDate, PageHeading } from "@/features/learning/components";
@@ -42,9 +43,8 @@ export default async function AttemptPage({ params }: PageProps<"/history/[attem
         .eq("session_id", attempt.id).order("position"),
     ]);
     if (!result || saved.error || exercise.error) throw new Error("Your saved practice result could not be loaded.");
-    const response = z.object({ text: z.string(), unheard: z.boolean() });
     function savedText(raw: unknown) {
-      const parsed = response.safeParse(raw);
+      const parsed = practiceResponseSchema.safeParse(raw);
       if (!parsed.success) return "No response checked";
       return parsed.data.unheard ? "Couldn’t catch any words" : parsed.data.text;
     }

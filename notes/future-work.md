@@ -190,6 +190,8 @@ Live list of outstanding work. Items removed as they land. Phase outcomes are re
 
 ## Resolved
 
+- **Non-locking read path for `public.dictation_practice_available_ids` (`20261207182200_dictation_practice_available_ids_non_locking`):** `public.dictation_practice_available_ids` now executes the same `stable` `security invoker` eligibility joins (`set search_path = ''`, `service_role`-only execute) without acquiring `for share` row locks, while `app_auth.eligible_dictation_practices` retains `for share` for `start_dictation_practice` and `mutate_dictation_practice`.
+
 - **Creator-less `media_assets` cleanup diagnostic (`scripts/cleanup-media.ts`):** `countCreatorlessAssets` now checks `exercise_media_links` and `media_segments` -> `exercise_items` so live system-seeded recordings with `created_by IS NULL` are preserved quietly via info log while only truly unreferenced creator-less assets emit the unreachable-orphan warning.
 
 - **Role Workspaces, course-scoped authorization & delayed answer release (`20261128100000`–`20261128140000`):**
@@ -330,3 +332,9 @@ The canonical B1 files were checked across the six exercise types. Reading Test 
 ## Dictation study pilot
 
 Observe learners using the three-sentence pilot before expanding the recording library. Compare corrections made after replay for learners who opened the transcript first and those who began with a cold listen. Teacher-configurable preview on individual assignments and timed automatic replay are follow-ups in the [implementation plan](../specs/dictation-practice/plan.md).
+
+### Optional speaker label authoring (`dictation_study_lines.speaker_label`)
+
+- **Current state:** The database schema (`public.dictation_study_lines.speaker_label` with `check (length(btrim(speaker_label)) between 1 and 100)`), `public.publish_dictation_study` RPC (`p_lines[].speaker_label`), and learner UI ([`PracticeTranscript`](../src/features/exercises/dictation/practice/PracticeTranscript.tsx) and [`PracticeSentence`](../src/features/exercises/dictation/practice/PracticeSentence.tsx) reveal view) already support optional speaker names. However, `StudyPublicationForm` (`src/features/content/forms.tsx`), `setStudyPublication` (`src/features/content/actions.ts`), and `scripts/seed-content.ts` (`contentSchema` and `--publish-study` RPC call) do not accept or pass `speaker_label` yet.
+- **Decision needed:** Choose where authors supply speaker labels — per-line optional inputs in `StudyPublicationForm` at study-publish time, on `ItemForm` / `exercise_items`, or in canonical JSON imports only.
+- **Verification when implemented:** Add Zod validation unit tests (trim blank strings to `null`, enforce max 100 chars), an integration test confirming `publish_dictation_study` requires a new `content_revision` to change speaker labels on an already-published revision, and an E2E assertion in both **Full transcript** and **Show sentence** reveal.

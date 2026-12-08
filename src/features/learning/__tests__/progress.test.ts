@@ -3,6 +3,7 @@ import {
   attemptPercentage,
   isDictationPracticeAttempt,
   progressLabel,
+  summarizeDictationPracticeProgress,
   summarizeExercisePractice,
   summarizeExerciseScores,
   summarizeProgress,
@@ -86,5 +87,41 @@ describe("saved learning progress", () => {
         ["other", { standardBest: 75, firstCheckBest: null }],
       ]),
     );
+  });
+
+  it("excludes dictation practice attempts from standard average accuracy and summarizes them separately", () => {
+    const standard: LearningAttempt = { ...attempt("reading", 4, true), max_score: 5 };
+    const practiceOne: LearningAttempt = {
+      ...attempt("dictation-1", 1, true),
+      max_score: 3,
+      metadata: { runner: "dictation_practice" },
+    };
+    const practiceTwo: LearningAttempt = {
+      ...attempt("dictation-1", 2, true),
+      max_score: 3,
+      metadata: { runner: "dictation_practice" },
+    };
+    const practiceIncomplete: LearningAttempt = {
+      ...attempt("dictation-2", null, false),
+      max_score: 3,
+      metadata: { runner: "dictation_practice" },
+    };
+
+    expect(summarizeProgress([practiceOne]).average).toBeNull();
+    expect(summarizeProgress([standard, practiceOne, practiceTwo, practiceIncomplete])).toMatchObject({
+      completed: 2,
+      submitted: 3,
+      average: 80,
+    });
+    expect(summarizeDictationPracticeProgress([standard, practiceIncomplete])).toEqual({
+      completedExercises: 0,
+      completedSessions: 0,
+      averageFirstCheck: null,
+    });
+    expect(summarizeDictationPracticeProgress([standard, practiceOne, practiceTwo, practiceIncomplete])).toEqual({
+      completedExercises: 1,
+      completedSessions: 2,
+      averageFirstCheck: 50,
+    });
   });
 });

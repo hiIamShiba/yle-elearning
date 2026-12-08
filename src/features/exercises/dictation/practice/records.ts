@@ -21,11 +21,13 @@ const feedbackSchema = z.object({
   cue: z.string().nullable(),
 });
 
+export const practiceResponseSchema = z.object({ text: z.string(), unheard: z.boolean() });
+
 const itemSchema = z.object({
   exercise_item_id: z.uuid(),
   position: z.number().int().positive(),
   draft: z.string(),
-  latest_response: z.object({ text: z.string() }).nullable(),
+  latest_response: practiceResponseSchema.nullable(),
   latest_feedback: feedbackSchema.nullable(),
   check_count: z.number().int().nonnegative(),
   revealed_at: z.string().nullable(),
