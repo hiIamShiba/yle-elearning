@@ -16,7 +16,7 @@ function admin() {
   });
 }
 
-test.describe("R01 reading paper end-to-end flow", () => {
+test.describe("B1 Reading six-part experience end-to-end", () => {
   test.skip(!RUN, "Set E2E_AUTH=1 to run reading paper E2E against a local project");
 
   const stamp = randomUUID();
@@ -27,7 +27,8 @@ test.describe("R01 reading paper end-to-end flow", () => {
   let courseId = "";
   let skillId = "";
   let createdReadingSkill = false;
-  let exerciseId = "";
+  let r01ExerciseId = "";
+  let r02ExerciseId = "";
 
   test.beforeAll(async () => {
     const db = admin();
@@ -75,33 +76,190 @@ test.describe("R01 reading paper end-to-end flow", () => {
     await db.from("teacher_courses").insert({ teacher_id: teacherId, course_id: courseId });
     await db.from("enrollments").insert({ user_id: studentId, course_id: courseId, status: "active" });
 
-    const paperPath = join(
-      process.cwd(),
-      "content",
-      "b1-preliminary",
-      "reading",
-      "reading-test-01.json",
-    );
-    const paper = JSON.parse(readFileSync(paperPath, "utf8")) as StructuredExerciseImport;
-    paper.courseSlug = courseSlug;
-    paper.slug = `e2e-reading-paper-${stamp}`;
-
-    const imported = await importExerciseDraft(db, paper, { id: teacherId, role: "teacher" });
-    exerciseId = imported.exerciseId;
-    await publishExercise(db, exerciseId, { id: teacherId, role: "teacher" });
+    for (const [fileName, slugSuffix, assignId] of [
+      ["reading-test-01.json", "r01", (id: string) => { r01ExerciseId = id; }],
+      ["reading-test-02.json", "r02", (id: string) => { r02ExerciseId = id; }],
+    ] as const) {
+      const paperPath = join(process.cwd(), "content", "b1-preliminary", "reading", fileName);
+      const paper = JSON.parse(readFileSync(paperPath, "utf8")) as StructuredExerciseImport;
+      paper.courseSlug = courseSlug;
+      paper.slug = `e2e-reading-${slugSuffix}-${stamp}`;
+      const imported = await importExerciseDraft(db, paper, { id: teacherId, role: "teacher" });
+      assignId(imported.exerciseId);
+      await publishExercise(db, imported.exerciseId, { id: teacherId, role: "teacher" });
+    }
   });
 
   test.afterAll(async () => {
     const db = admin();
     if (studentId) await db.from("attempts").delete().eq("user_id", studentId);
-    if (exerciseId) await db.from("exercises").delete().eq("id", exerciseId);
+    for (const id of [r01ExerciseId, r02ExerciseId].filter(Boolean)) {
+      await db.from("exercises").delete().eq("id", id);
+    }
     if (courseId) await db.from("courses").delete().eq("id", courseId);
     if (createdReadingSkill && skillId) await db.from("skills").delete().eq("id", skillId);
     if (studentId) await db.auth.admin.deleteUser(studentId);
     if (teacherId) await db.auth.admin.deleteUser(teacherId);
   });
 
-  test("completes single-choice, matching, and open-cloze items across reload and grades accurately", async ({
+  test("completes all six parts on desktop with unique banks, Part 6 caret survival, reload recovery, and saved results", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/login");
+    await page.getByLabel("Email").fill(studentEmail);
+    await page.getByLabel("Password").fill(PASSWORD);
+    await page.getByRole("button", { name: "Sign in", exact: true }).click();
+    await expect(page).toHaveURL(/\/dashboard$/, { timeout: 30_000 });
+
+    await page.goto(`/learn/exercises/${r01ExerciseId}`);
+    await expect(page.getByRole("heading", { name: "B1 Preliminary Reading — Test 1" })).toBeVisible();
+    await expect(page.getByText(/6 parts · 32 questions/)).toBeVisible();
+
+    await page.getByLabel(/Duration in minutes/).fill("30");
+    await page.getByRole("button", { name: "Start test" }).click();
+    await expect(page.getByLabel("Time remaining")).toContainText("Time remaining:");
+
+    // Part 1 intro -> start -> Q1 prominent above notice, 3 choices A-C, Next moves focus to Q2.
+    await expect(page.getByText("Part 1 of 6 · Questions 1–5 · 5 questions")).toBeVisible();
+    await page.getByRole("button", { name: /Start part/ }).click();
+    await expect(page.getByRole("heading", { name: /Question 1 \(Mum's message to Anton\):/ })).toBeVisible();
+    await expect(page.getByText("From: Mum · To: Anton")).toBeVisible();
+    await expect(page.getByText("From: Nicola · To: Tina")).toHaveCount(0);
+    await page
+      .getByRole("button", { name: /Anton has to check his sister knows about the arrangements for getting home\./ })
+      .click();
+    await page.getByRole("button", { name: /Next question/ }).click();
+    await expect(page.getByRole("heading", { name: /Question 2 — This film is/ })).toBeFocused();
+    await expect(page.getByText("Film notice")).toBeVisible();
+    await page.getByRole("button", { name: "Previous question" }).click();
+    await expect(
+      page.getByRole("button", { name: /Anton has to check his sister knows about the arrangements for getting home\./ }),
+    ).toHaveAttribute("aria-pressed", "true");
+
+    // Part 2 intro -> start -> assign B to Q6 -> Q7 sees B locked -> reload -> clear Q6 -> assign B to Q7.
+    await page.getByRole("button", { name: /Part 2: Matching People to Descriptions/ }).click();
+    await expect(page.getByText("Part 2 of 6 · Questions 6–10 · 5 questions")).toBeVisible();
+    await page.getByRole("button", { name: /Start part/ }).click();
+    await expect(page.getByRole("heading", { name: /Rafa wants to produce artwork/ })).toBeVisible();
+    await page.getByRole("button", { name: /Art Attack!/ }).click();
+    await expect(page.getByText("Answers saved")).toBeVisible();
+
+    await page.getByRole("button", { name: /Next question/ }).click();
+    await expect(page.getByRole("heading", { name: /Simona enjoys creating art/ })).toBeVisible();
+    const lockedB = page.getByRole("button", { name: /Used in Question 6/ });
+    await expect(lockedB).toBeDisabled();
+
+    // Reload and verify Part 2 Q6 lock persists on Q7.
+    await page.reload();
+    await expect(page.getByRole("heading", { name: /Simona enjoys creating art/ })).toBeVisible();
+    await expect(page.getByRole("button", { name: /Used in Question 6/ })).toBeDisabled();
+
+    // Return via Your answers to Q6, clear B, verify B is unlocked in Q7 across reload.
+    await page.getByText(/Your answers · 1 of 5/).click();
+    await page.getByRole("button", { name: /Question 6 · B · Art Attack!/ }).click();
+    await page.getByRole("button", { name: "Clear answer" }).click();
+    await expect(page.getByText("Answers saved")).toBeVisible();
+    await page.reload();
+    await page.getByRole("button", { name: /Next question/ }).click();
+    const unlockedB = page.getByRole("button", { name: /Art Attack!/ });
+    await expect(unlockedB).toBeEnabled();
+    await unlockedB.click();
+    // Set Q6 back to B? Wait: Q7 now holds B, so assign H to Q7 and B to Q6 for grading verification!
+    await page.getByRole("button", { name: /The Studio/ }).click();
+    await page.getByRole("button", { name: "Previous question" }).click();
+    await page.getByRole("button", { name: /Art Attack!/ }).click();
+
+    // Part 3 intro -> start -> full article beside 1 question at a time -> edit via Your answers.
+    await page.getByRole("button", { name: /Part 3: Reading Comprehension/ }).click();
+    await page.getByRole("button", { name: /Start part/ }).click();
+    await expect(page.getByRole("heading", { name: /Our Great Ocean Road adventure/ })).toBeVisible();
+    await page.getByRole("button", { name: /he found out the route was very challenging\./ }).click();
+    await page.getByRole("button", { name: /Next question/ }).click();
+    await page.getByRole("button", { name: /worried that it might approach her\./ }).click();
+    await page.getByText(/Your answers · 2 of 5/).click();
+    await page.getByRole("button", { name: /Question 11 · D/ }).click();
+    await expect(
+      page.getByRole("button", { name: /^D he found out the route was very challenging\./ }),
+    ).toHaveAttribute("aria-pressed", "true");
+
+    // Part 4 intro -> start -> select gap 16, choose D -> gap 17 sees Used in 16 -> replace/clear frees letter.
+    await page.getByRole("button", { name: /Part 4: Gapped Text/ }).click();
+    await page.getByRole("button", { name: /Start part/ }).click();
+    await expect(page.getByText("Sentence bank:")).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: "Choose a sentence for gap 16" })).toBeVisible();
+    await page.getByRole("button", { name: /In fact, the whole area was actually still covered in grass\./ }).click();
+    await page.getByRole("button", { name: "Gap 17" }).click();
+    await expect(page.getByRole("button", { name: /Used in 16/ })).toBeDisabled();
+    await page.getByRole("button", { name: /Some people were a bit disappointed by that news\./ }).click();
+    await page.getByRole("button", { name: "Gap 16" }).click();
+    await page.getByRole("button", { name: "Clear gap" }).click();
+    await page.getByRole("button", { name: "Gap 17" }).click();
+    await expect(
+      page.getByRole("button", { name: /In fact, the whole area was actually still covered in grass\./ }),
+    ).toBeEnabled();
+    await page.getByRole("button", { name: "Gap 16" }).click();
+    await page.getByRole("button", { name: /In fact, the whole area was actually still covered in grass\./ }).click();
+
+    // Part 5 intro -> start -> Question 21..26 groups -> picking Q21 updates only gap 21.
+    await page.getByRole("button", { name: /Part 5: Multiple-Choice Cloze/ }).click();
+    await page.getByRole("button", { name: /Start part/ }).click();
+    for (let q = 21; q <= 26; q += 1) {
+      await expect(page.getByText(`Question ${q}`, { exact: true })).toBeVisible();
+    }
+    const q21Group = page.getByRole("radiogroup", { name: "Question 21" });
+    await q21Group.getByRole("radio", { name: /common/ }).click();
+    await expect(page.getByRole("button", { name: "Gap 21" })).toContainText("21 · common");
+    await expect(page.getByRole("button", { name: "Gap 22" })).toContainText("22 · ____");
+
+    // Part 6 intro -> start -> passage last element, multiword warning, caret/focus survival across autosave.
+    await page.getByRole("button", { name: /Part 6: Open Cloze/ }).click();
+    await page.getByRole("button", { name: /Start part/ }).click();
+    await expect(page.getByText(/Write ONE word directly into each numbered gap\./)).toBeVisible();
+    const isLastArticle = await page
+      .getByTestId("part-6-body")
+      .evaluate((el) => el.lastElementChild?.tagName === "ARTICLE");
+    expect(isLastArticle).toBe(true);
+
+    const gap27 = page.getByLabel("Word for gap 27");
+    await gap27.fill("not sure");
+    await expect(page.getByText("Gap 27: enter one word only.")).toBeVisible();
+
+    await gap27.fill("noxt");
+    await expect(page.getByText("Answers saved")).toBeVisible();
+    // Place caret after 'x' (index 3), wait/trigger middle edit across autosave, confirm focus & caret survive.
+    await gap27.focus();
+    await gap27.evaluate((el: HTMLInputElement) => el.setSelectionRange(3, 3));
+    await page.keyboard.press("Backspace");
+    await expect(gap27).toBeFocused();
+    await expect(gap27).toHaveValue("not");
+    const caretAfterEdit = await gap27.evaluate((el: HTMLInputElement) => el.selectionStart);
+    expect(caretAfterEdit).toBe(2);
+
+    await page.getByLabel("Word for gap 28").fill("in");
+    await page.getByLabel("Word for gap 29").fill("where");
+    await page.getByLabel("Word for gap 30").fill("did");
+    await page.getByLabel("Word for gap 31").fill("why");
+    await page.getByLabel("Word for gap 32").fill("have");
+    // Switch part immediately to verify pending edits flush on part change.
+    await page.getByRole("button", { name: /Part 1: Signs, Notices/ }).click();
+    await expect(page.getByText("Answers saved")).toBeVisible();
+
+    // Open final review -> verify counts -> explicit Submit test.
+    await page.getByRole("button", { name: /Review & submit \(14\/32\)/ }).click();
+    await expect(page.getByRole("heading", { name: "Review your answers before submitting" })).toBeVisible();
+    await expect(page.getByText(/Answered: 14 of 32 · Unanswered: 18/)).toBeVisible();
+
+    await page.getByRole("button", { name: "Submit test" }).click();
+    await expect(page.getByText("14 / 32")).toBeVisible();
+    await expect(page.getByText("Answered: 14 · Unanswered: 18")).toBeVisible();
+
+    await page.getByRole("link", { name: "View latest result" }).click();
+    await expect(page).toHaveURL(/\/history\/[a-f0-9-]+$/);
+    await expect(page.getByText("44%", { exact: true })).toBeVisible();
+  });
+
+  test("supports 320px mobile, dark theme, 200% zoom, keyboard flow, untimed mode, failed-save retry, and intro expiry", async ({
     page,
   }) => {
     await page.goto("/login");
@@ -110,55 +268,82 @@ test.describe("R01 reading paper end-to-end flow", () => {
     await page.getByRole("button", { name: "Sign in", exact: true }).click();
     await expect(page).toHaveURL(/\/dashboard$/, { timeout: 30_000 });
 
-    await page.goto(`/learn/exercises/${exerciseId}`);
-    await expect(page.getByRole("heading", { name: "B1 Preliminary Reading — Test 1" })).toBeVisible();
-    await expect(page.getByText(/6 parts · 32 questions/)).toBeVisible();
-
-    await page.getByLabel(/Duration in minutes/).fill("30");
+    // 1. 320px mobile layout + dark theme + untimed mode on R02.
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto(`/learn/exercises/${r02ExerciseId}`);
+    await page.locator("html").evaluate((el) => el.classList.add("dark"));
+    await page.getByLabel(/Untimed practice/).check();
     await page.getByRole("button", { name: "Start test" }).click();
-    await expect(page.getByLabel("Time remaining")).toContainText("Time remaining:");
+    await expect(page.getByText("Untimed practice")).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
 
-    // Part 1 Notice Q1 (single_choice).
-    await expect(page.getByText("From: Mrs Hoskins · To: All students")).toBeVisible();
-    await page
-      .getByLabel("A. Anton has to check his sister knows about the arrangements for getting home.")
-      .check();
+    // Keyboard start part + select option in Part 1.
+    await page.getByRole("button", { name: /Start part/ }).focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("heading", { name: /Question 1/ })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
 
-    // Part 2 Matching Q6.
-    await page.getByRole("button", { name: /Part 2: Matching People to Descriptions/ }).click();
-    await page.getByLabel(/Rafa wants to produce artwork/).selectOption("opt-b");
-
-    // Part 6 Open Cloze Q27-32.
-    await page.getByRole("button", { name: /Part 6: Open Cloze/ }).click();
-    await page.getByLabel(/Gap \(27\)/).fill("not");
-    await page.getByLabel(/Gap \(28\)/).fill("in");
-    await page.getByLabel(/Gap \(29\)/).fill("where");
-    await page.getByLabel(/Gap \(30\)/).fill("did");
-    await page.getByLabel(/Gap \(31\)/).fill("why");
-    await page.getByLabel(/Gap \(32\)/).fill("have");
+    // Failed-save simulation & Retry save recovery.
+    let failOnce = true;
+    await page.route(`**/learn/exercises/${r02ExerciseId}`, async (route) => {
+      if (failOnce && route.request().method() === "POST") {
+        failOnce = false;
+        await route.abort("failed");
+        return;
+      }
+      await route.continue();
+    });
+    await page.getByRole("button", { name: /Students should watch for announcements/ }).click();
+    await expect(page.getByText(/Auto-save failed/)).toBeVisible();
+    const retryBtn = page.getByRole("button", { name: "Retry save" });
+    await expect(retryBtn).toBeVisible();
+    await retryBtn.click();
     await expect(page.getByText("Answers saved")).toBeVisible();
 
-    // Reload and confirm timer and all 8 saved answers across Parts 1, 2, and 6 persist.
+    // Part 3 mobile jump links & Part 5 2-column layout without horizontal overflow.
+    await page.getByRole("button", { name: /Part 3: Reading Comprehension/ }).click();
+    await page.getByRole("button", { name: /Start part/ }).click();
+    await expect(page.getByRole("link", { name: "Jump to question ↓" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Back to article ↑" })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+
+    await page.getByRole("button", { name: /Part 5: Multiple-Choice Cloze/ }).click();
+    await page.getByRole("button", { name: /Start part/ }).click();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+
+    // 200% zoom simulation on 1280px desktop (640px CSS viewport width) keeps zero horizontal overflow.
+    await page.setViewportSize({ width: 640, height: 450 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+
+    await page.getByRole("button", { name: /Review & submit/ }).click();
+    await page.getByRole("button", { name: "Submit test" }).click();
+    await expect(page.getByText("1 / 32")).toBeVisible();
+
+    // 2. Expiry while on a part introduction screen finalizes from saved answers.
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.getByRole("button", { name: "Start a new test" }).click();
+    await page.getByLabel(/Timed test/).check();
+    await page.getByLabel(/Duration in minutes/).fill("1");
+    await page.getByRole("button", { name: "Start test" }).click();
+
+    await page.getByRole("button", { name: /Start part/ }).click();
+    await page.getByRole("button", { name: /Students should watch for announcements/ }).click();
+    await expect(page.getByText("Answers saved")).toBeVisible();
+
+    // Open Part 2 introduction screen, then expire the active attempt on the server.
+    await page.getByRole("button", { name: /Part 2: Matching People/ }).click();
+    await expect(page.getByText("Part 2 of 6 · Questions 6–10 · 5 questions")).toBeVisible();
+
+    const db = admin();
+    await db
+      .from("attempts")
+      .update({ expires_at: new Date(Date.now() - 120_000).toISOString() })
+      .eq("user_id", studentId)
+      .eq("exercise_id", r02ExerciseId)
+      .is("submitted_at", null);
+
     await page.reload();
-    await expect(page.getByLabel("Time remaining")).toContainText("Time remaining:");
-    await expect(page.getByRole("button", { name: /Part 1: Signs, Notices & Short Messages \(Q1–5\) \(1\/5\)/ })).toBeVisible();
-    await expect(page.getByRole("button", { name: /Part 2: Matching People to Descriptions \(Q6–10\) \(1\/5\)/ })).toBeVisible();
-    await expect(page.getByRole("button", { name: /Part 6: Open Cloze \(Q27–32\) \(6\/6\)/ })).toBeVisible();
-
-    await page.getByRole("button", { name: "Submit test" }).first().click();
-    await expect(page.getByText("8 / 32")).toBeVisible();
-    await expect(page.getByText("Answered: 8 · Unanswered: 24")).toBeVisible();
-
-    await page.getByRole("link", { name: "View latest result" }).click();
-    await expect(page).toHaveURL(/\/history\/[a-f0-9-]+$/);
-    await expect(page.getByText("25%", { exact: true })).toBeVisible();
-    const saved = page.locator("article");
-    await expect(saved.nth(0)).toContainText("Question 1 (Mum's message to Anton)");
-    await expect(saved.nth(0)).toContainText("A. Anton has to check his sister knows about the arrangements for getting home.");
-    await expect(saved.nth(0)).toContainText("Mum asks Anton to make sure his sister remembers that Dad is collecting her.");
-    await expect(saved.nth(1)).toContainText("No response");
-    await expect(saved.nth(5)).toContainText("Art Attack! — Learn how to create pictures");
-    await page.getByText("Part 1: Signs, Notices & Short Messages (Q1–5)", { exact: true }).click();
-    await expect(page.getByText("From: Mum · To: Anton", { exact: true })).toBeVisible();
+    await expect(page.getByText("Time expired — finalized from saved answers")).toBeVisible();
+    await expect(page.getByText("1 / 32")).toBeVisible();
   });
 });

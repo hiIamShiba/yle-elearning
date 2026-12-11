@@ -252,6 +252,18 @@ export async function saveTimedAttemptAnswers(
     return { ok: true, status: "expired" };
   }
 
+  if (result.status === "conflict") {
+    return {
+      ok: false,
+      conflict: true,
+      error:
+        typeof result.error === "string" && result.error.trim()
+          ? result.error
+          : "Each option can only be used once in this part.",
+      answers: mapRpcAnswers(result.answers),
+    };
+  }
+
   return { ok: true, status: "saved", savedAt: String(result.savedAt ?? new Date().toISOString()) };
 }
 

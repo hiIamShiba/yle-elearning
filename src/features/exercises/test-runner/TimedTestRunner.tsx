@@ -16,6 +16,8 @@ import {
   validateTestDurationMinutes,
   type TimerMilestone,
 } from "@/features/exercises/test-runner/constants";
+import { ReadingPaperWorkspace } from "@/features/exercises/reading/ReadingPaperWorkspace";
+import { buildReadingPaperModel } from "@/features/exercises/reading/presentation";
 import { PartAudioPlayer } from "@/features/exercises/test-runner/PartAudioPlayer";
 import {
   finalizeTimedTestAction,
@@ -42,9 +44,17 @@ type RunnerViewState =
   | { view: "active"; attempt: ActiveTimedAttempt }
   | { view: "result"; result: FinalizedTimedTestResult };
 
-function toResponsePayload(responses: Record<string, SavedTestResponse>) {
+function toResponsePayload(
+  responses: Record<string, SavedTestResponse>,
+  touchedItemIds?: ReadonlySet<string>,
+) {
   return Object.entries(responses)
-    .filter(([, value]) => value.optionId !== undefined || value.text !== undefined)
+    .filter(
+      ([itemId, value]) =>
+        value.optionId !== undefined ||
+        value.text !== undefined ||
+        Boolean(touchedItemIds?.has(itemId)),
+    )
     .map(([exerciseItemId, value]) => ({
       exerciseItemId,
       ...(value.optionId !== undefined ? { optionId: value.optionId } : {}),
@@ -165,10 +175,16 @@ export function TimedTestRunner({
   const finalizingRef = useRef(false);
   const autosaveTimerRef = useRef<number | null>(null);
   const editRevisionRef = useRef(0);
+  const saveInFlightRef = useRef(false);
+  const touchedItemIdsRef = useRef<Set<string>>(
+    new Set(initialState.status === "active" ? Object.keys(initialState.attempt.answers) : []),
+  );
   const responsesRef = useRef(responses);
   useEffect(() => {
     responsesRef.current = responses;
   }, [responses]);
+
+  const readingModel = useMemo(() => buildReadingPaperModel(payload), [payload]);
 
   const gradableItems = useMemo(
     () => payload.items.filter((item) => item.itemKind === "question" || item.itemKind === "self_check"),
@@ -188,36 +204,60 @@ export function TimedTestRunner({
 
   const activeAttempt = viewState.view === "active" ? viewState.attempt : null;
 
-  const persistCurrentAnswers = useCallback(
-    async (attemptId: string) => {
-      const snapshotRevision = editRevisionRef.current;
-      const entries = toResponsePayload(responsesRef.current);
-      if (!entries.length) return;
-      setSaveStatus("saving");
-      const saved = await saveTimedTestAnswersAction({
-        attemptId,
-        responses: entries,
-      });
-      if (!saved.ok) {
-        setSaveStatus("error");
-        return;
-      }
-      if (saved.status === "already_finalized") {
-        setViewState({ view: "result", result: saved.result });
-        return;
-      }
-      if (saved.status === "expired") {
-        setSaveStatus("idle");
-        return;
-      }
-      if (editRevisionRef.current === snapshotRevision) {
-        setSaveStatus("saved");
-      } else {
+  const persistCurrentAnswers = useCallback(async (attemptId: string) => {
+    if (saveInFlightRef.current) {
+      setSaveStatus("pending");
+      return;
+    }
+
+    saveInFlightRef.current = true;
+    try {
+      while (true) {
+        const snapshotRevision = editRevisionRef.current;
+        const entries = toResponsePayload(responsesRef.current, touchedItemIdsRef.current);
+        if (!entries.length) return;
+
+        setSaveStatus("saving");
+        const saved = await saveTimedTestAnswersAction({
+          attemptId,
+          responses: entries,
+        });
+
+        if (!saved.ok) {
+          if (saved.conflict) {
+            touchedItemIdsRef.current = new Set(Object.keys(saved.answers));
+            responsesRef.current = saved.answers;
+            setResponses(saved.answers);
+            setActionError(saved.error);
+            setSaveStatus("idle");
+          } else {
+            setSaveStatus("error");
+          }
+          return;
+        }
+
+        if (saved.status === "already_finalized") {
+          setViewState({ view: "result", result: saved.result });
+          return;
+        }
+
+        if (saved.status === "expired") {
+          setSaveStatus("idle");
+          return;
+        }
+
+        if (editRevisionRef.current === snapshotRevision) {
+          setSaveStatus("saved");
+          return;
+        }
         setSaveStatus("pending");
       }
-    },
-    [],
-  );
+    } catch {
+      setSaveStatus("error");
+    } finally {
+      saveInFlightRef.current = false;
+    }
+  }, []);
 
   const handleFinalize = useCallback(
     async (attemptId: string, reason: "manual" | "expired") => {
@@ -233,7 +273,10 @@ export function TimedTestRunner({
         const res = await finalizeTimedTestAction({
           attemptId,
           reason,
-          responses: reason === "manual" ? toResponsePayload(responsesRef.current) : undefined,
+          responses:
+            reason === "manual"
+              ? toResponsePayload(responsesRef.current, touchedItemIdsRef.current)
+              : undefined,
         });
         if (!res.ok) {
           setActionError(res.error);
@@ -304,6 +347,8 @@ export function TimedTestRunner({
 
   function updateAnswer(itemId: string, nextValue: SavedTestResponse) {
     editRevisionRef.current += 1;
+    touchedItemIdsRef.current.add(itemId);
+    setActionError(null);
     setResponses((prev) => {
       const updated = { ...prev, [itemId]: nextValue };
       responsesRef.current = updated;
@@ -315,15 +360,19 @@ export function TimedTestRunner({
     }
   }
 
+  function flushAutosave(attemptId: string) {
+    if (autosaveTimerRef.current !== null) {
+      window.clearTimeout(autosaveTimerRef.current);
+      autosaveTimerRef.current = null;
+    }
+    void persistCurrentAnswers(attemptId);
+  }
+
   function handleSelectPart(nextPartId: string) {
     if (nextPartId === activePartId) return;
     setActivePartId(nextPartId);
     if (activeAttempt) {
-      if (autosaveTimerRef.current !== null) {
-        window.clearTimeout(autosaveTimerRef.current);
-        autosaveTimerRef.current = null;
-      }
-      void persistCurrentAnswers(activeAttempt.attemptId);
+      flushAutosave(activeAttempt.attemptId);
     }
   }
 
@@ -366,6 +415,7 @@ export function TimedTestRunner({
         return;
       }
       if (started.state.status === "active") {
+        touchedItemIdsRef.current = new Set(Object.keys(started.state.attempt.answers));
         setResponses(started.state.attempt.answers);
         responsesRef.current = started.state.attempt.answers;
         setActivePartId(payload.parts[0]?.id ?? "");
@@ -530,6 +580,7 @@ export function TimedTestRunner({
               onClick={() => {
                 finalizingRef.current = false;
                 announcedMilestoneRef.current = null;
+                touchedItemIdsRef.current = new Set();
                 setAnnouncement(null);
                 setResponses({});
                 responsesRef.current = {};
@@ -608,6 +659,26 @@ export function TimedTestRunner({
   const remainingMs = activeAttempt?.expiresAt
     ? Math.max(0, Date.parse(activeAttempt.expiresAt) - nowMs)
     : null;
+
+  if (exerciseType === "reading_test" && readingModel !== null && activeAttempt) {
+    return (
+      <ReadingPaperWorkspace
+        key={activeAttempt.attemptId}
+        attemptId={activeAttempt.attemptId}
+        model={readingModel}
+        responses={responses}
+        saveStatus={saveStatus}
+        actionError={actionError}
+        announcement={announcement}
+        remainingMs={remainingMs}
+        submitting={submitting}
+        onUpdateAnswer={updateAnswer}
+        onFlushSave={() => flushAutosave(activeAttempt.attemptId)}
+        onRetrySave={() => void persistCurrentAnswers(activeAttempt.attemptId)}
+        onSubmit={() => void handleFinalize(activeAttempt.attemptId, "manual")}
+      />
+    );
+  }
 
   return (
     <div className="mx-auto max-w-4xl space-y-6">

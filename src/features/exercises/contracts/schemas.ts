@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { validateReadingPaperPresentation } from "@/features/exercises/reading/presentation";
 import { EXERCISE_REGISTRY } from "@/features/exercises/registry";
 
 const titleSchema = z.string().trim().min(1).max(200);
@@ -401,4 +402,12 @@ export const structuredExerciseImportSchema = z
         });
       }
     });
+
+    for (const message of validateReadingPaperPresentation(input)) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["parts"],
+        message,
+      });
+    }
   });

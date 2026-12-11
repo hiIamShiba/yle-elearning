@@ -37,7 +37,8 @@ export type SaveTimedAnswersResult =
   | { ok: true; status: "saved"; savedAt: string }
   | { ok: true; status: "expired" }
   | { ok: true; status: "already_finalized"; result: FinalizedTimedTestResult }
-  | { ok: false; error: string };
+  | { ok: false; conflict: true; error: string; answers: Record<string, SavedTestResponse> }
+  | { ok: false; conflict?: false; error: string };
 
 export type FinalizeTimedTestResult =
   | FinalizedTimedTestResult
