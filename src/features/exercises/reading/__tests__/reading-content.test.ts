@@ -52,15 +52,17 @@ function importToPayload(data: StructuredExerciseImport): StructuredExercisePayl
   };
 }
 
-describe("B1 Preliminary Reading Papers R01-R04", () => {
+describe("B1 Preliminary Reading Papers R01-R06", () => {
   const files = readdirSync(READING_DIR).filter((file) => file.endsWith(".json")).sort();
 
-  it("contains all four 6-part reading papers with 128 verified questions and valid reading models", () => {
+  it("contains all six 6-part reading papers with 192 verified questions and valid reading models", () => {
     expect(files).toEqual([
       "reading-test-01.json",
       "reading-test-02.json",
       "reading-test-03.json",
       "reading-test-04.json",
+      "reading-test-05.json",
+      "reading-test-06.json",
     ]);
 
     let totalQuestions = 0;
@@ -114,7 +116,7 @@ describe("B1 Preliminary Reading Papers R01-R04", () => {
       totalQuestions += data.items.length;
     });
 
-    expect(totalQuestions).toBe(128);
+    expect(totalQuestions).toBe(192);
   });
 
   it("returns null from buildReadingPaperModel for the 3-part example reading fixture", () => {
@@ -123,7 +125,7 @@ describe("B1 Preliminary Reading Papers R01-R04", () => {
     expect(buildReadingPaperModel(importToPayload(parsed))).toBeNull();
   });
 
-  it("grades representative single-choice, matching, and open-cloze items including valid open-cloze variants", () => {
+  it("grades representative single-choice, matching, and open-cloze items across R01-R06 including variants", () => {
     const r01 = structuredExerciseImportSchema.parse(
       JSON.parse(readFileSync(join(READING_DIR, "reading-test-01.json"), "utf8")),
     );
@@ -133,6 +135,12 @@ describe("B1 Preliminary Reading Papers R01-R04", () => {
     const r04 = structuredExerciseImportSchema.parse(
       JSON.parse(readFileSync(join(READING_DIR, "reading-test-04.json"), "utf8")),
     );
+    const r05 = structuredExerciseImportSchema.parse(
+      JSON.parse(readFileSync(join(READING_DIR, "reading-test-05.json"), "utf8")),
+    );
+    const r06 = structuredExerciseImportSchema.parse(
+      JSON.parse(readFileSync(join(READING_DIR, "reading-test-06.json"), "utf8")),
+    );
 
     const sampleItems = [
       r01.items[0]!, // Q1 opt-a
@@ -141,7 +149,28 @@ describe("B1 Preliminary Reading Papers R01-R04", () => {
       r01.items[26]!, // Q27 "not"
       r03.items[31]!, // Q32 "one" or "some"
       r04.items[26]!, // Q27 "never" or "not"
+      r05.items[0]!, // R05 Q1 single-choice
+      r05.items[5]!, // R05 Q6 matching
+      r05.items[15]!, // R05 Q16 gapped text
+      r05.items[20]!, // R05 Q21 mc cloze
+      r05.items[27]!, // R05 Q28 open cloze ("much")
+      r05.items[30]!, // R05 Q31 open cloze ("are")
+      r06.items[0]!, // R06 Q1 single-choice
+      r06.items[5]!, // R06 Q6 matching
+      r06.items[15]!, // R06 Q16 gapped text
+      r06.items[20]!, // R06 Q21 mc cloze
+      r06.items[26]!, // R06 Q27 open cloze ("an")
+      r06.items[29]!, // R06 Q30 open cloze ("every" / "each" variant)
     ];
+
+    const r05Q01 = r05.items[0]!.answerKey!.answer;
+    const r05Q06 = r05.items[5]!.answerKey!.answer;
+    const r05Q16 = r05.items[15]!.answerKey!.answer;
+    const r05Q21 = r05.items[20]!.answerKey!.answer;
+    const r06Q01 = r06.items[0]!.answerKey!.answer;
+    const r06Q06 = r06.items[5]!.answerKey!.answer;
+    const r06Q16 = r06.items[15]!.answerKey!.answer;
+    const r06Q21 = r06.items[20]!.answerKey!.answer;
 
     const graded = gradeStructuredSubmission({
       items: sampleItems.map((item) => ({
@@ -156,10 +185,46 @@ describe("B1 Preliminary Reading Papers R01-R04", () => {
         { exerciseItemId: sampleItems[3].stableKey, text: " Not " },
         { exerciseItemId: sampleItems[4].stableKey, text: "some" },
         { exerciseItemId: sampleItems[5].stableKey, text: "never" },
+        {
+          exerciseItemId: sampleItems[6].stableKey,
+          optionId: "correctOptionId" in r05Q01 ? r05Q01.correctOptionId : undefined,
+        },
+        {
+          exerciseItemId: sampleItems[7].stableKey,
+          optionId: "correctOptionId" in r05Q06 ? r05Q06.correctOptionId : undefined,
+        },
+        {
+          exerciseItemId: sampleItems[8].stableKey,
+          optionId: "correctOptionId" in r05Q16 ? r05Q16.correctOptionId : undefined,
+        },
+        {
+          exerciseItemId: sampleItems[9].stableKey,
+          optionId: "correctOptionId" in r05Q21 ? r05Q21.correctOptionId : undefined,
+        },
+        { exerciseItemId: sampleItems[10].stableKey, text: " Much " },
+        { exerciseItemId: sampleItems[11].stableKey, text: "are" },
+        {
+          exerciseItemId: sampleItems[12].stableKey,
+          optionId: "correctOptionId" in r06Q01 ? r06Q01.correctOptionId : undefined,
+        },
+        {
+          exerciseItemId: sampleItems[13].stableKey,
+          optionId: "correctOptionId" in r06Q06 ? r06Q06.correctOptionId : undefined,
+        },
+        {
+          exerciseItemId: sampleItems[14].stableKey,
+          optionId: "correctOptionId" in r06Q16 ? r06Q16.correctOptionId : undefined,
+        },
+        {
+          exerciseItemId: sampleItems[15].stableKey,
+          optionId: "correctOptionId" in r06Q21 ? r06Q21.correctOptionId : undefined,
+        },
+        { exerciseItemId: sampleItems[16].stableKey, text: "An" },
+        { exerciseItemId: sampleItems[17].stableKey, text: "each" },
       ],
     });
 
-    expect(graded.score).toBe(6);
-    expect(graded.maxScore).toBe(6);
+    expect(graded.score).toBe(18);
+    expect(graded.maxScore).toBe(18);
   });
 });

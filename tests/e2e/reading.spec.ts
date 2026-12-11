@@ -22,6 +22,7 @@ test.describe("B1 Reading six-part experience end-to-end", () => {
   const stamp = randomUUID();
   const courseSlug = `e2e-reading-paper-${stamp}`;
   let teacherId = "";
+  let teacherEmail = "";
   let studentId = "";
   let studentEmail = "";
   let courseId = "";
@@ -29,14 +30,16 @@ test.describe("B1 Reading six-part experience end-to-end", () => {
   let createdReadingSkill = false;
   let r01ExerciseId = "";
   let r02ExerciseId = "";
+  let r05ExerciseId = "";
 
   test.beforeAll(async () => {
     const db = admin();
     const prefix = process.env.E2E_EMAIL_PREFIX ?? "e2e-";
     if (prefix.length < 4 || !/[-_.+]$/.test(prefix)) throw new Error("Unsafe E2E_EMAIL_PREFIX");
 
+    teacherEmail = `${prefix}reading-teacher-${stamp}@example.com`;
     const tRes = await db.auth.admin.createUser({
-      email: `${prefix}reading-teacher-${stamp}@example.com`,
+      email: teacherEmail,
       password: PASSWORD,
       email_confirm: true,
     });
@@ -79,6 +82,7 @@ test.describe("B1 Reading six-part experience end-to-end", () => {
     for (const [fileName, slugSuffix, assignId] of [
       ["reading-test-01.json", "r01", (id: string) => { r01ExerciseId = id; }],
       ["reading-test-02.json", "r02", (id: string) => { r02ExerciseId = id; }],
+      ["reading-test-05.json", "r05", (id: string) => { r05ExerciseId = id; }],
     ] as const) {
       const paperPath = join(process.cwd(), "content", "b1-preliminary", "reading", fileName);
       const paper = JSON.parse(readFileSync(paperPath, "utf8")) as StructuredExerciseImport;
@@ -93,7 +97,7 @@ test.describe("B1 Reading six-part experience end-to-end", () => {
   test.afterAll(async () => {
     const db = admin();
     if (studentId) await db.from("attempts").delete().eq("user_id", studentId);
-    for (const id of [r01ExerciseId, r02ExerciseId].filter(Boolean)) {
+    for (const id of [r01ExerciseId, r02ExerciseId, r05ExerciseId].filter(Boolean)) {
       await db.from("exercises").delete().eq("id", id);
     }
     if (courseId) await db.from("courses").delete().eq("id", courseId);
@@ -576,5 +580,70 @@ test.describe("B1 Reading six-part experience end-to-end", () => {
     // Workspace must remain in Part 6 rather than auto-advancing to Final review.
     await expect(page.getByRole("region", { name: "Final review" })).toHaveCount(0);
     await expect(gap32Input).toBeVisible();
+  });
+
+  test("supports teacher preview and learner completion on new Reading Test 5", async ({
+    page,
+  }) => {
+    test.setTimeout(60_000);
+    await page.setViewportSize({ width: 1280, height: 900 });
+
+    // Teacher read-only preview renders all six parts of R05.
+    await page.goto("/login");
+    await page.getByLabel("Email").fill(teacherEmail);
+    await page.getByLabel("Password").fill(PASSWORD);
+    await page.getByRole("button", { name: "Sign in", exact: true }).click();
+    await expect(page).toHaveURL(/\/teacher$/, { timeout: 30_000 });
+
+    await page.goto(`/teacher/exercises/${r05ExerciseId}/preview`);
+    await expect(page.getByRole("heading", { name: "B1 Preliminary Reading — Test 5" })).toBeVisible();
+    await expect(page.getByText("Staff Preview (Read-Only)")).toBeVisible();
+
+    // Switch to student account and complete representative items across R05 parts.
+    await page.context().clearCookies();
+    await page.goto("/login");
+    await page.getByLabel("Email").fill(studentEmail);
+    await page.getByLabel("Password").fill(PASSWORD);
+    await page.getByRole("button", { name: "Sign in", exact: true }).click();
+    await expect(page).toHaveURL(/\/dashboard$/, { timeout: 30_000 });
+
+    await page.goto(`/learn/exercises/${r05ExerciseId}`);
+    await expect(page.getByRole("heading", { name: "B1 Preliminary Reading — Test 5" })).toBeVisible();
+    await page.getByLabel(/Untimed practice/).check();
+    await page.getByRole("button", { name: "Start test" }).click();
+
+    // Part 1 Q1
+    await page.getByRole("button", { name: /Start part/ }).click();
+    await page
+      .getByRole("button", { name: /Mrs Evans wants everyone to practise their performance again before the audience sees it\./ })
+      .click();
+
+    // Part 2 Q6 unique bank
+    await page.getByRole("button", { name: /^Part 2:/ }).click();
+    await page.getByRole("button", { name: /Start part/ }).click();
+    await page.getByRole("button", { name: /South Beach — This beautiful beach/ }).click();
+
+    // Part 4 Q16 unique bank
+    await page.getByRole("button", { name: /^Part 4:/ }).click();
+    await page.getByRole("button", { name: /Start part/ }).click();
+    await page.getByRole("button", { name: /And it's actually based on a simple/ }).click();
+
+    // Part 5 Q21
+    await page.getByRole("button", { name: /^Part 5:/ }).click();
+    await page.getByRole("button", { name: /Start part/ }).click();
+    await page.getByRole("radiogroup", { name: "Question 21" }).getByRole("radio", { name: /\bput\b/ }).click();
+
+    // Part 6 Q27-32 open cloze
+    await page.getByRole("button", { name: /^Part 6:/ }).click();
+    await page.getByRole("button", { name: /Start part/ }).click();
+    const r05Words = ["for", "much", "since", "one", "are", "be"];
+    for (let idx = 0; idx < r05Words.length; idx += 1) {
+      await page.getByLabel(`Word for gap ${27 + idx}`).fill(r05Words[idx]!);
+    }
+    await expect(page.getByText("Answers saved")).toBeVisible();
+
+    await page.getByRole("button", { name: /Review & submit/ }).click();
+    await page.getByRole("button", { name: "Submit test" }).click();
+    await expect(page.getByText("10 / 32")).toBeVisible();
   });
 });
