@@ -1,22 +1,35 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import {
   hasMultiWordEntry,
   type ReadingPart6Model,
 } from "@/features/exercises/reading/presentation";
+import { focusElementIntoView } from "@/features/exercises/reading/useReadingQuestionCursor";
 import type { SavedTestResponse } from "@/features/exercises/test-runner/types";
 
 export function PartSixOpenCloze({
   part,
+  focusTarget = null,
   responses,
   disabled,
   onTextChange,
 }: {
   part: ReadingPart6Model;
+  focusTarget?: { questionNumber: number; seq: number } | null;
   responses: Record<string, SavedTestResponse>;
   disabled: boolean;
   onTextChange: (itemId: string, text: string) => void;
 }) {
+  const inputRefs = useRef<Record<number, HTMLInputElement | null>>({});
+  const lastSeqRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (!focusTarget || focusTarget.seq === lastSeqRef.current) return;
+    lastSeqRef.current = focusTarget.seq;
+    focusElementIntoView(inputRefs.current[focusTarget.questionNumber] ?? null);
+  }, [focusTarget]);
+
   const multiWordGaps = part.items.filter((item) =>
     hasMultiWordEntry(responses[item.itemId]?.text ?? ""),
   );
@@ -63,6 +76,9 @@ export function PartSixOpenCloze({
                       {segment.questionNumber}
                     </sup>
                     <input
+                      ref={(el) => {
+                        inputRefs.current[segment.questionNumber] = el;
+                      }}
                       type="text"
                       value={value}
                       disabled={disabled}

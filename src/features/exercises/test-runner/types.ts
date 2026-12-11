@@ -8,6 +8,7 @@ export type SavedTestResponse = {
 export type ActiveTimedAttempt = {
   attemptId: string;
   startedAt: string;
+  serverNow: string;
   expiresAt: string | null;
   durationMinutes: number | null;
   answers: Record<string, SavedTestResponse>;

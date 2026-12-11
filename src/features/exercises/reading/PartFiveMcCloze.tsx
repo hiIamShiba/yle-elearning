@@ -1,12 +1,14 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import type { ReadingPart5Model } from "@/features/exercises/reading/presentation";
 import { ReadingPartStepFooter } from "@/features/exercises/reading/ReadingSharedParts";
+import { focusElementIntoView } from "@/features/exercises/reading/useReadingQuestionCursor";
 import type { SavedTestResponse } from "@/features/exercises/test-runner/types";
 
 export function PartFiveMcCloze({
   part,
+  focusTarget = null,
   responses,
   disabled,
   hasPreviousPart,
@@ -16,6 +18,7 @@ export function PartFiveMcCloze({
   onNextPart,
 }: {
   part: ReadingPart5Model;
+  focusTarget?: { questionNumber: number; seq: number } | null;
   responses: Record<string, SavedTestResponse>;
   disabled: boolean;
   hasPreviousPart: boolean;
@@ -25,6 +28,13 @@ export function PartFiveMcCloze({
   onNextPart: () => void;
 }) {
   const firstChoiceRefs = useRef<Record<number, HTMLButtonElement | null>>({});
+  const lastSeqRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (!focusTarget || focusTarget.seq === lastSeqRef.current) return;
+    lastSeqRef.current = focusTarget.seq;
+    focusElementIntoView(firstChoiceRefs.current[focusTarget.questionNumber] ?? null);
+  }, [focusTarget]);
 
   return (
     <div className="space-y-6">
@@ -50,9 +60,7 @@ export function PartFiveMcCloze({
                     type="button"
                     aria-label={`Gap ${segment.questionNumber}`}
                     onClick={() => {
-                      const target = firstChoiceRefs.current[segment.questionNumber];
-                      target?.focus();
-                      target?.scrollIntoView({ behavior: "smooth", block: "center" });
+                      focusElementIntoView(firstChoiceRefs.current[segment.questionNumber] ?? null);
                     }}
                     className={`mx-1 inline-flex min-h-9 items-center rounded-lg border px-2.5 py-0.5 font-sans text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-primary ${
                       chosenOpt

@@ -4,12 +4,18 @@ import {
 } from "@/features/exercises/reading/presentation";
 import type { SavedTestResponse } from "@/features/exercises/test-runner/types";
 
+export type PendingReviewTarget = {
+  partIndex: number;
+  questionNumber: number;
+};
+
 export type ReadingViewState = {
   activePartIndex: number;
   startedParts: boolean[];
   cursors: number[];
   activeGapByPart: Record<number, number>;
   showingFinalReview: boolean;
+  pendingReviewTarget?: PendingReviewTarget | null;
 };
 
 type ViewStoreEnvelope = {
@@ -53,6 +59,17 @@ export function loadSavedReadingViewState(attemptId: string): ReadingViewState |
     ) {
       return null;
     }
+    const pendingTarget =
+      parsed.pendingReviewTarget &&
+      typeof parsed.pendingReviewTarget === "object" &&
+      typeof parsed.pendingReviewTarget.partIndex === "number" &&
+      typeof parsed.pendingReviewTarget.questionNumber === "number"
+        ? {
+            partIndex: parsed.pendingReviewTarget.partIndex,
+            questionNumber: parsed.pendingReviewTarget.questionNumber,
+          }
+        : null;
+
     return {
       activePartIndex: parsed.activePartIndex,
       startedParts: parsed.startedParts.map(Boolean),
@@ -62,6 +79,7 @@ export function loadSavedReadingViewState(attemptId: string): ReadingViewState |
           ? parsed.activeGapByPart
           : {},
       showingFinalReview: Boolean(parsed.showingFinalReview),
+      pendingReviewTarget: pendingTarget,
     };
   } catch {
     return null;
@@ -104,6 +122,7 @@ export function resolveInitialReadingViewState(
       cursors: normalizedCursors,
       activeGapByPart: { 3: validGap },
       showingFinalReview: saved.showingFinalReview,
+      pendingReviewTarget: saved.pendingReviewTarget ?? null,
     };
   }
 
@@ -118,6 +137,7 @@ export function resolveInitialReadingViewState(
       cursors: Array(6).fill(0),
       activeGapByPart: { 3: defaultPart4Gap },
       showingFinalReview: false,
+      pendingReviewTarget: null,
     };
   }
 
@@ -133,6 +153,7 @@ export function resolveInitialReadingViewState(
       cursors: Array(6).fill(0),
       activeGapByPart: { 3: defaultPart4Gap },
       showingFinalReview: true,
+      pendingReviewTarget: null,
     };
   }
 
@@ -152,5 +173,6 @@ export function resolveInitialReadingViewState(
       3: model.parts[3].items[part4GapIdx]?.questionNumber ?? defaultPart4Gap,
     },
     showingFinalReview: false,
+    pendingReviewTarget: null,
   };
 }

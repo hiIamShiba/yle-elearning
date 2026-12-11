@@ -169,7 +169,9 @@ export function TimedTestRunner({
   const [actionError, setActionError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
-  const [nowMs, setNowMs] = useState<number>(() => Date.now());
+  const [nowMs, setNowMs] = useState<number>(() =>
+    initialState.status === "active" ? Date.parse(initialState.attempt.serverNow) : 0,
+  );
   const [announcement, setAnnouncement] = useState<string | null>(null);
   const announcedMilestoneRef = useRef<TimerMilestone | null>(null);
   const finalizingRef = useRef(false);
@@ -420,6 +422,7 @@ export function TimedTestRunner({
         responsesRef.current = started.state.attempt.answers;
         setActivePartId(payload.parts[0]?.id ?? "");
         setSaveStatus("idle");
+        setNowMs(Date.parse(started.state.attempt.serverNow));
         setViewState({ view: "active", attempt: started.state.attempt });
       }
     } finally {

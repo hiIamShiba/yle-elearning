@@ -107,6 +107,7 @@ export async function loadActiveTimedAttempt(
     const attempt: ActiveTimedAttempt = {
       attemptId,
       startedAt: String(payload.startedAt),
+      serverNow: (nowOverride ?? new Date()).toISOString(),
       expiresAt: payload.expiresAt ? String(payload.expiresAt) : null,
       durationMinutes: typeof payload.durationMinutes === "number" ? payload.durationMinutes : null,
       answers: mapRpcAnswers(payload.answers),
@@ -202,6 +203,7 @@ export async function startTimedAttempt(
       attempt: {
         attemptId,
         startedAt: String(payload.startedAt),
+        serverNow: (nowOverride ?? new Date()).toISOString(),
         expiresAt: payload.expiresAt ? String(payload.expiresAt) : null,
         durationMinutes: typeof payload.durationMinutes === "number" ? payload.durationMinutes : null,
         answers: mapRpcAnswers(payload.answers),

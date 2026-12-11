@@ -371,9 +371,10 @@ export const structuredExerciseImportSchema = z
         return;
       }
 
-      const options =
-        item.content.options ??
-        (part?.stimulus.kind === "option_bank" ? part.stimulus.options : undefined);
+      const bankOptions =
+        part?.stimulus.kind === "option_bank" ? part.stimulus.options : undefined;
+
+      const options = item.content.options ?? bankOptions;
 
       if (!options?.length) {
         ctx.addIssue({
@@ -382,6 +383,21 @@ export const structuredExerciseImportSchema = z
           message: `Choice/matching question "${item.stableKey}" needs item options or a part option_bank.`,
         });
         return;
+      }
+
+      if (bankOptions && item.content.options) {
+        const bankIds = bankOptions.map((option) => option.id);
+        const itemOptIds = item.content.options.map((option) => option.id);
+        const mismatch =
+          bankIds.length !== itemOptIds.length ||
+          bankIds.some((id, idx) => id !== itemOptIds[idx]);
+        if (mismatch) {
+          ctx.addIssue({
+            code: "custom",
+            path: ["items", index, "content", "options"],
+            message: `Item "${item.stableKey}" options in part "${part!.partKey}" do not match the part option_bank.`,
+          });
+        }
       }
 
       const optionIds = new Set(options.map((option) => option.id));
@@ -394,7 +410,23 @@ export const structuredExerciseImportSchema = z
       }
 
       const correctOptionId = item.answerKey.answer.correctOptionId;
-      if (!optionIds.has(correctOptionId)) {
+      if (bankOptions) {
+        const bankOptionIds = new Set(bankOptions.map((option) => option.id));
+        if (bankOptionIds.size !== bankOptions.length) {
+          ctx.addIssue({
+            code: "custom",
+            path: ["parts"],
+            message: `Part "${part!.partKey}" option_bank must have unique option ids.`,
+          });
+        }
+        if (!bankOptionIds.has(correctOptionId)) {
+          ctx.addIssue({
+            code: "custom",
+            path: ["items", index, "answerKey", "answer", "correctOptionId"],
+            message: `correctOptionId "${correctOptionId}" in "${item.stableKey}" does not exist in part "${part!.partKey}" option_bank.`,
+          });
+        }
+      } else if (!optionIds.has(correctOptionId)) {
         ctx.addIssue({
           code: "custom",
           path: ["items", index, "answerKey", "answer", "correctOptionId"],

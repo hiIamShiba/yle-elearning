@@ -13,6 +13,7 @@ import {
   type ReadingPaperModel,
   type ReadingPartModel,
 } from "@/features/exercises/reading/presentation";
+import { focusElementIntoView } from "@/features/exercises/reading/useReadingQuestionCursor";
 import {
   loadSavedReadingViewState,
   resolveInitialReadingViewState,
@@ -90,15 +91,23 @@ export function ReadingPaperWorkspace({
   onSubmit: () => void;
 }) {
   const isHydrated = useIsHydrated();
+  // Capture the initial responses once per attempt so fallback resume never hijacks active typing or answering.
+  const [initialResponses] = useState<Record<string, SavedTestResponse>>(() => responses);
   const [userViewState, setUserViewState] = useState<ReadingViewState | null>(null);
+  const [activeFocusTarget, setActiveFocusTarget] = useState<{
+    partIndex: number;
+    questionNumber: number;
+    seq: number;
+  } | null>(null);
+  const focusSeqRef = useRef(0);
   const partHeadingRef = useRef<HTMLHeadingElement | null>(null);
   const shouldFocusPartHeadingRef = useRef(false);
 
   const viewState = useMemo(() => {
     if (userViewState) return userViewState;
     const saved = isHydrated ? loadSavedReadingViewState(attemptId) : null;
-    return resolveInitialReadingViewState(model, responses, saved);
-  }, [attemptId, isHydrated, model, responses, userViewState]);
+    return resolveInitialReadingViewState(model, initialResponses, saved);
+  }, [attemptId, initialResponses, isHydrated, model, userViewState]);
 
   function updateViewState(updater: (prev: ReadingViewState) => ReadingViewState) {
     setUserViewState((prev) => {
@@ -106,7 +115,7 @@ export function ReadingPaperWorkspace({
         prev ??
         resolveInitialReadingViewState(
           model,
-          responses,
+          initialResponses,
           isHydrated ? loadSavedReadingViewState(attemptId) : null,
         );
       const next = updater(base);
@@ -118,7 +127,7 @@ export function ReadingPaperWorkspace({
   useEffect(() => {
     if (!shouldFocusPartHeadingRef.current) return;
     shouldFocusPartHeadingRef.current = false;
-    partHeadingRef.current?.focus({ preventScroll: true });
+    focusElementIntoView(partHeadingRef.current);
   }, [viewState.activePartIndex, viewState.showingFinalReview, viewState.startedParts]);
 
   const partCounts = useMemo(
@@ -147,6 +156,7 @@ export function ReadingPaperWorkspace({
       ...prev,
       activePartIndex: nextIndex,
       showingFinalReview: false,
+      pendingReviewTarget: null,
     }));
   }
 
@@ -156,26 +166,53 @@ export function ReadingPaperWorkspace({
     updateViewState((prev) => ({
       ...prev,
       showingFinalReview: true,
+      pendingReviewTarget: null,
     }));
   }
 
   function startCurrentPart() {
-    shouldFocusPartHeadingRef.current = true;
+    const pendingTarget =
+      viewState.pendingReviewTarget &&
+      viewState.pendingReviewTarget.partIndex === viewState.activePartIndex
+        ? viewState.pendingReviewTarget
+        : null;
+
+    if (pendingTarget) {
+      focusSeqRef.current += 1;
+      setActiveFocusTarget({
+        partIndex: pendingTarget.partIndex,
+        questionNumber: pendingTarget.questionNumber,
+        seq: focusSeqRef.current,
+      });
+    } else {
+      shouldFocusPartHeadingRef.current = true;
+    }
+
     updateViewState((prev) => {
       const nextStarted = [...prev.startedParts];
       nextStarted[prev.activePartIndex] = true;
       return {
         ...prev,
         startedParts: nextStarted,
+        pendingReviewTarget: null,
       };
     });
   }
 
   function jumpToQuestionFromReview(partIndex: number, itemIndex: number, questionNumber: number) {
-    shouldFocusPartHeadingRef.current = true;
+    const alreadyStarted = Boolean(viewState.startedParts[partIndex]);
+    if (alreadyStarted) {
+      focusSeqRef.current += 1;
+      setActiveFocusTarget({
+        partIndex,
+        questionNumber,
+        seq: focusSeqRef.current,
+      });
+    } else {
+      shouldFocusPartHeadingRef.current = true;
+    }
+
     updateViewState((prev) => {
-      const nextStarted = [...prev.startedParts];
-      nextStarted[partIndex] = true;
       const nextCursors = [...prev.cursors];
       nextCursors[partIndex] = itemIndex;
       const nextGapByPart =
@@ -185,13 +222,20 @@ export function ReadingPaperWorkspace({
       return {
         ...prev,
         activePartIndex: partIndex,
-        startedParts: nextStarted,
         cursors: nextCursors,
         activeGapByPart: nextGapByPart,
         showingFinalReview: false,
+        pendingReviewTarget: prev.startedParts[partIndex]
+          ? null
+          : { partIndex, questionNumber },
       };
     });
   }
+
+  const currentFocusTarget =
+    activeFocusTarget && activeFocusTarget.partIndex === viewState.activePartIndex
+      ? activeFocusTarget
+      : null;
 
   return (
     <div className="mx-auto max-w-5xl space-y-5">
@@ -430,6 +474,7 @@ export function ReadingPaperWorkspace({
             <PartOneNotices
               part={activePart}
               cursor={viewState.cursors[0] ?? 0}
+              focusTargetSeq={currentFocusTarget?.seq ?? null}
               responses={responses}
               disabled={submitting}
               hasNextPart={true}
@@ -449,6 +494,7 @@ export function ReadingPaperWorkspace({
             <PartTwoMatching
               part={activePart}
               cursor={viewState.cursors[1] ?? 0}
+              focusTargetSeq={currentFocusTarget?.seq ?? null}
               responses={responses}
               disabled={submitting}
               hasNextPart={true}
@@ -469,6 +515,7 @@ export function ReadingPaperWorkspace({
             <PartThreeComprehension
               part={activePart}
               cursor={viewState.cursors[2] ?? 0}
+              focusTargetSeq={currentFocusTarget?.seq ?? null}
               responses={responses}
               disabled={submitting}
               hasNextPart={true}
@@ -488,6 +535,7 @@ export function ReadingPaperWorkspace({
             <PartFourGappedText
               part={activePart}
               activeGap={viewState.activeGapByPart[3] ?? activePart.items[0]?.questionNumber ?? 16}
+              focusTarget={currentFocusTarget}
               responses={responses}
               disabled={submitting}
               hasPreviousPart={true}
@@ -508,6 +556,7 @@ export function ReadingPaperWorkspace({
           {activePart.role === "mc_cloze" && (
             <PartFiveMcCloze
               part={activePart}
+              focusTarget={currentFocusTarget}
               responses={responses}
               disabled={submitting}
               hasPreviousPart={true}
@@ -521,6 +570,7 @@ export function ReadingPaperWorkspace({
           {activePart.role === "open_cloze" && (
             <PartSixOpenCloze
               part={activePart}
+              focusTarget={currentFocusTarget}
               responses={responses}
               disabled={submitting}
               onTextChange={(itemId, text) => onUpdateAnswer(itemId, text ? { text } : {})}

@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import type {
   NoticeStyle,
   ReadingNoticeCard,
@@ -11,6 +10,7 @@ import {
   ReadingStepControls,
   ReadingYourAnswers,
 } from "@/features/exercises/reading/ReadingSharedParts";
+import { useReadingQuestionCursor } from "@/features/exercises/reading/useReadingQuestionCursor";
 import type { SavedTestResponse } from "@/features/exercises/test-runner/types";
 
 function noticeCardClasses(style: NoticeStyle): string {
@@ -63,6 +63,7 @@ function NoticeCardView({ notice }: { notice: ReadingNoticeCard }) {
 export function PartOneNotices({
   part,
   cursor,
+  focusTargetSeq = null,
   responses,
   disabled,
   hasNextPart,
@@ -72,6 +73,7 @@ export function PartOneNotices({
 }: {
   part: ReadingPart1Model;
   cursor: number;
+  focusTargetSeq?: number | null;
   responses: Record<string, SavedTestResponse>;
   disabled: boolean;
   hasNextPart: boolean;
@@ -79,24 +81,17 @@ export function PartOneNotices({
   onSelectOption: (itemId: string, optionId: string) => void;
   onNextPart: () => void;
 }) {
-  const [reviewOpen, setReviewOpen] = useState(false);
-  const questionHeadingRef = useRef<HTMLHeadingElement | null>(null);
-  const shouldFocusHeadingRef = useRef(false);
+  const { safeCursor, reviewOpen, setReviewOpen, questionHeadingRef, moveCursor } =
+    useReadingQuestionCursor({
+      itemCount: part.items.length,
+      cursor,
+      focusTargetSeq,
+      preserveScrollIfVisible: false,
+      onCursorChange,
+    });
 
-  const safeCursor = Math.max(0, Math.min(part.items.length - 1, cursor));
   const item = part.items[safeCursor]!;
   const selectedOptionId = responses[item.itemId]?.optionId;
-
-  useEffect(() => {
-    if (!shouldFocusHeadingRef.current) return;
-    shouldFocusHeadingRef.current = false;
-    questionHeadingRef.current?.focus({ preventScroll: true });
-  }, [safeCursor]);
-
-  function moveCursor(next: number) {
-    shouldFocusHeadingRef.current = true;
-    onCursorChange(next);
-  }
 
   const summaryItems = part.items.map((entry) => {
     const chosenId = responses[entry.itemId]?.optionId;

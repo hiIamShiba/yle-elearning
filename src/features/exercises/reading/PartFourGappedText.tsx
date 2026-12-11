@@ -1,17 +1,19 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import {
   getOtherOptionOwner,
   type ReadingPart4Model,
 } from "@/features/exercises/reading/presentation";
 import { ReadingPartStepFooter } from "@/features/exercises/reading/ReadingSharedParts";
+import { focusElementIntoView } from "@/features/exercises/reading/useReadingQuestionCursor";
 import type { SavedTestResponse } from "@/features/exercises/test-runner/types";
 
 export function PartFourGappedText({
   part,
   activeGap,
+  focusTarget = null,
   responses,
   disabled,
   hasPreviousPart,
@@ -24,6 +26,7 @@ export function PartFourGappedText({
 }: {
   part: ReadingPart4Model;
   activeGap: number;
+  focusTarget?: { questionNumber: number; seq: number } | null;
   responses: Record<string, SavedTestResponse>;
   disabled: boolean;
   hasPreviousPart: boolean;
@@ -35,6 +38,13 @@ export function PartFourGappedText({
   onNextPart: () => void;
 }) {
   const gapButtonRefs = useRef<Record<number, HTMLButtonElement | null>>({});
+  const lastSeqRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (!focusTarget || focusTarget.seq === lastSeqRef.current) return;
+    lastSeqRef.current = focusTarget.seq;
+    focusElementIntoView(gapButtonRefs.current[focusTarget.questionNumber] ?? null);
+  }, [focusTarget]);
 
   const activeItem =
     part.items.find((item) => item.questionNumber === activeGap) ?? part.items[0]!;
@@ -108,9 +118,7 @@ export function PartFourGappedText({
               size="sm"
               className="min-h-11"
               onClick={() => {
-                const target = gapButtonRefs.current[activeItem.questionNumber];
-                target?.focus();
-                target?.scrollIntoView({ behavior: "smooth", block: "center" });
+                focusElementIntoView(gapButtonRefs.current[activeItem.questionNumber] ?? null);
               }}
             >
               Back to passage ↑

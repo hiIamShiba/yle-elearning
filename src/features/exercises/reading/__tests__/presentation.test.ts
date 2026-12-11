@@ -387,4 +387,104 @@ describe("reading presentation adapter and validation", () => {
     expect(allDone.showingFinalReview).toBe(true);
     expect(allDone.startedParts.every(Boolean)).toBe(true);
   });
+
+  it("rejects Part 2 unreachable answer keys and inconsistent item/bank options", () => {
+    const paper = makeSyntheticSixPartPaper();
+    // Add ghost item-level options and point correctOptionId to opt-ghost (missing from stimulus bank)
+    paper.items[1]!.content = {
+      kind: "matching",
+      stem: "Mina likes posters.",
+      options: [
+        { id: "opt-a", label: "A", text: "Print room — Posters." },
+        { id: "opt-ghost", label: "Z", text: "Ghost option not in stimulus bank." },
+      ],
+    };
+    paper.items[1]!.answerKey = {
+      answer: { correctOptionId: "opt-ghost" },
+      scoringConfig: { mode: "exact_option" },
+    };
+
+    const res = structuredExerciseImportSchema.safeParse(paper);
+    expect(res.success).toBe(false);
+    if (!res.success) {
+      const messages = res.error.issues.map((issue) => issue.message).join(" | ");
+      expect(messages).toContain("part-2");
+      expect(messages).toContain("s-q2");
+    }
+
+    // Also reject Part 4 inconsistent bank options across items
+    const p4Broken = makeSyntheticSixPartPaper();
+    p4Broken.items[5]!.content = {
+      kind: "matching",
+      stem: "Gap [5]",
+      options: [
+        { id: "opt-a", label: "A", text: "First sentence." },
+        { id: "opt-b", label: "B", text: "Second sentence." },
+      ],
+    };
+    const p4Res = structuredExerciseImportSchema.safeParse(p4Broken);
+    expect(p4Res.success).toBe(false);
+    if (!p4Res.success) {
+      expect(p4Res.error.issues.map((i) => i.message).join(" | ")).toContain("s-q6");
+    }
+  });
+
+  it("allows non-B1 6-part reading exercises and falls back to the generic renderer", () => {
+    const genericSixPart: StructuredExerciseImport = {
+      courseSlug: "b1-preliminary",
+      skillCode: "READING",
+      exerciseType: "reading_test",
+      slug: "generic-six-part-reading",
+      title: "Generic Six-Part Reading",
+      instructions: "Read each passage.",
+      difficulty: "B1",
+      contentVersion: "1.0.0",
+      settings: { defaultDurationMinutes: 30, maxDurationMinutes: 60 },
+      source: { provider: "original", sourceUrl: null, permissionStatus: "owned" },
+      parts: Array.from({ length: 6 }, (_, idx) => ({
+        partKey: `section-${idx + 1}`,
+        position: idx + 1,
+        title: `Section ${idx + 1}`,
+        instructions: "Answer the question.",
+        stimulus:
+          idx === 1
+            ? {
+                kind: "option_bank" as const,
+                heading: "Shared choices",
+                options: [
+                  { id: "opt-a", label: "A", text: "Choice A" },
+                  { id: "opt-b", label: "B", text: "Choice B" },
+                ],
+              }
+            : {
+                kind: "passage" as const,
+                title: `Passage ${idx + 1}`,
+                paragraphs: [`Plain paragraph without numbered gaps for section ${idx + 1}.`],
+              },
+        metadata: {},
+      })),
+      items: Array.from({ length: 6 }, (_, idx) => ({
+        stableKey: `gen-q${idx + 1}`,
+        partKey: `section-${idx + 1}`,
+        position: idx + 1,
+        itemKind: "question" as const,
+        content:
+          idx === 1
+            ? { kind: "matching" as const, stem: "Matching prompt" }
+            : {
+                kind: "single_choice" as const,
+                stem: `Question ${idx + 1}`,
+                options: [
+                  { id: "opt-a", label: "A", text: "Yes" },
+                  { id: "opt-b", label: "B", text: "No" },
+                ],
+              },
+        sourceRef: { sourceId: "ORIG", page: idx + 1, questionNumber: idx + 1 },
+        answerKey: { answer: { correctOptionId: "opt-a" }, scoringConfig: { mode: "exact_option" } },
+      })),
+    };
+
+    expect(structuredExerciseImportSchema.safeParse(genericSixPart).success).toBe(true);
+    expect(buildReadingPaperModel(toPayload(genericSixPart))).toBeNull();
+  });
 });

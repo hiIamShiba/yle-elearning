@@ -197,4 +197,36 @@ describe("reading part components", () => {
     // The closing </article> must be immediately followed by the outer container's closing </div>.
     expect(html.endsWith("</article></div>")).toBe(true);
   });
+
+  it("resumes on Part 6 Q32 when Q1-31 are answered without saved view state", () => {
+    const partialResponses: Record<string, { optionId?: string; text?: string }> = {};
+    for (const part of model.parts.slice(0, 5)) {
+      for (const item of part.items) {
+        partialResponses[item.itemId] = { optionId: "opt-a" };
+      }
+    }
+    for (const item of model.parts[5].items.slice(0, 5)) {
+      partialResponses[item.itemId] = { text: "word" };
+    }
+
+    const html = renderToStaticMarkup(
+      <ReadingPaperWorkspace
+        attemptId="att-q32"
+        model={model}
+        responses={partialResponses}
+        saveStatus="idle"
+        actionError={null}
+        announcement={null}
+        remainingMs={1800_000}
+        submitting={false}
+        onUpdateAnswer={noop}
+        onFlushSave={noop}
+        onRetrySave={noop}
+        onSubmit={noop}
+      />,
+    );
+    expect(html).toContain("Part 6: Open Cloze");
+    expect(html).toContain('aria-label="Word for gap 32"');
+    expect(html).toContain("30:00");
+  });
 });

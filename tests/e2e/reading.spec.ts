@@ -346,4 +346,235 @@ test.describe("B1 Reading six-part experience end-to-end", () => {
     await expect(page.getByText("Time expired — finalized from saved answers")).toBeVisible();
     await expect(page.getByText("1 / 32")).toBeVisible();
   });
+
+  test("preserves resume position, intro/review targeting, mobile scroll-focus, keyboard flow, and zero hydration warnings", async ({
+    page,
+  }) => {
+    test.setTimeout(60_000);
+    const consoleErrors: string[] = [];
+    const pageErrors: string[] = [];
+    page.on("console", (msg) => {
+      if (msg.type() === "error") consoleErrors.push(msg.text());
+    });
+    page.on("pageerror", (err) => {
+      pageErrors.push(err.message);
+    });
+
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/login");
+    await page.getByLabel("Email").fill(studentEmail);
+    await page.getByLabel("Password").fill(PASSWORD);
+    await page.getByRole("button", { name: "Sign in", exact: true }).click();
+    await expect(page).toHaveURL(/\/dashboard$/, { timeout: 30_000 });
+
+    const db = admin();
+    await db
+      .from("attempts")
+      .delete()
+      .eq("user_id", studentId)
+      .eq("exercise_id", r01ExerciseId);
+
+    await page.goto(`/learn/exercises/${r01ExerciseId}`);
+    await expect(page.getByRole("heading", { name: "B1 Preliminary Reading — Test 1" })).toBeVisible();
+
+    await page.getByLabel(/Duration in minutes/).fill("30");
+    await page.getByRole("button", { name: "Start test" }).click();
+
+    // Countdown renders deterministically without React hydration mismatch across reload.
+    await expect(page.getByLabel("Time remaining")).toContainText(/Time remaining:\s*(29|30):\d{2}/);
+    await page.reload();
+    await expect(page.getByLabel("Time remaining")).toContainText(/Time remaining:\s*(29|30):\d{2}/);
+
+    const hydrationMessages = [...consoleErrors, ...pageErrors].filter((msg) =>
+      /hydration|did not match|server.*client/i.test(msg),
+    );
+    expect(hydrationMessages).toEqual([]);
+
+    // Part 1: selecting an answer without saved view state must not auto-advance to Q2.
+    await page.evaluate(() => {
+      window.name = "";
+    });
+    await page.reload();
+    await page.getByRole("button", { name: /Start part/ }).click();
+    await expect(page.getByRole("heading", { name: /Question 1 \(Mum's message to Anton\):/ })).toBeVisible();
+    await page
+      .getByRole("button", { name: /Anton has to check his sister knows about the arrangements for getting home\./ })
+      .click();
+    await expect(page.getByText("Answers saved")).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Question 1 \(Mum's message to Anton\):/ })).toBeVisible();
+
+    // Final review preserves unvisited introductions and retains target question across Start part.
+    await page.getByRole("button", { name: /Review & submit/ }).click();
+    await expect(page.getByRole("region", { name: "Final review" })).toBeVisible();
+
+    await page.getByRole("button", { name: /^Q24\b/ }).click();
+    await expect(page.getByText(/Part 5 of 6/)).toBeVisible();
+    await expect(page.getByRole("button", { name: /Start part/ })).toBeVisible();
+    await page.getByRole("button", { name: /Start part/ }).click();
+    await expect(
+      page.getByRole("radiogroup", { name: "Question 24" }).getByRole("radio").first(),
+    ).toBeFocused();
+
+    await page.getByRole("button", { name: /Review & submit/ }).click();
+    await page.getByRole("button", { name: /^Q30\b/ }).click();
+    await expect(page.getByText(/Part 6 of 6/)).toBeVisible();
+    await expect(page.getByRole("button", { name: /Start part/ })).toBeVisible();
+    await page.getByRole("button", { name: /Start part/ }).click();
+    await expect(page.getByLabel("Word for gap 30")).toBeFocused();
+
+    // Part 4 started once -> revisiting Q18 from Final review focuses Gap 18 directly.
+    await page.getByRole("button", { name: /Part 4: Gapped Text/ }).click();
+    await page.getByRole("button", { name: /Start part/ }).click();
+    await page.getByRole("button", { name: /Review & submit/ }).click();
+    await page.getByRole("button", { name: /^Q18\b/ }).click();
+    await expect(page.getByRole("button", { name: "Gap 18" })).toBeFocused();
+
+    // Mobile 320px Part 2: pressing Next question after scrolling to bottom of A-H bank reveals Q7 heading.
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.getByRole("button", { name: /Part 2: Matching People/ }).click();
+    await page.getByRole("button", { name: /Start part/ }).click();
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    const nextQBtn = page.getByRole("button", { name: /Next question/ });
+    await nextQBtn.focus();
+    await page.keyboard.press("Enter");
+
+    await expect(page.getByRole("heading", { name: /Simona enjoys creating art/ })).toBeVisible();
+    const q7HeadingBox = await page.evaluate(() => {
+      const el = document.activeElement;
+      if (!el) return null;
+      const rect = el.getBoundingClientRect();
+      return {
+        tagName: el.tagName,
+        top: rect.top,
+        bottom: rect.bottom,
+        overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      };
+    });
+    expect(q7HeadingBox?.tagName).toBe("H3");
+    expect(q7HeadingBox!.top).toBeGreaterThanOrEqual(0);
+    expect(q7HeadingBox!.bottom).toBeLessThanOrEqual(640);
+    expect(q7HeadingBox!.overflowX).toBeLessThanOrEqual(1);
+
+    // Keyboard-only navigation across all six parts + zoom (200%) + light/dark overflow checks.
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.getByRole("button", { name: /Part 3: Reading Comprehension/ }).focus();
+    await page.keyboard.press("Enter");
+    await page.getByRole("button", { name: /Start part/ }).focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("heading", { name: /Our Great Ocean Road adventure/ })).toBeVisible();
+
+    for (const partBtnName of [
+      /^Part 1:/,
+      /^Part 2:/,
+      /^Part 4:/,
+      /^Part 5:/,
+      /^Part 6:/,
+    ]) {
+      await page.getByRole("button", { name: partBtnName }).focus();
+      await page.keyboard.press("Enter");
+    }
+    await expect(page.getByLabel("Word for gap 27")).toBeVisible();
+
+    for (const [width, height, zoom, tolerance] of [
+      [1280, 900, "1", 1],
+      [640, 450, "1", 1],
+      [1280, 900, "2", 2],
+      [320, 640, "1", 1],
+    ] as const) {
+      await page.setViewportSize({ width, height });
+      for (const theme of ["light", "dark"] as const) {
+        const overflow = await page.evaluate(
+          ({ z, t }) => {
+            document.documentElement.style.zoom = z;
+            document.documentElement.classList.toggle("dark", t === "dark");
+            return document.documentElement.scrollWidth - document.documentElement.clientWidth;
+          },
+          { z: zoom, t: theme },
+        );
+        expect(overflow).toBeLessThanOrEqual(tolerance);
+      }
+    }
+    await page.evaluate(() => {
+      document.documentElement.style.zoom = "";
+      document.documentElement.classList.remove("dark");
+    });
+    await page.setViewportSize({ width: 1280, height: 900 });
+
+    // Resume without saved view position with Q1-31 answered -> stays in Part 6 while typing Q32 across autosave.
+    const { data: activeAttempt, error: attemptFetchErr } = await db
+      .from("attempts")
+      .select("id")
+      .eq("user_id", studentId)
+      .eq("exercise_id", r01ExerciseId)
+      .is("submitted_at", null)
+      .single();
+    expect(attemptFetchErr).toBeNull();
+
+    const { data: parts } = await db
+      .from("exercise_parts")
+      .select("id, position")
+      .eq("exercise_id", r01ExerciseId);
+    const partPos = new Map((parts ?? []).map((p) => [p.id, p.position]));
+    const { data: items } = await db
+      .from("exercise_items")
+      .select("id, part_id, position, item_kind")
+      .eq("exercise_id", r01ExerciseId)
+      .eq("item_kind", "question");
+    const sortedItems = [...(items ?? [])].sort(
+      (a, b) =>
+        (partPos.get(a.part_id ?? "") ?? 0) - (partPos.get(b.part_id ?? "") ?? 0) ||
+        a.position - b.position,
+    );
+    expect(sortedItems).toHaveLength(32);
+
+    const uniqueOpts = ["opt-a", "opt-b", "opt-c", "opt-d", "opt-e"];
+    await db.from("attempt_answers").delete().eq("attempt_id", activeAttempt!.id);
+    const seedRows = sortedItems.slice(0, 31).map((item, idx) => {
+      const pPos = partPos.get(item.part_id ?? "") ?? 0;
+      if (pPos === 6) {
+        return { attempt_id: activeAttempt!.id, exercise_item_id: item.id, response: { text: "in" } };
+      }
+      if (pPos === 2) {
+        return {
+          attempt_id: activeAttempt!.id,
+          exercise_item_id: item.id,
+          response: { optionId: uniqueOpts[idx - 5] },
+        };
+      }
+      if (pPos === 4) {
+        return {
+          attempt_id: activeAttempt!.id,
+          exercise_item_id: item.id,
+          response: { optionId: uniqueOpts[idx - 15] },
+        };
+      }
+      return {
+        attempt_id: activeAttempt!.id,
+        exercise_item_id: item.id,
+        response: { optionId: "opt-a" },
+      };
+    });
+    const { error: seedErr } = await db.from("attempt_answers").insert(seedRows);
+    expect(seedErr).toBeNull();
+
+    await page.evaluate(() => {
+      window.name = "";
+    });
+    await page.reload();
+
+    const gap32Input = page.getByLabel("Word for gap 32");
+    await expect(gap32Input).toBeVisible();
+    await gap32Input.click();
+    await gap32Input.pressSequentially("nearly", { delay: 60 });
+    await expect(page.getByText("Answers saved")).toBeVisible();
+    await expect(gap32Input).toBeFocused();
+    await page.keyboard.press("ArrowLeft");
+    await page.keyboard.press("ArrowLeft");
+    await page.keyboard.type("x");
+    await expect(gap32Input).toHaveValue("nearxly");
+    await expect(gap32Input).toBeFocused();
+    // Workspace must remain in Part 6 rather than auto-advancing to Final review.
+    await expect(page.getByRole("region", { name: "Final review" })).toHaveCount(0);
+    await expect(gap32Input).toBeVisible();
+  });
 });

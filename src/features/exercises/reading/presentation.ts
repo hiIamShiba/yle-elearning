@@ -367,8 +367,105 @@ function toChoiceOptions(
   }));
 }
 
+const B1_PART_KEYS = [
+  "part-1-notices",
+  "part-2-matching",
+  "part-3-reading",
+  "part-4-gapped-text",
+  "part-5-mc-cloze",
+  "part-6-open-cloze",
+] as const;
+
+function hasExactOptionIdSequence(a: readonly string[], b: readonly string[]): boolean {
+  return a.length === b.length && a.every((id, idx) => id === b[idx]);
+}
+
+export function isB1ReadingPaperImport(input: StructuredExerciseImport): boolean {
+  if (input.exerciseType !== "reading_test" || input.parts.length !== 6) return false;
+  const layout = input.settings?.readingLayout;
+  if (layout === "generic") return false;
+  if (layout === "b1_six_part") return true;
+
+  const byPos = new Map(input.parts.map((part) => [part.position, part]));
+  const p1 = byPos.get(1);
+  const p2 = byPos.get(2);
+  const p3 = byPos.get(3);
+  const p4 = byPos.get(4);
+  const p5 = byPos.get(5);
+  const p6 = byPos.get(6);
+  if (!p1 || !p2 || !p3 || !p4 || !p5 || !p6) return false;
+
+  if (
+    [p1.partKey, p2.partKey, p3.partKey, p4.partKey, p5.partKey, p6.partKey].every(
+      (key, idx) => key === B1_PART_KEYS[idx],
+    )
+  ) {
+    return true;
+  }
+
+  const p6HasShortText = input.items.some(
+    (item) => item.partKey === p6.partKey && item.content.kind === "short_text",
+  );
+  const p2HasMatching = input.items.some(
+    (item) => item.partKey === p2.partKey && item.content.kind === "matching",
+  );
+  const p4HasMatching = input.items.some(
+    (item) => item.partKey === p4.partKey && item.content.kind === "matching",
+  );
+
+  return (
+    p1.stimulus.kind === "notices" &&
+    p2.stimulus.kind === "option_bank" &&
+    p2HasMatching &&
+    p3.stimulus.kind === "passage" &&
+    p4.stimulus.kind === "passage" &&
+    p4HasMatching &&
+    p5.stimulus.kind === "passage" &&
+    p6.stimulus.kind === "passage" &&
+    p6HasShortText
+  );
+}
+
+export function isB1ReadingPaperPayload(payload: StructuredExercisePayload): boolean {
+  if (payload.exerciseType !== "reading_test" || payload.parts.length !== 6) return false;
+  const layout = payload.settings?.readingLayout;
+  if (layout === "generic") return false;
+  if (layout === "b1_six_part") return true;
+
+  const byPos = new Map(payload.parts.map((part) => [part.position, part]));
+  const p1 = byPos.get(1);
+  const p2 = byPos.get(2);
+  const p3 = byPos.get(3);
+  const p4 = byPos.get(4);
+  const p5 = byPos.get(5);
+  const p6 = byPos.get(6);
+  if (!p1 || !p2 || !p3 || !p4 || !p5 || !p6) return false;
+
+  const p2HasMatching = payload.items.some(
+    (item) => item.partId === p2.id && item.content.kind === "matching",
+  );
+  const p4HasMatching = payload.items.some(
+    (item) => item.partId === p4.id && item.content.kind === "matching",
+  );
+  const p6HasShortText = payload.items.some(
+    (item) => item.partId === p6.id && item.content.kind === "short_text",
+  );
+
+  return (
+    p1.stimulus.kind === "notices" &&
+    p2.stimulus.kind === "option_bank" &&
+    p2HasMatching &&
+    p3.stimulus.kind === "passage" &&
+    p4.stimulus.kind === "passage" &&
+    p4HasMatching &&
+    p5.stimulus.kind === "passage" &&
+    p6.stimulus.kind === "passage" &&
+    p6HasShortText
+  );
+}
+
 export function buildReadingPaperModel(payload: StructuredExercisePayload): ReadingPaperModel | null {
-  if (payload.exerciseType !== "reading_test" || payload.parts.length !== 6) {
+  if (!isB1ReadingPaperPayload(payload)) {
     return null;
   }
 
@@ -425,9 +522,20 @@ export function buildReadingPaperModel(payload: StructuredExercisePayload): Read
       fullText: option.text,
     };
   });
+  const p2BankIds = p2Bank.map((option) => option.id);
+  if (new Set(p2BankIds).size !== p2BankIds.length) return null;
   const p2Items: ReadingPart2Item[] = [];
   for (const item of p2RawItems) {
     if (item.content.kind !== "matching") return null;
+    if (
+      item.content.options &&
+      !hasExactOptionIdSequence(
+        item.content.options.map((option) => option.id),
+        p2BankIds,
+      )
+    ) {
+      return null;
+    }
     p2Items.push({
       itemId: item.id,
       questionNumber: resolveQuestionNumber(item.sourceRef, item.position),
@@ -472,10 +580,22 @@ export function buildReadingPaperModel(payload: StructuredExercisePayload): Read
   }
   if (!p4Bank.length) return null;
 
+  const p4BankIds = p4Bank.map((option) => option.id);
+  if (new Set(p4BankIds).size !== p4BankIds.length) return null;
+
   const p4Items: ReadingPart4Item[] = [];
   const p4IdByNum = new Map<number, string>();
   for (const item of p4RawItems) {
     if (item.content.kind !== "matching") return null;
+    if (
+      item.content.options &&
+      !hasExactOptionIdSequence(
+        item.content.options.map((option) => option.id),
+        p4BankIds,
+      )
+    ) {
+      return null;
+    }
     const qNum = resolveQuestionNumber(item.sourceRef, item.position);
     if (p4IdByNum.has(qNum)) return null;
     p4IdByNum.set(qNum, item.id);
@@ -659,7 +779,7 @@ export function buildReadingPaperModel(payload: StructuredExercisePayload): Read
  * or unmatched gaps, unlinked notices, or inconsistent Part 2/4 banks are rejected early.
  */
 export function validateReadingPaperPresentation(input: StructuredExerciseImport): string[] {
-  if (input.exerciseType !== "reading_test" || input.parts.length !== 6) {
+  if (!isB1ReadingPaperImport(input)) {
     return [];
   }
 
@@ -672,12 +792,12 @@ export function validateReadingPaperPresentation(input: StructuredExerciseImport
     itemsByPartKey.set(item.partKey, existing);
   }
 
-  // Part 1: unique notice association and 3 options
+  // Part 1: unique notice association and 3 distinct choices A-C
   const p1 = partByPos.get(1);
   if (p1) {
     const p1Items = itemsByPartKey.get(p1.partKey) ?? [];
     if (p1.stimulus.kind !== "notices") {
-      errors.push("Reading Part 1 must use a notices stimulus.");
+      errors.push(`Reading Part 1 (${p1.partKey}) must use a notices stimulus.`);
     } else {
       const usedCardIds = new Set<string>();
       for (const [idx, item] of p1Items.entries()) {
@@ -697,15 +817,57 @@ export function validateReadingPaperPresentation(input: StructuredExerciseImport
     }
   }
 
-  // Part 2: shared option_bank with unique ids
+  // Part 2: shared option_bank with unique ids, matching items, and item/bank consistency
   const p2 = partByPos.get(2);
   if (p2) {
+    const p2Items = itemsByPartKey.get(p2.partKey) ?? [];
     if (p2.stimulus.kind !== "option_bank") {
-      errors.push("Reading Part 2 must use an option_bank stimulus.");
+      errors.push(`Reading Part 2 (${p2.partKey}) must use an option_bank stimulus.`);
     } else {
-      const bankIds = new Set(p2.stimulus.options.map((option) => option.id));
-      if (bankIds.size !== p2.stimulus.options.length) {
-        errors.push("Reading Part 2 option_bank must have unique option IDs.");
+      const bankIds = p2.stimulus.options.map((option) => option.id);
+      const bankIdSet = new Set(bankIds);
+      if (bankIdSet.size !== bankIds.length) {
+        errors.push(`Reading Part 2 (${p2.partKey}) option_bank must have unique option IDs.`);
+      }
+      for (const item of p2Items) {
+        if (item.content.kind !== "matching") {
+          errors.push(`Reading Part 2 item "${item.stableKey}" must use matching content.`);
+          continue;
+        }
+        if (
+          item.content.options &&
+          !hasExactOptionIdSequence(
+            item.content.options.map((option) => option.id),
+            bankIds,
+          )
+        ) {
+          errors.push(
+            `Reading Part 2 item "${item.stableKey}" options must match the "${p2.partKey}" option_bank.`,
+          );
+        }
+        const correctId =
+          item.answerKey && "correctOptionId" in item.answerKey.answer
+            ? item.answerKey.answer.correctOptionId
+            : null;
+        if (!correctId || !bankIdSet.has(correctId)) {
+          errors.push(
+            `Reading Part 2 item "${item.stableKey}" correctOptionId "${correctId ?? ""}" is missing from "${p2.partKey}" option_bank.`,
+          );
+        }
+      }
+    }
+  }
+
+  // Part 3: passage + single_choice items
+  const p3 = partByPos.get(3);
+  if (p3) {
+    const p3Items = itemsByPartKey.get(p3.partKey) ?? [];
+    if (p3.stimulus.kind !== "passage") {
+      errors.push(`Reading Part 3 (${p3.partKey}) must use a passage stimulus.`);
+    }
+    for (const item of p3Items) {
+      if (item.content.kind !== "single_choice" || item.content.options.length < 2) {
+        errors.push(`Reading Part 3 item "${item.stableKey}" must use single_choice options.`);
       }
     }
   }
@@ -715,7 +877,7 @@ export function validateReadingPaperPresentation(input: StructuredExerciseImport
     const part = partByPos.get(pos);
     if (!part) continue;
     if (part.stimulus.kind !== "passage") {
-      errors.push(`Reading Part ${pos} must use a passage stimulus.`);
+      errors.push(`Reading Part ${pos} (${part.partKey}) must use a passage stimulus.`);
       continue;
     }
 
@@ -750,23 +912,50 @@ export function validateReadingPaperPresentation(input: StructuredExerciseImport
     }
 
     if (pos === 4 && partItems.length > 0) {
+      const firstItem = partItems[0]!;
       const firstOpts =
-        partItems[0]!.content.kind === "matching" ? (partItems[0]!.content.options ?? []) : [];
+        firstItem.content.kind === "matching" ? (firstItem.content.options ?? []) : [];
       const expectedIds = firstOpts.map((option) => option.id);
-      if (expectedIds.length < 2 || new Set(expectedIds).size !== expectedIds.length) {
-        errors.push("Reading Part 4 items must share a unique sentence bank of options.");
+      const expectedIdSet = new Set(expectedIds);
+      if (expectedIds.length < 2 || expectedIdSet.size !== expectedIds.length) {
+        errors.push(`Reading Part 4 (${part.partKey}) items must share a unique sentence bank of options.`);
       } else {
-        for (const item of partItems.slice(1)) {
-          const opts = item.content.kind === "matching" ? (item.content.options ?? []) : [];
-          const ids = opts.map((option) => option.id);
-          if (
-            ids.length !== expectedIds.length ||
-            ids.some((id, idx) => id !== expectedIds[idx])
-          ) {
+        for (const item of partItems) {
+          if (item.content.kind !== "matching") {
+            errors.push(`Reading Part 4 item "${item.stableKey}" must use matching content.`);
+            continue;
+          }
+          const ids = (item.content.options ?? []).map((option) => option.id);
+          if (!hasExactOptionIdSequence(ids, expectedIds)) {
             errors.push(
-              `Reading Part 4 item "${item.stableKey}" options must match the shared sentence bank.`,
+              `Reading Part 4 item "${item.stableKey}" options must match the shared sentence bank in "${part.partKey}".`,
             );
           }
+          const correctId =
+            item.answerKey && "correctOptionId" in item.answerKey.answer
+              ? item.answerKey.answer.correctOptionId
+              : null;
+          if (!correctId || !expectedIdSet.has(correctId)) {
+            errors.push(
+              `Reading Part 4 item "${item.stableKey}" correctOptionId "${correctId ?? ""}" is missing from "${part.partKey}" sentence bank.`,
+            );
+          }
+        }
+      }
+    }
+
+    if (pos === 5) {
+      for (const item of partItems) {
+        if (item.content.kind !== "single_choice" || item.content.options.length < 2) {
+          errors.push(`Reading Part 5 item "${item.stableKey}" must use single_choice options.`);
+        }
+      }
+    }
+
+    if (pos === 6) {
+      for (const item of partItems) {
+        if (item.content.kind !== "short_text") {
+          errors.push(`Reading Part 6 item "${item.stableKey}" must use short_text content.`);
         }
       }
     }
