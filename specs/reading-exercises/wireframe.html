@@ -1,0 +1,117 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>B1 Reading · Wireframe</title></head><body>
+<div id="reading-studio">
+  <header><span>B1 Preliminary <b> / </b> Reading</span><small>Practice paper · Untimed</small></header>
+  <nav aria-label="Reading parts"></nav>
+  <main></main>
+</div>
+<style>
+#reading-studio{--ink:light-dark(#172e3e,#e9eef1);--paper:light-dark(#fff,#17232c);--soft:light-dark(#f2f5f5,#22313a);--rule:light-dark(#cdd7d9,#42525c);--brand:light-dark(#15546a,#8fd1e4);--on:light-dark(#fff,#12252d);color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:12px;overflow:hidden;font:15px/1.55 system-ui,sans-serif;container-type:inline-size}
+#reading-studio *{box-sizing:border-box}
+#reading-studio header,#reading-studio nav,#reading-studio main{padding:16px clamp(14px,4%,38px)}
+#reading-studio header,#reading-studio .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#reading-studio header{background:var(--soft);font-weight:650}
+#reading-studio header b{color:var(--rule);margin:0 8px}
+#reading-studio nav,#reading-studio .tools{display:flex;gap:6px;flex-wrap:wrap}
+#reading-studio nav{border-block:1px solid var(--rule);padding-block:10px}
+#reading-studio main{padding-block:24px 30px}
+#reading-studio button,#reading-studio input{color:inherit;font:inherit;background:var(--paper);border:1px solid var(--rule);border-radius:7px;padding:8px 12px}
+#reading-studio button{cursor:pointer;white-space:normal}
+#reading-studio button:hover:enabled{border-color:var(--brand)}
+#reading-studio button:disabled{opacity:.57;cursor:default}
+#reading-studio .primary,#reading-studio [aria-pressed=true]{background:var(--brand);color:var(--on);border-color:var(--brand)}
+#reading-studio h2,#reading-studio h3,#reading-studio p{margin:0 0 12px}
+#reading-studio h2{font:600 clamp(24px,4cqw,36px)/1.17 Georgia,serif}
+#reading-studio h3{font-size:18px;line-height:1.4}
+#reading-studio .label{display:block;font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--brand);margin-bottom:8px}
+#reading-studio .sheet{padding:clamp(16px,3.5%,32px);background:var(--soft);border-radius:8px}
+#reading-studio .passage{font:18px/1.8 Georgia,serif;max-width:70ch}
+#reading-studio .split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+#reading-studio .options{display:grid;gap:8px}
+#reading-studio .opt{display:flex;align-items:baseline;gap:10px;text-align:left;width:100%}
+#reading-studio .opt strong{min-width:1em}
+#reading-studio .section{margin-top:18px;border-top:1px solid var(--rule);padding-top:16px}
+#reading-studio .message{border-left:4px solid var(--brand);padding:12px 16px;background:var(--paper);font:18px/1.6 Georgia,serif}
+#reading-studio .bank{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#reading-studio .word{width:calc(9ch + 16px);max-width:100%;margin:2px 0;padding:8px;border-width:0 0 2px;border-radius:0}
+#reading-studio .gap{display:inline-flex;align-items:baseline;gap:3px;white-space:nowrap}
+#reading-studio details summary{cursor:pointer;color:var(--brand);padding:8px 0}
+#reading-studio .review{display:grid;gap:4px}
+#reading-studio .review button{text-align:left}
+#reading-studio :focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+@container(max-width:640px){#reading-studio .split,#reading-studio .bank{grid-template-columns:1fr}#reading-studio .split.profile .question{order:-1}}
+@media(pointer:coarse){#reading-studio button,#reading-studio input{min-height:44px}}
+#reading-studio .prompt{border-left:5px solid var(--brand);padding:16px 20px;background:var(--soft);margin:18px 0}
+#reading-studio .prompt .label{font-size:15px;text-transform:none;letter-spacing:0}
+#reading-studio .prompt h3{font:650 clamp(21px,3cqw,28px)/1.35 system-ui,sans-serif;margin:0;max-width:50ch}
+#reading-studio .workrow{display:grid;grid-template-columns:7em minmax(0,1fr);gap:16px;align-items:baseline;padding:18px 0;border-top:1px solid var(--rule)}
+#reading-studio .workchoices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2.5cqw,26px)}
+#reading-studio .workchoices button{display:flex;align-items:baseline;gap:.55em;text-align:left;font:19px/1.4 Georgia,serif;padding:10px 12px;border-color:transparent;overflow-wrap:anywhere}
+#reading-studio .workchoices b{font:700 20px/1.4 system-ui,sans-serif}
+@container(max-width:800px){#reading-studio .workrow{grid-template-columns:1fr;gap:8px}}
+@container(max-width:530px){#reading-studio .workchoices{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}}
+</style>
+<script>
+(()=>{
+const root=document.getElementById('reading-studio'),main=root.querySelector('main'),nav=root.querySelector('nav');
+const titles=['Notices and messages','Matching people','Reading comprehension','Missing sentences','Multiple-choice cloze','Open cloze'];
+const instructions=['Read each short text. Choose the one answer that matches its meaning.','Read each person’s profile. Choose the most suitable club from descriptions A–H. Use each letter once.','Read the article. Choose one answer for each question about the text.','Five sentences are missing. Select a numbered gap, then choose a sentence from A–H. Each letter can be used once.','Read the whole passage. Use the four choices under each question number to fill its gap.','Read the whole passage. Type one word directly into each numbered gap.'];
+const first=[1,6,11,16,21,27],count=[5,5,5,5,6,6],letter=i=>'ABCDEFGH'[i];
+const notices=[
+['Message from Jo','Hi Sam, the hall is closed today. Meet me outside the library at four instead. Bring your racket!','What has changed?','The meeting place|The meeting time|The equipment Sam needs'],
+['Pool notice','The small pool opens at noon today. The main pool is open as usual.','What can swimmers do this morning?','Use either pool|Use the main pool|Use the small pool'],
+['Email from Alex','I bought our train tickets. Could you book a table near the station for lunch?','What does Alex want his friend to do?','Buy tickets|Choose a train|Reserve a table'],
+['Shop window','Bring your own cup on Fridays for a free biscuit with any hot drink.','Who gets a free biscuit?','Anyone buying a biscuit|Customers who bring a cup and buy a hot drink on Friday|Anyone with an empty cup'],
+['Library desk','Return books through the side door while we repair the front steps.','What should readers do?','Keep their books for longer|Use a different entrance for returns|Leave books on the steps']];
+const clubs=['Print room — Design posters by hand. Beginners welcome.','Trail club — Join a guided walk every Saturday morning.','Sound studio — Record interviews and edit a podcast.','Kitchen club — Cook an inexpensive meal with a partner.','Repair café — Learn to mend clothes with a volunteer.','Night sky — Use a telescope after sunset.','Stage crew — Build scenery for our next play.','Bike workshop — Practise fixing brakes and tyres.'];
+const people=['Mina wants to make a poster without using a computer.','Leo wants to learn how to record conversations for the school website.','Tara enjoys walking outdoors and has Saturdays free.','Ivo wants to fix a torn jacket himself.','Nora likes acting companies but prefers working behind the scenes.'];
+const article=['When our last bus home was cancelled, my friend Eva suggested cycling to school. I liked the idea, but the main road was busy. That Saturday we took a map and explored the quieter streets behind the station.','The route we found was a kilometre longer. Even so, it took less time than the bus because we never had to wait. On our first school morning, Eva packed a spare lock and I brought a pump. Halfway there, my front tyre went flat. We were glad we had planned ahead.','Now six classmates ride with us. We leave earlier on Fridays so we can stop by the river. The best part for me is arriving with a story to tell before the day has even begun.'];
+const comprehension=[
+['Why did the friends explore on Saturday?','To find a quiet route|To enter a race|To repair the bus|To meet a teacher'],
+['Why was cycling quicker?','The road was shorter|There was no waiting time|They rode downhill|School started later'],
+['Which item did the writer bring?','A spare lock|A map of the river|A pump|A bus pass'],
+['What do they do differently on Fridays?','Ride alone|Take the bus|Meet at school|Leave earlier'],
+['What does the writer enjoy most?','Winning races|Sharing an experience|Saving money|Sleeping longer']];
+const sentences=['At first, nobody knew what to plant.','That gave us somewhere to keep the tools.','The rain did the watering for us.','Soon the first green leaves appeared.','We invited our neighbours to share the meal.','Instead, we caught the earlier train.','She had never seen the sea.','The library was already closed.'];
+const cloze=['spent|paid|cost|took','made|did|held|put','path|address|room|floor','although|because|unless|until','view|look|watch|sightseeing','arrived|reached|entered|returned'];
+let part=0,started=Array(6).fill(false),cursor=Array(6).fill(0),answers={},gap=16,review=false;
+function restore(snapshot){const s=snapshot?.privateContent;if(s?.version!==1||!Array.isArray(s.started)||!Array.isArray(s.cursor)||s.started.length!==6||s.cursor.length!==6)return;part=Math.max(0,Math.min(5,Number(s.part)||0));started=s.started.map(Boolean);cursor=s.cursor.map((n,i)=>Number.isInteger(n)&&n>=0&&n<count[i]?n:0);answers=s.answers||{};gap=Number.isInteger(s.gap)&&s.gap>=16&&s.gap<=20?s.gap:16}
+function save(){window.openai?.setWidgetState?.({privateContent:{version:1,part,started,cursor,answers,gap}})?.catch(()=>{})}
+const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const btn=(action,text,extra='')=>'<button type="button" data-action="'+action+'" '+extra+'>'+text+'</button>';
+function otherProfileUsing(q, option) {
+  return [6,7,8,9,10].find(number => number !== Number(q) && answers[number] === option);
+}
+function choice(q,i,label){
+  const owner = part === 1 ? otherProfileUsing(q,i) : undefined;
+  if (owner !== undefined) {
+    return btn('pick','<strong>'+letter(i)+'</strong><span>'+esc(label)+' · Used in Question '+owner+'</span>', 'class="opt" disabled');
+  }
+  return btn('pick', '<strong>'+letter(i)+'</strong><span>'+esc(label)+'</span>','class="opt" data-q="'+q+'" data-v="'+i+'" aria-pressed="'+(answers[q]===i)+'"')}
+function reviewList(){return '<details class="section" '+(review?'open':'')+'><summary>Your answers · '+Array.from({length:count[part]},(_,i)=>answers[first[part]+i]).filter(v=>v!==undefined).length+' of '+count[part]+'</summary><div class="review">'+Array.from({length:count[part]},(_,i)=>{const q=first[part]+i,v=answers[q],options=part===0?notices[i][3].split('|'):part===1?clubs:comprehension[i][1].split('|');return btn('jump','Question '+q+' · '+(v===undefined?'Unanswered':letter(v)+' · '+esc(options[v])),'data-i="'+i+'"')}).join('')+'</div></details>'}
+function steps(){const i=cursor[part];return '<div class="row section">'+btn('prev','Previous question',i===0?'disabled':'')+btn('next',i===count[part]-1?'Next part →':'Next question →','class="primary"')+'</div>'}
+function questionView(){const i=cursor[part],q=first[part]+i;let source='',prompt='',opts='';
+if(part===0){const [type,body,stem,raw]=notices[i];source='<div class="sheet"><span class="label">'+type+'</span><div class="message">'+body+'</div></div>';prompt=stem;opts=raw.split('|').map((s,j)=>choice(q,j,s)).join('')}
+if(part===1){source='<section><h3>Club directory</h3><div class="options">'+clubs.map((s,j)=>choice(q,j,s)).join('')+'</div></section>';prompt=people[i];opts='<p>'+ (answers[q]===undefined?'Choose a club from the directory.':'Selected '+letter(answers[q])+' · '+clubs[answers[q]].split(' — ')[0])+'</p>'}
+if(part===2){source='<article class="sheet"><span class="label">Article</span><h3>The longer way to school</h3><div class="passage">'+article.map(p=>'<p>'+p+'</p>').join('')+'</div></article>';prompt=comprehension[i][0];opts=comprehension[i][1].split('|').map((s,j)=>choice(q,j,s)).join('')}
+if(part<2){
+ const banner='<section class="prompt question"><span class="label">Question '+q+'</span><h3>'+prompt+'</h3></section>';
+ const choices='<section><h3>Choose your answer</h3><div class="options">'+opts+'</div></section>';
+ return banner+(part===0?'<div class="split">'+source+choices+'</div>':source+'<div class="section">'+opts+btn('clear-profile','Clear answer',answers[q]===undefined?'disabled':'')+'</div>')+reviewList()+steps();
+}
+return '<div class="split">'+source+'<section class="question"><span class="label">Question '+q+'</span><h3>'+prompt+'</h3><div class="options">'+opts+'</div>'+reviewList()+steps()+'</section></div>'}
+function passage(title,p){return '<article class="sheet"><h3>'+title+'</h3><div class="passage">'+p+'</div></article>'}
+function partFour(){const g=n=>btn('gap',n+' · '+(answers[n]===undefined?'____':letter(answers[n])),'data-q="'+n+'" aria-label="Gap '+n+'" aria-pressed="'+(gap===n)+'"');return passage('A garden for our street','<p>Last spring we turned a patch of empty land into a garden. '+g(16)+' We asked the local farmers for advice.</p><p>One neighbour gave us a small wooden shed. '+g(17)+' We planted beans just before a wet weekend. '+g(18)+'</p><p>For two weeks the earth looked completely bare. '+g(19)+' By August we had enough beans for a big pot of soup. '+g(20)+'</p>')+'<section class="section"><div class="row"><h3>Choose a sentence for gap '+gap+'</h3>'+btn('clear','Clear gap',answers[gap]===undefined?'disabled':'')+'</div><div class="bank">'+sentences.map((s,i)=>{const owner=[16,17,18,19,20].find(n=>answers[n]===i);return btn('pick','<strong>'+letter(i)+'</strong><span>'+s+(owner!==undefined?' · Used in '+owner:'')+'</span>','class="opt" data-q="'+gap+'" data-v="'+i+'" aria-pressed="'+(answers[gap]===i)+'" '+(owner!==undefined&&owner!==gap?'disabled':''))}).join('')+'</div></section>'}
+function partFive(){const g=n=>btn('group',n+' · '+(answers[n]===undefined?'____':cloze[n-21].split('|')[answers[n]]),'data-q="'+n+'"');return passage('A walk above the town','<p>Last Sunday we '+g(21)+' the morning in the hills. Before leaving, we '+g(22)+' a picnic. A narrow '+g(23)+' led us past a small farm.</p><p>We stopped for lunch '+g(24)+' we were hungry. From the top there was a wonderful '+g(25)+' of the town. We '+g(26)+' home just before dark.</p>')+'<section class="section"><h3>Choose one word for each gap</h3>'+cloze.map((s,i)=>'<div class="workrow"><strong>Question '+(21+i)+'</strong><div class="workchoices">'+s.split('|').map((w,j)=>btn('pick','<b>'+letter(j)+'</b><span>'+w+'</span>','data-q="'+(21+i)+'" data-v="'+j+'" aria-pressed="'+(answers[21+i]===j)+'"')).join('')+'</div></div>').join('')+'</section>'}
+function partSix(){const g=n=>'<label class="gap"><sup>'+n+'</sup><input class="word" autocomplete="off" spellcheck="false" aria-label="Word for gap '+n+'" data-q="'+n+'" maxlength="48" value="'+esc(answers[n])+'"></label>';return passage('An invitation from Mia','<p>Hi Ellie,</p><p>Would you like '+g(27)+' come to our school concert? It starts '+g(28)+' seven on Friday. My brother is one '+g(29)+' the singers.</p><p>I have already bought a ticket '+g(30)+' you. We can meet outside the hall. Let me know '+g(31)+' you can come, so I know whether '+g(32)+' wait for you.</p><p>Mia</p>')}
+function render(){nav.innerHTML=titles.map((t,i)=>btn('part','Part '+(i+1),'data-i="'+i+'" aria-label="Part '+(i+1)+' · '+t+'" aria-pressed="'+(i===part)+'"')).join('');const heading='<span class="label">Part '+(part+1)+' of 6 · Questions '+first[part]+'–'+(first[part]+count[part]-1)+'</span><h2>'+titles[part]+'</h2>';
+main.innerHTML=heading+(!started[part]?'<div class="sheet"><h3>What you’ll do</h3><p>'+instructions[part]+'</p>'+btn('start','Start part →','class="primary"')+'</div>':'<p>'+instructions[part]+'</p>'+(part<3?questionView():part===3?partFour():part===4?partFive():partSix()))}
+root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const {action,q,v,i}=b.dataset;review=!!main.querySelector('details[open]');if(action==='group'){main.querySelector('[data-action="pick"][data-q="'+q+'"]').focus();return}
+if(action==='part'){part=Number(i);review=false}if(action==='start')started[part]=true;if(action==='prev')cursor[part]--;if(action==='next'){if(cursor[part]+1<count[part])cursor[part]++;else part++;review=false}if(action==='jump')cursor[part]=Number(i);if(action==='gap')gap=Number(q);if(action==='clear')delete answers[gap];if(action==='clear-profile')delete answers[first[part]+cursor[part]];if(action==='pick' && (part!==1 || otherProfileUsing(q,Number(v))===undefined))answers[q]=Number(v);render();save();
+const selector=action==='pick'?'[data-action="pick"][data-q="'+q+'"][data-v="'+v+'"]':action==='gap'?'[data-action="gap"][data-q="'+q+'"]':action==='part'?'[data-action="part"][data-i="'+i+'"]':null;if(selector)root.querySelector(selector)?.focus({preventScroll:true});else if(['start','next','prev','jump'].includes(action)){const target=main.querySelector('.question h3')||main.querySelector('h2');target.tabIndex=-1;target.focus({preventScroll:true})}});
+let interacted=false;
+for(const eventName of ['focusin','pointerdown','keydown','input'])root.addEventListener(eventName,()=>{interacted=true},{capture:true});
+root.addEventListener('input',e=>{if(e.target.matches('.word')){answers[e.target.dataset.q]=e.target.value;save()}});
+restore(window.openai?.widgetState);render();window.addEventListener('openai:set_globals',e=>{if(!interacted&&e.detail?.globals?.widgetState?.privateContent?.version===1){restore(e.detail.globals.widgetState);render()}});
+})();
+</script>
+</body></html>
