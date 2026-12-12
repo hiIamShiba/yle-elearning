@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { validateReadingPaperPresentation } from "@/features/exercises/reading/validate-paper";
 import { EXERCISE_REGISTRY } from "@/features/exercises/registry";
 
 const titleSchema = z.string().trim().min(1).max(200);
@@ -370,9 +371,10 @@ export const structuredExerciseImportSchema = z
         return;
       }
 
-      const options =
-        item.content.options ??
-        (part?.stimulus.kind === "option_bank" ? part.stimulus.options : undefined);
+      const bankOptions =
+        part?.stimulus.kind === "option_bank" ? part.stimulus.options : undefined;
+
+      const options = item.content.options ?? bankOptions;
 
       if (!options?.length) {
         ctx.addIssue({
@@ -401,4 +403,12 @@ export const structuredExerciseImportSchema = z
         });
       }
     });
+
+    for (const message of validateReadingPaperPresentation(input)) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["parts"],
+        message,
+      });
+    }
   });

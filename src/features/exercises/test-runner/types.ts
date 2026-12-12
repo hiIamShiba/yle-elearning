@@ -8,6 +8,7 @@ export type SavedTestResponse = {
 export type ActiveTimedAttempt = {
   attemptId: string;
   startedAt: string;
+  serverNow: string;
   expiresAt: string | null;
   durationMinutes: number | null;
   answers: Record<string, SavedTestResponse>;
@@ -33,12 +34,14 @@ export type StartTimedTestResult =
   | { ok: true; state: TimedTestInitialState }
   | { ok: false; error: string };
 
+type TimedAnswerFailure =
+  | { ok: false; conflict: true; error: string; answers: Record<string, SavedTestResponse> }
+  | { ok: false; conflict?: false; error: string };
+
 export type SaveTimedAnswersResult =
   | { ok: true; status: "saved"; savedAt: string }
   | { ok: true; status: "expired" }
   | { ok: true; status: "already_finalized"; result: FinalizedTimedTestResult }
-  | { ok: false; error: string };
+  | TimedAnswerFailure;
 
-export type FinalizeTimedTestResult =
-  | FinalizedTimedTestResult
-  | { ok: false; error: string };
+export type FinalizeTimedTestResult = FinalizedTimedTestResult | TimedAnswerFailure;

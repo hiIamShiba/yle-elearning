@@ -248,6 +248,60 @@ describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
       .eq("id", attemptId);
     expect(colUpdate.error).not.toBeNull();
 
+    // Active timed_test attempts block direct authenticated and anon writes to attempt_answers.
+    const activeDirectInsert = await studentClient.from("attempt_answers").insert({
+      attempt_id: attemptId,
+      exercise_item_id: q1Id,
+      response: { optionId: "opt-b" },
+    });
+    expect(activeDirectInsert.error).not.toBeNull();
+
+    const anonClient = createClient<Database>(url!, anonKey!, {
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
+    const anonInsert = await anonClient.from("attempt_answers").insert({
+      attempt_id: attemptId,
+      exercise_item_id: q1Id,
+      response: { optionId: "opt-b" },
+    });
+    expect(anonInsert.error).not.toBeNull();
+
+    // Even if an answer row already exists, authenticated direct UPDATE is blocked on timed_test attempts.
+    await admin.from("attempt_answers").upsert(
+      { attempt_id: attemptId, exercise_item_id: q1Id, response: { optionId: "opt-a" } },
+      { onConflict: "attempt_id,exercise_item_id" },
+    );
+    const activeDirectUpdate = await studentClient
+      .from("attempt_answers")
+      .update({ response: { optionId: "opt-b" } })
+      .eq("attempt_id", attemptId)
+      .eq("exercise_item_id", q1Id)
+      .select("id");
+    expect(activeDirectUpdate.data ?? []).toHaveLength(0);
+
+    // Non-timed_test attempts still allow legitimate authenticated direct writes on attempt_answers.
+    const { data: nonTimedAttempt, error: nonTimedErr } = await admin
+      .from("attempts")
+      .insert({
+        user_id: studentAId,
+        exercise_id: exerciseId,
+        course_id: courseId,
+        metadata: { runner: "practice" },
+      })
+      .select("id")
+      .single();
+    if (nonTimedErr) throw nonTimedErr;
+    try {
+      const legitDirectInsert = await studentClient.from("attempt_answers").insert({
+        attempt_id: nonTimedAttempt.id,
+        exercise_item_id: q1Id,
+        response: { optionId: "opt-b" },
+      });
+      expect(legitDirectInsert.error).toBeNull();
+    } finally {
+      await admin.from("attempts").delete().eq("id", nonTimedAttempt.id);
+    }
+
     // Student B cannot finalize or save into Student A's attempt.
     const stolenSave = await saveTimedAttemptAnswers(
       admin,
@@ -259,7 +313,7 @@ describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
     // Once real wall-clock deadline passes, RLS blocks direct client inserts into attempt_answers.
     await admin
       .from("attempts")
-      .update({ expires_at: new Date(Date.now() - 10_000).toISOString() })
+      .update({ expires_at: new Date(Date.now() - 120_000).toISOString() })
       .eq("id", attemptId);
 
     const lateDirectInsert = await studentClient.from("attempt_answers").insert({
@@ -275,5 +329,380 @@ describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
       exerciseId,
     });
     expect(autoFinalized.status).toBe("expired_finalized");
+  });
+
+  it("enforces Part 2 and Part 4 option uniqueness on partial/concurrent saves, supports clear/swap/legacy cleanup, and keeps answer_keys private", async () => {
+    const r01Path = join(
+      process.cwd(),
+      "content",
+      "b1-preliminary",
+      "reading",
+      "reading-test-01.json",
+    );
+    const r01 = JSON.parse(readFileSync(r01Path, "utf8")) as StructuredExerciseImport;
+    r01.courseSlug = courseSlug;
+    r01.slug = `int-r01-${stamp}`;
+
+    const imported = await importExerciseDraft(admin, r01, { id: teacherId, role: "teacher" });
+    const r01ExerciseId = imported.exerciseId;
+    await publishExercise(admin, r01ExerciseId, { id: teacherId, role: "teacher" });
+
+    try {
+      const { data: r01Items } = await admin
+        .from("exercise_items")
+        .select("id, stable_key")
+        .eq("exercise_id", r01ExerciseId);
+      const r01Map = new Map((r01Items ?? []).map((item) => [item.stable_key!, item.id]));
+      const q1Id = r01Map.get("r01-q01")!;
+      const q6Id = r01Map.get("r01-q06")!;
+      const q7Id = r01Map.get("r01-q07")!;
+      const q16Id = r01Map.get("r01-q16")!;
+      const q17Id = r01Map.get("r01-q17")!;
+
+      const studentClient = createClient<Database>(url!, anonKey!, {
+        auth: { persistSession: false, autoRefreshToken: false },
+      });
+      const signIn = await studentClient.auth.signInWithPassword({
+        email: studentAEmail,
+        password,
+      });
+      if (signIn.error) throw signIn.error;
+
+      // Pre-submission student reads can see items/parts, never answer_keys.
+      const visibleItems = await studentClient
+        .from("exercise_items")
+        .select("id")
+        .eq("exercise_id", r01ExerciseId);
+      expect(visibleItems.data).toHaveLength(32);
+      const keyRead = await studentClient
+        .from("answer_keys")
+        .select("exercise_item_id")
+        .in("exercise_item_id", [q1Id, q6Id, q16Id]);
+      expect(keyRead.data ?? []).toHaveLength(0);
+
+      const t0 = new Date("2026-11-28T12:00:00.000Z");
+      const started = await startTimedAttempt(
+        admin,
+        { userId: studentAId, exerciseId: r01ExerciseId, durationMinutes: 45 },
+        t0,
+      );
+      if (!started.ok || started.state.status !== "active") throw new Error("Expected active start");
+      const attemptId = started.state.attempt.attemptId;
+
+      // Part 2 partial save conflict: assign B to Q6, then attempt B on Q7.
+      const saveQ6 = await saveTimedAttemptAnswers(
+        admin,
+        { attemptId, userId: studentAId, responses: [{ exerciseItemId: q6Id, optionId: "opt-b" }] },
+        new Date(t0.getTime() + 10_000),
+      );
+      expect(saveQ6).toMatchObject({ ok: true, status: "saved" });
+
+      const conflictQ7 = await saveTimedAttemptAnswers(
+        admin,
+        { attemptId, userId: studentAId, responses: [{ exerciseItemId: q7Id, optionId: "opt-b" }] },
+        new Date(t0.getTime() + 20_000),
+      );
+      expect(conflictQ7).toMatchObject({
+        ok: false,
+        conflict: true,
+        answers: { [q6Id]: { optionId: "opt-b" } },
+      });
+
+      // Clearing Q6 persists across reload and frees opt-b for Q7.
+      const clearQ6 = await saveTimedAttemptAnswers(
+        admin,
+        { attemptId, userId: studentAId, responses: [{ exerciseItemId: q6Id }] },
+        new Date(t0.getTime() + 30_000),
+      );
+      expect(clearQ6).toMatchObject({ ok: true, status: "saved" });
+
+      const reloaded = await loadActiveTimedAttempt(
+        admin,
+        { userId: studentAId, exerciseId: r01ExerciseId },
+        new Date(t0.getTime() + 35_000),
+      );
+      expect(reloaded.status).toBe("active");
+      if (reloaded.status === "active") {
+        expect(reloaded.attempt.answers[q6Id]?.optionId).toBeUndefined();
+      }
+
+      const saveQ7Now = await saveTimedAttemptAnswers(
+        admin,
+        { attemptId, userId: studentAId, responses: [{ exerciseItemId: q7Id, optionId: "opt-b" }] },
+        new Date(t0.getTime() + 40_000),
+      );
+      expect(saveQ7Now).toMatchObject({ ok: true, status: "saved" });
+
+      // Part 2 concurrent saves: only one of two competing saves for opt-e succeeds.
+      const clearQ7 = await saveTimedAttemptAnswers(
+        admin,
+        { attemptId, userId: studentAId, responses: [{ exerciseItemId: q7Id }] },
+        new Date(t0.getTime() + 45_000),
+      );
+      expect(clearQ7).toMatchObject({ ok: true, status: "saved" });
+
+      const [p2c1, p2c2] = await Promise.all([
+        saveTimedAttemptAnswers(
+          admin,
+          { attemptId, userId: studentAId, responses: [{ exerciseItemId: q6Id, optionId: "opt-e" }] },
+          new Date(t0.getTime() + 46_000),
+        ),
+        saveTimedAttemptAnswers(
+          admin,
+          { attemptId, userId: studentAId, responses: [{ exerciseItemId: q7Id, optionId: "opt-e" }] },
+          new Date(t0.getTime() + 46_000),
+        ),
+      ]);
+      expect([p2c1, p2c2].filter((res) => res.ok && res.status === "saved")).toHaveLength(1);
+      expect([p2c1, p2c2].filter((res) => !res.ok && res.conflict)).toHaveLength(1);
+
+      // Part 4 partial save conflict: assign opt-a to Q16, then reject opt-a on Q17.
+      const saveQ16 = await saveTimedAttemptAnswers(
+        admin,
+        { attemptId, userId: studentAId, responses: [{ exerciseItemId: q16Id, optionId: "opt-a" }] },
+        new Date(t0.getTime() + 48_000),
+      );
+      expect(saveQ16).toMatchObject({ ok: true, status: "saved" });
+
+      const conflictQ17 = await saveTimedAttemptAnswers(
+        admin,
+        { attemptId, userId: studentAId, responses: [{ exerciseItemId: q17Id, optionId: "opt-a" }] },
+        new Date(t0.getTime() + 49_000),
+      );
+      expect(conflictQ17).toMatchObject({
+        ok: false,
+        conflict: true,
+        answers: expect.objectContaining({ [q16Id]: { optionId: "opt-a" } }),
+      });
+
+      // Part 4 concurrent saves: only one of two competing saves for opt-d succeeds.
+      const [c1, c2] = await Promise.all([
+        saveTimedAttemptAnswers(
+          admin,
+          { attemptId, userId: studentAId, responses: [{ exerciseItemId: q16Id, optionId: "opt-d" }] },
+          new Date(t0.getTime() + 50_000),
+        ),
+        saveTimedAttemptAnswers(
+          admin,
+          { attemptId, userId: studentAId, responses: [{ exerciseItemId: q17Id, optionId: "opt-d" }] },
+          new Date(t0.getTime() + 50_000),
+        ),
+      ]);
+      const okCount = [c1, c2].filter((res) => res.ok && res.status === "saved").length;
+      const conflictCount = [c1, c2].filter((res) => !res.ok && res.conflict).length;
+      expect(okCount).toBe(1);
+      expect(conflictCount).toBe(1);
+
+      // Atomic swap in Part 4 succeeds.
+      const setupSwap = await saveTimedAttemptAnswers(
+        admin,
+        {
+          attemptId,
+          userId: studentAId,
+          responses: [
+            { exerciseItemId: q16Id, optionId: "opt-d" },
+            { exerciseItemId: q17Id, optionId: "opt-f" },
+          ],
+        },
+        new Date(t0.getTime() + 60_000),
+      );
+      expect(setupSwap).toMatchObject({ ok: true, status: "saved" });
+
+      const swapped = await saveTimedAttemptAnswers(
+        admin,
+        {
+          attemptId,
+          userId: studentAId,
+          responses: [
+            { exerciseItemId: q16Id, optionId: "opt-f" },
+            { exerciseItemId: q17Id, optionId: "opt-d" },
+          ],
+        },
+        new Date(t0.getTime() + 70_000),
+      );
+      expect(swapped).toMatchObject({ ok: true, status: "saved" });
+
+      // commit_timed_attempt_finalization rejects a newly introduced duplicate in Part 4.
+      const [{ data: itemsSnap }, { data: keysSnap }, { data: latestRow }] = await Promise.all([
+        admin.from("exercise_items").select("id, item_kind").eq("exercise_id", r01ExerciseId).order("position").order("id"),
+        admin.from("answer_keys").select("exercise_item_id, answer, scoring_config, exercise_items!inner(exercise_id)").eq("exercise_items.exercise_id", r01ExerciseId),
+        admin.from("attempt_answers").select("answered_at").eq("attempt_id", attemptId).order("answered_at", { ascending: false }).limit(1).maybeSingle(),
+      ]);
+      const keyMapSnap = new Map((keysSnap ?? []).map((k) => [k.exercise_item_id, k]));
+      const expectedSnap = (itemsSnap ?? []).map((i) => ({
+        id: i.id,
+        kind: i.item_kind,
+        answer: keyMapSnap.get(i.id)?.answer ?? null,
+        config: keyMapSnap.get(i.id)?.scoring_config ?? null,
+      }));
+      const badFinal = await admin.rpc("commit_timed_attempt_finalization", {
+        p_attempt_id: attemptId,
+        p_user_id: studentAId,
+        p_expected: expectedSnap,
+        p_answers: [
+          { exercise_item_id: q16Id, response: { optionId: "opt-d" }, answered_at: t0.toISOString(), score: 1, is_correct: true },
+          { exercise_item_id: q17Id, response: { optionId: "opt-d" }, answered_at: t0.toISOString(), score: 0, is_correct: false },
+        ],
+        p_score: 1,
+        p_max_score: 32,
+        p_result: { ok: true, attemptId, finalizationReason: "manual", score: 1, maxScore: 32, answeredCount: 2, unansweredCount: 30, items: [] },
+        p_finalization_reason: "manual",
+        p_expected_latest_save: latestRow?.answered_at ?? undefined,
+        p_now: new Date(t0.getTime() + 75_000).toISOString(),
+      });
+      expect(badFinal.error?.message).toContain("duplicate option in unique reading bank");
+
+      // Manual finalizeTimedAttempt with a conflicting duplicate returns accepted server answers and leaves the attempt open.
+      const manualConflict = await finalizeTimedAttempt(
+        admin,
+        {
+          attemptId,
+          userId: studentAId,
+          reason: "manual",
+          responses: [{ exerciseItemId: q17Id, optionId: "opt-f" }],
+        },
+        new Date(t0.getTime() + 76_000),
+      );
+      expect(manualConflict).toMatchObject({
+        ok: false,
+        conflict: true,
+        answers: expect.objectContaining({
+          [q16Id]: { optionId: "opt-f" },
+          [q17Id]: { optionId: "opt-d" },
+        }),
+      });
+      const { data: unsubmittedAttempt } = await admin
+        .from("attempts")
+        .select("submitted_at")
+        .eq("id", attemptId)
+        .single();
+      expect(unsubmittedAttempt?.submitted_at).toBeNull();
+
+      // Legacy duplicate recovery: seed a duplicate in Q6 & Q7, then save Q1, replace Q7, and clear Q6.
+      await admin.from("attempt_answers").upsert(
+        [
+          { attempt_id: attemptId, exercise_item_id: q6Id, response: { optionId: "opt-a" } },
+          { attempt_id: attemptId, exercise_item_id: q7Id, response: { optionId: "opt-a" } },
+        ],
+        { onConflict: "attempt_id,exercise_item_id" },
+      );
+
+      const saveUnrelated = await saveTimedAttemptAnswers(
+        admin,
+        { attemptId, userId: studentAId, responses: [{ exerciseItemId: q1Id, optionId: "opt-a" }] },
+        new Date(t0.getTime() + 80_000),
+      );
+      expect(saveUnrelated).toMatchObject({ ok: true, status: "saved" });
+
+      const replaceLegacy = await saveTimedAttemptAnswers(
+        admin,
+        { attemptId, userId: studentAId, responses: [{ exerciseItemId: q7Id, optionId: "opt-h" }] },
+        new Date(t0.getTime() + 90_000),
+      );
+      expect(replaceLegacy).toMatchObject({ ok: true, status: "saved" });
+
+      const finalized = await finalizeTimedAttempt(
+        admin,
+        { attemptId, userId: studentAId, reason: "manual" },
+        new Date(t0.getTime() + 100_000),
+      );
+      expect(finalized).toMatchObject({ ok: true });
+    } finally {
+      await admin.from("exercises").delete().eq("id", r01ExerciseId);
+    }
+  });
+
+  it("permits option reuse on generic non-B1 reading matching exercises", async () => {
+    const genericMatching: StructuredExerciseImport = {
+      courseSlug,
+      skillCode: "READING",
+      exerciseType: "reading_test",
+      slug: `int-generic-match-${stamp}`,
+      title: "Generic Matching Reading",
+      instructions: "Match items (reuse allowed).",
+      difficulty: "B1",
+      contentVersion: "1.0.0",
+      settings: { defaultDurationMinutes: 20, maxDurationMinutes: 60, readingLayout: "generic" },
+      source: { provider: "original", sourceUrl: null, permissionStatus: "owned" },
+      parts: [
+        {
+          partKey: "part-1",
+          position: 1,
+          title: "Matching",
+          instructions: "Reuse allowed.",
+          stimulus: {
+            kind: "option_bank",
+            heading: "Categories",
+            options: [
+              { id: "cat-a", label: "A", text: "Category A" },
+              { id: "cat-b", label: "B", text: "Category B" },
+            ],
+          },
+          metadata: { uniqueOptions: false },
+        },
+      ],
+      items: [
+        {
+          stableKey: "gm-1",
+          partKey: "part-1",
+          position: 1,
+          itemKind: "question",
+          content: { kind: "matching", stem: "Item 1" },
+          answerKey: { answer: { correctOptionId: "cat-a" }, scoringConfig: { mode: "exact_option" } },
+        },
+        {
+          stableKey: "gm-2",
+          partKey: "part-1",
+          position: 2,
+          itemKind: "question",
+          content: { kind: "matching", stem: "Item 2" },
+          answerKey: { answer: { correctOptionId: "cat-a" }, scoringConfig: { mode: "exact_option" } },
+        },
+      ],
+    };
+
+    const imported = await importExerciseDraft(admin, genericMatching, { id: teacherId, role: "teacher" });
+    const genericId = imported.exerciseId;
+    await publishExercise(admin, genericId, { id: teacherId, role: "teacher" });
+    try {
+      const { data: gItems } = await admin
+        .from("exercise_items")
+        .select("id, stable_key")
+        .eq("exercise_id", genericId);
+      const gm1 = gItems!.find((i) => i.stable_key === "gm-1")!.id;
+      const gm2 = gItems!.find((i) => i.stable_key === "gm-2")!.id;
+
+      const t0 = new Date("2026-11-28T13:00:00.000Z");
+      const started = await startTimedAttempt(
+        admin,
+        { userId: studentAId, exerciseId: genericId, durationMinutes: 20 },
+        t0,
+      );
+      if (!started.ok || started.state.status !== "active") throw new Error("Expected active start");
+      const attemptId = started.state.attempt.attemptId;
+
+      const saveBoth = await saveTimedAttemptAnswers(
+        admin,
+        {
+          attemptId,
+          userId: studentAId,
+          responses: [
+            { exerciseItemId: gm1, optionId: "cat-a" },
+            { exerciseItemId: gm2, optionId: "cat-a" },
+          ],
+        },
+        new Date(t0.getTime() + 5_000),
+      );
+      expect(saveBoth).toMatchObject({ ok: true, status: "saved" });
+
+      const finalized = await finalizeTimedAttempt(
+        admin,
+        { attemptId, userId: studentAId, reason: "manual" },
+        new Date(t0.getTime() + 10_000),
+      );
+      expect(finalized).toMatchObject({ ok: true, score: 2, maxScore: 2 });
+    } finally {
+      await admin.from("exercises").delete().eq("id", genericId);
+    }
   });
 });

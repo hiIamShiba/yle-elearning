@@ -1,0 +1,1572 @@
+{
+  "courseSlug": "b1-preliminary",
+  "skillCode": "READING",
+  "exerciseType": "reading_test",
+  "slug": "reading-test-05",
+  "title": "B1 Preliminary Reading — Test 5",
+  "instructions": "Complete all six parts of this B1 Preliminary Reading paper. You can set a custom time limit or practise untimed.",
+  "difficulty": "B1",
+  "contentVersion": "1.0.2",
+  "settings": {
+    "defaultDurationMinutes": 45,
+    "maxDurationMinutes": 90
+  },
+  "source": {
+    "provider": "pet-trainer-r05",
+    "sourceUrl": null,
+    "permissionStatus": "permission-granted",
+    "attribution": "Cambridge, B1 Preliminary, Test 5, Reading Parts 1–6, printed pages 130–139. Transcribed from the supplied paper (R05)."
+  },
+  "parts": [
+    {
+      "partKey": "part-1-notices",
+      "position": 1,
+      "title": "Part 1: Signs, Notices & Short Messages (Q1–5)",
+      "instructions": "Look at the text in each question. What does it say? Choose the correct letter A, B or C.",
+      "stimulus": {
+        "kind": "notices",
+        "cards": [
+          {
+            "id": "notice-1",
+            "label": "Question 1 · New Message",
+            "heading": "From: Mrs Evans · To: All students",
+            "body": "Could everyone\ninvolved in the school\nperformance for parents\ntomorrow please meet in\nthe hall at 4 p.m. today\nfor the final practice?"
+          },
+          {
+            "id": "notice-2",
+            "label": "Question 2 · Notice",
+            "heading": "Lake Shop Bird Notice",
+            "body": "PLEASE DON'T FEED\nBREAD TO THE\nDUCKS!\nAVAILABLE FOR SALE\nINSIDE LAKE SHOP:\nSPECIAL FOOD\nPERMITTED FOR\nBIRDS"
+          },
+          {
+            "id": "notice-3",
+            "label": "Question 3 · Note",
+            "heading": "Tim",
+            "body": "Tim,\nYour swimming coach rang — he wants to know if you're swimming tomorrow, after your injury. I wasn't sure if you felt your leg was fully recovered, so can you let him know?\nMum"
+          },
+          {
+            "id": "notice-4",
+            "label": "Question 4 · Text message",
+            "heading": "Jade -> Lucy",
+            "body": "Lucy\nI discovered when I\ngot home that one of\nmy new earrings was\nmissing from my ear.\nCan you remember\nwhich shop we got\nthem from? I'll get\nanother pair — they\nweren't expensive.\nJade"
+          },
+          {
+            "id": "notice-5",
+            "label": "Question 5 · School Notice",
+            "heading": "Art Room",
+            "body": "Art Room closed —\nheating problems.\nSee Mr James in Room B16\nto check where your\nart lessons will be."
+          }
+        ]
+      },
+      "metadata": {
+        "sourceId": "R05",
+        "pages": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "partKey": "part-2-matching",
+      "position": 2,
+      "title": "Part 2: Matching People to Descriptions (Q6–10)",
+      "instructions": "The people below all want to find a beach to go to at the weekend. On the opposite page there are descriptions of eight beaches. Decide which beach would be the most suitable for the people below.",
+      "stimulus": {
+        "kind": "option_bank",
+        "heading": "Beaches",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "Holly Bay — The café here serves delicious meals and sandwiches! The water's calm in the bay, perfect for people wanting to swim across it — around 2 kms! However, it's very deep, so is only suitable for strong swimmers. There are often sand artists here, and horses for hire to take you along the beach."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "Franscombe — This beach is popular with families with young children and people who aren't strong swimmers, as the water is warm and not deep. Bring your own food to the picnic area, or try the great snacks at the café. However, the nearest car park is quite a walk away."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "Barmouth Beach — This beach often has displays of animals and birds — skilfully made from sand, which you can also learn how to do. It's also the perfect place for lying in the sun — or why not explore the beach paths on foot for an hour or two? The views are fantastic."
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "Westley Beach — There are distance swimming, sailing and surfing sessions for people of all levels, and the beach is also famous for sculptures made of sand, which artists display every weekend! It's easily reached from the car park through a lovely wood, which you can explore on foot when it gets cooler."
+          },
+          {
+            "id": "opt-e",
+            "label": "E",
+            "text": "Minton Strand — The sea here offers safe swimming and sailing, even for beginners, but there's still plenty to do when you want a change from sunbathing. A teenagers' beach club offers sports like cycle rides, volleyball and beach chess — great for everyone getting to know each other!"
+          },
+          {
+            "id": "opt-f",
+            "label": "F",
+            "text": "South Beach — This beautiful beach offers safe swimming. And when you fancy a change from sunbathing or watersports, there's a funfair nearby, and beautiful gardens to walk through, with tables and chairs where you can eat your own food. Leave your car by the gardens, and you'll be on the beach almost immediately."
+          },
+          {
+            "id": "opt-g",
+            "label": "G",
+            "text": "Silver Sands — This beach has a sea temperature slightly higher than other coastal areas, and with its gentle waves it's perfect for children. There's plenty to do, too, with play leaders offering games to entertain younger ones, and surfing and sailing available at all levels, including beginners. The snack bar is excellent, too."
+          },
+          {
+            "id": "opt-h",
+            "label": "H",
+            "text": "Maple Sands — Adults keen on horses love this beach, with its daily riding sessions. At certain times, the sea leaves warm-water pools on the beach, perfect for children to play in, but the water further out is deeper, for more challenging swimming. And the teenagers' beach club offers group activities, like making sand sculptures — great for making new friends!"
+          }
+        ]
+      },
+      "metadata": {
+        "sourceId": "R05",
+        "pages": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "partKey": "part-3-reading",
+      "position": 3,
+      "title": "Part 3: Reading Comprehension (Q11–15)",
+      "instructions": "Read the text and questions below. For each question, choose the correct answer A, B, C or D.",
+      "stimulus": {
+        "kind": "passage",
+        "title": "Our school newspaper — by Michael Williams",
+        "paragraphs": [
+          "Some years ago, our head teacher, Mrs Waters, decided to start a school newspaper, and get as many students as possible to take on the job of producing it — and parents, too. She felt the newspaper would help them learn more about school life, through articles on things like sports achievements and arts projects, which not all students know about if they're not taking part. Students took the whole thing very seriously — and we now have a prize-winning newspaper!",
+          "Some of my friends joined the newspaper team immediately and enjoyed it. I'd always loved creative writing and drawing cartoons, which I thought would be perfect in the newspaper, so I signed up. My dad, who's a journalist, was pleased — he thought that even though I wasn't keen on a job like his, the newspaper would be a great opportunity for me. And he was right — I loved it! Dad often came along to give advice, which was popular with the students. It was difficult sometimes, if he was busy, but he learned a lot about the school that way.",
+          "My first job was writing a report about a sports event — a writing style I'd never attempted before. But Dad reminded me it was similar in some ways to writing a story — getting information in the right order. Once I'd understood that, there was no stopping me — and after my first efforts, I developed quite a professional style, which was brilliant. Sometimes the team couldn't use what I'd written, or my cartoons, for whatever reason, but I didn't mind. And sometimes it was hard to finish stuff on time, but I usually got there.",
+          "I'm now one of the editors — we decide what goes into the newspaper, so our names no longer appear in print. And it's stressful sometimes as we don't have much time, but we try to manage that properly. We also correct mistakes in people's articles, which we all had to get used to, but we were soon doing it without thinking — and in our own schoolwork, too. I still put off calling people outside school for comments on stuff, but I guess it's all good experience — at least, that's what Dad says!"
+        ]
+      },
+      "metadata": {
+        "sourceId": "R05",
+        "pages": [
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "partKey": "part-4-gapped-text",
+      "position": 4,
+      "title": "Part 4: Gapped Text (Q16–20)",
+      "instructions": "Five sentences have been removed from the text below. For each gap, choose the correct sentence A–H. There are three extra sentences which you do not need to use.",
+      "stimulus": {
+        "kind": "passage",
+        "title": "A new way of making electricity",
+        "paragraphs": [
+          "Ever since the 19th century, when people were developing different ways of creating electricity, companies have looked for improved ways of producing power, using cleaner and more efficient methods.",
+          "Now a UK company called Pavegen has been working on technology that could be widely used in the future to produce electricity. [16] The company has developed a special type of floor, made of square tiles. Underneath each square, there's a system that can produce a certain amount of electricity very cheaply — from the energy created every time someone steps on it!",
+          "The creator of the floor, Laurence Kemball-Cook, came up with the idea when he was a student, and did some work experience with an energy company. The company asked him to investigate ways of providing street lighting in city centres, using energy from the sun to produce electricity. [17] One reason was that many city centres don't get enough sunlight, because of all the tall buildings. Then he thought of a better plan.",
+          "[18] The right technology could be used to convert this energy into electricity — right under people's feet!",
+          "The design of the floor is actually extremely effective. [19] And the reason is that a lot of energy is produced simply because of the large numbers of people walking across the floor. In fact, the special squares are already in place in several locations with high numbers of pedestrians. These include big department stores and also an airport.",
+          "The flooring can have other uses too, such as recording how many people visit a shopping centre at particular times. [20] For example, shop owners in the centre would be interested in knowing at which times of days they have the highest customer numbers. So the next time you visit a big shopping centre, have a careful look at the floor that you're walking across!",
+          "Sentence bank:\nA. But that isn't the end of the story.\nB. This kind of information is very useful for certain people.\nC. Why not use the energy created by pedestrians instead?\nD. However, one big problem could be cost.\nE. And it's actually based on a simple idea.\nF. This is especially true when it's been used in very busy areas.\nG. But it soon became clear that this might not work.\nH. This new system should work even better."
+        ]
+      },
+      "metadata": {
+        "sourceId": "R05",
+        "pages": [
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "partKey": "part-5-mc-cloze",
+      "position": 5,
+      "title": "Part 5: Multiple-Choice Cloze (Q21–26)",
+      "instructions": "Read the text below and choose the correct word for each space.",
+      "stimulus": {
+        "kind": "passage",
+        "title": "Colouring books",
+        "paragraphs": [
+          "Many people probably used to spend time adding colour to pictures in colouring books when they were children. However, once people get older, very few of them continue with the hobby. Instead, they (21) ____ their crayons away in the cupboard forever.",
+          "However, psychology researchers now think that even for adults, (22) ____ as little as ten minutes a day colouring pictures in this way can bring huge (23) ____. For example, some people say that it improves their (24) ____ for a while by making them feel more cheerful and generally calmer.",
+          "One reason for this may be that other activities (25) ____ with art, such as drawing or painting, can actually be quite stressful, especially if you don't feel very successful at it. But adding colour to a picture that's already drawn for you (26) ____ only a low level of skill, so you can relax rather than becoming anxious about it!"
+        ]
+      },
+      "metadata": {
+        "sourceId": "R05",
+        "pages": [
+          9
+        ]
+      }
+    },
+    {
+      "partKey": "part-6-open-cloze",
+      "position": 6,
+      "title": "Part 6: Open Cloze (Q27–32)",
+      "instructions": "For each question, write the correct word. Write ONE word for each gap.",
+      "stimulus": {
+        "kind": "passage",
+        "title": "Email from Samantha to Karina",
+        "paragraphs": [
+          "Hi Karina,",
+          "Guess what! I've finally joined the local girls' football team in my town! As you know, it's something I've wanted to do (27) ____ ages, so I'm glad I've finally signed up.",
+          "I think my parents were a bit surprised, though, as I'd never really taken very (28) ____ interest in sport, but after watching a women's football match on TV, I just knew it was for me.",
+          "I've attended football training every week (29) ____ then, and last Saturday I played in my first match. It was really exciting! And (30) ____ of the best things was that I actually scored a goal! We didn't go on to win the match, but our coach was still really pleased with our performance.",
+          "Our next match is on 25th. You're not on holiday with your parents then, (31) ____ you? So why don't you come along and watch? It would (32) ____ great to see you!",
+          "Samantha"
+        ]
+      },
+      "metadata": {
+        "sourceId": "R05",
+        "pages": [
+          10
+        ]
+      }
+    }
+  ],
+  "items": [
+    {
+      "stableKey": "r05-q01",
+      "partKey": "part-1-notices",
+      "position": 1,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Question 1 (New Message from Mrs Evans):",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "Mrs Evans wants to check who is taking part in the performance this afternoon."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "Mrs Evans wants everyone to practise their performance again before the audience sees it."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "Mrs Evans is letting students know that parents are coming to the practice tomorrow."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R05",
+        "page": 1,
+        "questionNumber": 1
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-b",
+          "explanation": "Mrs Evans asks students in tomorrow's parent performance to meet at 4 p.m. today for the final rehearsal."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r05-q02",
+      "partKey": "part-1-notices",
+      "position": 2,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Question 2 (Lake Shop duck feeding notice):",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "If you need bread during your visit, it's available for sale inside the shop."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "Feeding the birds on the lake is not allowed unless you have special permission."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "Visitors are encouraged not to give the birds anything apart from proper bird food."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R05",
+        "page": 1,
+        "questionNumber": 2
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-c",
+          "explanation": "The notice asks visitors not to feed bread to the ducks. It offers suitable bird food for sale in the lake shop."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r05-q03",
+      "partKey": "part-1-notices",
+      "position": 3,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Question 3 (Mum's note to Tim):",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "Tim must decide whether he's well enough to swim after his injury."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "Tim's mum doesn't think Tim is fit and ready to go swimming yet."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "Tim needs to inform his swimming coach that he's injured his leg."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R05",
+        "page": 2,
+        "questionNumber": 3
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-a",
+          "explanation": "Tim's mum was unsure whether his leg had fully recovered and asks him to tell his coach whether he will swim tomorrow."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r05-q04",
+      "partKey": "part-1-notices",
+      "position": 4,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Question 4 — Jade wants Lucy to",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "tell Jade if she knows where a missing item is."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "accompany Jade on a shopping trip into town."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "help Jade to replace something she's lost."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R05",
+        "page": 2,
+        "questionNumber": 4
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-c",
+          "explanation": "Jade asks which shop they bought the earrings from so she can buy a replacement pair."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r05-q05",
+      "partKey": "part-1-notices",
+      "position": 5,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Question 5 (Art Room notice):",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "Art classes will be in Room B16 as the Art Room is too cold."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "To find out which room to go to for art lessons, ask Mr James."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "Mr James is taking all art lessons until problems in the Art Room are fixed."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R05",
+        "page": 2,
+        "questionNumber": 5
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-b",
+          "explanation": "Students are told to see Mr James in Room B16 to find out where their art lessons will take place."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r05-q06",
+      "partKey": "part-2-matching",
+      "position": 6,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Neil and his family want a beach that's close to a car park and offers several other activities apart from spending time in the sea. They'd also like a picnic area near the beach."
+      },
+      "sourceRef": {
+        "sourceId": "R05",
+        "page": 3,
+        "questionNumber": 6
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-f",
+          "explanation": "South Beach is steps from the car park, has a nearby funfair and gardens, and provides tables and chairs for picnics."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r05-q07",
+      "partKey": "part-2-matching",
+      "position": 7,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Jack and Henry can swim well, so they'd like opportunities for distance swimming with their dad. Their mum wants to go riding on the beach, and also buy snacks for everyone there."
+      },
+      "sourceRef": {
+        "sourceId": "R05",
+        "page": 3,
+        "questionNumber": 7
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-a",
+          "explanation": "Holly Bay offers deep 2 km bay swimming for strong swimmers, horses for hire along the beach, and café snacks."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r05-q08",
+      "partKey": "part-2-matching",
+      "position": 8,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Salma and Katia want to go somewhere they can try watersports for the first time. Their mum wants a beach with warm water, and organised activities suitable for their small sister."
+      },
+      "sourceRef": {
+        "sourceId": "R05",
+        "page": 3,
+        "questionNumber": 8
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-g",
+          "explanation": "Silver Sands has warmer sea water, beginner surfing and sailing, and play leaders running games for younger children."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r05-q09",
+      "partKey": "part-2-matching",
+      "position": 9,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Anna and her family would like to do some sunbathing, but also have a long walk along the coast. Anna also wants to try doing some sand sculptures."
+      },
+      "sourceRef": {
+        "sourceId": "R05",
+        "page": 3,
+        "questionNumber": 9
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-c",
+          "explanation": "Barmouth Beach combines sunbathing and long coastal path walks with the chance to learn sand sculpting."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r05-q10",
+      "partKey": "part-2-matching",
+      "position": 10,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Sylvie's family want a beach suitable for Sylvie's small sister to go swimming, as she's only just learned. Sylvie wants somewhere with various organised games and activities, where she can meet other people her age."
+      },
+      "sourceRef": {
+        "sourceId": "R05",
+        "page": 3,
+        "questionNumber": 10
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-e",
+          "explanation": "Minton Strand offers safe swimming for beginners plus a teenagers' club with cycle rides, volleyball, and beach chess."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r05-q11",
+      "partKey": "part-3-reading",
+      "position": 11,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Michael's head teacher wanted to start a student newspaper to",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "provide an activity for students not interested in sport or art."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "make students feel more confident about taking part in something."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "keep students better informed about what was happening at school."
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "give students the experience of being responsible for something."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R05",
+        "page": 6,
+        "questionNumber": 11
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-c",
+          "explanation": "Mrs Waters believed the newspaper would help students learn about school events and projects they were not involved in."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r05-q12",
+      "partKey": "part-3-reading",
+      "position": 12,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Michael decided to join the newspaper because",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "he had ideas about some work he could do for it."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "he was considering a career in journalism."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "his friends had encouraged him to do so."
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "he liked the idea of being part of a team."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R05",
+        "page": 6,
+        "questionNumber": 12
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-a",
+          "explanation": "Michael joined because he loved creative writing and cartoons and thought they would fit well in the newspaper."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r05-q13",
+      "partKey": "part-3-reading",
+      "position": 13,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "When Michael first started working on the newspaper, he was",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "disappointed when his stories sometimes weren't used."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "delighted at the way his writing skills improved."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "pleased to find he could make use of his art skills."
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "worried he'd be late completing some of his writing."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R05",
+        "page": 6,
+        "questionNumber": 13
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-b",
+          "explanation": "After his first efforts, Michael developed a professional writing style and described that progress as brilliant."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r05-q14",
+      "partKey": "part-3-reading",
+      "position": 14,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "What does Michael say about his role on the newspaper now?",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "He feels uncomfortable about correcting other students' work."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "He still needs to improve the way he manages his time."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "He's happier to handle making telephone calls to others."
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "He's become better at making articles more accurate."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R05",
+        "page": 6,
+        "questionNumber": 14
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-d",
+          "explanation": "As an editor, Michael soon corrected mistakes in articles automatically and carried that accuracy into his own schoolwork."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r05-q15",
+      "partKey": "part-3-reading",
+      "position": 15,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "What would Michael's dad say about the newspaper?",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "I was surprised at how keen Michael was to get involved — he's never shown that much interest in writing before."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "I occasionally had problems finding the time to help out at Michael's school, but the students really seemed to like my suggestions."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "Michael would never admit it, but I know he's proud to see his name in the newspaper these days — and I am, too!"
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "It's been great to finally find out about life at the school through reading the newspaper. I didn't really know much about it before."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R05",
+        "page": 6,
+        "questionNumber": 15
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-b",
+          "explanation": "Michael's dad often advised the students—who welcomed his help—even though it was sometimes hard to fit around his schedule."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r05-q16",
+      "partKey": "part-4-gapped-text",
+      "position": 16,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Gap [16]: Which sentence fits gap 16?",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "But that isn't the end of the story."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "This kind of information is very useful for certain people."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "Why not use the energy created by pedestrians instead?"
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "However, one big problem could be cost."
+          },
+          {
+            "id": "opt-e",
+            "label": "E",
+            "text": "And it's actually based on a simple idea."
+          },
+          {
+            "id": "opt-f",
+            "label": "F",
+            "text": "This is especially true when it's been used in very busy areas."
+          },
+          {
+            "id": "opt-g",
+            "label": "G",
+            "text": "But it soon became clear that this might not work."
+          },
+          {
+            "id": "opt-h",
+            "label": "H",
+            "text": "This new system should work even better."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R05",
+        "page": 7,
+        "questionNumber": 16
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-e",
+          "explanation": "Sentence E introduces the simple mechanism explained in the next sentences about square floor tiles."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r05-q17",
+      "partKey": "part-4-gapped-text",
+      "position": 17,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Gap [17]: Which sentence fits gap 17?",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "But that isn't the end of the story."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "This kind of information is very useful for certain people."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "Why not use the energy created by pedestrians instead?"
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "However, one big problem could be cost."
+          },
+          {
+            "id": "opt-e",
+            "label": "E",
+            "text": "And it's actually based on a simple idea."
+          },
+          {
+            "id": "opt-f",
+            "label": "F",
+            "text": "This is especially true when it's been used in very busy areas."
+          },
+          {
+            "id": "opt-g",
+            "label": "G",
+            "text": "But it soon became clear that this might not work."
+          },
+          {
+            "id": "opt-h",
+            "label": "H",
+            "text": "This new system should work even better."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R05",
+        "page": 7,
+        "questionNumber": 17
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-g",
+          "explanation": "Sentence G signals why solar street lighting in city centres was impractical, followed by the explanation about tall buildings."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r05-q18",
+      "partKey": "part-4-gapped-text",
+      "position": 18,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Gap [18]: Which sentence fits gap 18?",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "But that isn't the end of the story."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "This kind of information is very useful for certain people."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "Why not use the energy created by pedestrians instead?"
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "However, one big problem could be cost."
+          },
+          {
+            "id": "opt-e",
+            "label": "E",
+            "text": "And it's actually based on a simple idea."
+          },
+          {
+            "id": "opt-f",
+            "label": "F",
+            "text": "This is especially true when it's been used in very busy areas."
+          },
+          {
+            "id": "opt-g",
+            "label": "G",
+            "text": "But it soon became clear that this might not work."
+          },
+          {
+            "id": "opt-h",
+            "label": "H",
+            "text": "This new system should work even better."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R05",
+        "page": 7,
+        "questionNumber": 18
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-c",
+          "explanation": "Sentence C proposes using pedestrian energy, which the following sentence refers to as 'this energy'."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r05-q19",
+      "partKey": "part-4-gapped-text",
+      "position": 19,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Gap [19]: Which sentence fits gap 19?",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "But that isn't the end of the story."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "This kind of information is very useful for certain people."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "Why not use the energy created by pedestrians instead?"
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "However, one big problem could be cost."
+          },
+          {
+            "id": "opt-e",
+            "label": "E",
+            "text": "And it's actually based on a simple idea."
+          },
+          {
+            "id": "opt-f",
+            "label": "F",
+            "text": "This is especially true when it's been used in very busy areas."
+          },
+          {
+            "id": "opt-g",
+            "label": "G",
+            "text": "But it soon became clear that this might not work."
+          },
+          {
+            "id": "opt-h",
+            "label": "H",
+            "text": "This new system should work even better."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R05",
+        "page": 7,
+        "questionNumber": 19
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-f",
+          "explanation": "Sentence F links the floor's effectiveness to very busy areas, matching the large pedestrian numbers explained next."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r05-q20",
+      "partKey": "part-4-gapped-text",
+      "position": 20,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Gap [20]: Which sentence fits gap 20?",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "But that isn't the end of the story."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "This kind of information is very useful for certain people."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "Why not use the energy created by pedestrians instead?"
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "However, one big problem could be cost."
+          },
+          {
+            "id": "opt-e",
+            "label": "E",
+            "text": "And it's actually based on a simple idea."
+          },
+          {
+            "id": "opt-f",
+            "label": "F",
+            "text": "This is especially true when it's been used in very busy areas."
+          },
+          {
+            "id": "opt-g",
+            "label": "G",
+            "text": "But it soon became clear that this might not work."
+          },
+          {
+            "id": "opt-h",
+            "label": "H",
+            "text": "This new system should work even better."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R05",
+        "page": 7,
+        "questionNumber": 20
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-b",
+          "explanation": "Sentence B refers to visitor-count data as useful information, exemplified next by shop owners checking peak times."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r05-q21",
+      "partKey": "part-5-mc-cloze",
+      "position": 21,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Gap (21): Choose the best word to fill gap (21).",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "leave"
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "set"
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "give"
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "put"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R05",
+        "page": 9,
+        "questionNumber": 21
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-d",
+          "explanation": "'Put ... away' is the standard phrasal verb for storing something in a cupboard."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r05-q22",
+      "partKey": "part-5-mc-cloze",
+      "position": 22,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Gap (22): Choose the best word to fill gap (22).",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "taking"
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "completing"
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "spending"
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "filling"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R05",
+        "page": 9,
+        "questionNumber": 22
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-c",
+          "explanation": "'Spending' collocates with time + -ing ('spending ten minutes a day colouring')."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r05-q23",
+      "partKey": "part-5-mc-cloze",
+      "position": 23,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Gap (23): Choose the best word to fill gap (23).",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "benefits"
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "interests"
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "favours"
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "uses"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R05",
+        "page": 9,
+        "questionNumber": 23
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-a",
+          "explanation": "'Bring huge benefits' matches the positive outcomes described in the next sentence."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r05-q24",
+      "partKey": "part-5-mc-cloze",
+      "position": 24,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Gap (24): Choose the best word to fill gap (24).",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "character"
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "mood"
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "condition"
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "mind"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R05",
+        "page": 9,
+        "questionNumber": 24
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-b",
+          "explanation": "'Improves their mood' matches feeling more cheerful and generally calmer."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r05-q25",
+      "partKey": "part-5-mc-cloze",
+      "position": 25,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Gap (25): Choose the best word to fill gap (25).",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "connected"
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "joined"
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "compared"
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "attached"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R05",
+        "page": 9,
+        "questionNumber": 25
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-a",
+          "explanation": "'Connected with' is the natural collocation for activities related to art."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r05-q26",
+      "partKey": "part-5-mc-cloze",
+      "position": 26,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Gap (26): Choose the best word to fill gap (26).",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "depends"
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "calls"
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "lacks"
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "requires"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R05",
+        "page": 9,
+        "questionNumber": 26
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-d",
+          "explanation": "'Requires' takes a direct object without a preposition ('requires only a low level of skill')."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r05-q27",
+      "partKey": "part-6-open-cloze",
+      "position": 27,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Gap (27): As you know, it's something I've wanted to do ____ ages, so I'm glad I've finally signed up.",
+        "placeholder": "Write one word...",
+        "maxWords": 1
+      },
+      "sourceRef": {
+        "sourceId": "R05",
+        "page": 10,
+        "questionNumber": 27
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "for"
+          ],
+          "explanation": "'For ages' is the fixed time expression meaning for a very long time."
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "r05-q28",
+      "partKey": "part-6-open-cloze",
+      "position": 28,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Gap (28): I think my parents were a bit surprised, though, as I'd never really taken very ____ interest in sport, but after watching a women's football match on TV, I just knew it was for me.",
+        "placeholder": "Write one word...",
+        "maxWords": 1
+      },
+      "sourceRef": {
+        "sourceId": "R05",
+        "page": 10,
+        "questionNumber": 28
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "much"
+          ],
+          "explanation": "'Very much interest' pairs 'much' with the uncountable noun 'interest' in a negative clause."
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "r05-q29",
+      "partKey": "part-6-open-cloze",
+      "position": 29,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Gap (29): I've attended football training every week ____ then, and last Saturday I played in my first match.",
+        "placeholder": "Write one word...",
+        "maxWords": 1
+      },
+      "sourceRef": {
+        "sourceId": "R05",
+        "page": 10,
+        "questionNumber": 29
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "since"
+          ],
+          "explanation": "Present perfect ('I've attended') with a past starting point uses 'since then'."
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "r05-q30",
+      "partKey": "part-6-open-cloze",
+      "position": 30,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Gap (30): And ____ of the best things was that I actually scored a goal!",
+        "placeholder": "Write one word...",
+        "maxWords": 1
+      },
+      "sourceRef": {
+        "sourceId": "R05",
+        "page": 10,
+        "questionNumber": 30
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "one"
+          ],
+          "explanation": "'One of the best things' completes the singular superlative subject matching 'was'."
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "r05-q31",
+      "partKey": "part-6-open-cloze",
+      "position": 31,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Gap (31): You're not on holiday with your parents then, ____ you?",
+        "placeholder": "Write one word...",
+        "maxWords": 1
+      },
+      "sourceRef": {
+        "sourceId": "R05",
+        "page": 10,
+        "questionNumber": 31
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "are"
+          ],
+          "explanation": "A negative statement with 'You're not' takes the positive question tag 'are you?'."
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "r05-q32",
+      "partKey": "part-6-open-cloze",
+      "position": 32,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Gap (32): It would ____ great to see you!",
+        "placeholder": "Write one word...",
+        "maxWords": 1
+      },
+      "sourceRef": {
+        "sourceId": "R05",
+        "page": 10,
+        "questionNumber": 32
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "be"
+          ],
+          "explanation": "'It would be great to see you' completes the modal verb phrase 'would be'."
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    }
+  ]
+}

@@ -436,12 +436,14 @@ test.describe("B1 Preliminary full rollout acceptance and isolation", () => {
     await page.getByRole("link", { name: /Open full Exercise bank/ }).first().click();
     await expect(page).toHaveURL(new RegExp(`/learn/exercises/${grammarBankId}$`));
 
-    // 5. Reading: timed test -> answer Q1 -> manual submit -> record Learner A attempt URL.
+    // 5. Reading: timed test -> start Part 1 -> answer Q1 -> review & manual submit -> record Learner A attempt URL.
     await page.goto(`/learn/exercises/${readingId}`);
     await page.getByLabel(/Duration in minutes/).fill("30");
     await page.getByRole("button", { name: "Start test" }).click();
-    await page.getByLabel("A. Anton has to check his sister knows about the arrangements for getting home.").check();
-    await page.getByRole("button", { name: "Submit test" }).first().click();
+    await page.getByRole("button", { name: /Start part/ }).click();
+    await page.getByRole("button", { name: /Anton has to check his sister knows about the arrangements for getting home\./ }).click();
+    await page.getByRole("button", { name: /Review & submit/ }).click();
+    await page.getByRole("button", { name: "Submit test" }).click();
     await page.getByRole("link", { name: "View latest result" }).click();
     await expect(page).toHaveURL(/\/history\/[a-f0-9-]+$/);
     const resultStimulus = page.locator("details").filter({ hasText: "Part 1: Signs, Notices & Short Messages" });

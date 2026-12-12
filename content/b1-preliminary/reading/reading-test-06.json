@@ -1,0 +1,1568 @@
+{
+  "courseSlug": "b1-preliminary",
+  "skillCode": "READING",
+  "exerciseType": "reading_test",
+  "slug": "reading-test-06",
+  "title": "B1 Preliminary Reading — Test 6",
+  "instructions": "Complete all six parts of this B1 Preliminary Reading paper. You can set a custom time limit or practise untimed.",
+  "difficulty": "B1",
+  "contentVersion": "1.0.1",
+  "settings": {
+    "defaultDurationMinutes": 45,
+    "maxDurationMinutes": 90
+  },
+  "source": {
+    "provider": "pet-trainer-r06",
+    "sourceUrl": null,
+    "permissionStatus": "permission-granted",
+    "attribution": "Cambridge, B1 Preliminary, Test 6, Reading Parts 1–6, printed pages 148–157. Transcribed from the supplied paper (R06)."
+  },
+  "parts": [
+    {
+      "partKey": "part-1-notices",
+      "position": 1,
+      "title": "Part 1: Signs, Notices & Short Messages (Q1–5)",
+      "instructions": "Look at the text in each question. What does it say? Choose the correct letter A, B or C.",
+      "stimulus": {
+        "kind": "notices",
+        "cards": [
+          {
+            "id": "notice-1",
+            "label": "Question 1 · Text message",
+            "heading": "Katie -> Erica",
+            "body": "Erica,\nI've just read that\nnovel you lent me\n— really enjoyed it,\nso I'm feeling sad\nI've finally finished\nit! Just wondering if\nyou've got ideas for\nanything else I might\nlike as much.\nKatie"
+          },
+          {
+            "id": "notice-2",
+            "label": "Question 2 · Sign",
+            "heading": "Entrance Notice",
+            "body": "PLEASE DO NOT\nLEAVE BICYCLES\nHERE!\nENTRANCE IN USE\nNIGHT AND DAY\nCYCLE PARK\nBEHIND BUILDING"
+          },
+          {
+            "id": "notice-3",
+            "label": "Question 3 · New Message",
+            "heading": "From: Mr Davidson · To: Students",
+            "body": "Thanks for attending the\nfilm show yesterday, and\nthe director's interesting\ntalk. The questions you\nasked him, and the\nlively discussion in class\nafterwards, showed you'd\nreally thought about\nthe film."
+          },
+          {
+            "id": "notice-4",
+            "label": "Question 4 · Club Notice",
+            "heading": "UNDER-16s SAILING CLUB",
+            "body": "Now taking new members\nLimited spaces available\nClub meets every Saturday —\ncome along!\nFees: weekly or monthly"
+          },
+          {
+            "id": "notice-5",
+            "label": "Question 5 · Webpage",
+            "heading": "Latest news!",
+            "body": "Despite previous difficulties between members,\npop band Melt has just announced a concert\ntour later in the year.\nTickets on sale from ticket agents soon!\nWatch this website for details."
+          }
+        ]
+      },
+      "metadata": {
+        "sourceId": "R06",
+        "pages": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "partKey": "part-2-matching",
+      "position": 2,
+      "title": "Part 2: Matching People to Descriptions (Q6–10)",
+      "instructions": "The people below all want to find a department store to visit in their city. On the opposite page there are descriptions of eight department stores. Decide which department store would be the most suitable for the people below.",
+      "stimulus": {
+        "kind": "option_bank",
+        "heading": "Department stores",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "Hallwick's — People often visit Hallwick's just for the displays of lights that make it so attractive to shop here. And it was the first to sell clothes made of pure, natural cotton, grown in conditions that avoid creating pollution. The assistants are polite and will help with any questions about goods."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "Crozier's — This store is in a beautiful new building. One floor is full of toys and board games like chess, and downstairs there's a huge variety of cakes, sweets and also fresh food that's perfect for making a meal! The roof garden is popular here in summer, and the friendly staff serve delicious lunches."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "Stafford's — This store is popular for its range of good-quality sportswear at very reasonable prices, which is hard to find elsewhere. And on the ground floor, you'll find displays of their famous handmade candies — great for celebrations! And Stafford's is always the first to offer new designs in men's and women's clothing, too!"
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "Barton's — Barton's has been here since it opened in 1930, and still has its huge glass door and beautiful windows. The first floor is fantastic for children, as it's packed with things to play with — at reasonable prices. And downstairs, you'll find a huge selection of amazing fresh food rarely found elsewhere."
+          },
+          {
+            "id": "opt-e",
+            "label": "E",
+            "text": "Gardener and Bell's — This store has been here since 1950, and is the place for cool clothes and jewellery, as it updates its items every few weeks — and many are made from environmentally-friendly materials. The sportswear section has clothes and equipment for almost any sport, although prices can be high."
+          },
+          {
+            "id": "opt-f",
+            "label": "F",
+            "text": "Davidson's — This traditional-looking store opened in 1860, and still offers high-class, fashionable goods at reasonable prices, with many made from natural materials. The men's clothes are particularly recommended, and there's also an area selling nothing but beautiful jewellery. And on fine days, try the rooftop restaurant — the food is fantastic."
+          },
+          {
+            "id": "opt-g",
+            "label": "G",
+            "text": "Ford and Madecroft's — The café here serves fantastic meals, but also has amazing chocolates and frozen desserts of all kind, and the bakers produce fantastic biscuits and cakes to take away. Upstairs, you'll find a display of toys and also a huge range of board games, together with instructions to help you play."
+          },
+          {
+            "id": "opt-h",
+            "label": "H",
+            "text": "Oldridge's — The customer service here is the best anywhere in the city, and staff will help you find what you're looking for, from jewellery to children's toys. And the café here, probably one of the most attractive you'll ever visit, serves the biggest ice creams anywhere, too — and the best cakes!"
+          }
+        ]
+      },
+      "metadata": {
+        "sourceId": "R06",
+        "pages": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "partKey": "part-3-reading",
+      "position": 3,
+      "title": "Part 3: Reading Comprehension (Q11–15)",
+      "instructions": "Read the text and questions below. For each question, choose the correct answer A, B, C or D.",
+      "stimulus": {
+        "kind": "passage",
+        "title": "Whale-watching trip — by Jack Madison, 15",
+        "paragraphs": [
+          "A while ago, my friend Olivia was telling me about a whale-watching trip she'd been on, in Canada. I wanted to tell her I was about to do the same thing, off the north coast of the UK, where my grandparents live. Whales had recently appeared there again, and my grandparents were convinced we'd see some — so I was sure my trip would be as good as Olivia's! But then I saw some reviews of the trip my dad had booked for us, when no one had seen any whales at all. So, in the end, I decided not to tell Olivia anything about my trip, in case it wasn't successful!",
+          "Anyway, Dad and I set off on our trip — which was Dad's idea — and it was fantastic! Travelling out to sea on the tour boat with our guide, we soon reached the spot where whales often appeared. Then we waited — and nothing happened. I was sure this wouldn't last, though. People kept calling out they'd seen one, which was exciting — but then it turned out they were wrong. Then finally I saw something move under the water — a minke whale! So I felt like a hero for the rest of the trip!",
+          "The whale was a wonderful sight, with its huge back not far from the boat. Our guide said it was around five tonnes in weight and around 10 metres long. Yet, despite its size, it swam alongside us at speed, and with little effort. We waited to see if more appeared, and some time later, we saw three more some distance away, that kept diving under the water and coming up again. Then just after I'd filmed them, they disappeared.",
+          "Although the water's less deep around the coast, larger whale species appear in the area with minke whales, feeding on fish. But minkes are curious creatures, so they're more likely to approach tourist boats — which was why we were successful! Then later, up on the cliffs, we looked out to sea, searching for signs of whales. Sometimes seabirds diving into the water means whales are around, as they're stealing the whales' meal. We were unlucky, sadly — but we'll be back!"
+        ]
+      },
+      "metadata": {
+        "sourceId": "R06",
+        "pages": [
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "partKey": "part-4-gapped-text",
+      "position": 4,
+      "title": "Part 4: Gapped Text (Q16–20)",
+      "instructions": "Five sentences have been removed from the text below. For each gap, choose the correct sentence A–H. There are three extra sentences which you do not need to use.",
+      "stimulus": {
+        "kind": "passage",
+        "title": "What's the point in studying music?",
+        "paragraphs": [
+          "Many children have music classes when they attend school. And it's thought that music can really help children with learning other subjects.",
+          "For example, one research project looked at what happened when a class of children were divided into groups and given a simple task to do, with one group listening to music while completing it, and the other completing the task in silence. [16] The first group performed better than the second. So this seems to suggest that music can improve performance in certain areas.",
+          "So how exactly can you benefit from studying music? According to some studies, musical training can develop the part of your brain that's involved with language, so you can understand your own language better. [17] And that's a very useful skill to have. What's more, young people who've studied music also seem to score more highly in other areas such as maths. [18] For example, reading music includes learning about quarter and half notes, which are basically fractions, like in maths. And when you're learning about rhythm, you're counting the notes in a piece of music. So they do appear to be connected.",
+          "Music also lets you explore new ideas, think in a creative way, and gain in confidence. If you're learning the guitar, for example, it can be really exciting when you're able to start inventing your own pieces of music. And when you do that, you're practising your listening skills because you have to listen carefully to the music you're making. [19] It's certainly essential when you join an orchestra, for example.",
+          "One of the biggest benefits, of course, is that listening to music helps you to be less stressed. [20] That should always be in a relaxed atmosphere, though, to be effective. And who knows? Maybe your musical knowledge will open up a great career path for you in the future!",
+          "Sentence bank:\nA. Students have also shared their own ideas about music.\nB. And creating music can make you feel the same way.\nC. So it could be that these school subjects are linked in some way.\nD. These explain why music affects us in certain ways.\nE. And there was a difference between the two.\nF. It could also help with learning a second one.\nG. But it isn't really what's happening.\nH. This is particularly important when performing with other people."
+        ]
+      },
+      "metadata": {
+        "sourceId": "R06",
+        "pages": [
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "partKey": "part-5-mc-cloze",
+      "position": 5,
+      "title": "Part 5: Multiple-Choice Cloze (Q21–26)",
+      "instructions": "Read the text below and choose the correct word for each space.",
+      "stimulus": {
+        "kind": "passage",
+        "title": "A brief history of apples",
+        "paragraphs": [
+          "Do you always have a piece of fruit for your lunch? If you do, it's probably an apple! This is true particularly in places like western Europe, where apples have grown for hundreds of years. So it would be easy to (21) ____ that's where they came from originally.",
+          "In fact, though, the fruit we know today has been on an extraordinary (22) ____ over the centuries. Research suggests modern apples originally came all the way from Kazakhstan in Asia, and (23) ____ up in Europe partly because of people carrying goods along the famous Silk Road, from western Europe all the way to China in the east. This helped to spread apples in both (24) ____. People (25) ____ down their apples after they'd finished eating them, and the seeds entered the ground and produced new types of apple trees. Farmers were then able to start developing a much (26) ____ range of apples."
+        ]
+      },
+      "metadata": {
+        "sourceId": "R06",
+        "pages": [
+          9
+        ]
+      }
+    },
+    {
+      "partKey": "part-6-open-cloze",
+      "position": 6,
+      "title": "Part 6: Open Cloze (Q27–32)",
+      "instructions": "For each question, write the correct word. Write ONE word for each gap.",
+      "stimulus": {
+        "kind": "passage",
+        "title": "Learning to swim — by Sophie Webber",
+        "paragraphs": [
+          "Last month, I did something amazing, which I'd almost begun to think wasn't possible. I actually swam one length of the swimming pool! I know it doesn't seem like (27) ____ achievement, because swimming is something that everyone seems to learn really easily. But there was just (28) ____ way I could manage it. And it wasn't as if I hadn't tried. Apart (29) ____ all the lessons I had at school, I also went swimming with Dad (30) ____ week. But in (31) ____ of all the practice I was getting, I still wasn't able to swim.",
+          "Then one day, when I thought Dad was holding me up in the water as usual, I suddenly realised — he wasn't! I was swimming on (32) ____ own, without help! After that, I swam several lengths of the pool.",
+          "So if you're having trouble learning something, don't give up. It will definitely happen one day!"
+        ]
+      },
+      "metadata": {
+        "sourceId": "R06",
+        "pages": [
+          10
+        ]
+      }
+    }
+  ],
+  "items": [
+    {
+      "stableKey": "r06-q01",
+      "partKey": "part-1-notices",
+      "position": 1,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Question 1 (Katie's message to Erica):",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "Katie is upset that Erica hasn't returned the book she's borrowed."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "Katie disagrees with Erica about a book they've both just read."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "Katie wants some suggestions about what she could read next."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R06",
+        "page": 1,
+        "questionNumber": 1
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-c",
+          "explanation": "Katie asks Erica for ideas on other books she might enjoy as much as the novel Erica lent her."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r06-q02",
+      "partKey": "part-1-notices",
+      "position": 2,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Question 2 (Building entrance sign):",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "This entrance is only for use by cyclists who need to enter the building."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "You will prevent people entering and leaving if your bicycle is left here."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "There is somewhere you can leave your bicycle opposite this building."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R06",
+        "page": 1,
+        "questionNumber": 2
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-b",
+          "explanation": "Bicycles must not be left at the entrance because it is in use day and night; cycle parking is behind the building."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r06-q03",
+      "partKey": "part-1-notices",
+      "position": 3,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Question 3 — Why is Mr Davidson contacting students?",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "to give his opinion of the film they watched together"
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "to suggest that they should spend another lesson talking about the film"
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "to congratulate them on the way they took part in a film event"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R06",
+        "page": 2,
+        "questionNumber": 3
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-c",
+          "explanation": "Mr Davidson praises the students' questions for the director and their lively follow-up class discussion."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r06-q04",
+      "partKey": "part-1-notices",
+      "position": 4,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Question 4 (Under-16s Sailing Club notice):",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "Young people have the chance to learn some new watersports at this club."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "You don't need to pay for several sessions in advance at this club."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "To become a member at this club, apply by Saturday at the latest."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R06",
+        "page": 2,
+        "questionNumber": 4
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-b",
+          "explanation": "Weekly or monthly fee options mean members do not have to pay for multiple sessions upfront."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r06-q05",
+      "partKey": "part-1-notices",
+      "position": 5,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Question 5 (Band website news):",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "To attend a Melt tour concert, check the site regularly to find out more."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "You'll soon be able to buy tickets for Melt's concerts on this website."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "Melt have just started touring again even though they've had problems in the band."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R06",
+        "page": 2,
+        "questionNumber": 5
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-a",
+          "explanation": "The page advises readers to watch the website for details about the band's upcoming tour."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r06-q06",
+      "partKey": "part-2-matching",
+      "position": 6,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Jasmine would like to find a store where they can eat outside, and her dad wants somewhere known for its good-quality suits. They also want to buy a necklace for Jasmine's mum."
+      },
+      "sourceRef": {
+        "sourceId": "R06",
+        "page": 3,
+        "questionNumber": 6
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-f",
+          "explanation": "Davidson's features recommended men's clothing, a jewellery department, and a rooftop restaurant for fine weather."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r06-q07",
+      "partKey": "part-2-matching",
+      "position": 7,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Peter wants to buy some special sweets for his grandma's birthday, and his older sister, Nell, wants to see the latest women's fashions. They also need to buy new tennis T-shirts, without spending a lot."
+      },
+      "sourceRef": {
+        "sourceId": "R06",
+        "page": 3,
+        "questionNumber": 7
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-c",
+          "explanation": "Stafford's offers reasonably priced sportswear, famous handmade candies, and the newest women's clothing designs."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r06-q08",
+      "partKey": "part-2-matching",
+      "position": 8,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Maria wants a store selling clothes that use materials produced without damaging the environment. Her mum would like somewhere that has great customer service and is beautiful inside."
+      },
+      "sourceRef": {
+        "sourceId": "R06",
+        "page": 3,
+        "questionNumber": 8
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-a",
+          "explanation": "Hallwick's has attractive lighting displays, clothes made from pollution-free natural cotton, and polite, helpful assistants."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r06-q09",
+      "partKey": "part-2-matching",
+      "position": 9,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "John enjoys cooking, and wants to buy some unusual ingredients. His parents like stores that have been in the same buildings since they were young, and that have great toys for John's young sister."
+      },
+      "sourceRef": {
+        "sourceId": "R06",
+        "page": 3,
+        "questionNumber": 9
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-d",
+          "explanation": "Barton's has operated in its 1930 building with a toy-packed first floor and rare fresh food downstairs."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r06-q10",
+      "partKey": "part-2-matching",
+      "position": 10,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Samuel and Mark want to visit a store with a good selection of chess sets. They'd like to have some delicious ice creams and buy something made in the store to eat later."
+      },
+      "sourceRef": {
+        "sourceId": "R06",
+        "page": 3,
+        "questionNumber": 10
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-g",
+          "explanation": "Ford and Madecroft's has board games upstairs, frozen desserts in the café, and bakery items to take away."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r06-q11",
+      "partKey": "part-3-reading",
+      "position": 11,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Jack wasn't keen to mention his whale-watching trip to Olivia because",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "he thought her trip sounded a lot more exciting."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "he'd read some negative reports about where he was going."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "he wasn't sure if his dad had definitely arranged it."
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "he didn't know whether she was very interested in whales."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R06",
+        "page": 6,
+        "questionNumber": 11
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-b",
+          "explanation": "Jack held back from telling Olivia after reading reviews saying visitors had seen no whales on that trip."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r06-q12",
+      "partKey": "part-3-reading",
+      "position": 12,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "On board the whale-watching boat, Jack",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "was proud to be the first person to see a whale."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "began to worry that they might all be disappointed."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "tried not to get excited when anyone saw something."
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "was glad he'd persuaded his dad to come with him."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R06",
+        "page": 6,
+        "questionNumber": 12
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-a",
+          "explanation": "After other passengers' false sightings, Jack spotted the minke whale first and felt like a hero."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r06-q13",
+      "partKey": "part-3-reading",
+      "position": 13,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "When Jack saw the minke whale, he was",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "surprised at how close it came to the boat."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "amazed that it was so much bigger than he'd imagined."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "impressed that it moved through the water so easily."
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "delighted to see it had arrived with several others."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R06",
+        "page": 6,
+        "questionNumber": 13
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-c",
+          "explanation": "Jack notes that despite weighing five tonnes, the whale swam fast alongside the boat with little effort."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r06-q14",
+      "partKey": "part-3-reading",
+      "position": 14,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Jack suggests minke whales appeared in the same area as the boat because",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "they knew there were plenty of fish there."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "they were attracted by the arrival of the visitors."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "they didn't have to compete for food with seabirds."
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "they preferred how deep the water was there."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R06",
+        "page": 6,
+        "questionNumber": 14
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-b",
+          "explanation": "Jack explains that minke whales are curious and more likely to approach tourist boats."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r06-q15",
+      "partKey": "part-3-reading",
+      "position": 15,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "What would Jack text to his grandparents about the whales?",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "I'll send you my video of the group of whales — they only appeared briefly, so they weren't as interesting as the first one we saw."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "Dad said he'd really wanted to go to Canada to watch whales, like my friend Olivia — but now we're really happy we came here."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "I must take you up to the cliffs to look for whales — we've seen them every time we've been there, so far."
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "You were so sure our whale-watching trip would be a success, while I still had doubts — but you were right."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R06",
+        "page": 6,
+        "questionNumber": 15
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-d",
+          "explanation": "Jack's grandparents were convinced they would see whales, while Jack had doubts from online reviews until the trip succeeded."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r06-q16",
+      "partKey": "part-4-gapped-text",
+      "position": 16,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Gap [16]: Which sentence fits gap 16?",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "Students have also shared their own ideas about music."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "And creating music can make you feel the same way."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "So it could be that these school subjects are linked in some way."
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "These explain why music affects us in certain ways."
+          },
+          {
+            "id": "opt-e",
+            "label": "E",
+            "text": "And there was a difference between the two."
+          },
+          {
+            "id": "opt-f",
+            "label": "F",
+            "text": "It could also help with learning a second one."
+          },
+          {
+            "id": "opt-g",
+            "label": "G",
+            "text": "But it isn't really what's happening."
+          },
+          {
+            "id": "opt-h",
+            "label": "H",
+            "text": "This is particularly important when performing with other people."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R06",
+        "page": 7,
+        "questionNumber": 16
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-e",
+          "explanation": "Sentence E contrasts the two study groups, leading directly into how the first group outperformed the second."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r06-q17",
+      "partKey": "part-4-gapped-text",
+      "position": 17,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Gap [17]: Which sentence fits gap 17?",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "Students have also shared their own ideas about music."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "And creating music can make you feel the same way."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "So it could be that these school subjects are linked in some way."
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "These explain why music affects us in certain ways."
+          },
+          {
+            "id": "opt-e",
+            "label": "E",
+            "text": "And there was a difference between the two."
+          },
+          {
+            "id": "opt-f",
+            "label": "F",
+            "text": "It could also help with learning a second one."
+          },
+          {
+            "id": "opt-g",
+            "label": "G",
+            "text": "But it isn't really what's happening."
+          },
+          {
+            "id": "opt-h",
+            "label": "H",
+            "text": "This is particularly important when performing with other people."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R06",
+        "page": 7,
+        "questionNumber": 17
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-f",
+          "explanation": "Sentence F ('a second one') builds on 'your own language', and 'that' refers back to learning a second language."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r06-q18",
+      "partKey": "part-4-gapped-text",
+      "position": 18,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Gap [18]: Which sentence fits gap 18?",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "Students have also shared their own ideas about music."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "And creating music can make you feel the same way."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "So it could be that these school subjects are linked in some way."
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "These explain why music affects us in certain ways."
+          },
+          {
+            "id": "opt-e",
+            "label": "E",
+            "text": "And there was a difference between the two."
+          },
+          {
+            "id": "opt-f",
+            "label": "F",
+            "text": "It could also help with learning a second one."
+          },
+          {
+            "id": "opt-g",
+            "label": "G",
+            "text": "But it isn't really what's happening."
+          },
+          {
+            "id": "opt-h",
+            "label": "H",
+            "text": "This is particularly important when performing with other people."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R06",
+        "page": 7,
+        "questionNumber": 18
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-c",
+          "explanation": "Sentence C introduces the link between music and maths, followed by examples of musical fractions and counting."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r06-q19",
+      "partKey": "part-4-gapped-text",
+      "position": 19,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Gap [19]: Which sentence fits gap 19?",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "Students have also shared their own ideas about music."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "And creating music can make you feel the same way."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "So it could be that these school subjects are linked in some way."
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "These explain why music affects us in certain ways."
+          },
+          {
+            "id": "opt-e",
+            "label": "E",
+            "text": "And there was a difference between the two."
+          },
+          {
+            "id": "opt-f",
+            "label": "F",
+            "text": "It could also help with learning a second one."
+          },
+          {
+            "id": "opt-g",
+            "label": "G",
+            "text": "But it isn't really what's happening."
+          },
+          {
+            "id": "opt-h",
+            "label": "H",
+            "text": "This is particularly important when performing with other people."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R06",
+        "page": 7,
+        "questionNumber": 19
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-h",
+          "explanation": "Sentence H connects careful listening to performing with others, leading directly into the orchestra example."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r06-q20",
+      "partKey": "part-4-gapped-text",
+      "position": 20,
+      "itemKind": "question",
+      "content": {
+        "kind": "matching",
+        "stem": "Gap [20]: Which sentence fits gap 20?",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "Students have also shared their own ideas about music."
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "And creating music can make you feel the same way."
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "So it could be that these school subjects are linked in some way."
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "These explain why music affects us in certain ways."
+          },
+          {
+            "id": "opt-e",
+            "label": "E",
+            "text": "And there was a difference between the two."
+          },
+          {
+            "id": "opt-f",
+            "label": "F",
+            "text": "It could also help with learning a second one."
+          },
+          {
+            "id": "opt-g",
+            "label": "G",
+            "text": "But it isn't really what's happening."
+          },
+          {
+            "id": "opt-h",
+            "label": "H",
+            "text": "This is particularly important when performing with other people."
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R06",
+        "page": 7,
+        "questionNumber": 20
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-b",
+          "explanation": "Sentence B extends stress relief from listening to creating music, which 'That' refers to in the next sentence."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r06-q21",
+      "partKey": "part-5-mc-cloze",
+      "position": 21,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Gap (21): Choose the best word to fill gap (21).",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "consider"
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "wonder"
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "imagine"
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "expect"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R06",
+        "page": 9,
+        "questionNumber": 21
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-c",
+          "explanation": "'Easy to imagine' introduces a natural but mistaken assumption about where apples originated."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r06-q22",
+      "partKey": "part-5-mc-cloze",
+      "position": 22,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Gap (22): Choose the best word to fill gap (22).",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "distance"
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "travel"
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "course"
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "journey"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R06",
+        "page": 9,
+        "questionNumber": 22
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-d",
+          "explanation": "'Been on an extraordinary journey' is the standard figurative collocation for historical spread."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r06-q23",
+      "partKey": "part-5-mc-cloze",
+      "position": 23,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Gap (23): Choose the best word to fill gap (23).",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "reached"
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "ended"
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "set"
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "kept"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R06",
+        "page": 9,
+        "questionNumber": 23
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-b",
+          "explanation": "'Ended up in Europe' describes eventually arriving or settling in a destination."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r06-q24",
+      "partKey": "part-5-mc-cloze",
+      "position": 24,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Gap (24): Choose the best word to fill gap (24).",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "routes"
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "ways"
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "directions"
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "paths"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R06",
+        "page": 9,
+        "questionNumber": 24
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-c",
+          "explanation": "'In both directions' matches east-to-west and west-to-east trade along the Silk Road."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r06-q25",
+      "partKey": "part-5-mc-cloze",
+      "position": 25,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Gap (25): Choose the best word to fill gap (25).",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "threw"
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "dropped"
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "fell"
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "let"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R06",
+        "page": 9,
+        "questionNumber": 25
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-a",
+          "explanation": "'Threw down' describes discarding apple cores onto the ground after eating."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r06-q26",
+      "partKey": "part-5-mc-cloze",
+      "position": 26,
+      "itemKind": "question",
+      "content": {
+        "kind": "single_choice",
+        "stem": "Gap (26): Choose the best word to fill gap (26).",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A",
+            "text": "longer"
+          },
+          {
+            "id": "opt-b",
+            "label": "B",
+            "text": "deeper"
+          },
+          {
+            "id": "opt-c",
+            "label": "C",
+            "text": "higher"
+          },
+          {
+            "id": "opt-d",
+            "label": "D",
+            "text": "broader"
+          }
+        ]
+      },
+      "sourceRef": {
+        "sourceId": "R06",
+        "page": 9,
+        "questionNumber": 26
+      },
+      "answerKey": {
+        "answer": {
+          "correctOptionId": "opt-d",
+          "explanation": "'A much broader range' is the natural collocation for a wider variety."
+        },
+        "scoringConfig": {
+          "mode": "exact_option"
+        }
+      }
+    },
+    {
+      "stableKey": "r06-q27",
+      "partKey": "part-6-open-cloze",
+      "position": 27,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Gap (27): I know it doesn't seem like ____ achievement, because swimming is something that everyone seems to learn really easily.",
+        "placeholder": "Write one word...",
+        "maxWords": 1
+      },
+      "sourceRef": {
+        "sourceId": "R06",
+        "page": 10,
+        "questionNumber": 27
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "an"
+          ],
+          "explanation": "Singular countable 'achievement' starting with a vowel sound requires 'an'."
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "r06-q28",
+      "partKey": "part-6-open-cloze",
+      "position": 28,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Gap (28): But there was just ____ way I could manage it.",
+        "placeholder": "Write one word...",
+        "maxWords": 1
+      },
+      "sourceRef": {
+        "sourceId": "R06",
+        "page": 10,
+        "questionNumber": 28
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "no"
+          ],
+          "explanation": "'There was just no way' expresses impossibility."
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "r06-q29",
+      "partKey": "part-6-open-cloze",
+      "position": 29,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Gap (29): Apart ____ all the lessons I had at school, I also went swimming with Dad ___ week.",
+        "placeholder": "Write one word...",
+        "maxWords": 1
+      },
+      "sourceRef": {
+        "sourceId": "R06",
+        "page": 10,
+        "questionNumber": 29
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "from"
+          ],
+          "explanation": "'Apart from' completes the prepositional phrase meaning in addition to."
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "r06-q30",
+      "partKey": "part-6-open-cloze",
+      "position": 30,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Gap (30): Apart ___ all the lessons I had at school, I also went swimming with Dad ____ week.",
+        "placeholder": "Write one word...",
+        "maxWords": 1
+      },
+      "sourceRef": {
+        "sourceId": "R06",
+        "page": 10,
+        "questionNumber": 30
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "every",
+            "each"
+          ],
+          "explanation": "'Every week' (or 'each week') expresses a regular weekly habit."
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "r06-q31",
+      "partKey": "part-6-open-cloze",
+      "position": 31,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Gap (31): But in ____ of all the practice I was getting, I still wasn't able to swim.",
+        "placeholder": "Write one word...",
+        "maxWords": 1
+      },
+      "sourceRef": {
+        "sourceId": "R06",
+        "page": 10,
+        "questionNumber": 31
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "spite"
+          ],
+          "explanation": "'In spite of' forms the concessive phrase matching 'still wasn't able to'."
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    },
+    {
+      "stableKey": "r06-q32",
+      "partKey": "part-6-open-cloze",
+      "position": 32,
+      "itemKind": "question",
+      "content": {
+        "kind": "short_text",
+        "stem": "Gap (32): I was swimming on ____ own, without help!",
+        "placeholder": "Write one word...",
+        "maxWords": 1
+      },
+      "sourceRef": {
+        "sourceId": "R06",
+        "page": 10,
+        "questionNumber": 32
+      },
+      "answerKey": {
+        "answer": {
+          "acceptedAnswers": [
+            "my"
+          ],
+          "explanation": "'On my own' means alone / without help."
+        },
+        "scoringConfig": {
+          "mode": "normalized_text",
+          "ignoreCase": true,
+          "ignorePunctuation": true,
+          "trimWhitespace": true
+        }
+      }
+    }
+  ]
+}

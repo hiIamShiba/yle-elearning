@@ -27,12 +27,12 @@ describe("seed-b1-preliminary", () => {
     });
   });
 
-  it("discovers and validates all 34 B1 Preliminary structured exercise files and item totals", () => {
+  it("discovers and validates all 36 B1 Preliminary structured exercise files and item totals", () => {
     const allFiles = discoverB1ContentFiles(process.cwd(), true);
-    expect(allFiles).toHaveLength(34);
+    expect(allFiles).toHaveLength(36);
     expect(allFiles.filter((f) => f.includes("/vocabulary/"))).toHaveLength(24);
     expect(allFiles.filter((f) => f.includes("/grammar/"))).toHaveLength(2);
-    expect(allFiles.filter((f) => f.includes("/reading/"))).toHaveLength(4);
+    expect(allFiles.filter((f) => f.includes("/reading/"))).toHaveLength(6);
     expect(allFiles.filter((f) => f.includes("/listening/"))).toHaveLength(4);
 
     let totalItems = 0;
@@ -45,7 +45,7 @@ describe("seed-b1-preliminary", () => {
       }
     }
 
-    // 1,947 vocabulary + 216 grammar (7 theory blocks + 5 checkpoint + 204 bank) + 128 reading + 100 listening = 2,391
-    expect(totalItems).toBe(2391);
+    // 1,947 vocabulary + 216 grammar (7 theory blocks + 5 checkpoint + 204 bank) + 192 reading + 100 listening = 2,455
+    expect(totalItems).toBe(2455);
   });
 });

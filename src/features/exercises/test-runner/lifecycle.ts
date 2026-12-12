@@ -107,6 +107,7 @@ export async function loadActiveTimedAttempt(
     const attempt: ActiveTimedAttempt = {
       attemptId,
       startedAt: String(payload.startedAt),
+      serverNow: (nowOverride ?? new Date()).toISOString(),
       expiresAt: payload.expiresAt ? String(payload.expiresAt) : null,
       durationMinutes: typeof payload.durationMinutes === "number" ? payload.durationMinutes : null,
       answers: mapRpcAnswers(payload.answers),
@@ -202,6 +203,7 @@ export async function startTimedAttempt(
       attempt: {
         attemptId,
         startedAt: String(payload.startedAt),
+        serverNow: (nowOverride ?? new Date()).toISOString(),
         expiresAt: payload.expiresAt ? String(payload.expiresAt) : null,
         durationMinutes: typeof payload.durationMinutes === "number" ? payload.durationMinutes : null,
         answers: mapRpcAnswers(payload.answers),
@@ -250,6 +252,18 @@ export async function saveTimedAttemptAnswers(
 
   if (result.status === "expired") {
     return { ok: true, status: "expired" };
+  }
+
+  if (result.status === "conflict") {
+    return {
+      ok: false,
+      conflict: true,
+      error:
+        typeof result.error === "string" && result.error.trim()
+          ? result.error
+          : "Each option can only be used once in this part.",
+      answers: mapRpcAnswers(result.answers),
+    };
   }
 
   return { ok: true, status: "saved", savedAt: String(result.savedAt ?? new Date().toISOString()) };
