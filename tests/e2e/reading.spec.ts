@@ -110,6 +110,51 @@ test.describe("B1 Reading six-part experience end-to-end", () => {
     if (teacherId) await db.auth.admin.deleteUser(teacherId);
   });
 
+  test("manual submit restores accepted answers after a conflicting edit in another tab and allows retry", async ({
+    page, context,
+  }) => {
+    test.setTimeout(60_000);
+    await page.goto("/login");
+    await page.getByLabel("Email").fill(studentEmail);
+    await page.getByLabel("Password").fill(PASSWORD);
+    await page.getByRole("button", { name: "Sign in", exact: true }).click();
+    await expect(page).toHaveURL(/\/dashboard$/, { timeout: 30_000 });
+
+    const exercise = `/learn/exercises/${r01ExerciseId}`;
+    await page.goto(exercise);
+    await page.getByRole("button", { name: "Start test" }).click();
+    const partTwo = /Part 2: Matching People to Descriptions/;
+    await page.getByRole("button", { name: partTwo }).click();
+    await page.getByRole("button", { name: /Start part/ }).click();
+    await page.getByRole("button", { name: /Art Attack!/ }).click();
+    await expect(page.getByText("Answers saved")).toBeVisible();
+    await page.getByRole("button", { name: /Review & submit/ }).click();
+    await expect(page.getByText("Answers saved")).toBeVisible();
+    await expect(page.getByRole("button", { name: /Q6 · B · Art Attack!/ })).toBeVisible();
+
+    // Move B after review has flushed its autosave. Only manual submission can now conflict.
+    const other = await context.newPage();
+    await other.goto(exercise);
+    await other.getByRole("button", { name: partTwo }).click();
+    // The resumed part opens at its first unanswered question (Q7).
+    await other.getByRole("button", { name: "Previous question" }).click();
+    await other.getByRole("button", { name: "Clear answer" }).click();
+    await expect(other.getByText("Answers saved")).toBeVisible();
+    await other.getByRole("button", { name: /Next question/ }).click();
+    await other.getByRole("button", { name: /Art Attack!/ }).click();
+    await expect(other.getByText("Answers saved")).toBeVisible();
+    await other.close();
+
+    const submit = page.getByRole("button", { name: "Submit test", exact: true });
+    await submit.click();
+    await expect(page.getByText("Each option can only be used once in this part.")).toBeVisible();
+    await expect(page.getByRole("button", { name: /Q6 · Unanswered/ })).toBeVisible();
+    await expect(page.getByRole("button", { name: /Q7 · B · Art Attack!/ })).toBeVisible();
+    await expect(submit).toBeEnabled();
+    await submit.click();
+    await expect(page.getByText("Answered: 1 · Unanswered: 31")).toBeVisible();
+  });
+
   test("completes all six parts on desktop with unique banks, Part 6 caret survival, reload recovery, and saved results", async ({
     page,
   }) => {

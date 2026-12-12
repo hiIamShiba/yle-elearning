@@ -86,6 +86,8 @@ For each update, the owning agent changes the **Usage / destination** cell on th
 
 **Reading update, 12 December 2026.** The six reading papers now contain 192 questions. For R05 and R06, the two supplied ten-page scans were compared with the transcriptions. An independent AI reviewer solved all 64 questions from the PDFs without access to the stored keys. All answers agreed with the existing keys, including both accepted variants for R06 Q30. No official answer sheet or human teacher sign-off was available. The source credit identifies the imprint and printed pages visible on the scans.
 
+**AI teaching review, 12 December 2026.** A second AI reviewer solved the transcribed R05 and R06 questions with keys and explanations hidden, then compared its recorded answers with the keys. It approved all 64 answers, including both R06 Q30 variants. R05 source version `1.0.2` clarifies the Q2 explanation because the notice does not require visitors to buy food from the shop. Scoring is unchanged. The published version remains `1.0.1`.
+
 Both corrected drafts passed CLI validation, local staff preview and learner grading. The hosted update preserved all exercise, part, item and key IDs. Both published snapshots were checked against the canonical files after the update.
 
 ### Documents

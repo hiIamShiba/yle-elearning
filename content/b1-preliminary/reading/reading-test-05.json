@@ -6,7 +6,7 @@
   "title": "B1 Preliminary Reading — Test 5",
   "instructions": "Complete all six parts of this B1 Preliminary Reading paper. You can set a custom time limit or practise untimed.",
   "difficulty": "B1",
-  "contentVersion": "1.0.1",
+  "contentVersion": "1.0.2",
   "settings": {
     "defaultDurationMinutes": 45,
     "maxDurationMinutes": 90
@@ -296,7 +296,7 @@
       "answerKey": {
         "answer": {
           "correctOptionId": "opt-c",
-          "explanation": "The sign tells visitors not to feed bread and states that only special bird food sold in the lake shop is permitted."
+          "explanation": "The notice asks visitors not to feed bread to the ducks. It offers suitable bird food for sale in the lake shop."
         },
         "scoringConfig": {
           "mode": "exact_option"
