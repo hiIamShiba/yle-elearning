@@ -6,7 +6,7 @@
   "title": "B1 Preliminary Reading — Test 6",
   "instructions": "Complete all six parts of this B1 Preliminary Reading paper. You can set a custom time limit or practise untimed.",
   "difficulty": "B1",
-  "contentVersion": "1.0.0",
+  "contentVersion": "1.0.1",
   "settings": {
     "defaultDurationMinutes": 45,
     "maxDurationMinutes": 90
@@ -15,7 +15,7 @@
     "provider": "pet-trainer-r06",
     "sourceUrl": null,
     "permissionStatus": "permission-granted",
-    "attribution": "B1 Preliminary Exam Practice Reading (R06)"
+    "attribution": "Cambridge, B1 Preliminary, Test 6, Reading Parts 1–6, printed pages 148–157. Transcribed from the supplied paper (R06)."
   },
   "parts": [
     {
@@ -36,7 +36,7 @@
             "id": "notice-2",
             "label": "Question 2 · Sign",
             "heading": "Entrance Notice",
-            "body": "PLEASE DO NOT\nLEAVE BICYCLES\nHERE!\nENTRANCE IN USE\nNIGHT AND DAY\nCYCLE PARK"
+            "body": "PLEASE DO NOT\nLEAVE BICYCLES\nHERE!\nENTRANCE IN USE\nNIGHT AND DAY\nCYCLE PARK\nBEHIND BUILDING"
           },
           {
             "id": "notice-3",
@@ -88,7 +88,7 @@
           {
             "id": "opt-c",
             "label": "C",
-            "text": "Stafford's — This store is popular for its range of good- quality sportswear at very reasonable prices, which is hard to find elsewhere. And on the ground floor, you'll find displays of their famous handmade candies — great for celebrations! And Stafford's is always the first to offer new designs in men's and women's clothing, too!"
+            "text": "Stafford's — This store is popular for its range of good-quality sportswear at very reasonable prices, which is hard to find elsewhere. And on the ground floor, you'll find displays of their famous handmade candies — great for celebrations! And Stafford's is always the first to offer new designs in men's and women's clothing, too!"
           },
           {
             "id": "opt-d",
@@ -98,7 +98,7 @@
           {
             "id": "opt-e",
             "label": "E",
-            "text": "Gardener and Bell's — This store has been here since 1950, and is the place for cool clothes and jewellery, as it updates its items every few weeks and many are made from environmentally-friendly materials. The sportswear section has clothes and equipment for almost any sport, although prices can be high."
+            "text": "Gardener and Bell's — This store has been here since 1950, and is the place for cool clothes and jewellery, as it updates its items every few weeks — and many are made from environmentally-friendly materials. The sportswear section has clothes and equipment for almost any sport, although prices can be high."
           },
           {
             "id": "opt-f",
@@ -134,7 +134,7 @@
         "kind": "passage",
         "title": "Whale-watching trip — by Jack Madison, 15",
         "paragraphs": [
-          "A while ago, my friend Olivia was telling me about a whale-watching trip she'd been on, in Canada. I wanted to tell her I was about to do the same thing, off the north coast of the UK, where my grandparents live. Whales had recently appeared there again, and my grandparents were convinced we'd see some — so I was sure my trip would be as good as Olivia's! But then I saw some reviews of the trip my dad had booked for us, when noone had seen any whales at all. So, in the end, I decided not to tell Olivia anything about my trip, in case it wasn't successful!",
+          "A while ago, my friend Olivia was telling me about a whale-watching trip she'd been on, in Canada. I wanted to tell her I was about to do the same thing, off the north coast of the UK, where my grandparents live. Whales had recently appeared there again, and my grandparents were convinced we'd see some — so I was sure my trip would be as good as Olivia's! But then I saw some reviews of the trip my dad had booked for us, when no one had seen any whales at all. So, in the end, I decided not to tell Olivia anything about my trip, in case it wasn't successful!",
           "Anyway, Dad and I set off on our trip — which was Dad's idea — and it was fantastic! Travelling out to sea on the tour boat with our guide, we soon reached the spot where whales often appeared. Then we waited — and nothing happened. I was sure this wouldn't last, though. People kept calling out they'd seen one, which was exciting — but then it turned out they were wrong. Then finally I saw something move under the water — a minke whale! So I felt like a hero for the rest of the trip!",
           "The whale was a wonderful sight, with its huge back not far from the boat. Our guide said it was around five tonnes in weight and around 10 metres long. Yet, despite its size, it swam alongside us at speed, and with little effort. We waited to see if more appeared, and some time later, we saw three more some distance away, that kept diving under the water and coming up again. Then just after I'd filmed them, they disappeared.",
           "Although the water's less deep around the coast, larger whale species appear in the area with minke whales, feeding on fish. But minkes are curious creatures, so they're more likely to approach tourist boats — which was why we were successful! Then later, up on the cliffs, we looked out to sea, searching for signs of whales. Sometimes seabirds diving into the water means whales are around, as they're stealing the whales' meal. We were unlucky, sadly — but we'll be back!"
@@ -183,7 +183,7 @@
         "title": "A brief history of apples",
         "paragraphs": [
           "Do you always have a piece of fruit for your lunch? If you do, it's probably an apple! This is true particularly in places like western Europe, where apples have grown for hundreds of years. So it would be easy to (21) ____ that's where they came from originally.",
-          "In fact, though, the fruit we know today has been on an extraordinary (22) ____ over the centuries. Research suggests modern apples originally came all the way from Kazakhstan in Asia, and (23) ____ up in Europe partly because of people carrying goods along the famous Silk Road, from western Europe all the way to China in the east. This helped to spread apples in both (24) ____ People (25) ____ down their apples after they'd finished eating them, and the seeds entered the ground and produced new types of apple trees. Farmers were then able to start developing a much (26) ____ range of apples."
+          "In fact, though, the fruit we know today has been on an extraordinary (22) ____ over the centuries. Research suggests modern apples originally came all the way from Kazakhstan in Asia, and (23) ____ up in Europe partly because of people carrying goods along the famous Silk Road, from western Europe all the way to China in the east. This helped to spread apples in both (24) ____. People (25) ____ down their apples after they'd finished eating them, and the seeds entered the ground and produced new types of apple trees. Farmers were then able to start developing a much (26) ____ range of apples."
         ]
       },
       "metadata": {
@@ -428,7 +428,7 @@
       "itemKind": "question",
       "content": {
         "kind": "matching",
-        "stem": "somewhere known for its good-quality suits. They also want to buy a necklace for Jasmine's mum. Peter wants to buy some special sweets for his grandma's birthday, and his older sister,"
+        "stem": "Jasmine would like to find a store where they can eat outside, and her dad wants somewhere known for its good-quality suits. They also want to buy a necklace for Jasmine's mum."
       },
       "sourceRef": {
         "sourceId": "R06",
@@ -452,7 +452,7 @@
       "itemKind": "question",
       "content": {
         "kind": "matching",
-        "stem": "Nell, wants to see the latest women's fashions. They also need to buy new tennis T-shirts, without spending a lot. Maria wants a store selling clothes that use materials produced without damaging the"
+        "stem": "Peter wants to buy some special sweets for his grandma's birthday, and his older sister, Nell, wants to see the latest women's fashions. They also need to buy new tennis T-shirts, without spending a lot."
       },
       "sourceRef": {
         "sourceId": "R06",
@@ -476,7 +476,7 @@
       "itemKind": "question",
       "content": {
         "kind": "matching",
-        "stem": "environment. Her mum would like somewhere that has great customer service and is beautiful inside. John enjoys cooking, and wants to buy some unusual ingredients. His parents like stores"
+        "stem": "Maria wants a store selling clothes that use materials produced without damaging the environment. Her mum would like somewhere that has great customer service and is beautiful inside."
       },
       "sourceRef": {
         "sourceId": "R06",
@@ -500,7 +500,7 @@
       "itemKind": "question",
       "content": {
         "kind": "matching",
-        "stem": "that have been in the same buildings since they were young, and that have great toys for John's young sister."
+        "stem": "John enjoys cooking, and wants to buy some unusual ingredients. His parents like stores that have been in the same buildings since they were young, and that have great toys for John's young sister."
       },
       "sourceRef": {
         "sourceId": "R06",

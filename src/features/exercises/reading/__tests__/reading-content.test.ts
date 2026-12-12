@@ -125,7 +125,7 @@ describe("B1 Preliminary Reading Papers R01-R06", () => {
     expect(buildReadingPaperModel(importToPayload(parsed))).toBeNull();
   });
 
-  it("grades representative single-choice, matching, and open-cloze items across R01-R06 including variants", () => {
+  it("grades representative legacy answers including open-cloze variants", () => {
     const r01 = structuredExerciseImportSchema.parse(
       JSON.parse(readFileSync(join(READING_DIR, "reading-test-01.json"), "utf8")),
     );
@@ -135,13 +135,6 @@ describe("B1 Preliminary Reading Papers R01-R06", () => {
     const r04 = structuredExerciseImportSchema.parse(
       JSON.parse(readFileSync(join(READING_DIR, "reading-test-04.json"), "utf8")),
     );
-    const r05 = structuredExerciseImportSchema.parse(
-      JSON.parse(readFileSync(join(READING_DIR, "reading-test-05.json"), "utf8")),
-    );
-    const r06 = structuredExerciseImportSchema.parse(
-      JSON.parse(readFileSync(join(READING_DIR, "reading-test-06.json"), "utf8")),
-    );
-
     const sampleItems = [
       r01.items[0]!, // Q1 opt-a
       r01.items[5]!, // Q6 matching opt-b
@@ -149,28 +142,7 @@ describe("B1 Preliminary Reading Papers R01-R06", () => {
       r01.items[26]!, // Q27 "not"
       r03.items[31]!, // Q32 "one" or "some"
       r04.items[26]!, // Q27 "never" or "not"
-      r05.items[0]!, // R05 Q1 single-choice
-      r05.items[5]!, // R05 Q6 matching
-      r05.items[15]!, // R05 Q16 gapped text
-      r05.items[20]!, // R05 Q21 mc cloze
-      r05.items[27]!, // R05 Q28 open cloze ("much")
-      r05.items[30]!, // R05 Q31 open cloze ("are")
-      r06.items[0]!, // R06 Q1 single-choice
-      r06.items[5]!, // R06 Q6 matching
-      r06.items[15]!, // R06 Q16 gapped text
-      r06.items[20]!, // R06 Q21 mc cloze
-      r06.items[26]!, // R06 Q27 open cloze ("an")
-      r06.items[29]!, // R06 Q30 open cloze ("every" / "each" variant)
     ];
-
-    const r05Q01 = r05.items[0]!.answerKey!.answer;
-    const r05Q06 = r05.items[5]!.answerKey!.answer;
-    const r05Q16 = r05.items[15]!.answerKey!.answer;
-    const r05Q21 = r05.items[20]!.answerKey!.answer;
-    const r06Q01 = r06.items[0]!.answerKey!.answer;
-    const r06Q06 = r06.items[5]!.answerKey!.answer;
-    const r06Q16 = r06.items[15]!.answerKey!.answer;
-    const r06Q21 = r06.items[20]!.answerKey!.answer;
 
     const graded = gradeStructuredSubmission({
       items: sampleItems.map((item) => ({
@@ -185,46 +157,96 @@ describe("B1 Preliminary Reading Papers R01-R06", () => {
         { exerciseItemId: sampleItems[3].stableKey, text: " Not " },
         { exerciseItemId: sampleItems[4].stableKey, text: "some" },
         { exerciseItemId: sampleItems[5].stableKey, text: "never" },
-        {
-          exerciseItemId: sampleItems[6].stableKey,
-          optionId: "correctOptionId" in r05Q01 ? r05Q01.correctOptionId : undefined,
-        },
-        {
-          exerciseItemId: sampleItems[7].stableKey,
-          optionId: "correctOptionId" in r05Q06 ? r05Q06.correctOptionId : undefined,
-        },
-        {
-          exerciseItemId: sampleItems[8].stableKey,
-          optionId: "correctOptionId" in r05Q16 ? r05Q16.correctOptionId : undefined,
-        },
-        {
-          exerciseItemId: sampleItems[9].stableKey,
-          optionId: "correctOptionId" in r05Q21 ? r05Q21.correctOptionId : undefined,
-        },
-        { exerciseItemId: sampleItems[10].stableKey, text: " Much " },
-        { exerciseItemId: sampleItems[11].stableKey, text: "are" },
-        {
-          exerciseItemId: sampleItems[12].stableKey,
-          optionId: "correctOptionId" in r06Q01 ? r06Q01.correctOptionId : undefined,
-        },
-        {
-          exerciseItemId: sampleItems[13].stableKey,
-          optionId: "correctOptionId" in r06Q06 ? r06Q06.correctOptionId : undefined,
-        },
-        {
-          exerciseItemId: sampleItems[14].stableKey,
-          optionId: "correctOptionId" in r06Q16 ? r06Q16.correctOptionId : undefined,
-        },
-        {
-          exerciseItemId: sampleItems[15].stableKey,
-          optionId: "correctOptionId" in r06Q21 ? r06Q21.correctOptionId : undefined,
-        },
-        { exerciseItemId: sampleItems[16].stableKey, text: "An" },
-        { exerciseItemId: sampleItems[17].stableKey, text: "each" },
       ],
     });
 
-    expect(graded.score).toBe(18);
-    expect(graded.maxScore).toBe(18);
+    expect(graded.score).toBe(6);
+    expect(graded.maxScore).toBe(6);
+  });
+
+  // Fixed expectations from solving the source pages, independent of the imported keys.
+  for (const { paper, choices, words, profiles } of [
+    {
+      paper: "05",
+      choices: ["bcacb", "fagce", "cabdb", "egcfb", "dcabad"],
+      words: ["for", " Much ", "since", "one", "are", "be"],
+      profiles: [
+        /^Neil and his family .*car park.*other activities.*picnic area near the beach\.$/,
+        /^Jack and Henry .*distance swimming.*snacks for everyone there\.$/,
+        /^Salma and Katia .*watersports.*their small sister\.$/,
+        /^Anna and her family .*long walk.*sand sculptures\.$/,
+        /^Sylvie's family .*small sister.*just learned.*people her age\.$/,
+      ],
+    },
+    {
+      paper: "06",
+      choices: ["cbcba", "fcadg", "bacbd", "efchb", "cdbcad"],
+      words: ["An", "no", "from", "each", "spite", "my"],
+      profiles: [
+        /^Jasmine .*eat outside.*good-quality suits.*necklace for Jasmine's mum\.$/,
+        /^Peter .*sweets.*Nell.*tennis T-shirts, without spending a lot\.$/,
+        /^Maria .*environment.*customer service and is beautiful inside\.$/,
+        /^John .*unusual ingredients.*same buildings.*John's young sister\.$/,
+        /^Samuel and Mark .*chess sets.*ice creams.*eat later\.$/,
+      ],
+    },
+  ]) {
+    const data = structuredExerciseImportSchema.parse(
+      JSON.parse(readFileSync(join(READING_DIR, `reading-test-${paper}.json`), "utf8")),
+    );
+
+    it(`preserves R${paper} source text and page 3 profile boundaries`, () => {
+      const model = buildReadingPaperModel(importToPayload(data))!;
+      const items = model.parts[1].items;
+      profiles.forEach((pattern, index) => {
+        expect(items[index].questionNumber).toBe(index + 6);
+        expect(items[index].stem).toMatch(pattern);
+      });
+      const cloze = model.parts[4].paragraphs.flat();
+      const gapIndex = cloze.findIndex((segment) =>
+        segment.kind === "gap" && segment.questionNumber === (paper === "05" ? 23 : 24),
+      );
+      expect(cloze[gapIndex + 1]).toMatchObject({ kind: "text", text: expect.stringMatching(/^\./) });
+      if (paper === "06") {
+        expect(model.parts[0].items[1].notice.body).toContain("CYCLE PARK\nBEHIND BUILDING");
+      }
+    });
+
+    it(`grades all 32 R${paper} responses against fixed expectations`, () => {
+      const letters = choices.join("");
+      const graded = gradeStructuredSubmission({
+        items: data.items.map((item) => ({
+          id: item.stableKey,
+          itemKind: "question" as const,
+          answerKey: item.answerKey!,
+        })),
+        responses: data.items.map((item, index) => ({
+          exerciseItemId: item.stableKey,
+          ...(index < letters.length
+            ? { optionId: `opt-${letters[index]}` }
+            : { text: words[index - letters.length] }),
+        })),
+      });
+      expect(graded.score).toBe(32);
+      expect(graded.maxScore).toBe(32);
+      if (paper === "06") {
+        expect(data.items[29].answerKey?.answer).toMatchObject({ acceptedAnswers: ["every", "each"] });
+      }
+    });
+  }
+
+  it("rejects duplicate correct assignments and incomplete B1 banks on import", () => {
+    const data = JSON.parse(readFileSync(join(READING_DIR, "reading-test-06.json"), "utf8"));
+    for (const index of [5, 15]) {
+      const duplicate = structuredClone(data);
+      duplicate.items[index + 1].answerKey.answer.correctOptionId =
+        duplicate.items[index].answerKey.answer.correctOptionId;
+      expect(structuredExerciseImportSchema.safeParse(duplicate).success).toBe(false);
+    }
+    const shortBank = structuredClone(data);
+    shortBank.parts[1].stimulus.options.pop();
+    expect(structuredExerciseImportSchema.safeParse(shortBank).success).toBe(false);
+    for (const item of data.items.slice(15, 20)) item.content.options.splice(3, 1);
+    expect(structuredExerciseImportSchema.safeParse(data).success).toBe(false);
   });
 });

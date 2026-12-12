@@ -103,22 +103,18 @@ export function ReadingPaperWorkspace({
   const partHeadingRef = useRef<HTMLHeadingElement | null>(null);
   const shouldFocusPartHeadingRef = useRef(false);
 
-  const viewState = useMemo(() => {
-    if (userViewState) return userViewState;
-    const saved = isHydrated ? loadSavedReadingViewState(attemptId) : null;
-    return resolveInitialReadingViewState(model, initialResponses, saved);
-  }, [attemptId, initialResponses, isHydrated, model, userViewState]);
+  const savedView = useMemo(
+    () => isHydrated ? loadSavedReadingViewState(attemptId) : null,
+    [attemptId, isHydrated],
+  );
+  const viewState = useMemo(
+    () => userViewState ?? resolveInitialReadingViewState(model, initialResponses, savedView),
+    [initialResponses, model, savedView, userViewState],
+  );
 
   function updateViewState(updater: (prev: ReadingViewState) => ReadingViewState) {
     setUserViewState((prev) => {
-      const base =
-        prev ??
-        resolveInitialReadingViewState(
-          model,
-          initialResponses,
-          isHydrated ? loadSavedReadingViewState(attemptId) : null,
-        );
-      const next = updater(base);
+      const next = updater(prev ?? viewState);
       saveReadingViewState(attemptId, next);
       return next;
     });
@@ -232,10 +228,14 @@ export function ReadingPaperWorkspace({
     });
   }
 
-  const currentFocusTarget =
-    activeFocusTarget && activeFocusTarget.partIndex === viewState.activePartIndex
-      ? activeFocusTarget
-      : null;
+  // A resumed passage shows every question, so its cursor alone cannot reveal the first empty gap.
+  const resumeItem = isHydrated && !savedView && !userViewState && isPartStarted &&
+    (activePart.role === "mc_cloze" || activePart.role === "open_cloze")
+    ? activePart.items[viewState.cursors[viewState.activePartIndex]]
+    : null;
+  const currentFocusTarget = resumeItem
+    ? { questionNumber: resumeItem.questionNumber, seq: 0 }
+    : activeFocusTarget?.partIndex === viewState.activePartIndex ? activeFocusTarget : null;
 
   return (
     <div className="mx-auto max-w-5xl space-y-5">

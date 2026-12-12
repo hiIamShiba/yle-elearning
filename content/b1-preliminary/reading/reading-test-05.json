@@ -6,7 +6,7 @@
   "title": "B1 Preliminary Reading — Test 5",
   "instructions": "Complete all six parts of this B1 Preliminary Reading paper. You can set a custom time limit or practise untimed.",
   "difficulty": "B1",
-  "contentVersion": "1.0.0",
+  "contentVersion": "1.0.1",
   "settings": {
     "defaultDurationMinutes": 45,
     "maxDurationMinutes": 90
@@ -15,7 +15,7 @@
     "provider": "pet-trainer-r05",
     "sourceUrl": null,
     "permissionStatus": "permission-granted",
-    "attribution": "B1 Preliminary Exam Practice Reading (R05)"
+    "attribution": "Cambridge, B1 Preliminary, Test 5, Reading Parts 1–6, printed pages 130–139. Transcribed from the supplied paper (R05)."
   },
   "parts": [
     {
@@ -157,7 +157,7 @@
         "kind": "passage",
         "title": "A new way of making electricity",
         "paragraphs": [
-          "Ever since the 1 9th century, when people were developing different ways of creating electricity, companies have looked for improved ways of producing power, using cleaner and more efficient methods.",
+          "Ever since the 19th century, when people were developing different ways of creating electricity, companies have looked for improved ways of producing power, using cleaner and more efficient methods.",
           "Now a UK company called Pavegen has been working on technology that could be widely used in the future to produce electricity. [16] The company has developed a special type of floor, made of square tiles. Underneath each square, there's a system that can produce a certain amount of electricity very cheaply — from the energy created every time someone steps on it!",
           "The creator of the floor, Laurence Kemball-Cook, came up with the idea when he was a student, and did some work experience with an energy company. The company asked him to investigate ways of providing street lighting in city centres, using energy from the sun to produce electricity. [17] One reason was that many city centres don't get enough sunlight, because of all the tall buildings. Then he thought of a better plan.",
           "[18] The right technology could be used to convert this energy into electricity — right under people's feet!",
@@ -184,7 +184,7 @@
         "title": "Colouring books",
         "paragraphs": [
           "Many people probably used to spend time adding colour to pictures in colouring books when they were children. However, once people get older, very few of them continue with the hobby. Instead, they (21) ____ their crayons away in the cupboard forever.",
-          "However, psychology researchers now think that even for adults, (22) ____ as little as ten minutes a day colouring pictures in this way can bring huge (23) ____ For example, some people say that it improves their (24) ____ for a while by making them feel more cheerful and generally calmer.",
+          "However, psychology researchers now think that even for adults, (22) ____ as little as ten minutes a day colouring pictures in this way can bring huge (23) ____. For example, some people say that it improves their (24) ____ for a while by making them feel more cheerful and generally calmer.",
           "One reason for this may be that other activities (25) ____ with art, such as drawing or painting, can actually be quite stressful, especially if you don't feel very successful at it. But adding colour to a picture that's already drawn for you (26) ____ only a low level of skill, so you can relax rather than becoming anxious about it!"
         ]
       },
@@ -269,7 +269,7 @@
       "itemKind": "question",
       "content": {
         "kind": "single_choice",
-        "stem": "Question 2 (Lake Park duck feeding notice):",
+        "stem": "Question 2 (Lake Shop duck feeding notice):",
         "options": [
           {
             "id": "opt-a",
@@ -433,7 +433,7 @@
       "itemKind": "question",
       "content": {
         "kind": "matching",
-        "stem": "apart from spending time in the sea. They'd also like a picnic area near the beach."
+        "stem": "Neil and his family want a beach that's close to a car park and offers several other activities apart from spending time in the sea. They'd also like a picnic area near the beach."
       },
       "sourceRef": {
         "sourceId": "R05",
@@ -505,7 +505,7 @@
       "itemKind": "question",
       "content": {
         "kind": "matching",
-        "stem": "Anna and her family would like to do some sunbathing, but also have a long walk along the coast. Anna also wants to try doing some sand sculptures. Sylvie's family want a beach suitable for Sylvie's small sister to go swimming, as she's only"
+        "stem": "Anna and her family would like to do some sunbathing, but also have a long walk along the coast. Anna also wants to try doing some sand sculptures."
       },
       "sourceRef": {
         "sourceId": "R05",
@@ -529,7 +529,7 @@
       "itemKind": "question",
       "content": {
         "kind": "matching",
-        "stem": "just learned. Sylvie wants somewhere with various organised games and activities, where she can meet other people her age."
+        "stem": "Sylvie's family want a beach suitable for Sylvie's small sister to go swimming, as she's only just learned. Sylvie wants somewhere with various organised games and activities, where she can meet other people her age."
       },
       "sourceRef": {
         "sourceId": "R05",
@@ -752,7 +752,7 @@
           {
             "id": "opt-c",
             "label": "C",
-            "text": "Michael would never admit it, but I know he's proud to see his name in the newspaper these days- and I am, too!"
+            "text": "Michael would never admit it, but I know he's proud to see his name in the newspaper these days — and I am, too!"
           },
           {
             "id": "opt-d",

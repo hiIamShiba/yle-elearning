@@ -13,6 +13,11 @@ import {
 import { resolveInitialReadingViewState } from "@/features/exercises/reading/view-state";
 
 function makeSyntheticSixPartPaper(): StructuredExerciseImport {
+  const extraOptions = ["D", "E", "F", "G", "H"].map((label) => ({
+    id: `opt-${label.toLowerCase()}`,
+    label,
+    text: `Distractor ${label}.`,
+  }));
   return {
     courseSlug: "b1-preliminary",
     skillCode: "READING",
@@ -50,6 +55,7 @@ function makeSyntheticSixPartPaper(): StructuredExerciseImport {
             { id: "opt-a", label: "A", text: "Print room — Posters." },
             { id: "opt-b", label: "B", text: "Trail club — Walks." },
             { id: "opt-c", label: "C", text: "Sound studio — Podcasts." },
+            ...extraOptions,
           ],
         },
         metadata: {},
@@ -173,6 +179,7 @@ function makeSyntheticSixPartPaper(): StructuredExerciseImport {
             { id: "opt-a", label: "A", text: "First sentence." },
             { id: "opt-b", label: "B", text: "Second sentence." },
             { id: "opt-c", label: "C", text: "Third sentence." },
+            ...extraOptions,
           ],
         },
         sourceRef: { sourceId: "ORIG", page: 4, questionNumber: 4 },
@@ -190,6 +197,7 @@ function makeSyntheticSixPartPaper(): StructuredExerciseImport {
             { id: "opt-a", label: "A", text: "First sentence." },
             { id: "opt-b", label: "B", text: "Second sentence." },
             { id: "opt-c", label: "C", text: "Third sentence." },
+            ...extraOptions,
           ],
         },
         sourceRef: { sourceId: "ORIG", page: 4, questionNumber: 5 },
@@ -486,5 +494,16 @@ describe("reading presentation adapter and validation", () => {
 
     expect(structuredExerciseImportSchema.safeParse(genericSixPart).success).toBe(true);
     expect(buildReadingPaperModel(toPayload(genericSixPart))).toBeNull();
+
+    // Generic matching can override the part bank with item-specific choices.
+    genericSixPart.items[1].content = {
+      kind: "matching",
+      stem: "Match the item.",
+      options: [
+        { id: "opt-a", label: "A", text: "Yes" },
+        { id: "opt-c", label: "C", text: "No" },
+      ],
+    };
+    expect(structuredExerciseImportSchema.safeParse(genericSixPart).success).toBe(true);
   });
 });

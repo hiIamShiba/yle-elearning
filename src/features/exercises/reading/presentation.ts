@@ -792,6 +792,25 @@ export function validateReadingPaperPresentation(input: StructuredExerciseImport
     itemsByPartKey.set(item.partKey, existing);
   }
 
+  // Each shared option can be selected only once, so keys must form a solvable assignment.
+  for (const position of [2, 4]) {
+    const part = partByPos.get(position);
+    if (!part) continue;
+    if (part.metadata?.uniqueOptions === false) {
+      errors.push(`Reading Part ${position} requires unique options.`);
+    }
+    const owners = new Map<string, string>();
+    for (const item of itemsByPartKey.get(part.partKey) ?? []) {
+      const answer = item.answerKey?.answer;
+      if (!answer || !("correctOptionId" in answer)) continue;
+      const owner = owners.get(answer.correctOptionId);
+      if (owner) {
+        errors.push(`Reading Part ${position} items "${owner}" and "${item.stableKey}" require the same option.`);
+      }
+      owners.set(answer.correctOptionId, item.stableKey);
+    }
+  }
+
   // Part 1: unique notice association and 3 distinct choices A-C
   const p1 = partByPos.get(1);
   if (p1) {
@@ -826,6 +845,9 @@ export function validateReadingPaperPresentation(input: StructuredExerciseImport
     } else {
       const bankIds = p2.stimulus.options.map((option) => option.id);
       const bankIdSet = new Set(bankIds);
+      if (bankIds.length !== 8) {
+        errors.push(`Reading Part 2 (${p2.partKey}) must have 8 choices (A–H).`);
+      }
       if (bankIdSet.size !== bankIds.length) {
         errors.push(`Reading Part 2 (${p2.partKey}) option_bank must have unique option IDs.`);
       }
@@ -866,8 +888,8 @@ export function validateReadingPaperPresentation(input: StructuredExerciseImport
       errors.push(`Reading Part 3 (${p3.partKey}) must use a passage stimulus.`);
     }
     for (const item of p3Items) {
-      if (item.content.kind !== "single_choice" || item.content.options.length < 2) {
-        errors.push(`Reading Part 3 item "${item.stableKey}" must use single_choice options.`);
+      if (item.content.kind !== "single_choice" || item.content.options.length !== 4) {
+        errors.push(`Reading Part 3 item "${item.stableKey}" must have 4 choices (A–D).`);
       }
     }
   }
@@ -917,8 +939,8 @@ export function validateReadingPaperPresentation(input: StructuredExerciseImport
         firstItem.content.kind === "matching" ? (firstItem.content.options ?? []) : [];
       const expectedIds = firstOpts.map((option) => option.id);
       const expectedIdSet = new Set(expectedIds);
-      if (expectedIds.length < 2 || expectedIdSet.size !== expectedIds.length) {
-        errors.push(`Reading Part 4 (${part.partKey}) items must share a unique sentence bank of options.`);
+      if (expectedIds.length !== 8 || expectedIdSet.size !== expectedIds.length) {
+        errors.push(`Reading Part 4 (${part.partKey}) items must share 8 distinct sentence options (A–H).`);
       } else {
         for (const item of partItems) {
           if (item.content.kind !== "matching") {
@@ -946,8 +968,8 @@ export function validateReadingPaperPresentation(input: StructuredExerciseImport
 
     if (pos === 5) {
       for (const item of partItems) {
-        if (item.content.kind !== "single_choice" || item.content.options.length < 2) {
-          errors.push(`Reading Part 5 item "${item.stableKey}" must use single_choice options.`);
+        if (item.content.kind !== "single_choice" || item.content.options.length !== 4) {
+          errors.push(`Reading Part 5 item "${item.stableKey}" must have 4 choices (A–D).`);
         }
       }
     }
