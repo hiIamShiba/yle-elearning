@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { type RefObject, useEffect, useRef, useState } from "react";
 
 export function focusElementIntoView(element: HTMLElement | null, preserveScrollIfVisible = false): void {
   if (!element) return;
@@ -58,4 +58,17 @@ export function useReadingQuestionCursor({
     questionHeadingRef,
     moveCursor,
   };
+}
+
+/** Focuses a target element inside a whole-passage reading part whenever a new focusTarget sequence arrives. */
+export function useReadingFocusTarget<T extends HTMLElement>(
+  focusTarget: { questionNumber: number; seq: number } | null | undefined,
+  elementRefs: RefObject<Record<number, T | null>>,
+): void {
+  const lastSeqRef = useRef<number | null>(null);
+  useEffect(() => {
+    if (!focusTarget || focusTarget.seq === lastSeqRef.current) return;
+    lastSeqRef.current = focusTarget.seq;
+    focusElementIntoView(elementRefs.current[focusTarget.questionNumber] ?? null);
+  }, [focusTarget, elementRefs]);
 }

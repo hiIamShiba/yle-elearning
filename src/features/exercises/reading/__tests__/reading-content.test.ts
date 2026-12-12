@@ -2,8 +2,8 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { structuredExerciseImportSchema } from "@/features/exercises/contracts/schemas";
-import type { StructuredExerciseImport, StructuredExercisePayload } from "@/features/exercises/contracts/types";
 import { gradeStructuredSubmission } from "@/features/exercises/grading/grade-item";
+import { importToPayload } from "@/features/exercises/reading/__tests__/reading-test-helpers";
 import { buildReadingPaperModel } from "@/features/exercises/reading/presentation";
 
 const READING_DIR = join(process.cwd(), "content", "b1-preliminary", "reading");
@@ -16,41 +16,6 @@ const EXAMPLE_READING_PATH = join(
   "fixtures",
   "reading-test.example.json",
 );
-
-function importToPayload(data: StructuredExerciseImport): StructuredExercisePayload {
-  const partIds = new Map(data.parts.map((part, idx) => [part.partKey, `part-${idx + 1}`]));
-  return {
-    exerciseId: "test-exercise-id",
-    slug: data.slug,
-    title: data.title,
-    exerciseType: data.exerciseType,
-    instructions: data.instructions ?? null,
-    difficulty: data.difficulty ?? null,
-    settings: data.settings,
-    parts: data.parts.map((part) => ({
-      id: partIds.get(part.partKey)!,
-      partKey: part.partKey,
-      position: part.position,
-      title: part.title,
-      instructions: part.instructions ?? null,
-      stimulus: part.stimulus,
-      metadata: part.metadata,
-      audio: null,
-      stimulusImage: null,
-    })),
-    items: data.items.map((item, idx) => ({
-      id: `item-${idx + 1}`,
-      partId: partIds.get(item.partKey)!,
-      stableKey: item.stableKey,
-      position: item.position,
-      itemKind: item.itemKind,
-      prompt: item.prompt ?? null,
-      content: item.content,
-      sourceRef: item.sourceRef ?? null,
-      optionImages: {},
-    })),
-  };
-}
 
 describe("B1 Preliminary Reading Papers R01-R06", () => {
   const files = readdirSync(READING_DIR).filter((file) => file.endsWith(".json")).sort();

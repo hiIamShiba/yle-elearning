@@ -1,9 +1,12 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import type { ReadingPart5Model } from "@/features/exercises/reading/presentation";
 import { ReadingPartStepFooter } from "@/features/exercises/reading/ReadingSharedParts";
-import { focusElementIntoView } from "@/features/exercises/reading/useReadingQuestionCursor";
+import {
+  focusElementIntoView,
+  useReadingFocusTarget,
+} from "@/features/exercises/reading/useReadingQuestionCursor";
 import type { SavedTestResponse } from "@/features/exercises/test-runner/types";
 
 export function PartFiveMcCloze({
@@ -28,13 +31,7 @@ export function PartFiveMcCloze({
   onNextPart: () => void;
 }) {
   const firstChoiceRefs = useRef<Record<number, HTMLButtonElement | null>>({});
-  const lastSeqRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    if (!focusTarget || focusTarget.seq === lastSeqRef.current) return;
-    lastSeqRef.current = focusTarget.seq;
-    focusElementIntoView(firstChoiceRefs.current[focusTarget.questionNumber] ?? null);
-  }, [focusTarget]);
+  useReadingFocusTarget(focusTarget, firstChoiceRefs);
 
   return (
     <div className="space-y-6">
@@ -125,6 +122,14 @@ export function PartFiveMcCloze({
                         <span className="min-w-0 font-serif text-lg leading-snug">
                           {option.text}
                         </span>
+                        {isChecked && (
+                          <span
+                            aria-hidden="true"
+                            className="ml-auto shrink-0 font-sans text-base font-bold leading-snug"
+                          >
+                            ✓
+                          </span>
+                        )}
                       </button>
                     );
                   })}

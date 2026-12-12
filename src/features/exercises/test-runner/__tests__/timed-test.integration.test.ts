@@ -552,6 +552,32 @@ describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
       });
       expect(badFinal.error?.message).toContain("duplicate option in unique reading bank");
 
+      // Manual finalizeTimedAttempt with a conflicting duplicate returns accepted server answers and leaves the attempt open.
+      const manualConflict = await finalizeTimedAttempt(
+        admin,
+        {
+          attemptId,
+          userId: studentAId,
+          reason: "manual",
+          responses: [{ exerciseItemId: q17Id, optionId: "opt-f" }],
+        },
+        new Date(t0.getTime() + 76_000),
+      );
+      expect(manualConflict).toMatchObject({
+        ok: false,
+        conflict: true,
+        answers: expect.objectContaining({
+          [q16Id]: { optionId: "opt-f" },
+          [q17Id]: { optionId: "opt-d" },
+        }),
+      });
+      const { data: unsubmittedAttempt } = await admin
+        .from("attempts")
+        .select("submitted_at")
+        .eq("id", attemptId)
+        .single();
+      expect(unsubmittedAttempt?.submitted_at).toBeNull();
+
       // Legacy duplicate recovery: seed a duplicate in Q6 & Q7, then save Q1, replace Q7, and clear Q6.
       await admin.from("attempt_answers").upsert(
         [

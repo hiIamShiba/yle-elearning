@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { structuredExerciseImportSchema } from "@/features/exercises/contracts/schemas";
-import type { StructuredExerciseImport, StructuredExercisePayload } from "@/features/exercises/contracts/types";
+import type { StructuredExerciseImport } from "@/features/exercises/contracts/types";
 import { PartFiveMcCloze } from "@/features/exercises/reading/PartFiveMcCloze";
 import { PartFourGappedText } from "@/features/exercises/reading/PartFourGappedText";
 import { PartOneNotices } from "@/features/exercises/reading/PartOneNotices";
@@ -11,6 +11,7 @@ import { PartSixOpenCloze } from "@/features/exercises/reading/PartSixOpenCloze"
 import { PartThreeComprehension } from "@/features/exercises/reading/PartThreeComprehension";
 import { PartTwoMatching } from "@/features/exercises/reading/PartTwoMatching";
 import { ReadingPaperWorkspace } from "@/features/exercises/reading/ReadingPaperWorkspace";
+import { importToPayload } from "@/features/exercises/reading/__tests__/reading-test-helpers";
 import { buildReadingPaperModel } from "@/features/exercises/reading/presentation";
 
 function loadR01Model() {
@@ -18,39 +19,7 @@ function loadR01Model() {
     readFileSync(join(process.cwd(), "content", "b1-preliminary", "reading", "reading-test-01.json"), "utf8"),
   ) as unknown;
   const data = structuredExerciseImportSchema.parse(raw) as StructuredExerciseImport;
-  const partIds = new Map(data.parts.map((part, idx) => [part.partKey, `part-${idx + 1}`]));
-  const payload: StructuredExercisePayload = {
-    exerciseId: "r01-id",
-    slug: data.slug,
-    title: data.title,
-    exerciseType: data.exerciseType,
-    instructions: data.instructions ?? null,
-    difficulty: data.difficulty ?? null,
-    settings: data.settings,
-    parts: data.parts.map((part) => ({
-      id: partIds.get(part.partKey)!,
-      partKey: part.partKey,
-      position: part.position,
-      title: part.title,
-      instructions: part.instructions ?? null,
-      stimulus: part.stimulus,
-      metadata: part.metadata,
-      audio: null,
-      stimulusImage: null,
-    })),
-    items: data.items.map((item, idx) => ({
-      id: `item-${idx + 1}`,
-      partId: partIds.get(item.partKey)!,
-      stableKey: item.stableKey,
-      position: item.position,
-      itemKind: item.itemKind,
-      prompt: item.prompt ?? null,
-      content: item.content,
-      sourceRef: item.sourceRef ?? null,
-      optionImages: {},
-    })),
-  };
-  const model = buildReadingPaperModel(payload);
+  const model = buildReadingPaperModel(importToPayload(data, "r01-id"));
   if (!model) throw new Error("Expected R01 model");
   return model;
 }
@@ -160,10 +129,11 @@ describe("reading part components", () => {
     );
     expect(html).toContain("Choose a sentence for gap 17");
     expect(html).toContain("Used in 16");
+    expect(html).toContain("▸");
     expect(html).not.toContain("Sentence bank:");
   });
 
-  it("renders Part 5 with Question 21 through Question 26 radiogroups", () => {
+  it("renders Part 5 with Question 21 through Question 26 radiogroups and non-color checkmark", () => {
     const html = renderToStaticMarkup(
       <PartFiveMcCloze
         part={model.parts[4]}
@@ -180,6 +150,21 @@ describe("reading part components", () => {
       expect(html).toContain(`Question ${q}`);
     }
     expect(html).toContain("21 · common");
+    expect(html).toContain("✓");
+
+    const unselectedHtml = renderToStaticMarkup(
+      <PartFiveMcCloze
+        part={model.parts[4]}
+        responses={{}}
+        disabled={false}
+        hasPreviousPart={true}
+        hasNextPart={true}
+        onSelectOption={noop}
+        onPreviousPart={noop}
+        onNextPart={noop}
+      />,
+    );
+    expect(unselectedHtml).not.toContain("✓");
   });
 
   it("renders Part 6 with one-word instruction, multiword warning, and passage as last element", () => {

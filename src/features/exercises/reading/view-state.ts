@@ -1,43 +1,38 @@
+import { z } from "zod";
 import {
   isItemAnswered,
   type ReadingPaperModel,
 } from "@/features/exercises/reading/presentation";
 import type { SavedTestResponse } from "@/features/exercises/test-runner/types";
 
-export type PendingReviewTarget = {
-  partIndex: number;
-  questionNumber: number;
-};
+const pendingReviewTargetSchema = z.object({
+  partIndex: z.number().int().min(0).max(5),
+  questionNumber: z.number().int().positive(),
+});
 
-export type ReadingViewState = {
-  activePartIndex: number;
-  startedParts: boolean[];
-  cursors: number[];
-  activeGapByPart: Record<number, number>;
-  showingFinalReview: boolean;
-  pendingReviewTarget?: PendingReviewTarget | null;
-};
+const readingViewStateSchema = z.object({
+  activePartIndex: z.number().int().min(0).max(5),
+  startedParts: z.array(z.boolean()).length(6),
+  cursors: z.array(z.number().int().min(0)).length(6),
+  part4ActiveGap: z.number().int().positive(),
+  showingFinalReview: z.boolean(),
+  pendingReviewTarget: pendingReviewTargetSchema.nullable().optional(),
+});
 
-type ViewStoreEnvelope = {
-  __readingView: Record<string, ReadingViewState>;
-};
+const viewStoreEnvelopeSchema = z.object({
+  __readingView: z.record(z.string(), z.unknown()),
+});
 
-function isValidNumberArray(value: unknown, length: number): value is number[] {
-  return (
-    Array.isArray(value) &&
-    value.length === length &&
-    value.every((entry) => typeof entry === "number" && Number.isInteger(entry) && entry >= 0)
-  );
-}
+export type PendingReviewTarget = z.infer<typeof pendingReviewTargetSchema>;
+export type ReadingViewState = z.infer<typeof readingViewStateSchema>;
 
-function readEnvelope(): ViewStoreEnvelope | null {
+function readEnvelope(): Record<string, unknown> | null {
   if (typeof window === "undefined") return null;
   try {
     const raw = window.name;
     if (!raw || !raw.startsWith('{"__readingView":')) return null;
-    const parsed = JSON.parse(raw) as Partial<ViewStoreEnvelope>;
-    if (!parsed.__readingView || typeof parsed.__readingView !== "object") return null;
-    return { __readingView: parsed.__readingView };
+    const parsed = viewStoreEnvelopeSchema.safeParse(JSON.parse(raw));
+    return parsed.success ? parsed.data.__readingView : null;
   } catch {
     return null;
   }
@@ -46,40 +41,13 @@ function readEnvelope(): ViewStoreEnvelope | null {
 export function loadSavedReadingViewState(attemptId: string): ReadingViewState | null {
   try {
     const envelope = readEnvelope();
-    const parsed = envelope?.__readingView[attemptId];
-    if (!parsed) return null;
-    if (
-      typeof parsed.activePartIndex !== "number" ||
-      !Number.isInteger(parsed.activePartIndex) ||
-      parsed.activePartIndex < 0 ||
-      parsed.activePartIndex > 5 ||
-      !Array.isArray(parsed.startedParts) ||
-      parsed.startedParts.length !== 6 ||
-      !isValidNumberArray(parsed.cursors, 6)
-    ) {
-      return null;
-    }
-    const pendingTarget =
-      parsed.pendingReviewTarget &&
-      typeof parsed.pendingReviewTarget === "object" &&
-      typeof parsed.pendingReviewTarget.partIndex === "number" &&
-      typeof parsed.pendingReviewTarget.questionNumber === "number"
-        ? {
-            partIndex: parsed.pendingReviewTarget.partIndex,
-            questionNumber: parsed.pendingReviewTarget.questionNumber,
-          }
-        : null;
-
+    const rawEntry = envelope?.[attemptId];
+    if (!rawEntry) return null;
+    const parsed = readingViewStateSchema.safeParse(rawEntry);
+    if (!parsed.success) return null;
     return {
-      activePartIndex: parsed.activePartIndex,
-      startedParts: parsed.startedParts.map(Boolean),
-      cursors: parsed.cursors,
-      activeGapByPart:
-        parsed.activeGapByPart && typeof parsed.activeGapByPart === "object"
-          ? parsed.activeGapByPart
-          : {},
-      showingFinalReview: Boolean(parsed.showingFinalReview),
-      pendingReviewTarget: pendingTarget,
+      ...parsed.data,
+      pendingReviewTarget: parsed.data.pendingReviewTarget ?? null,
     };
   } catch {
     return null;
@@ -89,11 +57,11 @@ export function loadSavedReadingViewState(attemptId: string): ReadingViewState |
 export function saveReadingViewState(attemptId: string, state: ReadingViewState): void {
   if (typeof window === "undefined") return;
   try {
-    const existing = readEnvelope()?.__readingView ?? {};
+    const existing = readEnvelope() ?? {};
     const nextEntries = Object.entries({ ...existing, [attemptId]: state }).slice(-10);
     window.name = JSON.stringify({
       __readingView: Object.fromEntries(nextEntries),
-    } satisfies ViewStoreEnvelope);
+    });
   } catch {
     // Ignore serialization errors when window.name is unavailable.
   }
@@ -111,16 +79,15 @@ export function resolveInitialReadingViewState(
       const c = saved.cursors[idx] ?? 0;
       return Math.max(0, Math.min(part.items.length - 1, c));
     });
-    const savedGap = saved.activeGapByPart[3];
-    const validGap = model.parts[3].items.some((item) => item.questionNumber === savedGap)
-      ? savedGap!
+    const validGap = model.parts[3].items.some((item) => item.questionNumber === saved.part4ActiveGap)
+      ? saved.part4ActiveGap
       : defaultPart4Gap;
 
     return {
       activePartIndex: Math.max(0, Math.min(5, saved.activePartIndex)),
       startedParts: saved.startedParts.map(Boolean),
       cursors: normalizedCursors,
-      activeGapByPart: { 3: validGap },
+      part4ActiveGap: validGap,
       showingFinalReview: saved.showingFinalReview,
       pendingReviewTarget: saved.pendingReviewTarget ?? null,
     };
@@ -135,7 +102,7 @@ export function resolveInitialReadingViewState(
       activePartIndex: 0,
       startedParts: Array(6).fill(false),
       cursors: Array(6).fill(0),
-      activeGapByPart: { 3: defaultPart4Gap },
+      part4ActiveGap: defaultPart4Gap,
       showingFinalReview: false,
       pendingReviewTarget: null,
     };
@@ -151,7 +118,7 @@ export function resolveInitialReadingViewState(
       activePartIndex: 5,
       startedParts: Array(6).fill(true),
       cursors: Array(6).fill(0),
-      activeGapByPart: { 3: defaultPart4Gap },
+      part4ActiveGap: defaultPart4Gap,
       showingFinalReview: true,
       pendingReviewTarget: null,
     };
@@ -169,9 +136,7 @@ export function resolveInitialReadingViewState(
     activePartIndex: firstIncompletePartIndex,
     startedParts,
     cursors,
-    activeGapByPart: {
-      3: model.parts[3].items[part4GapIdx]?.questionNumber ?? defaultPart4Gap,
-    },
+    part4ActiveGap: model.parts[3].items[part4GapIdx]?.questionNumber ?? defaultPart4Gap,
     showingFinalReview: false,
     pendingReviewTarget: null,
   };

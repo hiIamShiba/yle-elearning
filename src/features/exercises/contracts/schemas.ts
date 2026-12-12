@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { validateReadingPaperPresentation } from "@/features/exercises/reading/presentation";
+import { validateReadingPaperPresentation } from "@/features/exercises/reading/validate-paper";
 import { EXERCISE_REGISTRY } from "@/features/exercises/registry";
 
 const titleSchema = z.string().trim().min(1).max(200);

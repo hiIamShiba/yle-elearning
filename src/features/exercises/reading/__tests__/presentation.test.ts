@@ -1,16 +1,20 @@
 import { describe, expect, it } from "vitest";
 import { structuredExerciseImportSchema } from "@/features/exercises/contracts/schemas";
-import type { StructuredExerciseImport, StructuredExercisePayload } from "@/features/exercises/contracts/types";
+import type { StructuredExerciseImport } from "@/features/exercises/contracts/types";
+import { importToPayload } from "@/features/exercises/reading/__tests__/reading-test-helpers";
 import {
   buildReadingPaperModel,
   getOtherOptionOwner,
-  getUniqueOptionOwners,
   hasMultiWordEntry,
   parsePassageGaps,
   stripTrailingSentenceBank,
   validateReadingPaperPresentation,
 } from "@/features/exercises/reading/presentation";
-import { resolveInitialReadingViewState } from "@/features/exercises/reading/view-state";
+import {
+  loadSavedReadingViewState,
+  resolveInitialReadingViewState,
+  saveReadingViewState,
+} from "@/features/exercises/reading/view-state";
 
 function makeSyntheticSixPartPaper(): StructuredExerciseImport {
   const extraOptions = ["D", "E", "F", "G", "H"].map((label) => ({
@@ -242,39 +246,8 @@ function makeSyntheticSixPartPaper(): StructuredExerciseImport {
   };
 }
 
-function toPayload(input: StructuredExerciseImport): StructuredExercisePayload {
-  const partIds = new Map(input.parts.map((part, idx) => [part.partKey, `p-${idx + 1}`]));
-  return {
-    exerciseId: "ex-1",
-    slug: input.slug,
-    title: input.title,
-    exerciseType: input.exerciseType,
-    instructions: input.instructions ?? null,
-    difficulty: input.difficulty ?? null,
-    settings: input.settings,
-    parts: input.parts.map((part) => ({
-      id: partIds.get(part.partKey)!,
-      partKey: part.partKey,
-      position: part.position,
-      title: part.title,
-      instructions: part.instructions ?? null,
-      stimulus: part.stimulus,
-      metadata: part.metadata,
-      audio: null,
-      stimulusImage: null,
-    })),
-    items: input.items.map((item, idx) => ({
-      id: `item-${idx + 1}`,
-      partId: partIds.get(item.partKey)!,
-      stableKey: item.stableKey,
-      position: item.position,
-      itemKind: item.itemKind,
-      prompt: item.prompt ?? null,
-      content: item.content,
-      sourceRef: item.sourceRef ?? null,
-      optionImages: {},
-    })),
-  };
+function toPayload(input: StructuredExerciseImport) {
+  return importToPayload(input, "ex-1");
 }
 
 describe("reading presentation adapter and validation", () => {
@@ -334,7 +307,6 @@ describe("reading presentation adapter and validation", () => {
     };
     expect(getOtherOptionOwner("opt-b", "q7", items, responses)).toBe(6);
     expect(getOtherOptionOwner("opt-b", "q6", items, responses)).toBeNull();
-    expect(getUniqueOptionOwners(items, responses).get("opt-b")).toEqual([6]);
 
     // Clearing or replacing releases immediately
     expect(getOtherOptionOwner("opt-b", "q7", items, { q6: {} })).toBeNull();
@@ -394,6 +366,69 @@ describe("reading presentation adapter and validation", () => {
     );
     expect(allDone.showingFinalReview).toBe(true);
     expect(allDone.startedParts.every(Boolean)).toBe(true);
+    expect(allDone.part4ActiveGap).toBe(4);
+  });
+
+  it("validates saved window.name view state with Zod and rejects malformed entries", () => {
+    const originalWindow = globalThis.window;
+    const mockWindow = { name: "" } as unknown as Window & typeof globalThis;
+    Object.defineProperty(globalThis, "window", {
+      value: mockWindow,
+      configurable: true,
+      writable: true,
+    });
+    try {
+      saveReadingViewState("att-valid", {
+        activePartIndex: 3,
+        startedParts: [true, true, true, true, false, false],
+        cursors: [0, 1, 2, 0, 0, 0],
+        part4ActiveGap: 18,
+        showingFinalReview: false,
+        pendingReviewTarget: { partIndex: 3, questionNumber: 18 },
+      });
+      expect(loadSavedReadingViewState("att-valid")).toEqual({
+        activePartIndex: 3,
+        startedParts: [true, true, true, true, false, false],
+        cursors: [0, 1, 2, 0, 0, 0],
+        part4ActiveGap: 18,
+        showingFinalReview: false,
+        pendingReviewTarget: { partIndex: 3, questionNumber: 18 },
+      });
+
+      mockWindow.name = JSON.stringify({
+        __readingView: {
+          "att-bad-part": {
+            activePartIndex: 9,
+            startedParts: [true, true, true, true, false, false],
+            cursors: [0, 0, 0, 0, 0, 0],
+            part4ActiveGap: 16,
+            showingFinalReview: false,
+          },
+          "att-bad-gap": {
+            activePartIndex: 3,
+            startedParts: [true, true, true, true, false, false],
+            cursors: [0, 0, 0, 0, 0, 0],
+            part4ActiveGap: 0,
+            showingFinalReview: false,
+          },
+        },
+      });
+      expect(loadSavedReadingViewState("att-bad-part")).toBeNull();
+      expect(loadSavedReadingViewState("att-bad-gap")).toBeNull();
+
+      mockWindow.name = '{"__readingView":not-json';
+      expect(loadSavedReadingViewState("att-valid")).toBeNull();
+    } finally {
+      if (originalWindow === undefined) {
+        Reflect.deleteProperty(globalThis, "window");
+      } else {
+        Object.defineProperty(globalThis, "window", {
+          value: originalWindow,
+          configurable: true,
+          writable: true,
+        });
+      }
+    }
   });
 
   it("rejects Part 2 unreachable answer keys and inconsistent item/bank options", () => {

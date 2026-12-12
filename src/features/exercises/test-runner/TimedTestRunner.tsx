@@ -206,6 +206,17 @@ export function TimedTestRunner({
 
   const activeAttempt = viewState.view === "active" ? viewState.attempt : null;
 
+  const applyConflictRecovery = useCallback(
+    (answers: Record<string, SavedTestResponse>, error: string) => {
+      touchedItemIdsRef.current = new Set(Object.keys(answers));
+      responsesRef.current = answers;
+      setResponses(answers);
+      setActionError(error);
+      setSaveStatus("idle");
+    },
+    [],
+  );
+
   const persistCurrentAnswers = useCallback(async (attemptId: string) => {
     if (saveInFlightRef.current) {
       setSaveStatus("pending");
@@ -227,11 +238,7 @@ export function TimedTestRunner({
 
         if (!saved.ok) {
           if (saved.conflict) {
-            touchedItemIdsRef.current = new Set(Object.keys(saved.answers));
-            responsesRef.current = saved.answers;
-            setResponses(saved.answers);
-            setActionError(saved.error);
-            setSaveStatus("idle");
+            applyConflictRecovery(saved.answers, saved.error);
           } else {
             setSaveStatus("error");
           }
@@ -259,7 +266,7 @@ export function TimedTestRunner({
     } finally {
       saveInFlightRef.current = false;
     }
-  }, []);
+  }, [applyConflictRecovery]);
 
   const handleFinalize = useCallback(
     async (attemptId: string, reason: "manual" | "expired") => {
@@ -281,7 +288,11 @@ export function TimedTestRunner({
               : undefined,
         });
         if (!res.ok) {
-          setActionError(res.error);
+          if (res.conflict) {
+            applyConflictRecovery(res.answers, res.error);
+          } else {
+            setActionError(res.error);
+          }
           finalizingRef.current = false;
           return;
         }
@@ -293,7 +304,7 @@ export function TimedTestRunner({
         setSubmitting(false);
       }
     },
-    [],
+    [applyConflictRecovery],
   );
 
   // Sync remaining timer against server deadline across reloads and background tabs.

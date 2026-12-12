@@ -43,4 +43,5 @@ export type SaveTimedAnswersResult =
 
 export type FinalizeTimedTestResult =
   | FinalizedTimedTestResult
-  | { ok: false; error: string };
+  | { ok: false; conflict: true; error: string; answers: Record<string, SavedTestResponse> }
+  | { ok: false; conflict?: false; error: string };
