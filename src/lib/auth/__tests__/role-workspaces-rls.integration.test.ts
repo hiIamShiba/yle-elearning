@@ -254,16 +254,27 @@ beforeAll(async () => {
 
 afterAll(async () => {
   if (!RUN || !db) return;
-  if (ids.reportA) await db.from("exercise_reports").delete().eq("id", ids.reportA);
-  if (ids.attemptAssigned) await db.from("attempts").delete().eq("id", ids.attemptAssigned);
-  if (ids.attemptIndependent) await db.from("attempts").delete().eq("id", ids.attemptIndependent);
-  if (ids.groupA) await db.from("classroom_groups").delete().eq("id", ids.groupA);
-  if (ids.exA) await db.from("exercises").delete().eq("id", ids.exA);
-  if (ids.exB) await db.from("exercises").delete().eq("id", ids.exB);
-  if (ids.courseA) await db.from("courses").delete().eq("id", ids.courseA);
-  if (ids.courseB) await db.from("courses").delete().eq("id", ids.courseB);
-  if (ids.createdSkill && ids.skillReading) await db.from("skills").delete().eq("id", ids.skillReading);
-  for (const uid of userIdsToDelete) await db.auth.admin.deleteUser(uid);
+  const failures: string[] = [];
+  const check = (label: string, error: { message: string } | null) => {
+    if (error) failures.push(`${label}: ${error.message}`);
+  };
+
+  if (ids.reportA) check("exercise_reports", (await db.from("exercise_reports").delete().eq("id", ids.reportA)).error);
+  if (ids.attemptAssigned) check("attemptAssigned", (await db.from("attempts").delete().eq("id", ids.attemptAssigned)).error);
+  if (ids.attemptIndependent) check("attemptIndependent", (await db.from("attempts").delete().eq("id", ids.attemptIndependent)).error);
+  if (ids.assignmentA) check("classroom_assignments", (await db.from("classroom_assignments").delete().eq("id", ids.assignmentA)).error);
+  if (ids.groupA) check("classroom_groups", (await db.from("classroom_groups").delete().eq("id", ids.groupA)).error);
+  if (ids.exA) check("exA", (await db.from("exercises").delete().eq("id", ids.exA)).error);
+  if (ids.exB) check("exB", (await db.from("exercises").delete().eq("id", ids.exB)).error);
+  if (ids.courseA) check("courseA", (await db.from("courses").delete().eq("id", ids.courseA)).error);
+  if (ids.courseB) check("courseB", (await db.from("courses").delete().eq("id", ids.courseB)).error);
+  if (ids.createdSkill && ids.skillReading) check("skills", (await db.from("skills").delete().eq("id", ids.skillReading)).error);
+  for (const uid of userIdsToDelete) {
+    check(`user:${uid}`, (await db.auth.admin.deleteUser(uid)).error);
+  }
+  if (failures.length) {
+    throw new Error(`role-workspaces-rls cleanup failed:\n${failures.join("\n")}`);
+  }
 }, 60_000);
 
 describe.skipIf(!RUN)("role workspaces & course-scoped RLS", () => {

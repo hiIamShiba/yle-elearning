@@ -41,6 +41,12 @@ describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
   let exerciseId = "";
   const itemIdsByKey = new Map<string, string>();
 
+  async function paperRevision(id: string) {
+    const { data, error } = await admin.from("exercises").select("content_revision").eq("id", id).single();
+    if (error) throw error;
+    return data.content_revision;
+  }
+
   beforeAll(async () => {
     const tRes = await admin.auth.admin.createUser({
       email: `e2e-int-t-${stamp}@example.com`,
@@ -136,7 +142,7 @@ describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
     const t0 = new Date("2026-11-28T10:00:00.000Z");
     const started = await startTimedAttempt(
       admin,
-      { userId: studentAId, exerciseId, durationMinutes: 10 },
+      { userId: studentAId, exerciseId, expectedRevision: await paperRevision(exerciseId), durationMinutes: 10 },
       t0,
     );
     expect(started.ok).toBe(true);
@@ -159,7 +165,7 @@ describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
     // Simulated page reload mid-test recovers saved answers and server deadline.
     const reloaded = await loadActiveTimedAttempt(
       admin,
-      { userId: studentAId, exerciseId },
+      { userId: studentAId, exerciseId, expectedRevision: await paperRevision(exerciseId) },
       new Date(t0.getTime() + 300_000),
     );
     expect(reloaded.status).toBe("active");
@@ -217,14 +223,6 @@ describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
   it("enforces RLS and cross-user isolation for active and expired timed attempts", async () => {
     const q1Id = itemIdsByKey.get("r-q1")!;
     const t0 = new Date("2026-11-28T11:00:00.000Z");
-    const started = await startTimedAttempt(
-      admin,
-      { userId: studentAId, exerciseId, durationMinutes: 5 },
-      t0,
-    );
-    if (!started.ok || started.state.status !== "active") throw new Error("Expected active start");
-    const attemptId = started.state.attempt.attemptId;
-
     const studentClient = createClient<Database>(url!, anonKey!, {
       auth: { persistSession: false, autoRefreshToken: false },
     });
@@ -233,6 +231,22 @@ describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
       password,
     });
     if (signIn.error) throw signIn.error;
+
+    // Check RLS before the unique active-attempt index could reject the same insert.
+    const timedInsert = await studentClient.from("attempts").insert({
+      user_id: studentAId,
+      exercise_id: exerciseId,
+      metadata: { runner: "timed_test" },
+    });
+    expect(timedInsert.error?.code).toBe("42501");
+
+    const started = await startTimedAttempt(
+      admin,
+      { userId: studentAId, exerciseId, expectedRevision: await paperRevision(exerciseId), durationMinutes: 5 },
+      t0,
+    );
+    if (!started.ok || started.state.status !== "active") throw new Error("Expected active start");
+    const attemptId = started.state.attempt.attemptId;
 
     // Student cannot tamper with timed_test attempt metadata or submitted_at directly via client SDK.
     const metaUpdate = await studentClient
@@ -247,6 +261,20 @@ describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
       .update({ submitted_at: new Date().toISOString() })
       .eq("id", attemptId);
     expect(colUpdate.error).not.toBeNull();
+
+    const legitAttemptInsert = await studentClient
+      .from("attempts")
+      .insert({
+        user_id: studentAId,
+        exercise_id: exerciseId,
+        metadata: { runner: "practice" },
+      })
+      .select("id")
+      .single();
+    expect(legitAttemptInsert.error).toBeNull();
+    if (legitAttemptInsert.data?.id) {
+      await admin.from("attempts").delete().eq("id", legitAttemptInsert.data.id);
+    }
 
     // Active timed_test attempts block direct authenticated and anon writes to attempt_answers.
     const activeDirectInsert = await studentClient.from("attempt_answers").insert({
@@ -308,7 +336,35 @@ describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
       { attemptId, userId: studentBId, responses: [{ exerciseItemId: q1Id, optionId: "opt-b" }] },
       t0,
     );
-    expect(stolenSave.ok).toBe(false);
+    const missingId = randomUUID();
+    const missingSave = await saveTimedAttemptAnswers(
+      admin,
+      { attemptId: missingId, userId: studentBId, responses: [{ exerciseItemId: q1Id, optionId: "opt-b" }] },
+      t0,
+    );
+    expect(missingSave).toMatchObject({ ok: false, superseded: true });
+    expect(stolenSave).toEqual(missingSave);
+
+    const stolenFinalize = await finalizeTimedAttempt(
+      admin,
+      { attemptId, userId: studentBId, reason: "manual" },
+      t0,
+    );
+    const missingFinalize = await finalizeTimedAttempt(
+      admin,
+      { attemptId: missingId, userId: studentBId, reason: "manual" },
+      t0,
+    );
+    expect(missingFinalize).toEqual(missingSave);
+    expect(stolenFinalize).toEqual(missingFinalize);
+
+    // A rejected save on an owned attempt must not trigger a destructive reload.
+    const invalidSave = await saveTimedAttemptAnswers(
+      admin,
+      { attemptId, userId: studentAId, responses: [{ exerciseItemId: randomUUID(), optionId: "opt-b" }] },
+      t0,
+    );
+    expect(invalidSave).toEqual({ ok: false, error: "Could not save your answers." });
 
     // Once real wall-clock deadline passes, RLS blocks direct client inserts into attempt_answers.
     await admin
@@ -325,6 +381,7 @@ describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
 
     // Clean up pending attempt via finalization.
     const autoFinalized = await loadActiveTimedAttempt(admin, {
+      expectedRevision: await paperRevision(exerciseId),
       userId: studentAId,
       exerciseId,
     });
@@ -383,7 +440,7 @@ describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
       const t0 = new Date("2026-11-28T12:00:00.000Z");
       const started = await startTimedAttempt(
         admin,
-        { userId: studentAId, exerciseId: r01ExerciseId, durationMinutes: 45 },
+        { userId: studentAId, exerciseId: r01ExerciseId, expectedRevision: await paperRevision(r01ExerciseId), durationMinutes: 45 },
         t0,
       );
       if (!started.ok || started.state.status !== "active") throw new Error("Expected active start");
@@ -418,7 +475,7 @@ describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
 
       const reloaded = await loadActiveTimedAttempt(
         admin,
-        { userId: studentAId, exerciseId: r01ExerciseId },
+        { userId: studentAId, exerciseId: r01ExerciseId, expectedRevision: await paperRevision(r01ExerciseId) },
         new Date(t0.getTime() + 35_000),
       );
       expect(reloaded.status).toBe("active");
@@ -675,7 +732,7 @@ describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
       const t0 = new Date("2026-11-28T13:00:00.000Z");
       const started = await startTimedAttempt(
         admin,
-        { userId: studentAId, exerciseId: genericId, durationMinutes: 20 },
+        { userId: studentAId, exerciseId: genericId, expectedRevision: await paperRevision(genericId), durationMinutes: 20 },
         t0,
       );
       if (!started.ok || started.state.status !== "active") throw new Error("Expected active start");
@@ -703,6 +760,243 @@ describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
       expect(finalized).toMatchObject({ ok: true, score: 2, maxScore: 2 });
     } finally {
       await admin.from("exercises").delete().eq("id", genericId);
+    }
+  });
+
+  it("recovers cleanly from content_revision bumps on active and expired-pending timed attempts", async () => {
+    const fixturePath = join(
+      process.cwd(),
+      "src",
+      "features",
+      "exercises",
+      "contracts",
+      "fixtures",
+      "reading-test.example.json",
+    );
+    const fixture = JSON.parse(readFileSync(fixturePath, "utf8")) as StructuredExerciseImport;
+    fixture.courseSlug = courseSlug;
+    fixture.slug = `int-superseded-${stamp}`;
+
+    const imported = await importExerciseDraft(admin, fixture, { id: teacherId, role: "teacher" });
+    const disposableId = imported.exerciseId;
+    await publishExercise(admin, disposableId, { id: teacherId, role: "teacher" });
+
+    try {
+      const { data: items } = await admin
+        .from("exercise_items")
+        .select("id, stable_key")
+        .eq("exercise_id", disposableId);
+      const q1Id = items!.find((i) => i.stable_key === "r-q1")!.id;
+
+      // 1. Active attempt becomes superseded when content_revision increases.
+      const t0 = new Date("2026-12-12T10:00:00.000Z");
+      const started1 = await startTimedAttempt(
+        admin,
+        { userId: studentAId, exerciseId: disposableId, expectedRevision: await paperRevision(disposableId), durationMinutes: 15 },
+        t0,
+      );
+      if (!started1.ok || started1.state.status !== "active") throw new Error("Expected active start");
+      const attempt1Id = started1.state.attempt.attemptId;
+
+      const saved1 = await saveTimedAttemptAnswers(
+        admin,
+        { attemptId: attempt1Id, userId: studentAId, responses: [{ exerciseItemId: q1Id, optionId: "opt-b" }] },
+        new Date(t0.getTime() + 5_000),
+      );
+      expect(saved1).toMatchObject({ ok: true, status: "saved" });
+
+      const previousRevision = await paperRevision(disposableId);
+      const bump1 = await admin
+        .from("exercises")
+        .update({ content_revision: previousRevision + 1, settings: { maxDurationMinutes: 30 } })
+        .eq("id", disposableId);
+      expect(bump1.error).toBeNull();
+
+      // Publication landed after the server validated the old 60-minute choice.
+      const startArgs = {
+        p_user_id: studentAId,
+        p_exercise_id: disposableId,
+        p_assignment_id: null as unknown as string,
+        p_duration_minutes: 60,
+      };
+      const raced = await admin.rpc("start_timed_attempt", {
+        ...startArgs,
+        p_expected_revision: previousRevision,
+      });
+      expect(raced.error).toBeNull();
+      expect(raced.data).toEqual({ status: "superseded" });
+      // Older callers must also respect the new cap during rollout.
+      const overLimit = await admin.rpc("start_timed_attempt", startArgs);
+      expect(overLimit.error?.message).toContain("invalid test duration");
+      const drafts = await admin.from("attempts").select("id").eq("exercise_id", disposableId);
+      expect(drafts.data).toEqual([{ id: attempt1Id }]);
+
+      const staleStart = await startTimedAttempt(
+        admin,
+        { userId: studentAId, exerciseId: disposableId, expectedRevision: previousRevision, durationMinutes: 15 },
+        new Date(t0.getTime() + 9_000),
+      );
+      expect(staleStart).toMatchObject({ ok: false, superseded: true });
+
+      const loadedSuperseded = await loadActiveTimedAttempt(
+        admin,
+        { userId: studentAId, exerciseId: disposableId, expectedRevision: await paperRevision(disposableId) },
+        new Date(t0.getTime() + 10_000),
+      );
+      expect(loadedSuperseded).toEqual({
+        status: "setup",
+        notice: expect.stringMatching(/updated/i),
+      });
+
+      const saveSuperseded = await saveTimedAttemptAnswers(
+        admin,
+        { attemptId: attempt1Id, userId: studentAId, responses: [{ exerciseItemId: q1Id, optionId: "opt-a" }] },
+        new Date(t0.getTime() + 11_000),
+      );
+      expect(saveSuperseded).toEqual({
+        ok: false,
+        superseded: true,
+        error: expect.stringMatching(/updated/i),
+      });
+
+      const finalizeSuperseded = await finalizeTimedAttempt(
+        admin,
+        { attemptId: attempt1Id, userId: studentAId, reason: "manual" },
+        new Date(t0.getTime() + 12_000),
+      );
+      expect(finalizeSuperseded).toEqual({
+        ok: false,
+        superseded: true,
+        error: expect.stringMatching(/updated/i),
+      });
+
+      // Even if commit_timed_attempt_finalization is called directly with matching item keys after an
+      // in-place revision bump, the RPC rejects it as superseded and leaves the attempt open.
+      const [{ data: itemsSnap }, { data: keysSnap }, { data: latestRow }] = await Promise.all([
+        admin.from("exercise_items").select("id, item_kind").eq("exercise_id", disposableId).order("position").order("id"),
+        admin.from("answer_keys").select("exercise_item_id, answer, scoring_config, exercise_items!inner(exercise_id)").eq("exercise_items.exercise_id", disposableId),
+        admin.from("attempt_answers").select("answered_at").eq("attempt_id", attempt1Id).order("answered_at", { ascending: false }).limit(1).maybeSingle(),
+      ]);
+      const keyMapSnap = new Map((keysSnap ?? []).map((k) => [k.exercise_item_id, k]));
+      const expectedSnap = (itemsSnap ?? []).map((i) => ({
+        id: i.id,
+        kind: i.item_kind,
+        answer: keyMapSnap.get(i.id)?.answer ?? null,
+        config: keyMapSnap.get(i.id)?.scoring_config ?? null,
+      }));
+      const commitSuperseded = await admin.rpc("commit_timed_attempt_finalization", {
+        p_attempt_id: attempt1Id,
+        p_user_id: studentAId,
+        p_expected: expectedSnap,
+        p_answers: [
+          { exercise_item_id: q1Id, response: { optionId: "opt-b" }, answered_at: t0.toISOString(), score: 1, is_correct: true },
+        ],
+        p_score: 1,
+        p_max_score: 3,
+        p_result: { ok: true, attemptId: attempt1Id, finalizationReason: "manual", score: 1, maxScore: 3, answeredCount: 1, unansweredCount: 2, items: [] },
+        p_finalization_reason: "manual",
+        p_expected_latest_save: latestRow?.answered_at ?? undefined,
+        p_now: new Date(t0.getTime() + 13_000).toISOString(),
+      });
+      expect(commitSuperseded.error).toBeNull();
+      expect(commitSuperseded.data).toEqual({ status: "superseded", attemptId: attempt1Id });
+      const { data: openAttempt1 } = await admin.from("attempts").select("submitted_at").eq("id", attempt1Id).single();
+      expect(openAttempt1?.submitted_at).toBeNull();
+
+      // Starting a new attempt deletes the obsolete unsubmitted attempt and creates a fresh one.
+      const restarted = await startTimedAttempt(
+        admin,
+        { userId: studentAId, exerciseId: disposableId, expectedRevision: await paperRevision(disposableId), durationMinutes: 15 },
+        new Date(t0.getTime() + 15_000),
+      );
+      expect(restarted.ok).toBe(true);
+      if (!restarted.ok || restarted.state.status !== "active") throw new Error("Expected fresh active start");
+      const attempt2Id = restarted.state.attempt.attemptId;
+      const staleResume = await loadActiveTimedAttempt(admin, {
+        userId: studentAId,
+        exerciseId: disposableId,
+        expectedRevision: previousRevision,
+      }, new Date(t0.getTime() + 16_000));
+      expect(staleResume.status).toBe("setup");
+      expect(attempt2Id).not.toBe(attempt1Id);
+
+      const { data: deletedOld } = await admin.from("attempts").select("id").eq("id", attempt1Id).maybeSingle();
+      expect(deletedOld).toBeNull();
+
+      const commitDeleted = await admin.rpc("commit_timed_attempt_finalization", {
+        p_attempt_id: attempt1Id,
+        p_user_id: studentAId,
+        p_expected: expectedSnap,
+        p_answers: [],
+        p_score: 0,
+        p_max_score: 3,
+        p_result: { ok: true, attemptId: attempt1Id, finalizationReason: "manual", score: 0, maxScore: 3, answeredCount: 0, unansweredCount: 3, items: [] },
+        p_finalization_reason: "manual",
+        p_now: new Date(t0.getTime() + 16_000).toISOString(),
+      });
+      expect(commitDeleted.error).toBeNull();
+      expect(commitDeleted.data).toEqual({ status: "attempt_unavailable", attemptId: attempt1Id });
+
+      const saveDeletedRpc = await admin.rpc("save_timed_attempt_answers", {
+        p_attempt_id: attempt1Id,
+        p_user_id: studentAId,
+        p_answers: [{ exerciseItemId: q1Id, response: { optionId: "opt-a" } }],
+        p_now: new Date(t0.getTime() + 16_000).toISOString(),
+      });
+      expect(saveDeletedRpc.error).toBeNull();
+      expect(saveDeletedRpc.data).toEqual({ status: "attempt_unavailable", attemptId: attempt1Id });
+
+      // The old tab can still be saving or ticking past its deadline after replacement.
+      const staleAttempt = { attemptId: attempt1Id, userId: studentAId };
+      expect(await saveTimedAttemptAnswers(admin, {
+        ...staleAttempt,
+        responses: [{ exerciseItemId: q1Id, optionId: "opt-a" }],
+      })).toMatchObject({ ok: false, superseded: true });
+      expect(await finalizeTimedAttempt(admin, {
+        ...staleAttempt,
+        reason: "expired",
+      })).toMatchObject({ ok: false, superseded: true });
+
+      // 2. Expired-pending obsolete attempt also recovers cleanly on restart after a second bump.
+      const { data: exMid } = await admin
+        .from("exercises")
+        .select("content_revision")
+        .eq("id", disposableId)
+        .single();
+      const bump2 = await admin
+        .from("exercises")
+        .update({ content_revision: (exMid?.content_revision ?? 2) + 1 })
+        .eq("id", disposableId);
+      expect(bump2.error).toBeNull();
+
+      const pastAttempt2Expiry = new Date(t0.getTime() + 30 * 60_000);
+      const restartedAfterExpiry = await startTimedAttempt(
+        admin,
+        { userId: studentAId, exerciseId: disposableId, expectedRevision: await paperRevision(disposableId), durationMinutes: 15 },
+        pastAttempt2Expiry,
+      );
+      expect(restartedAfterExpiry.ok).toBe(true);
+      if (!restartedAfterExpiry.ok || restartedAfterExpiry.state.status !== "active") {
+        throw new Error("Expected fresh active start after expired-pending supersede");
+      }
+      const attempt3Id = restartedAfterExpiry.state.attempt.attemptId;
+      expect(attempt3Id).not.toBe(attempt2Id);
+
+      const saveFresh = await saveTimedAttemptAnswers(
+        admin,
+        { attemptId: attempt3Id, userId: studentAId, responses: [{ exerciseItemId: q1Id, optionId: "opt-b" }] },
+        new Date(pastAttempt2Expiry.getTime() + 5_000),
+      );
+      expect(saveFresh).toMatchObject({ ok: true, status: "saved" });
+
+      const finalizedFresh = await finalizeTimedAttempt(
+        admin,
+        { attemptId: attempt3Id, userId: studentAId, reason: "manual" },
+        new Date(pastAttempt2Expiry.getTime() + 10_000),
+      );
+      expect(finalizedFresh).toMatchObject({ ok: true, attemptId: attempt3Id, score: 1, maxScore: 3 });
+    } finally {
+      await admin.from("exercises").delete().eq("id", disposableId);
     }
   });
 });

@@ -17,6 +17,7 @@ import { createPlaybackUrl } from "@/lib/media/actions";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 
 const startSchema = z.object({
+  expectedRevision: z.number().int().positive(),
   exerciseId: z.uuid(),
   assignmentId: z.uuid().nullable().optional(),
   durationMinutes: z.number().int().min(1).max(180).nullable(),
@@ -48,6 +49,7 @@ export async function startTimedTestAction(input: unknown): Promise<StartTimedTe
 
   const admin = getSupabaseAdminClient();
   const result = await startTimedAttempt(admin, {
+    expectedRevision: parsed.data.expectedRevision,
     userId: user.id,
     exerciseId: parsed.data.exerciseId,
     assignmentId: parsed.data.assignmentId ?? null,

@@ -49,6 +49,26 @@ export function isB1ReadingPaperPayload(payload: StructuredExercisePayload): boo
   });
 }
 
+/** Matches `public.is_unique_option_reading_part` so generic matching parts enforce the same rule client-side. */
+export function isUniqueOptionReadingPart(
+  payload: StructuredExercisePayload,
+  part: StructuredExercisePartPayload,
+): boolean {
+  if (payload.exerciseType !== "reading_test") return false;
+  if (part.metadata?.uniqueOptions === false) return false;
+  if (part.metadata?.uniqueOptions === true) return true;
+  if (payload.settings.readingLayout === "generic") return false;
+  if (part.position !== 2 && part.position !== 4) return false;
+
+  const hasMatchingInPart = payload.items.some(
+    (item) => item.partId === part.id && item.content.kind === "matching",
+  );
+  if (!hasMatchingInPart) return false;
+
+  if (payload.settings.readingLayout === "b1_six_part") return true;
+  return isB1ReadingPaperPayload(payload);
+}
+
 export function buildReadingPaperModel(payload: StructuredExercisePayload): ReadingPaperModel | null {
   if (!isB1ReadingPaperPayload(payload)) {
     return null;

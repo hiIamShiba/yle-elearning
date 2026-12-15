@@ -20,6 +20,13 @@ import type { getSupabaseAdminClient } from "@/lib/supabase/admin";
 
 type AdminClient = ReturnType<typeof getSupabaseAdminClient>;
 
+const EXERCISE_UPDATED_NOTICE = "This exercise was updated after your attempt started. Start a new attempt.";
+const unavailableAttempt = {
+  ok: false,
+  superseded: true,
+  error: "Attempt unavailable. Reloading the current test.",
+} as const;
+
 const rpcAnswersSchema = z.array(
   z.object({
     exerciseItemId: z.string(),
@@ -51,10 +58,11 @@ async function readFinalizedReceipt(
 ): Promise<FinalizedTimedTestResult | null> {
   const { data, error } = await admin
     .from("exercise_submission_receipts")
-    .select("user_id, result")
+    .select("result")
     .eq("submission_id", attemptId)
+    .eq("user_id", userId)
     .maybeSingle();
-  if (error || !data || data.user_id !== userId) return null;
+  if (error || !data) return null;
   const { data: attempt } = await admin
     .from("attempts")
     .select("review_unlocked")
@@ -64,9 +72,22 @@ async function readFinalizedReceipt(
   return data.result as unknown as FinalizedTimedTestResult;
 }
 
+// Publication can race the initial paper read or the start RPC. Check the
+// version actually assigned to the attempt before exposing it to the runner.
+async function checkAttemptRevision(admin: AdminClient, attemptId: string, userId: string, revision: number) {
+  const { data, error } = await admin
+    .from("attempts")
+    .select("exercise_version")
+    .eq("id", attemptId)
+    .eq("user_id", userId)
+    .maybeSingle();
+  if (error) return "error";
+  return data?.exercise_version === revision ? "current" : "superseded";
+}
+
 export async function loadActiveTimedAttempt(
   admin: AdminClient,
-  args: { userId: string; exerciseId: string; assignmentId?: string | null },
+  args: { userId: string; exerciseId: string; expectedRevision: number; assignmentId?: string | null },
   nowOverride?: Date,
 ): Promise<TimedTestInitialState> {
   const nowIso = nowOverride?.toISOString() ?? null;
@@ -84,6 +105,9 @@ export async function loadActiveTimedAttempt(
   const payload = data as Record<string, unknown>;
   if (payload.status === "none") {
     return { status: "setup" };
+  }
+  if (payload.status === "superseded") {
+    return { status: "setup", notice: EXERCISE_UPDATED_NOTICE };
   }
 
   const attemptId = String(payload.attemptId ?? "");
@@ -104,6 +128,11 @@ export async function loadActiveTimedAttempt(
   }
 
   if (payload.status === "active" && attemptId) {
+    const revision = await checkAttemptRevision(admin, attemptId, args.userId, args.expectedRevision);
+    if (revision === "error") return { status: "setup", notice: "Could not resume the test. Please try again." };
+    if (revision === "superseded") {
+      return { status: "setup", notice: "This test has changed. Start again to load the latest questions." };
+    }
     const attempt: ActiveTimedAttempt = {
       attemptId,
       startedAt: String(payload.startedAt),
@@ -125,12 +154,13 @@ export async function startTimedAttempt(
     exerciseId: string;
     assignmentId?: string | null;
     durationMinutes: number | null;
+    expectedRevision: number;
   },
   nowOverride?: Date,
 ): Promise<StartTimedTestResult> {
   const { data: exercise, error: exerciseError } = await admin
     .from("exercises")
-    .select("id, course_id, exercise_type, settings, is_published")
+    .select("id, course_id, exercise_type, settings, is_published, content_revision")
     .eq("id", args.exerciseId)
     .maybeSingle();
 
@@ -155,6 +185,10 @@ export async function startTimedAttempt(
     return { ok: false, error: "You are not enrolled in this course." };
   }
 
+  if (exercise.content_revision !== args.expectedRevision) {
+    return { ok: false, superseded: true, error: EXERCISE_UPDATED_NOTICE };
+  }
+
   if (args.durationMinutes !== null) {
     const settings =
       exercise.settings && typeof exercise.settings === "object" && !Array.isArray(exercise.settings)
@@ -169,6 +203,7 @@ export async function startTimedAttempt(
 
   const nowIso = nowOverride?.toISOString() ?? null;
   const { data, error } = await admin.rpc("start_timed_attempt", {
+    p_expected_revision: args.expectedRevision,
     p_user_id: args.userId,
     p_exercise_id: args.exerciseId,
     p_assignment_id: args.assignmentId ?? (null as unknown as string),
@@ -181,9 +216,18 @@ export async function startTimedAttempt(
   }
 
   const payload = data as Record<string, unknown>;
+  if (payload.status === "superseded") {
+    return { ok: false, superseded: true, error: EXERCISE_UPDATED_NOTICE };
+  }
   const attemptId = String(payload.attemptId ?? "");
   if (!attemptId) {
     return { ok: false, error: "Could not start the test." };
+  }
+
+  const revision = await checkAttemptRevision(admin, attemptId, args.userId, args.expectedRevision);
+  if (revision === "error") return { ok: false, error: "Could not start the test. Please try again." };
+  if (revision === "superseded") {
+    return { ok: false, superseded: true, error: EXERCISE_UPDATED_NOTICE };
   }
 
   if (payload.status === "expired_pending") {
@@ -237,11 +281,20 @@ export async function saveTimedAttemptAnswers(
     ...(nowIso ? { p_now: nowIso } : {}),
   });
 
-  if (error || !data || typeof data !== "object" || Array.isArray(data)) {
+  const result = data && typeof data === "object" && !Array.isArray(data) ? data : null;
+  if (error || !result || result.status === "attempt_unavailable") {
+    // The service-only RPC rejects foreign attempts but reports deleted ones.
+    // Use the same owner-scoped lookup for both, without delaying successful saves.
+    const { data: owned, error: lookupError } = await admin
+      .from("attempts")
+      .select("id")
+      .eq("id", args.attemptId)
+      .eq("user_id", args.userId)
+      .maybeSingle();
+    if (!lookupError && !owned) return unavailableAttempt;
     return { ok: false, error: "Could not save your answers." };
   }
 
-  const result = data as Record<string, unknown>;
   if (result.status === "already_finalized") {
     const receipt = await readFinalizedReceipt(admin, args.attemptId, args.userId);
     if (receipt) {
@@ -252,6 +305,10 @@ export async function saveTimedAttemptAnswers(
 
   if (result.status === "expired") {
     return { ok: true, status: "expired" };
+  }
+
+  if (result.status === "superseded") {
+    return { ok: false, superseded: true, error: EXERCISE_UPDATED_NOTICE };
   }
 
   if (result.status === "conflict") {
@@ -284,13 +341,15 @@ export async function finalizeTimedAttempt(
 
   const { data: attemptRow, error: attemptError } = await admin
     .from("attempts")
-    .select("id, user_id, exercise_id, course_id, assignment_id, started_at, expires_at, submitted_at, exercise_version, metadata")
+    .select("id, exercise_id, course_id, assignment_id, started_at, expires_at, submitted_at, exercise_version, metadata")
     .eq("id", args.attemptId)
+    .eq("user_id", args.userId)
     .maybeSingle();
 
-  if (attemptError || !attemptRow || attemptRow.user_id !== args.userId) {
+  if (attemptError) {
     return { ok: false, error: "Attempt unavailable." };
   }
+  if (!attemptRow) return unavailableAttempt;
 
   const meta =
     attemptRow.metadata && typeof attemptRow.metadata === "object" && !Array.isArray(attemptRow.metadata)
@@ -309,8 +368,8 @@ export async function finalizeTimedAttempt(
   if (!exMeta || !exMeta.is_published || !exMeta.course_id) {
     return { ok: false, error: "Exercise unavailable." };
   }
-  if (attemptRow.exercise_version && exMeta.content_revision !== attemptRow.exercise_version) {
-    return { ok: false, error: "This exercise was updated after your attempt started. Start a new attempt." };
+  if (attemptRow.exercise_version !== null && exMeta.content_revision !== attemptRow.exercise_version) {
+    return { ok: false, superseded: true, error: EXERCISE_UPDATED_NOTICE };
   }
 
   const { data: enrollment } = await admin
@@ -490,7 +549,14 @@ export async function finalizeTimedAttempt(
       ...(nowIso ? { p_now: nowIso } : {}),
     });
 
-    if (!commitError && committed) {
+    if (!commitError && committed && typeof committed === "object" && !Array.isArray(committed)) {
+      const committedObj = committed as Record<string, unknown>;
+      if (committedObj.status === "superseded") {
+        return { ok: false, superseded: true, error: EXERCISE_UPDATED_NOTICE };
+      }
+      if (committedObj.status === "attempt_unavailable") {
+        return unavailableAttempt;
+      }
       return committed as unknown as FinalizedTimedTestResult;
     }
 

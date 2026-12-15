@@ -8,6 +8,7 @@ import type {
   StructuredExercisePayload,
 } from "@/features/exercises/contracts/types";
 import {
+  computeServerClockOffsetMs,
   formatRemainingTime,
   MIN_TEST_DURATION_MINUTES,
   resolveDefaultDurationMinutes,
@@ -17,7 +18,11 @@ import {
   type TimerMilestone,
 } from "@/features/exercises/test-runner/constants";
 import { ReadingPaperWorkspace } from "@/features/exercises/reading/ReadingPaperWorkspace";
-import { buildReadingPaperModel } from "@/features/exercises/reading/presentation";
+import {
+  buildReadingPaperModel,
+  getOtherOptionOwner,
+  isUniqueOptionReadingPart,
+} from "@/features/exercises/reading/presentation";
 import { PartAudioPlayer } from "@/features/exercises/test-runner/PartAudioPlayer";
 import {
   finalizeTimedTestAction,
@@ -25,6 +30,10 @@ import {
   saveTimedTestAnswersAction,
   startTimedTestAction,
 } from "@/features/exercises/test-runner/actions";
+import {
+  createTimedSyncCoordinator,
+  type TimedSaveStatus,
+} from "@/features/exercises/test-runner/sync-coordinator";
 import type {
   ActiveTimedAttempt,
   FinalizedTimedTestResult,
@@ -33,6 +42,7 @@ import type {
 } from "@/features/exercises/test-runner/types";
 
 type TimedTestRunnerProps = {
+  paperRevision: number;
   payload: StructuredExercisePayload;
   initialState: TimedTestInitialState;
   assignmentId?: string | null;
@@ -40,6 +50,7 @@ type TimedTestRunnerProps = {
 };
 
 type RunnerViewState =
+  | { view: "reloading" }
   | { view: "setup" }
   | { view: "active"; attempt: ActiveTimedAttempt }
   | { view: "result"; result: FinalizedTimedTestResult };
@@ -136,6 +147,7 @@ function PartStimulusView({ part }: { part: StructuredExercisePartPayload }) {
 }
 
 export function TimedTestRunner({
+  paperRevision,
   payload,
   initialState,
   assignmentId = null,
@@ -159,13 +171,16 @@ export function TimedTestRunner({
   const [timingMode, setTimingMode] = useState<"timed" | "untimed">("timed");
   const [durationInput, setDurationInput] = useState<string>(String(defaultDurationMinutes));
   const [setupError, setSetupError] = useState<string | null>(null);
+  const [setupNotice, setSetupNotice] = useState<string | null>(() =>
+    initialState.status === "setup" ? (initialState.notice ?? null) : null,
+  );
   const [starting, setStarting] = useState(false);
 
   const [activePartId, setActivePartId] = useState<string>(payload.parts[0]?.id ?? "");
   const [responses, setResponses] = useState<Record<string, SavedTestResponse>>(() =>
     initialState.status === "active" ? initialState.attempt.answers : {},
   );
-  const [saveStatus, setSaveStatus] = useState<"idle" | "pending" | "saving" | "saved" | "error">("idle");
+  const [saveStatus, setSaveStatus] = useState<TimedSaveStatus>("idle");
   const [actionError, setActionError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -174,10 +189,9 @@ export function TimedTestRunner({
   );
   const [announcement, setAnnouncement] = useState<string | null>(null);
   const announcedMilestoneRef = useRef<TimerMilestone | null>(null);
-  const finalizingRef = useRef(false);
   const autosaveTimerRef = useRef<number | null>(null);
   const editRevisionRef = useRef(0);
-  const saveInFlightRef = useRef(false);
+  const clockOffsetMsRef = useRef(0);
   const touchedItemIdsRef = useRef<Set<string>>(
     new Set(initialState.status === "active" ? Object.keys(initialState.attempt.answers) : []),
   );
@@ -193,6 +207,11 @@ export function TimedTestRunner({
     [payload.items],
   );
 
+  const questionNumberByItemId = useMemo(
+    () => new Map(gradableItems.map((item, idx) => [item.id, idx + 1])),
+    [gradableItems],
+  );
+
   const activePart = useMemo(
     () => payload.parts.find((part) => part.id === activePartId) ?? payload.parts[0],
     [payload.parts, activePartId],
@@ -204,7 +223,32 @@ export function TimedTestRunner({
     [gradableItems, activePart?.id],
   );
 
+  const numberedMatchingQuestions = useMemo(
+    () =>
+      partQuestions.filter((item) => item.content.kind === "matching").map((item) => ({
+        itemId: item.id,
+        questionNumber: questionNumberByItemId.get(item.id) ?? 0,
+      })),
+    [partQuestions, questionNumberByItemId],
+  );
+
+  const enforceUniqueActivePart = useMemo(
+    () => {
+      if (!activePart) return false;
+      if (payload.exerciseType === "listening_test") return activePart.metadata?.uniqueOptions === true;
+      return isUniqueOptionReadingPart(payload, activePart);
+    },
+    [payload, activePart],
+  );
+
   const activeAttempt = viewState.view === "active" ? viewState.attempt : null;
+
+  const clearAutosaveTimer = useCallback(() => {
+    if (autosaveTimerRef.current !== null) {
+      window.clearTimeout(autosaveTimerRef.current);
+      autosaveTimerRef.current = null;
+    }
+  }, []);
 
   const applyConflictRecovery = useCallback(
     (answers: Record<string, SavedTestResponse>, error: string) => {
@@ -217,104 +261,59 @@ export function TimedTestRunner({
     [],
   );
 
-  const persistCurrentAnswers = useCallback(async (attemptId: string) => {
-    if (saveInFlightRef.current) {
-      setSaveStatus("pending");
-      return;
-    }
+  const [syncCoordinator] = useState(() => createTimedSyncCoordinator());
 
-    saveInFlightRef.current = true;
-    try {
-      while (true) {
-        const snapshotRevision = editRevisionRef.current;
-        const entries = toResponsePayload(responsesRef.current, touchedItemIdsRef.current);
-        if (!entries.length) return;
-
-        setSaveStatus("saving");
-        const saved = await saveTimedTestAnswersAction({
-          attemptId,
-          responses: entries,
-        });
-
-        if (!saved.ok) {
-          if (saved.conflict) {
-            applyConflictRecovery(saved.answers, saved.error);
-          } else {
-            setSaveStatus("error");
-          }
-          return;
-        }
-
-        if (saved.status === "already_finalized") {
-          setViewState({ view: "result", result: saved.result });
-          return;
-        }
-
-        if (saved.status === "expired") {
-          setSaveStatus("idle");
-          return;
-        }
-
-        if (editRevisionRef.current === snapshotRevision) {
-          setSaveStatus("saved");
-          return;
-        }
-        setSaveStatus("pending");
-      }
-    } catch {
-      setSaveStatus("error");
-    } finally {
-      saveInFlightRef.current = false;
-    }
-  }, [applyConflictRecovery]);
-
-  const handleFinalize = useCallback(
-    async (attemptId: string, reason: "manual" | "expired") => {
-      if (finalizingRef.current) return;
-      finalizingRef.current = true;
-      if (autosaveTimerRef.current !== null) {
-        window.clearTimeout(autosaveTimerRef.current);
-        autosaveTimerRef.current = null;
-      }
-      setSubmitting(true);
+  const resetToSetup = useCallback(
+    () => {
+      syncCoordinator.bumpSession();
+      clearAutosaveTimer();
+      announcedMilestoneRef.current = null;
+      touchedItemIdsRef.current = new Set();
+      responsesRef.current = {};
+      clockOffsetMsRef.current = 0;
+      setAnnouncement(null);
+      setResponses({});
+      setSaveStatus("idle");
       setActionError(null);
-      try {
-        const res = await finalizeTimedTestAction({
-          attemptId,
-          reason,
-          responses:
-            reason === "manual"
-              ? toResponsePayload(responsesRef.current, touchedItemIdsRef.current)
-              : undefined,
-        });
-        if (!res.ok) {
-          if (res.conflict) {
-            applyConflictRecovery(res.answers, res.error);
-          } else {
-            setActionError(res.error);
-          }
-          finalizingRef.current = false;
-          return;
-        }
-        setViewState({ view: "result", result: res });
-      } catch {
-        setActionError("Could not finalize your test. Please try again.");
-        finalizingRef.current = false;
-      } finally {
-        setSubmitting(false);
-      }
+      setSetupError(null);
+      setSetupNotice(null);
+      setViewState({ view: "setup" });
     },
-    [applyConflictRecovery],
+    [clearAutosaveTimer, syncCoordinator],
   );
 
-  // Sync remaining timer against server deadline across reloads and background tabs.
+  const reloadPaper = useCallback(() => {
+    clearAutosaveTimer();
+    setViewState({ view: "reloading" });
+    window.location.reload();
+  }, [clearAutosaveTimer]);
+
+  useEffect(() => {
+    syncCoordinator.setDeps({
+      getEditRevision: () => editRevisionRef.current,
+      getPayloadEntries: () => toResponsePayload(responsesRef.current, touchedItemIdsRef.current),
+      clearAutosaveTimer,
+      save: saveTimedTestAnswersAction,
+      finalize: finalizeTimedTestAction,
+      onSaveStatus: setSaveStatus,
+      onSubmittingChange: setSubmitting,
+      onActionError: setActionError,
+      onConflict: applyConflictRecovery,
+      onSuperseded: reloadPaper,
+      onResult: (result) => setViewState({ view: "result", result }),
+    });
+  }, [applyConflictRecovery, clearAutosaveTimer, reloadPaper, syncCoordinator]);
+
+  // Sync remaining timer against server deadline across reloads, background tabs, and client clock skew.
   useEffect(() => {
     if (!activeAttempt?.expiresAt) return;
     const deadlineMs = Date.parse(activeAttempt.expiresAt);
     if (Number.isNaN(deadlineMs)) return;
 
+    clockOffsetMsRef.current = computeServerClockOffsetMs(activeAttempt.serverNow, Date.now());
+
     const tick = () => {
-      const current = Date.now();
+      const current = Date.now() + clockOffsetMsRef.current;
       setNowMs(current);
       const remainingSec = Math.ceil((deadlineMs - current) / 1000);
       const milestone = resolveTimerMilestoneAnnouncement(remainingSec);
@@ -323,7 +322,7 @@ export function TimedTestRunner({
         setAnnouncement(milestone.message);
       }
       if (current >= deadlineMs) {
-        void handleFinalize(activeAttempt.attemptId, "expired");
+        void syncCoordinator.finalize(activeAttempt.attemptId, "expired");
       }
     };
 
@@ -339,22 +338,21 @@ export function TimedTestRunner({
       window.clearInterval(interval);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [activeAttempt?.attemptId, activeAttempt?.expiresAt, handleFinalize]);
+  }, [activeAttempt?.attemptId, activeAttempt?.expiresAt, activeAttempt?.serverNow, syncCoordinator]);
 
   useEffect(() => {
     return () => {
-      if (autosaveTimerRef.current !== null) {
-        window.clearTimeout(autosaveTimerRef.current);
-      }
+      syncCoordinator.bumpSession();
+      clearAutosaveTimer();
     };
-  }, []);
+  }, [clearAutosaveTimer, syncCoordinator]);
 
   function scheduleAutosave(attemptId: string) {
     if (autosaveTimerRef.current !== null) {
       window.clearTimeout(autosaveTimerRef.current);
     }
     autosaveTimerRef.current = window.setTimeout(() => {
-      void persistCurrentAnswers(attemptId);
+      void syncCoordinator.persist(attemptId);
     }, 350);
   }
 
@@ -378,7 +376,7 @@ export function TimedTestRunner({
       window.clearTimeout(autosaveTimerRef.current);
       autosaveTimerRef.current = null;
     }
-    void persistCurrentAnswers(attemptId);
+    void syncCoordinator.persist(attemptId);
   }
 
   function handleSelectPart(nextPartId: string) {
@@ -392,6 +390,7 @@ export function TimedTestRunner({
   async function handleStartTest(event: React.FormEvent) {
     event.preventDefault();
     setSetupError(null);
+    setSetupNotice(null);
 
     let chosenDuration: number | null = null;
     if (timingMode === "timed") {
@@ -409,25 +408,33 @@ export function TimedTestRunner({
     }
 
     setStarting(true);
-    finalizingRef.current = false;
+    syncCoordinator.bumpSession();
     announcedMilestoneRef.current = null;
     setAnnouncement(null);
     setActionError(null);
     try {
       const started = await startTimedTestAction({
+        expectedRevision: paperRevision,
         exerciseId: payload.exerciseId,
         assignmentId,
         durationMinutes: chosenDuration,
       });
       if (!started.ok) {
+        if (started.superseded) return reloadPaper();
         setSetupError(started.error);
         return;
       }
       if (started.state.status === "expired_finalized") {
+        syncCoordinator.bumpSession();
         setViewState({ view: "result", result: started.state.result });
         return;
       }
       if (started.state.status === "active") {
+        syncCoordinator.bumpSession();
+        clockOffsetMsRef.current = computeServerClockOffsetMs(
+          started.state.attempt.serverNow,
+          Date.now(),
+        );
         touchedItemIdsRef.current = new Set(Object.keys(started.state.attempt.answers));
         setResponses(started.state.attempt.answers);
         responsesRef.current = started.state.attempt.answers;
@@ -439,6 +446,10 @@ export function TimedTestRunner({
     } finally {
       setStarting(false);
     }
+  }
+
+  if (viewState.view === "reloading") {
+    return <p role="status">Loading the latest test…</p>;
   }
 
   if (viewState.view === "setup") {
@@ -536,6 +547,15 @@ export function TimedTestRunner({
               </label>
             </fieldset>
 
+            {setupNotice && (
+              <p
+                role="status"
+                className="rounded-lg border border-primary/40 bg-primary/10 p-3 text-sm text-foreground"
+              >
+                {setupNotice}
+              </p>
+            )}
+
             {setupError && (
               <p role="alert" className="rounded-lg bg-destructive/10 p-3 text-sm text-destructive">
                 {setupError}
@@ -591,17 +611,7 @@ export function TimedTestRunner({
             <Button
               type="button"
               variant="outline"
-              onClick={() => {
-                finalizingRef.current = false;
-                announcedMilestoneRef.current = null;
-                touchedItemIdsRef.current = new Set();
-                setAnnouncement(null);
-                setResponses({});
-                responsesRef.current = {};
-                setSaveStatus("idle");
-                setActionError(null);
-                setViewState({ view: "setup" });
-              }}
+              onClick={resetToSetup}
             >
               Start a new test
             </Button>
@@ -688,8 +698,8 @@ export function TimedTestRunner({
         submitting={submitting}
         onUpdateAnswer={updateAnswer}
         onFlushSave={() => flushAutosave(activeAttempt.attemptId)}
-        onRetrySave={() => void persistCurrentAnswers(activeAttempt.attemptId)}
-        onSubmit={() => void handleFinalize(activeAttempt.attemptId, "manual")}
+        onRetrySave={() => flushAutosave(activeAttempt.attemptId)}
+        onSubmit={() => void syncCoordinator.finalize(activeAttempt.attemptId, "manual")}
       />
     );
   }
@@ -708,6 +718,17 @@ export function TimedTestRunner({
                   ? "Auto-save failed — answers stay queued locally"
                   : "Answers auto-save when switching parts"}
           </p>
+          {saveStatus === "error" && activeAttempt && (
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              disabled={submitting}
+              onClick={() => flushAutosave(activeAttempt.attemptId)}
+            >
+              Retry save
+            </Button>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
@@ -730,7 +751,7 @@ export function TimedTestRunner({
             disabled={submitting}
             onClick={() => {
               if (activeAttempt) {
-                void handleFinalize(activeAttempt.attemptId, "manual");
+                void syncCoordinator.finalize(activeAttempt.attemptId, "manual");
               }
             }}
           >
@@ -878,12 +899,19 @@ export function TimedTestRunner({
                         className="w-full rounded-lg border border-input bg-card px-3 py-2 text-sm"
                       >
                         <option value="">Select matching option…</option>
-                        {options.map((opt) => (
-                          <option key={opt.id} value={opt.id}>
-                            {opt.label}
-                            {opt.text ? ` — ${opt.text.slice(0, 90)}` : ""}
-                          </option>
-                        ))}
+                        {options.map((opt) => {
+                          const ownerNum = enforceUniqueActivePart
+                            ? getOtherOptionOwner(opt.id, item.id, numberedMatchingQuestions, responses)
+                            : null;
+                          const disabledByUnique = ownerNum !== null && selected !== opt.id;
+                          return (
+                            <option key={opt.id} value={opt.id} disabled={disabledByUnique}>
+                              {opt.label}
+                              {opt.text ? ` — ${opt.text.slice(0, 90)}` : ""}
+                              {disabledByUnique ? ` (Used in Q${ownerNum})` : ""}
+                            </option>
+                          );
+                        })}
                       </select>
                     </label>
                   </div>
@@ -959,7 +987,7 @@ export function TimedTestRunner({
               disabled={submitting}
               onClick={() => {
                 if (activeAttempt) {
-                  void handleFinalize(activeAttempt.attemptId, "manual");
+                  void syncCoordinator.finalize(activeAttempt.attemptId, "manual");
                 }
               }}
             >

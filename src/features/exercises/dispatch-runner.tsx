@@ -140,12 +140,14 @@ export async function renderExerciseRunner(args: {
 
   if (exercise.exercise_type === "reading_test" || exercise.exercise_type === "listening_test") {
     const initialState = await loadActiveTimedAttempt(admin, {
+      expectedRevision: exercise.content_revision,
       userId: args.userId,
       exerciseId: exercise.id,
       assignmentId: args.assignmentId ?? null,
     });
     return (
       <TimedTestRunner
+        paperRevision={exercise.content_revision}
         payload={payload}
         initialState={initialState}
         assignmentId={args.assignmentId ?? null}

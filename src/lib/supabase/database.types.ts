@@ -41,15 +41,16 @@ export type Database = {
     Tables: {
       answer_keys: {
         Row: {
-          answer: Json
+          answer: NonNullable<Json>
           created_at: string
           exercise_item_id: string
           id: string
           scoring_config: Json | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          answer: Json
+          answer: NonNullable<Json>
           created_at?: string
           exercise_item_id: string
           id?: string
@@ -57,7 +58,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
-          answer?: Json
+          answer?: NonNullable<Json>
           created_at?: string
           exercise_item_id?: string
           id?: string
@@ -82,9 +83,10 @@ export type Database = {
           feedback: Json | null
           id: string
           is_correct: boolean | null
-          response: Json
+          response: NonNullable<Json>
           score: number | null
         }
+        ComputedFields: never
         Insert: {
           answered_at?: string
           attempt_id: string
@@ -92,7 +94,7 @@ export type Database = {
           feedback?: Json | null
           id?: string
           is_correct?: boolean | null
-          response: Json
+          response: NonNullable<Json>
           score?: number | null
         }
         Update: {
@@ -102,7 +104,7 @@ export type Database = {
           feedback?: Json | null
           id?: string
           is_correct?: boolean | null
-          response?: Json
+          response?: NonNullable<Json>
           score?: number | null
         }
         Relationships: [
@@ -127,19 +129,20 @@ export type Database = {
           attempt_id: string
           created_at: string
           exercise_item_id: string
-          feedback: Json
+          feedback: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           attempt_id: string
           created_at?: string
           exercise_item_id: string
-          feedback: Json
+          feedback: NonNullable<Json>
         }
         Update: {
           attempt_id?: string
           created_at?: string
           exercise_item_id?: string
-          feedback?: Json
+          feedback?: NonNullable<Json>
         }
         Relationships: [
           {
@@ -177,6 +180,7 @@ export type Database = {
           submitted_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           assignment_id?: string | null
           completion_evidence?: Json | null
@@ -251,6 +255,7 @@ export type Database = {
           group_id: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           exercise_id: string
@@ -288,6 +293,7 @@ export type Database = {
           name: string
           teacher_id: string
         }
+        ComputedFields: never
         Insert: {
           course_id: string
           created_at?: string
@@ -325,6 +331,7 @@ export type Database = {
           group_id: string
           student_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           group_id: string
@@ -357,6 +364,7 @@ export type Database = {
           course_id: string
           skill_id: string
         }
+        ComputedFields: never
         Insert: {
           course_id: string
           skill_id: string
@@ -393,6 +401,7 @@ export type Database = {
           slug: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -423,6 +432,7 @@ export type Database = {
           response: NonNullable<Json>
           session_id: string
         }
+        ComputedFields: never
         Insert: {
           exercise_item_id: string
           feedback: NonNullable<Json>
@@ -440,17 +450,11 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "dictation_practice_check_recei_session_id_exercise_item_id_fkey"
-            columns: [
-              "session_id",
-              "exercise_item_id"
-            ]
+            columns: ["session_id", "exercise_item_id"]
             isOneToOne: false
             referencedRelation: "dictation_practice_items"
-            referencedColumns: [
-              "session_id",
-              "exercise_item_id"
-            ]
-          }
+            referencedColumns: ["session_id", "exercise_item_id"]
+          },
         ]
       }
       dictation_practice_items: {
@@ -470,6 +474,7 @@ export type Database = {
           revealed_at: string | null
           session_id: string
         }
+        ComputedFields: never
         Insert: {
           check_count?: number
           corrected_after_replay?: boolean
@@ -505,15 +510,11 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "dictation_practice_items_session_id_fkey"
-            columns: [
-              "session_id"
-            ]
+            columns: ["session_id"]
             isOneToOne: false
             referencedRelation: "dictation_practice_sessions"
-            referencedColumns: [
-              "id"
-            ]
-          }
+            referencedColumns: ["id"]
+          },
         ]
       }
       dictation_practice_results: {
@@ -527,6 +528,7 @@ export type Database = {
           transcript_opened_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content_revision: number
           exercise_id: string
@@ -550,37 +552,25 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "dictation_practice_results_id_fkey"
-            columns: [
-              "id"
-            ]
+            columns: ["id"]
             isOneToOne: true
             referencedRelation: "attempts"
-            referencedColumns: [
-              "id"
-            ]
+            referencedColumns: ["id"]
           },
           {
             foreignKeyName: "dictation_practice_results_session_id_fkey"
-            columns: [
-              "session_id"
-            ]
+            columns: ["session_id"]
             isOneToOne: true
             referencedRelation: "dictation_practice_sessions"
-            referencedColumns: [
-              "id"
-            ]
+            referencedColumns: ["id"]
           },
           {
             foreignKeyName: "dictation_practice_results_user_id_fkey"
-            columns: [
-              "user_id"
-            ]
+            columns: ["user_id"]
             isOneToOne: false
             referencedRelation: "profiles"
-            referencedColumns: [
-              "id"
-            ]
-          }
+            referencedColumns: ["id"]
+          },
         ]
       }
       dictation_practice_sessions: {
@@ -600,6 +590,7 @@ export type Database = {
           transcript_opened_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           active_item_id: string
           active_tab: string
@@ -635,61 +626,39 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "dictation_practice_sessions_course_id_fkey"
-            columns: [
-              "course_id"
-            ]
+            columns: ["course_id"]
             isOneToOne: false
             referencedRelation: "courses"
-            referencedColumns: [
-              "id"
-            ]
+            referencedColumns: ["id"]
           },
           {
             foreignKeyName: "dictation_practice_sessions_exercise_id_content_revision_fkey"
-            columns: [
-              "exercise_id",
-              "content_revision"
-            ]
+            columns: ["exercise_id", "content_revision"]
             isOneToOne: false
             referencedRelation: "dictation_study_revisions"
-            referencedColumns: [
-              "exercise_id",
-              "content_revision"
-            ]
+            referencedColumns: ["exercise_id", "content_revision"]
           },
           {
             foreignKeyName: "dictation_practice_sessions_result_id_fkey"
-            columns: [
-              "result_id"
-            ]
+            columns: ["result_id"]
             isOneToOne: true
             referencedRelation: "attempts"
-            referencedColumns: [
-              "id"
-            ]
+            referencedColumns: ["id"]
           },
           {
             foreignKeyName: "dictation_practice_sessions_review_result_id_fkey"
-            columns: [
-              "review_result_id"
-            ]
+            columns: ["review_result_id"]
             isOneToOne: false
             referencedRelation: "attempts"
-            referencedColumns: [
-              "id"
-            ]
+            referencedColumns: ["id"]
           },
           {
             foreignKeyName: "dictation_practice_sessions_user_id_fkey"
-            columns: [
-              "user_id"
-            ]
+            columns: ["user_id"]
             isOneToOne: false
             referencedRelation: "profiles"
-            referencedColumns: [
-              "id"
-            ]
-          }
+            referencedColumns: ["id"]
+          },
         ]
       }
       dictation_study_lines: {
@@ -701,6 +670,7 @@ export type Database = {
           speaker_label: string | null
           study_text: string
         }
+        ComputedFields: never
         Insert: {
           content_revision: number
           exercise_id: string
@@ -720,17 +690,11 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "dictation_study_lines_exercise_id_content_revision_fkey"
-            columns: [
-              "exercise_id",
-              "content_revision"
-            ]
+            columns: ["exercise_id", "content_revision"]
             isOneToOne: false
             referencedRelation: "dictation_study_revisions"
-            referencedColumns: [
-              "exercise_id",
-              "content_revision"
-            ]
-          }
+            referencedColumns: ["exercise_id", "content_revision"]
+          },
         ]
       }
       dictation_study_revisions: {
@@ -740,6 +704,7 @@ export type Database = {
           exercise_id: string
           published_at: string
         }
+        ComputedFields: never
         Insert: {
           content_revision: number
           enabled?: boolean
@@ -755,39 +720,36 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "dictation_study_revisions_exercise_id_fkey"
-            columns: [
-              "exercise_id"
-            ]
+            columns: ["exercise_id"]
             isOneToOne: false
             referencedRelation: "exercises"
-            referencedColumns: [
-              "id"
-            ]
-          }
+            referencedColumns: ["id"]
+          },
         ]
       }
       dictation_submission_receipts: {
         Row: {
           assignment_id: string | null
           exercise_id: string
-          request: Json
-          result: Json
+          request: NonNullable<Json>
+          result: NonNullable<Json>
           submission_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           assignment_id?: string | null
           exercise_id: string
-          request: Json
-          result: Json
+          request: NonNullable<Json>
+          result: NonNullable<Json>
           submission_id: string
           user_id: string
         }
         Update: {
           assignment_id?: string | null
           exercise_id?: string
-          request?: Json
-          result?: Json
+          request?: NonNullable<Json>
+          result?: NonNullable<Json>
           submission_id?: string
           user_id?: string
         }
@@ -830,6 +792,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           course_id: string
           created_at?: string
@@ -873,6 +836,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string
           course_id?: string | null
@@ -935,7 +899,7 @@ export type Database = {
       }
       exercise_items: {
         Row: {
-          content: Json
+          content: NonNullable<Json>
           created_at: string
           exercise_id: string
           id: string
@@ -947,8 +911,9 @@ export type Database = {
           source_ref: Json | null
           stable_key: string | null
         }
+        ComputedFields: never
         Insert: {
-          content: Json
+          content: NonNullable<Json>
           created_at?: string
           exercise_id: string
           id?: string
@@ -961,7 +926,7 @@ export type Database = {
           stable_key?: string | null
         }
         Update: {
-          content?: Json
+          content?: NonNullable<Json>
           created_at?: string
           exercise_id?: string
           id?: string
@@ -1009,6 +974,7 @@ export type Database = {
           role: string
           slot_key: string
         }
+        ComputedFields: never
         Insert: {
           alt_text?: string | null
           created_at?: string
@@ -1068,22 +1034,23 @@ export type Database = {
           exercise_id: string
           id: string
           instructions: string | null
-          metadata: Json
+          metadata: NonNullable<Json>
           part_key: string
           position: number
-          stimulus: Json
+          stimulus: NonNullable<Json>
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           exercise_id: string
           id?: string
           instructions?: string | null
-          metadata?: Json
+          metadata?: NonNullable<Json>
           part_key: string
           position: number
-          stimulus?: Json
+          stimulus?: NonNullable<Json>
           title: string
           updated_at?: string
         }
@@ -1092,10 +1059,10 @@ export type Database = {
           exercise_id?: string
           id?: string
           instructions?: string | null
-          metadata?: Json
+          metadata?: NonNullable<Json>
           part_key?: string
           position?: number
-          stimulus?: Json
+          stimulus?: NonNullable<Json>
           title?: string
           updated_at?: string
         }
@@ -1125,6 +1092,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           acknowledged_at?: string | null
           course_id?: string | null
@@ -1190,24 +1158,25 @@ export type Database = {
         Row: {
           assignment_id: string | null
           exercise_id: string
-          request: Json
-          result: Json
+          request: NonNullable<Json>
+          result: NonNullable<Json>
           submission_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           assignment_id?: string | null
           exercise_id: string
-          request: Json
-          result: Json
+          request: NonNullable<Json>
+          result: NonNullable<Json>
           submission_id: string
           user_id: string
         }
         Update: {
           assignment_id?: string | null
           exercise_id?: string
-          request?: Json
-          result?: Json
+          request?: NonNullable<Json>
+          result?: NonNullable<Json>
           submission_id?: string
           user_id?: string
         }
@@ -1257,7 +1226,7 @@ export type Database = {
           instructions: string | null
           is_published: boolean
           permission_status: string
-          settings: Json
+          settings: NonNullable<Json>
           skill_id: string
           slug: string
           source_provider: string
@@ -1265,6 +1234,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           attribution?: string | null
           content_revision?: number
@@ -1279,7 +1249,7 @@ export type Database = {
           instructions?: string | null
           is_published?: boolean
           permission_status?: string
-          settings?: Json
+          settings?: NonNullable<Json>
           skill_id: string
           slug: string
           source_provider?: string
@@ -1301,7 +1271,7 @@ export type Database = {
           instructions?: string | null
           is_published?: boolean
           permission_status?: string
-          settings?: Json
+          settings?: NonNullable<Json>
           skill_id?: string
           slug?: string
           source_provider?: string
@@ -1347,6 +1317,7 @@ export type Database = {
           size_bytes: number | null
           upload_state: string
         }
+        ComputedFields: never
         Insert: {
           asset_kind?: string
           created_at?: string
@@ -1392,6 +1363,7 @@ export type Database = {
           position: number | null
           start_ms: number
         }
+        ComputedFields: never
         Insert: {
           end_ms: number
           id?: string
@@ -1426,6 +1398,7 @@ export type Database = {
           role: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string | null
@@ -1448,6 +1421,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           id?: string
@@ -1466,16 +1440,17 @@ export type Database = {
           exercise_id: string
           id: string
           mode: string
-          progress: Json
+          progress: NonNullable<Json>
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string
           exercise_id: string
           id?: string
           mode: string
-          progress?: Json
+          progress?: NonNullable<Json>
           updated_at?: string
           user_id: string
         }
@@ -1484,7 +1459,7 @@ export type Database = {
           exercise_id?: string
           id?: string
           mode?: string
-          progress?: Json
+          progress?: NonNullable<Json>
           updated_at?: string
           user_id?: string
         }
@@ -1513,6 +1488,7 @@ export type Database = {
           id: string
           teacher_id: string
         }
+        ComputedFields: never
         Insert: {
           assigned_by?: string | null
           course_id: string
@@ -1557,16 +1533,17 @@ export type Database = {
           created_at: string
           exercise_id: string
           game_mode: string
-          option_mappings: Json
+          option_mappings: NonNullable<Json>
           prompt_item_ids: string[]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           attempt_id: string
           created_at?: string
           exercise_id: string
           game_mode: string
-          option_mappings?: Json
+          option_mappings?: NonNullable<Json>
           prompt_item_ids: string[]
           user_id: string
         }
@@ -1575,7 +1552,7 @@ export type Database = {
           created_at?: string
           exercise_id?: string
           game_mode?: string
-          option_mappings?: Json
+          option_mappings?: NonNullable<Json>
           prompt_item_ids?: string[]
           user_id?: string
         }
@@ -1700,10 +1677,7 @@ export type Database = {
         Returns: Json
       }
       dictation_practice_available_ids: {
-        Args: {
-          p_exercise_ids: string[]
-          p_user_id: string
-        }
+        Args: { p_exercise_ids: string[]; p_user_id: string }
         Returns: string[]
       }
       dictation_publication_snapshot: {
@@ -1746,6 +1720,10 @@ export type Database = {
           p_skill_id: string
         }
         Returns: Json
+      }
+      is_unique_option_reading_part: {
+        Args: { p_exercise_id: string; p_part_id: string }
+        Returns: boolean
       }
       load_active_structured_attempt: {
         Args: {
@@ -1853,6 +1831,7 @@ export type Database = {
           p_assignment_id: string
           p_duration_minutes: number
           p_exercise_id: string
+          p_expected_revision?: number
           p_now?: string
           p_user_id: string
         }

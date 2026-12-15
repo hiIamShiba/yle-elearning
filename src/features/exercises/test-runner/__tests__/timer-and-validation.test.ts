@@ -6,6 +6,7 @@ import {
   msUntilRenewal,
 } from "@/features/exercises/test-runner/audio-state";
 import {
+  computeServerClockOffsetMs,
   formatRemainingTime,
   resolveDefaultDurationMinutes,
   resolveMaxDurationMinutes,
@@ -50,6 +51,29 @@ describe("timed test duration and timer helpers", () => {
     expect(resolveTimerMilestoneAnnouncement(300)?.milestone).toBe("five_minutes");
     expect(resolveTimerMilestoneAnnouncement(60)?.milestone).toBe("one_minute");
     expect(resolveTimerMilestoneAnnouncement(0)?.milestone).toBe("expired");
+  });
+
+  it("compensates for client clock skew using serverNow offset", () => {
+    const serverNowIso = "2026-12-12T10:00:00.000Z";
+    const expiresAtMs = Date.parse("2026-12-12T10:02:00.000Z");
+
+    // Client clock 5 minutes ahead of server while 2 minutes remain on server.
+    const aheadClientMs = Date.parse("2026-12-12T10:05:00.000Z");
+    const aheadOffset = computeServerClockOffsetMs(serverNowIso, aheadClientMs);
+    expect(aheadOffset).toBe(-300_000);
+    const adjustedAhead = aheadClientMs + aheadOffset;
+    expect(adjustedAhead).toBe(Date.parse(serverNowIso));
+    expect(expiresAtMs - adjustedAhead).toBe(120_000);
+    expect(adjustedAhead >= expiresAtMs).toBe(false);
+
+    // Client clock 2 minutes behind server.
+    const behindClientMs = Date.parse("2026-12-12T09:58:00.000Z");
+    const behindOffset = computeServerClockOffsetMs(serverNowIso, behindClientMs);
+    expect(behindOffset).toBe(120_000);
+    expect(behindClientMs + behindOffset).toBe(Date.parse(serverNowIso));
+
+    // Invalid ISO falls back to zero offset.
+    expect(computeServerClockOffsetMs("not-a-date", aheadClientMs)).toBe(0);
   });
 });
 
