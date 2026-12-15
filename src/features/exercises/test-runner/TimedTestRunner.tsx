@@ -42,6 +42,7 @@ import type {
 } from "@/features/exercises/test-runner/types";
 
 type TimedTestRunnerProps = {
+  paperRevision: number;
   payload: StructuredExercisePayload;
   initialState: TimedTestInitialState;
   assignmentId?: string | null;
@@ -146,6 +147,7 @@ function PartStimulusView({ part }: { part: StructuredExercisePartPayload }) {
 }
 
 export function TimedTestRunner({
+  paperRevision,
   payload,
   initialState,
   assignmentId = null,
@@ -221,9 +223,9 @@ export function TimedTestRunner({
     [gradableItems, activePart?.id],
   );
 
-  const numberedPartQuestions = useMemo(
+  const numberedMatchingQuestions = useMemo(
     () =>
-      partQuestions.map((item) => ({
+      partQuestions.filter((item) => item.content.kind === "matching").map((item) => ({
         itemId: item.id,
         questionNumber: questionNumberByItemId.get(item.id) ?? 0,
       })),
@@ -280,6 +282,12 @@ export function TimedTestRunner({
     [clearAutosaveTimer, syncCoordinator],
   );
 
+  const reloadPaper = useCallback(() => {
+    clearAutosaveTimer();
+    setViewState({ view: "reloading" });
+    window.location.reload();
+  }, [clearAutosaveTimer]);
+
   useEffect(() => {
     syncCoordinator.setDeps({
       getEditRevision: () => editRevisionRef.current,
@@ -291,15 +299,10 @@ export function TimedTestRunner({
       onSubmittingChange: setSubmitting,
       onActionError: setActionError,
       onConflict: applyConflictRecovery,
-      onSuperseded: () => {
-        // Fetch the paper and current attempt together before allowing another start.
-        clearAutosaveTimer();
-        setViewState({ view: "reloading" });
-        window.location.reload();
-      },
+      onSuperseded: reloadPaper,
       onResult: (result) => setViewState({ view: "result", result }),
     });
-  }, [applyConflictRecovery, clearAutosaveTimer, syncCoordinator]);
+  }, [applyConflictRecovery, clearAutosaveTimer, reloadPaper, syncCoordinator]);
 
   // Sync remaining timer against server deadline across reloads, background tabs, and client clock skew.
   useEffect(() => {
@@ -411,11 +414,13 @@ export function TimedTestRunner({
     setActionError(null);
     try {
       const started = await startTimedTestAction({
+        expectedRevision: paperRevision,
         exerciseId: payload.exerciseId,
         assignmentId,
         durationMinutes: chosenDuration,
       });
       if (!started.ok) {
+        if (started.superseded) return reloadPaper();
         setSetupError(started.error);
         return;
       }
@@ -896,7 +901,7 @@ export function TimedTestRunner({
                         <option value="">Select matching option…</option>
                         {options.map((opt) => {
                           const ownerNum = enforceUniqueActivePart
-                            ? getOtherOptionOwner(opt.id, item.id, numberedPartQuestions, responses)
+                            ? getOtherOptionOwner(opt.id, item.id, numberedMatchingQuestions, responses)
                             : null;
                           const disabledByUnique = ownerNum !== null && selected !== opt.id;
                           return (

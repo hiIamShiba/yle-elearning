@@ -41,6 +41,12 @@ describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
   let exerciseId = "";
   const itemIdsByKey = new Map<string, string>();
 
+  async function paperRevision(id: string) {
+    const { data, error } = await admin.from("exercises").select("content_revision").eq("id", id).single();
+    if (error) throw error;
+    return data.content_revision;
+  }
+
   beforeAll(async () => {
     const tRes = await admin.auth.admin.createUser({
       email: `e2e-int-t-${stamp}@example.com`,
@@ -136,7 +142,7 @@ describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
     const t0 = new Date("2026-11-28T10:00:00.000Z");
     const started = await startTimedAttempt(
       admin,
-      { userId: studentAId, exerciseId, durationMinutes: 10 },
+      { userId: studentAId, exerciseId, expectedRevision: await paperRevision(exerciseId), durationMinutes: 10 },
       t0,
     );
     expect(started.ok).toBe(true);
@@ -159,7 +165,7 @@ describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
     // Simulated page reload mid-test recovers saved answers and server deadline.
     const reloaded = await loadActiveTimedAttempt(
       admin,
-      { userId: studentAId, exerciseId },
+      { userId: studentAId, exerciseId, expectedRevision: await paperRevision(exerciseId) },
       new Date(t0.getTime() + 300_000),
     );
     expect(reloaded.status).toBe("active");
@@ -236,7 +242,7 @@ describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
 
     const started = await startTimedAttempt(
       admin,
-      { userId: studentAId, exerciseId, durationMinutes: 5 },
+      { userId: studentAId, exerciseId, expectedRevision: await paperRevision(exerciseId), durationMinutes: 5 },
       t0,
     );
     if (!started.ok || started.state.status !== "active") throw new Error("Expected active start");
@@ -375,6 +381,7 @@ describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
 
     // Clean up pending attempt via finalization.
     const autoFinalized = await loadActiveTimedAttempt(admin, {
+      expectedRevision: await paperRevision(exerciseId),
       userId: studentAId,
       exerciseId,
     });
@@ -433,7 +440,7 @@ describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
       const t0 = new Date("2026-11-28T12:00:00.000Z");
       const started = await startTimedAttempt(
         admin,
-        { userId: studentAId, exerciseId: r01ExerciseId, durationMinutes: 45 },
+        { userId: studentAId, exerciseId: r01ExerciseId, expectedRevision: await paperRevision(r01ExerciseId), durationMinutes: 45 },
         t0,
       );
       if (!started.ok || started.state.status !== "active") throw new Error("Expected active start");
@@ -468,7 +475,7 @@ describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
 
       const reloaded = await loadActiveTimedAttempt(
         admin,
-        { userId: studentAId, exerciseId: r01ExerciseId },
+        { userId: studentAId, exerciseId: r01ExerciseId, expectedRevision: await paperRevision(r01ExerciseId) },
         new Date(t0.getTime() + 35_000),
       );
       expect(reloaded.status).toBe("active");
@@ -725,7 +732,7 @@ describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
       const t0 = new Date("2026-11-28T13:00:00.000Z");
       const started = await startTimedAttempt(
         admin,
-        { userId: studentAId, exerciseId: genericId, durationMinutes: 20 },
+        { userId: studentAId, exerciseId: genericId, expectedRevision: await paperRevision(genericId), durationMinutes: 20 },
         t0,
       );
       if (!started.ok || started.state.status !== "active") throw new Error("Expected active start");
@@ -785,7 +792,7 @@ describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
       const t0 = new Date("2026-12-12T10:00:00.000Z");
       const started1 = await startTimedAttempt(
         admin,
-        { userId: studentAId, exerciseId: disposableId, durationMinutes: 15 },
+        { userId: studentAId, exerciseId: disposableId, expectedRevision: await paperRevision(disposableId), durationMinutes: 15 },
         t0,
       );
       if (!started1.ok || started1.state.status !== "active") throw new Error("Expected active start");
@@ -798,20 +805,23 @@ describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
       );
       expect(saved1).toMatchObject({ ok: true, status: "saved" });
 
-      const { data: exBefore } = await admin
-        .from("exercises")
-        .select("content_revision")
-        .eq("id", disposableId)
-        .single();
+      const previousRevision = await paperRevision(disposableId);
       const bump1 = await admin
         .from("exercises")
-        .update({ content_revision: (exBefore?.content_revision ?? 1) + 1 })
+        .update({ content_revision: previousRevision + 1 })
         .eq("id", disposableId);
       expect(bump1.error).toBeNull();
 
+      const staleStart = await startTimedAttempt(
+        admin,
+        { userId: studentAId, exerciseId: disposableId, expectedRevision: previousRevision, durationMinutes: 15 },
+        new Date(t0.getTime() + 9_000),
+      );
+      expect(staleStart).toMatchObject({ ok: false, superseded: true });
+
       const loadedSuperseded = await loadActiveTimedAttempt(
         admin,
-        { userId: studentAId, exerciseId: disposableId },
+        { userId: studentAId, exerciseId: disposableId, expectedRevision: await paperRevision(disposableId) },
         new Date(t0.getTime() + 10_000),
       );
       expect(loadedSuperseded).toEqual({
@@ -877,12 +887,18 @@ describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
       // Starting a new attempt deletes the obsolete unsubmitted attempt and creates a fresh one.
       const restarted = await startTimedAttempt(
         admin,
-        { userId: studentAId, exerciseId: disposableId, durationMinutes: 15 },
+        { userId: studentAId, exerciseId: disposableId, expectedRevision: await paperRevision(disposableId), durationMinutes: 15 },
         new Date(t0.getTime() + 15_000),
       );
       expect(restarted.ok).toBe(true);
       if (!restarted.ok || restarted.state.status !== "active") throw new Error("Expected fresh active start");
       const attempt2Id = restarted.state.attempt.attemptId;
+      const staleResume = await loadActiveTimedAttempt(admin, {
+        userId: studentAId,
+        exerciseId: disposableId,
+        expectedRevision: previousRevision,
+      }, new Date(t0.getTime() + 16_000));
+      expect(staleResume.status).toBe("setup");
       expect(attempt2Id).not.toBe(attempt1Id);
 
       const { data: deletedOld } = await admin.from("attempts").select("id").eq("id", attempt1Id).maybeSingle();
@@ -937,7 +953,7 @@ describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
       const pastAttempt2Expiry = new Date(t0.getTime() + 30 * 60_000);
       const restartedAfterExpiry = await startTimedAttempt(
         admin,
-        { userId: studentAId, exerciseId: disposableId, durationMinutes: 15 },
+        { userId: studentAId, exerciseId: disposableId, expectedRevision: await paperRevision(disposableId), durationMinutes: 15 },
         pastAttempt2Expiry,
       );
       expect(restartedAfterExpiry.ok).toBe(true);

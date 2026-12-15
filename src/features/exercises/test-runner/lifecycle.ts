@@ -72,9 +72,22 @@ async function readFinalizedReceipt(
   return data.result as unknown as FinalizedTimedTestResult;
 }
 
+// Publication can race the initial paper read or the start RPC. Check the
+// version actually assigned to the attempt before exposing it to the runner.
+async function checkAttemptRevision(admin: AdminClient, attemptId: string, userId: string, revision: number) {
+  const { data, error } = await admin
+    .from("attempts")
+    .select("exercise_version")
+    .eq("id", attemptId)
+    .eq("user_id", userId)
+    .maybeSingle();
+  if (error) return "error";
+  return data?.exercise_version === revision ? "current" : "superseded";
+}
+
 export async function loadActiveTimedAttempt(
   admin: AdminClient,
-  args: { userId: string; exerciseId: string; assignmentId?: string | null },
+  args: { userId: string; exerciseId: string; expectedRevision: number; assignmentId?: string | null },
   nowOverride?: Date,
 ): Promise<TimedTestInitialState> {
   const nowIso = nowOverride?.toISOString() ?? null;
@@ -115,6 +128,11 @@ export async function loadActiveTimedAttempt(
   }
 
   if (payload.status === "active" && attemptId) {
+    const revision = await checkAttemptRevision(admin, attemptId, args.userId, args.expectedRevision);
+    if (revision === "error") return { status: "setup", notice: "Could not resume the test. Please try again." };
+    if (revision === "superseded") {
+      return { status: "setup", notice: "This test has changed. Start again to load the latest questions." };
+    }
     const attempt: ActiveTimedAttempt = {
       attemptId,
       startedAt: String(payload.startedAt),
@@ -136,12 +154,13 @@ export async function startTimedAttempt(
     exerciseId: string;
     assignmentId?: string | null;
     durationMinutes: number | null;
+    expectedRevision: number;
   },
   nowOverride?: Date,
 ): Promise<StartTimedTestResult> {
   const { data: exercise, error: exerciseError } = await admin
     .from("exercises")
-    .select("id, course_id, exercise_type, settings, is_published")
+    .select("id, course_id, exercise_type, settings, is_published, content_revision")
     .eq("id", args.exerciseId)
     .maybeSingle();
 
@@ -164,6 +183,10 @@ export async function startTimedAttempt(
     .maybeSingle();
   if (!enrollment) {
     return { ok: false, error: "You are not enrolled in this course." };
+  }
+
+  if (exercise.content_revision !== args.expectedRevision) {
+    return { ok: false, superseded: true, error: EXERCISE_UPDATED_NOTICE };
   }
 
   if (args.durationMinutes !== null) {
@@ -195,6 +218,12 @@ export async function startTimedAttempt(
   const attemptId = String(payload.attemptId ?? "");
   if (!attemptId) {
     return { ok: false, error: "Could not start the test." };
+  }
+
+  const revision = await checkAttemptRevision(admin, attemptId, args.userId, args.expectedRevision);
+  if (revision === "error") return { ok: false, error: "Could not start the test. Please try again." };
+  if (revision === "superseded") {
+    return { ok: false, superseded: true, error: EXERCISE_UPDATED_NOTICE };
   }
 
   if (payload.status === "expired_pending") {

@@ -81,6 +81,7 @@ describe("TimedTestRunner rendering", () => {
     const notice = "This exercise was updated after your attempt started. Start a new attempt.";
     const html = renderToStaticMarkup(
       <TimedTestRunner
+        paperRevision={1}
         payload={makeGenericUniqueMatchingPayload()}
         initialState={{ status: "setup", notice }}
       />,
@@ -94,6 +95,7 @@ describe("TimedTestRunner rendering", () => {
   it.each(["reading_test", "listening_test"] as const)("disables used options in %s when uniqueOptions is true", (exerciseType) => {
     const html = renderToStaticMarkup(
       <TimedTestRunner
+        paperRevision={1}
         payload={{ ...makeGenericUniqueMatchingPayload(), exerciseType }}
         initialState={{
           status: "active",
@@ -116,6 +118,35 @@ describe("TimedTestRunner rendering", () => {
     expect(html).toContain('<option value="cat-a" disabled="">A — Category Alpha (Used in Q1)</option>');
   });
 
+  it.each(["reading_test", "listening_test"] as const)("ignores single-choice answers sharing matching IDs in %s", (exerciseType) => {
+    const payload = makeGenericUniqueMatchingPayload();
+    payload.items[0].content = {
+      kind: "single_choice",
+      stem: "Pick one",
+      options: [{ id: "cat-a", label: "A" }, { id: "cat-b", label: "B" }],
+    };
+    const html = renderToStaticMarkup(
+      <TimedTestRunner
+        paperRevision={1}
+        payload={{ ...payload, exerciseType }}
+        initialState={{
+          status: "active",
+          attempt: {
+            attemptId: "att-1",
+            startedAt: "2026-12-12T10:00:00.000Z",
+            serverNow: "2026-12-12T10:01:00.000Z",
+            expiresAt: null,
+            durationMinutes: null,
+            answers: { "item-1": { optionId: "cat-a" } },
+          },
+        }}
+      />,
+    );
+
+    expect(html).toContain('<option value="cat-a">A — Category Alpha</option>');
+    expect(html).not.toContain("(Used in Q1)");
+  });
+
   it("enforces unique options on b1_six_part position 2 fallback when metadata.uniqueOptions is omitted", () => {
     const payload = makeGenericUniqueMatchingPayload({
       readingLayout: "b1_six_part",
@@ -125,6 +156,7 @@ describe("TimedTestRunner rendering", () => {
 
     const html = renderToStaticMarkup(
       <TimedTestRunner
+        paperRevision={1}
         payload={payload}
         initialState={{
           status: "active",
@@ -159,6 +191,7 @@ describe("TimedTestRunner rendering", () => {
 
     const html = renderToStaticMarkup(
       <TimedTestRunner
+        paperRevision={1}
         payload={{ ...payload, exerciseType }}
         initialState={{
           status: "active",

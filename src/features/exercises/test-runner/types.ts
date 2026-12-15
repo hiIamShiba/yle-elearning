@@ -32,7 +32,7 @@ export type TimedTestInitialState =
 
 export type StartTimedTestResult =
   | { ok: true; state: TimedTestInitialState }
-  | { ok: false; error: string };
+  | { ok: false; error: string; superseded?: boolean };
 
 type TimedAnswerFailure =
   | { ok: false; conflict: true; superseded?: false; error: string; answers: Record<string, SavedTestResponse> }

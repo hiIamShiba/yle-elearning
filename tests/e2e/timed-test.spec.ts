@@ -301,6 +301,10 @@ test.describe("timed reading and listening test runner", () => {
     const path = `/learn/exercises/${readingExerciseId}`;
     await page.goto(path);
     const start = page.getByRole("button", { name: "Start test" });
+    const setup = await page.context().newPage();
+    await setup.goto(path);
+    const staleStart = setup.getByRole("button", { name: "Start test" });
+    await expect(staleStart).toBeVisible();
     await start.click();
     const original = /What must visitors do in the Quiet Study Room/;
     await expect(page.getByText(original)).toBeVisible();
@@ -325,6 +329,11 @@ test.describe("timed reading and listening test runner", () => {
       .eq("id", item.data.id);
     if (edit.error) throw edit.error;
     await publishExercise(db, readingExerciseId, { id: teacherId, role: "teacher" });
+
+    // Starting from an old setup must reload without replacing the obsolete draft or starting a timer.
+    await staleStart.click();
+    await expect(setup.getByText(/updated after your attempt started/)).toBeVisible({ timeout: 15_000 });
+    await setup.close();
 
     await page.getByLabel(/Leave their phones/).check();
     await expect(page.getByText(/updated after your attempt started/)).toBeVisible({ timeout: 15_000 });
