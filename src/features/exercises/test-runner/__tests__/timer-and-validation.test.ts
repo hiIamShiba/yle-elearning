@@ -6,7 +6,6 @@ import {
   msUntilRenewal,
 } from "@/features/exercises/test-runner/audio-state";
 import {
-  computeAdjustedNowMs,
   computeServerClockOffsetMs,
   formatRemainingTime,
   resolveDefaultDurationMinutes,
@@ -62,7 +61,7 @@ describe("timed test duration and timer helpers", () => {
     const aheadClientMs = Date.parse("2026-12-12T10:05:00.000Z");
     const aheadOffset = computeServerClockOffsetMs(serverNowIso, aheadClientMs);
     expect(aheadOffset).toBe(-300_000);
-    const adjustedAhead = computeAdjustedNowMs(aheadClientMs, aheadOffset);
+    const adjustedAhead = aheadClientMs + aheadOffset;
     expect(adjustedAhead).toBe(Date.parse(serverNowIso));
     expect(expiresAtMs - adjustedAhead).toBe(120_000);
     expect(adjustedAhead >= expiresAtMs).toBe(false);
@@ -71,7 +70,7 @@ describe("timed test duration and timer helpers", () => {
     const behindClientMs = Date.parse("2026-12-12T09:58:00.000Z");
     const behindOffset = computeServerClockOffsetMs(serverNowIso, behindClientMs);
     expect(behindOffset).toBe(120_000);
-    expect(computeAdjustedNowMs(behindClientMs, behindOffset)).toBe(Date.parse(serverNowIso));
+    expect(behindClientMs + behindOffset).toBe(Date.parse(serverNowIso));
 
     // Invalid ISO falls back to zero offset.
     expect(computeServerClockOffsetMs("not-a-date", aheadClientMs)).toBe(0);

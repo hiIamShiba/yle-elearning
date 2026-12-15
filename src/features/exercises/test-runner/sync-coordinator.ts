@@ -30,7 +30,7 @@ export type TimedSyncCoordinatorDeps = {
   onSubmittingChange: (submitting: boolean) => void;
   onActionError: (error: string | null) => void;
   onConflict: (answers: Record<string, SavedTestResponse>, error: string) => void;
-  onSuperseded: (error: string) => void;
+  onSuperseded: () => void;
   onResult: (result: FinalizedTimedTestResult) => void;
 };
 
@@ -63,6 +63,7 @@ export function createTimedSyncCoordinator(initialDeps?: TimedSyncCoordinatorDep
   function bumpSession() {
     sessionId += 1;
     finalizing = false;
+    saveInFlight = false;
     savePromise = null;
     lastSavedRevision = currentDeps ? currentDeps.getEditRevision() : null;
   }
@@ -79,7 +80,7 @@ export function createTimedSyncCoordinator(initialDeps?: TimedSyncCoordinatorDep
     function reportFailure(message: string) {
       finalizing = false;
       const current = requireDeps();
-      if (reason === "manual" && current.getEditRevision() !== lastSavedRevision) {
+      if (current.getEditRevision() !== lastSavedRevision) {
         current.onSaveStatus("error");
       }
       current.onActionError(message);
@@ -108,7 +109,7 @@ export function createTimedSyncCoordinator(initialDeps?: TimedSyncCoordinatorDep
       if (!res.ok) {
         if (res.superseded) {
           bumpSession();
-          postDeps.onSuperseded(res.error);
+          postDeps.onSuperseded();
         } else if (res.conflict) {
           finalizing = false;
           postDeps.onConflict(res.answers, res.error);
@@ -172,7 +173,7 @@ export function createTimedSyncCoordinator(initialDeps?: TimedSyncCoordinatorDep
           if (!saved.ok) {
             if (saved.superseded) {
               bumpSession();
-              postDeps.onSuperseded(saved.error);
+              postDeps.onSuperseded();
             } else if (saved.conflict) {
               postDeps.onConflict(saved.answers, saved.error);
             } else {
@@ -205,7 +206,9 @@ export function createTimedSyncCoordinator(initialDeps?: TimedSyncCoordinatorDep
           requireDeps().onSaveStatus("error");
         }
       } finally {
-        saveInFlight = false;
+        if (sessionId === activeSession) {
+          saveInFlight = false;
+        }
       }
     })();
 

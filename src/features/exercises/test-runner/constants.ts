@@ -85,8 +85,3 @@ export function computeServerClockOffsetMs(serverNowIso: string, clientNowMs: nu
   const parsed = Date.parse(serverNowIso);
   return Number.isFinite(parsed) ? parsed - clientNowMs : 0;
 }
-
-/** Applies a previously computed server-clock offset to a client timestamp. */
-export function computeAdjustedNowMs(clientNowMs: number, clockOffsetMs: number): number {
-  return clientNowMs + clockOffsetMs;
-}

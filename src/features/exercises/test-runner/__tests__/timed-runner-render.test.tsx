@@ -11,7 +11,12 @@ vi.mock("@/features/exercises/test-runner/actions", () => ({
 
 import { TimedTestRunner } from "@/features/exercises/test-runner/TimedTestRunner";
 
-function makeGenericUniqueMatchingPayload(): StructuredExercisePayload {
+function makeGenericUniqueMatchingPayload(options?: {
+  readingLayout?: "generic" | "b1_six_part";
+  partPosition?: number;
+  uniqueOptions?: boolean | "omit";
+}): StructuredExercisePayload {
+  const uniqueOpt = options?.uniqueOptions ?? true;
   return {
     exerciseId: "ex-generic-1",
     slug: "generic-unique-matching",
@@ -19,12 +24,16 @@ function makeGenericUniqueMatchingPayload(): StructuredExercisePayload {
     exerciseType: "reading_test",
     instructions: "Choose one option per item.",
     difficulty: "B1",
-    settings: { defaultDurationMinutes: 20, maxDurationMinutes: 60, readingLayout: "generic" },
+    settings: {
+      defaultDurationMinutes: 20,
+      maxDurationMinutes: 60,
+      readingLayout: options?.readingLayout ?? "generic",
+    },
     parts: [
       {
         id: "part-1",
         partKey: "part-1",
-        position: 1,
+        position: options?.partPosition ?? 1,
         title: "Part 1: Matching",
         instructions: "Use each category once.",
         stimulus: {
@@ -35,7 +44,7 @@ function makeGenericUniqueMatchingPayload(): StructuredExercisePayload {
             { id: "cat-b", label: "B", text: "Category Beta" },
           ],
         },
-        metadata: { uniqueOptions: true },
+        metadata: uniqueOpt === "omit" ? {} : { uniqueOptions: uniqueOpt },
         audio: null,
         stimulusImage: null,
       },
@@ -105,5 +114,65 @@ describe("TimedTestRunner rendering", () => {
     // Q1 keeps cat-a selectable (not disabled), while Q2 disables cat-a with "(Used in Q1)".
     expect(html).toContain('<option value="cat-a" selected="">A — Category Alpha</option>');
     expect(html).toContain('<option value="cat-a" disabled="">A — Category Alpha (Used in Q1)</option>');
+  });
+
+  it("enforces unique options on b1_six_part position 2 fallback when metadata.uniqueOptions is omitted", () => {
+    const payload = makeGenericUniqueMatchingPayload({
+      readingLayout: "b1_six_part",
+      partPosition: 2,
+      uniqueOptions: "omit",
+    });
+
+    const html = renderToStaticMarkup(
+      <TimedTestRunner
+        payload={payload}
+        initialState={{
+          status: "active",
+          attempt: {
+            attemptId: "att-1",
+            startedAt: "2026-12-12T10:00:00.000Z",
+            serverNow: "2026-12-12T10:01:00.000Z",
+            expiresAt: "2026-12-12T10:20:00.000Z",
+            durationMinutes: 20,
+            answers: {
+              "item-1": { optionId: "cat-a" },
+            },
+          },
+        }}
+      />,
+    );
+
+    expect(html).toContain('<option value="cat-a" selected="">A — Category Alpha</option>');
+    expect(html).toContain('<option value="cat-a" disabled="">A — Category Alpha (Used in Q1)</option>');
+  });
+
+  it("allows option reuse on b1_six_part position 2 fallback when metadata.uniqueOptions is false", () => {
+    const payload = makeGenericUniqueMatchingPayload({
+      readingLayout: "b1_six_part",
+      partPosition: 2,
+      uniqueOptions: false,
+    });
+
+    const html = renderToStaticMarkup(
+      <TimedTestRunner
+        payload={payload}
+        initialState={{
+          status: "active",
+          attempt: {
+            attemptId: "att-1",
+            startedAt: "2026-12-12T10:00:00.000Z",
+            serverNow: "2026-12-12T10:01:00.000Z",
+            expiresAt: "2026-12-12T10:20:00.000Z",
+            durationMinutes: 20,
+            answers: {
+              "item-1": { optionId: "cat-a" },
+            },
+          },
+        }}
+      />,
+    );
+
+    expect(html).not.toContain("(Used in Q1)");
+    expect(html).not.toContain('disabled=""');
   });
 });

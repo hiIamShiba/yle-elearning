@@ -8,7 +8,6 @@ import type {
   StructuredExercisePayload,
 } from "@/features/exercises/contracts/types";
 import {
-  computeAdjustedNowMs,
   computeServerClockOffsetMs,
   formatRemainingTime,
   MIN_TEST_DURATION_MINUTES,
@@ -19,7 +18,11 @@ import {
   type TimerMilestone,
 } from "@/features/exercises/test-runner/constants";
 import { ReadingPaperWorkspace } from "@/features/exercises/reading/ReadingPaperWorkspace";
-import { buildReadingPaperModel } from "@/features/exercises/reading/presentation";
+import {
+  buildReadingPaperModel,
+  getOtherOptionOwner,
+  isUniqueOptionReadingPart,
+} from "@/features/exercises/reading/presentation";
 import { PartAudioPlayer } from "@/features/exercises/test-runner/PartAudioPlayer";
 import {
   finalizeTimedTestAction,
@@ -202,6 +205,11 @@ export function TimedTestRunner({
     [payload.items],
   );
 
+  const questionNumberByItemId = useMemo(
+    () => new Map(gradableItems.map((item, idx) => [item.id, idx + 1])),
+    [gradableItems],
+  );
+
   const activePart = useMemo(
     () => payload.parts.find((part) => part.id === activePartId) ?? payload.parts[0],
     [payload.parts, activePartId],
@@ -211,6 +219,20 @@ export function TimedTestRunner({
     () =>
       gradableItems.filter((item) => item.partId === activePart?.id),
     [gradableItems, activePart?.id],
+  );
+
+  const numberedPartQuestions = useMemo(
+    () =>
+      partQuestions.map((item) => ({
+        itemId: item.id,
+        questionNumber: questionNumberByItemId.get(item.id) ?? 0,
+      })),
+    [partQuestions, questionNumberByItemId],
+  );
+
+  const enforceUniqueActivePart = useMemo(
+    () => (activePart ? isUniqueOptionReadingPart(payload, activePart) : false),
+    [payload, activePart],
   );
 
   const activeAttempt = viewState.view === "active" ? viewState.attempt : null;
@@ -275,16 +297,6 @@ export function TimedTestRunner({
     });
   }, [applyConflictRecovery, clearAutosaveTimer, syncCoordinator]);
 
-  const persistCurrentAnswers = useCallback(
-    (attemptId: string) => syncCoordinator.persist(attemptId),
-    [syncCoordinator],
-  );
-
-  const handleFinalize = useCallback(
-    (attemptId: string, reason: "manual" | "expired") => syncCoordinator.finalize(attemptId, reason),
-    [syncCoordinator],
-  );
-
   // Sync remaining timer against server deadline across reloads, background tabs, and client clock skew.
   useEffect(() => {
     if (!activeAttempt?.expiresAt) return;
@@ -294,7 +306,7 @@ export function TimedTestRunner({
     clockOffsetMsRef.current = computeServerClockOffsetMs(activeAttempt.serverNow, Date.now());
 
     const tick = () => {
-      const current = computeAdjustedNowMs(Date.now(), clockOffsetMsRef.current);
+      const current = Date.now() + clockOffsetMsRef.current;
       setNowMs(current);
       const remainingSec = Math.ceil((deadlineMs - current) / 1000);
       const milestone = resolveTimerMilestoneAnnouncement(remainingSec);
@@ -303,7 +315,7 @@ export function TimedTestRunner({
         setAnnouncement(milestone.message);
       }
       if (current >= deadlineMs) {
-        void handleFinalize(activeAttempt.attemptId, "expired");
+        void syncCoordinator.finalize(activeAttempt.attemptId, "expired");
       }
     };
 
@@ -319,22 +331,21 @@ export function TimedTestRunner({
       window.clearInterval(interval);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [activeAttempt?.attemptId, activeAttempt?.expiresAt, activeAttempt?.serverNow, handleFinalize]);
+  }, [activeAttempt?.attemptId, activeAttempt?.expiresAt, activeAttempt?.serverNow, syncCoordinator]);
 
   useEffect(() => {
     return () => {
-      if (autosaveTimerRef.current !== null) {
-        window.clearTimeout(autosaveTimerRef.current);
-      }
+      syncCoordinator.bumpSession();
+      clearAutosaveTimer();
     };
-  }, []);
+  }, [clearAutosaveTimer, syncCoordinator]);
 
   function scheduleAutosave(attemptId: string) {
     if (autosaveTimerRef.current !== null) {
       window.clearTimeout(autosaveTimerRef.current);
     }
     autosaveTimerRef.current = window.setTimeout(() => {
-      void persistCurrentAnswers(attemptId);
+      void syncCoordinator.persist(attemptId);
     }, 350);
   }
 
@@ -358,7 +369,7 @@ export function TimedTestRunner({
       window.clearTimeout(autosaveTimerRef.current);
       autosaveTimerRef.current = null;
     }
-    void persistCurrentAnswers(attemptId);
+    void syncCoordinator.persist(attemptId);
   }
 
   function handleSelectPart(nextPartId: string) {
@@ -678,8 +689,8 @@ export function TimedTestRunner({
         submitting={submitting}
         onUpdateAnswer={updateAnswer}
         onFlushSave={() => flushAutosave(activeAttempt.attemptId)}
-        onRetrySave={() => void persistCurrentAnswers(activeAttempt.attemptId)}
-        onSubmit={() => void handleFinalize(activeAttempt.attemptId, "manual")}
+        onRetrySave={() => flushAutosave(activeAttempt.attemptId)}
+        onSubmit={() => void syncCoordinator.finalize(activeAttempt.attemptId, "manual")}
       />
     );
   }
@@ -731,7 +742,7 @@ export function TimedTestRunner({
             disabled={submitting}
             onClick={() => {
               if (activeAttempt) {
-                void handleFinalize(activeAttempt.attemptId, "manual");
+                void syncCoordinator.finalize(activeAttempt.attemptId, "manual");
               }
             }}
           >
@@ -861,7 +872,6 @@ export function TimedTestRunner({
                   item.content.options ??
                   (activePart.stimulus.kind === "option_bank" ? activePart.stimulus.options : []);
                 const selected = responses[item.id]?.optionId ?? "";
-                const enforceUnique = activePart.metadata?.uniqueOptions === true;
                 return (
                   <div key={item.id} className="rounded-xl border bg-background p-4 space-y-2">
                     <label className="block space-y-2 text-sm">
@@ -881,17 +891,10 @@ export function TimedTestRunner({
                       >
                         <option value="">Select matching option…</option>
                         {options.map((opt) => {
-                          const ownerItem = enforceUnique
-                            ? partQuestions.find(
-                                (other) =>
-                                  other.id !== item.id &&
-                                  responses[other.id]?.optionId?.trim() === opt.id,
-                              )
-                            : undefined;
-                          const ownerNum = ownerItem
-                            ? gradableItems.findIndex((candidate) => candidate.id === ownerItem.id) + 1
+                          const ownerNum = enforceUniqueActivePart
+                            ? getOtherOptionOwner(opt.id, item.id, numberedPartQuestions, responses)
                             : null;
-                          const disabledByUnique = Boolean(ownerNum !== null && selected !== opt.id);
+                          const disabledByUnique = ownerNum !== null && selected !== opt.id;
                           return (
                             <option key={opt.id} value={opt.id} disabled={disabledByUnique}>
                               {opt.label}
@@ -975,7 +978,7 @@ export function TimedTestRunner({
               disabled={submitting}
               onClick={() => {
                 if (activeAttempt) {
-                  void handleFinalize(activeAttempt.attemptId, "manual");
+                  void syncCoordinator.finalize(activeAttempt.attemptId, "manual");
                 }
               }}
             >

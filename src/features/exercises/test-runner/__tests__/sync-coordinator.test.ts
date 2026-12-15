@@ -40,7 +40,7 @@ function setupCoordinator(overrides: Partial<TimedSyncCoordinatorDeps> = {}) {
   const submittingStates: boolean[] = [];
   const actionErrors: Array<string | null> = [];
   const conflicts: Array<{ answers: Record<string, SavedTestResponse>; error: string }> = [];
-  const supersededErrors: string[] = [];
+  const onSuperseded = vi.fn();
   const results: FinalizedTimedTestResult[] = [];
   let editRevision = 0;
   let entries: ResponsePayloadEntry[] = [{ exerciseItemId: "item-1", optionId: "opt-a" }];
@@ -65,7 +65,7 @@ function setupCoordinator(overrides: Partial<TimedSyncCoordinatorDeps> = {}) {
     onSubmittingChange: (submitting) => submittingStates.push(submitting),
     onActionError: (error) => actionErrors.push(error),
     onConflict: (answers, error) => conflicts.push({ answers, error }),
-    onSuperseded: (error) => supersededErrors.push(error),
+    onSuperseded,
     onResult: (result) => results.push(result),
     ...overrides,
   };
@@ -82,7 +82,7 @@ function setupCoordinator(overrides: Partial<TimedSyncCoordinatorDeps> = {}) {
     submittingStates,
     actionErrors,
     conflicts,
-    supersededErrors,
+    onSuperseded,
     results,
     setEditRevision: (next: number) => {
       editRevision = next;
@@ -156,6 +156,31 @@ describe("createTimedSyncCoordinator", () => {
     expect(harness.saveStatuses.at(-1)).toBe("saved");
   });
 
+  it.each(["returned", "thrown"])("allows retry after an in-flight save and expired finalize both fail (%s)", async (failure) => {
+    const harness = setupCoordinator();
+    const save = createDeferred<SaveTimedAnswersResult>();
+    harness.saveMock.mockReturnValueOnce(save.promise);
+    if (failure === "returned") {
+      harness.finalizeMock.mockResolvedValueOnce({ ok: false, error: "Only an elapsed timed deadline can trigger expiry." });
+    } else {
+      harness.finalizeMock.mockRejectedValueOnce(new Error("Offline"));
+    }
+
+    const pending = harness.coordinator.persist("att-1");
+    const latest = [{ exerciseItemId: "item-1", optionId: "opt-b" }];
+    harness.setEditRevision(2);
+    harness.setEntries(latest);
+    const submission = harness.coordinator.finalize("att-1", "expired");
+    save.resolve({ ok: false, error: "Save failed" });
+    await Promise.all([pending, submission]);
+
+    expect(harness.saveStatuses.at(-1)).toBe("error");
+    expect(harness.submittingStates.at(-1)).toBe(false);
+    await harness.coordinator.persist("att-1");
+    expect(harness.saveMock).toHaveBeenLastCalledWith({ attemptId: "att-1", responses: latest });
+    expect(harness.saveStatuses.at(-1)).toBe("saved");
+  });
+
   it("keeps a confirmed save when only submission fails", async () => {
     const harness = setupCoordinator();
     harness.finalizeMock.mockResolvedValueOnce({ ok: false, error: "Submission failed" });
@@ -202,7 +227,7 @@ describe("createTimedSyncCoordinator", () => {
     deferredSave.resolve({ ok: false, superseded: true, error: supersededMsg });
     await p1;
 
-    expect(harnessA.supersededErrors).toEqual([supersededMsg]);
+    expect(harnessA.onSuperseded).toHaveBeenCalledTimes(1);
 
     // Also test finalize returning superseded and ignoring any delayed response from an old session.
     const deferredFinalize = createDeferred<FinalizeTimedTestResult>();
@@ -214,8 +239,42 @@ describe("createTimedSyncCoordinator", () => {
     deferredFinalize.resolve({ ok: false, superseded: true, error: supersededMsg });
     await f1;
 
-    expect(harnessB.supersededErrors).toEqual([supersededMsg]);
+    expect(harnessB.onSuperseded).toHaveBeenCalledTimes(1);
     expect(harnessB.results).toEqual([]);
+  });
+
+  it("suppresses stale superseded callbacks after bumpSession and unblocks saves for the new session", async () => {
+    const supersededMsg = "This exercise was updated after your attempt started. Start a new attempt.";
+    const staleSave = createDeferred<SaveTimedAnswersResult>();
+    const staleFinalize = createDeferred<FinalizeTimedTestResult>();
+    let saveCalls = 0;
+    const harness = setupCoordinator({
+      save: async () => {
+        saveCalls += 1;
+        if (saveCalls === 1) return staleSave.promise;
+        return { ok: true, status: "saved", savedAt: "2026-12-12T00:00:02.000Z" };
+      },
+      finalize: () => staleFinalize.promise,
+    });
+
+    const p1 = harness.coordinator.persist("att-old");
+    harness.coordinator.bumpSession();
+    harness.setEditRevision(2);
+
+    // New session persist runs immediately without waiting on the aborted session's saveInFlight.
+    await harness.coordinator.persist("att-new");
+    expect(saveCalls).toBe(2);
+    expect(harness.saveStatuses.at(-1)).toBe("saved");
+
+    staleSave.resolve({ ok: false, superseded: true, error: supersededMsg });
+    await p1;
+    expect(harness.onSuperseded).not.toHaveBeenCalled();
+
+    const f1 = harness.coordinator.finalize("att-new", "manual");
+    harness.coordinator.bumpSession();
+    staleFinalize.resolve({ ok: false, superseded: true, error: supersededMsg });
+    await f1;
+    expect(harness.onSuperseded).not.toHaveBeenCalled();
   });
 
   it("re-runs save when editRevision advances while a save is in flight", async () => {

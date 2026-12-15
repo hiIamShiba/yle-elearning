@@ -330,7 +330,14 @@ describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
       { attemptId, userId: studentBId, responses: [{ exerciseItemId: q1Id, optionId: "opt-b" }] },
       t0,
     );
-    expect(stolenSave.ok).toBe(false);
+    expect(stolenSave).toEqual({ ok: false, error: "Could not save your answers." });
+
+    const stolenFinalize = await finalizeTimedAttempt(
+      admin,
+      { attemptId, userId: studentBId, reason: "manual" },
+      t0,
+    );
+    expect(stolenFinalize).toEqual({ ok: false, error: "Attempt unavailable." });
 
     // Once real wall-clock deadline passes, RLS blocks direct client inserts into attempt_answers.
     await admin
@@ -813,6 +820,39 @@ describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
         error: expect.stringMatching(/updated/i),
       });
 
+      // Even if commit_timed_attempt_finalization is called directly with matching item keys after an
+      // in-place revision bump, the RPC rejects it as superseded and leaves the attempt open.
+      const [{ data: itemsSnap }, { data: keysSnap }, { data: latestRow }] = await Promise.all([
+        admin.from("exercise_items").select("id, item_kind").eq("exercise_id", disposableId).order("position").order("id"),
+        admin.from("answer_keys").select("exercise_item_id, answer, scoring_config, exercise_items!inner(exercise_id)").eq("exercise_items.exercise_id", disposableId),
+        admin.from("attempt_answers").select("answered_at").eq("attempt_id", attempt1Id).order("answered_at", { ascending: false }).limit(1).maybeSingle(),
+      ]);
+      const keyMapSnap = new Map((keysSnap ?? []).map((k) => [k.exercise_item_id, k]));
+      const expectedSnap = (itemsSnap ?? []).map((i) => ({
+        id: i.id,
+        kind: i.item_kind,
+        answer: keyMapSnap.get(i.id)?.answer ?? null,
+        config: keyMapSnap.get(i.id)?.scoring_config ?? null,
+      }));
+      const commitSuperseded = await admin.rpc("commit_timed_attempt_finalization", {
+        p_attempt_id: attempt1Id,
+        p_user_id: studentAId,
+        p_expected: expectedSnap,
+        p_answers: [
+          { exercise_item_id: q1Id, response: { optionId: "opt-b" }, answered_at: t0.toISOString(), score: 1, is_correct: true },
+        ],
+        p_score: 1,
+        p_max_score: 3,
+        p_result: { ok: true, attemptId: attempt1Id, finalizationReason: "manual", score: 1, maxScore: 3, answeredCount: 1, unansweredCount: 2, items: [] },
+        p_finalization_reason: "manual",
+        p_expected_latest_save: latestRow?.answered_at ?? undefined,
+        p_now: new Date(t0.getTime() + 13_000).toISOString(),
+      });
+      expect(commitSuperseded.error).toBeNull();
+      expect(commitSuperseded.data).toEqual({ status: "superseded", attemptId: attempt1Id });
+      const { data: openAttempt1 } = await admin.from("attempts").select("submitted_at").eq("id", attempt1Id).single();
+      expect(openAttempt1?.submitted_at).toBeNull();
+
       // Starting a new attempt deletes the obsolete unsubmitted attempt and creates a fresh one.
       const restarted = await startTimedAttempt(
         admin,
@@ -826,6 +866,29 @@ describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
 
       const { data: deletedOld } = await admin.from("attempts").select("id").eq("id", attempt1Id).maybeSingle();
       expect(deletedOld).toBeNull();
+
+      const commitDeleted = await admin.rpc("commit_timed_attempt_finalization", {
+        p_attempt_id: attempt1Id,
+        p_user_id: studentAId,
+        p_expected: expectedSnap,
+        p_answers: [],
+        p_score: 0,
+        p_max_score: 3,
+        p_result: { ok: true, attemptId: attempt1Id, finalizationReason: "manual", score: 0, maxScore: 3, answeredCount: 0, unansweredCount: 3, items: [] },
+        p_finalization_reason: "manual",
+        p_now: new Date(t0.getTime() + 16_000).toISOString(),
+      });
+      expect(commitDeleted.error).toBeNull();
+      expect(commitDeleted.data).toEqual({ status: "attempt_unavailable", attemptId: attempt1Id });
+
+      const saveDeletedRpc = await admin.rpc("save_timed_attempt_answers", {
+        p_attempt_id: attempt1Id,
+        p_user_id: studentAId,
+        p_answers: [{ exerciseItemId: q1Id, response: { optionId: "opt-a" } }],
+        p_now: new Date(t0.getTime() + 16_000).toISOString(),
+      });
+      expect(saveDeletedRpc.error).toBeNull();
+      expect(saveDeletedRpc.data).toEqual({ status: "attempt_unavailable", attemptId: attempt1Id });
 
       // The old tab can still be saving or ticking past its deadline after replacement.
       const staleAttempt = { attemptId: attempt1Id, userId: studentAId };

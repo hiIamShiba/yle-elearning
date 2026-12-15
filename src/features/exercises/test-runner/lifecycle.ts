@@ -247,16 +247,14 @@ export async function saveTimedAttemptAnswers(
     ...(nowIso ? { p_now: nowIso } : {}),
   });
 
-  // A restart in another tab removes the obsolete attempt. Only the RPC's
-  // terminal rejection should reload the paper, never a transient save error.
-  if (error?.code === "P0001" && error.message === "attempt unavailable") {
-    return unavailableAttempt;
-  }
   if (error || !data || typeof data !== "object" || Array.isArray(data)) {
     return { ok: false, error: "Could not save your answers." };
   }
 
   const result = data as Record<string, unknown>;
+  if (result.status === "attempt_unavailable") {
+    return unavailableAttempt;
+  }
   if (result.status === "already_finalized") {
     const receipt = await readFinalizedReceipt(admin, args.attemptId, args.userId);
     if (receipt) {
@@ -310,7 +308,10 @@ export async function finalizeTimedAttempt(
   if (attemptError) {
     return { ok: false, error: "Attempt unavailable." };
   }
-  if (!attemptRow || attemptRow.user_id !== args.userId) return unavailableAttempt;
+  if (!attemptRow) return unavailableAttempt;
+  if (attemptRow.user_id !== args.userId) {
+    return { ok: false, error: "Attempt unavailable." };
+  }
 
   const meta =
     attemptRow.metadata && typeof attemptRow.metadata === "object" && !Array.isArray(attemptRow.metadata)
@@ -329,7 +330,7 @@ export async function finalizeTimedAttempt(
   if (!exMeta || !exMeta.is_published || !exMeta.course_id) {
     return { ok: false, error: "Exercise unavailable." };
   }
-  if (attemptRow.exercise_version && exMeta.content_revision !== attemptRow.exercise_version) {
+  if (attemptRow.exercise_version !== null && exMeta.content_revision !== attemptRow.exercise_version) {
     return { ok: false, superseded: true, error: EXERCISE_UPDATED_NOTICE };
   }
 
@@ -510,7 +511,14 @@ export async function finalizeTimedAttempt(
       ...(nowIso ? { p_now: nowIso } : {}),
     });
 
-    if (!commitError && committed) {
+    if (!commitError && committed && typeof committed === "object" && !Array.isArray(committed)) {
+      const committedObj = committed as Record<string, unknown>;
+      if (committedObj.status === "superseded") {
+        return { ok: false, superseded: true, error: EXERCISE_UPDATED_NOTICE };
+      }
+      if (committedObj.status === "attempt_unavailable") {
+        return unavailableAttempt;
+      }
       return committed as unknown as FinalizedTimedTestResult;
     }
 

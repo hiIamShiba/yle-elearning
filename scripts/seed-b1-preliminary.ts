@@ -1,5 +1,5 @@
 /**
- * Idempotent operator CLI to validate, import, and optionally publish all 36 B1 Preliminary
+ * Idempotent operator CLI to validate, import, and optionally publish all 34 B1 Preliminary
  * structured exercise JSON files across Vocabulary, Grammar, Reading, and Listening.
  *
  * Run via:
