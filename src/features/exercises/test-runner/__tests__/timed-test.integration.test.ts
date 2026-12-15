@@ -248,6 +248,28 @@ describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
       .eq("id", attemptId);
     expect(colUpdate.error).not.toBeNull();
 
+    // Direct authenticated INSERT of a timed_test attempt is blocked by RLS, while non-timed attempts remain allowed.
+    const timedInsert = await studentClient.from("attempts").insert({
+      user_id: studentAId,
+      exercise_id: exerciseId,
+      metadata: { runner: "timed_test" },
+    });
+    expect(timedInsert.error).not.toBeNull();
+
+    const legitAttemptInsert = await studentClient
+      .from("attempts")
+      .insert({
+        user_id: studentAId,
+        exercise_id: exerciseId,
+        metadata: { runner: "practice" },
+      })
+      .select("id")
+      .single();
+    expect(legitAttemptInsert.error).toBeNull();
+    if (legitAttemptInsert.data?.id) {
+      await admin.from("attempts").delete().eq("id", legitAttemptInsert.data.id);
+    }
+
     // Active timed_test attempts block direct authenticated and anon writes to attempt_answers.
     const activeDirectInsert = await studentClient.from("attempt_answers").insert({
       attempt_id: attemptId,
@@ -703,6 +725,148 @@ describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
       expect(finalized).toMatchObject({ ok: true, score: 2, maxScore: 2 });
     } finally {
       await admin.from("exercises").delete().eq("id", genericId);
+    }
+  });
+
+  it("recovers cleanly from content_revision bumps on active and expired-pending timed attempts", async () => {
+    const fixturePath = join(
+      process.cwd(),
+      "src",
+      "features",
+      "exercises",
+      "contracts",
+      "fixtures",
+      "reading-test.example.json",
+    );
+    const fixture = JSON.parse(readFileSync(fixturePath, "utf8")) as StructuredExerciseImport;
+    fixture.courseSlug = courseSlug;
+    fixture.slug = `int-superseded-${stamp}`;
+
+    const imported = await importExerciseDraft(admin, fixture, { id: teacherId, role: "teacher" });
+    const disposableId = imported.exerciseId;
+    await publishExercise(admin, disposableId, { id: teacherId, role: "teacher" });
+
+    try {
+      const { data: items } = await admin
+        .from("exercise_items")
+        .select("id, stable_key")
+        .eq("exercise_id", disposableId);
+      const q1Id = items!.find((i) => i.stable_key === "r-q1")!.id;
+
+      // 1. Active attempt becomes superseded when content_revision increases.
+      const t0 = new Date("2026-12-12T10:00:00.000Z");
+      const started1 = await startTimedAttempt(
+        admin,
+        { userId: studentAId, exerciseId: disposableId, durationMinutes: 15 },
+        t0,
+      );
+      if (!started1.ok || started1.state.status !== "active") throw new Error("Expected active start");
+      const attempt1Id = started1.state.attempt.attemptId;
+
+      const saved1 = await saveTimedAttemptAnswers(
+        admin,
+        { attemptId: attempt1Id, userId: studentAId, responses: [{ exerciseItemId: q1Id, optionId: "opt-b" }] },
+        new Date(t0.getTime() + 5_000),
+      );
+      expect(saved1).toMatchObject({ ok: true, status: "saved" });
+
+      const { data: exBefore } = await admin
+        .from("exercises")
+        .select("content_revision")
+        .eq("id", disposableId)
+        .single();
+      const bump1 = await admin
+        .from("exercises")
+        .update({ content_revision: (exBefore?.content_revision ?? 1) + 1 })
+        .eq("id", disposableId);
+      expect(bump1.error).toBeNull();
+
+      const loadedSuperseded = await loadActiveTimedAttempt(
+        admin,
+        { userId: studentAId, exerciseId: disposableId },
+        new Date(t0.getTime() + 10_000),
+      );
+      expect(loadedSuperseded).toEqual({
+        status: "setup",
+        notice: expect.stringMatching(/updated/i),
+      });
+
+      const saveSuperseded = await saveTimedAttemptAnswers(
+        admin,
+        { attemptId: attempt1Id, userId: studentAId, responses: [{ exerciseItemId: q1Id, optionId: "opt-a" }] },
+        new Date(t0.getTime() + 11_000),
+      );
+      expect(saveSuperseded).toEqual({
+        ok: false,
+        superseded: true,
+        error: expect.stringMatching(/updated/i),
+      });
+
+      const finalizeSuperseded = await finalizeTimedAttempt(
+        admin,
+        { attemptId: attempt1Id, userId: studentAId, reason: "manual" },
+        new Date(t0.getTime() + 12_000),
+      );
+      expect(finalizeSuperseded).toEqual({
+        ok: false,
+        superseded: true,
+        error: expect.stringMatching(/updated/i),
+      });
+
+      // Starting a new attempt deletes the obsolete unsubmitted attempt and creates a fresh one.
+      const restarted = await startTimedAttempt(
+        admin,
+        { userId: studentAId, exerciseId: disposableId, durationMinutes: 15 },
+        new Date(t0.getTime() + 15_000),
+      );
+      expect(restarted.ok).toBe(true);
+      if (!restarted.ok || restarted.state.status !== "active") throw new Error("Expected fresh active start");
+      const attempt2Id = restarted.state.attempt.attemptId;
+      expect(attempt2Id).not.toBe(attempt1Id);
+
+      const { data: deletedOld } = await admin.from("attempts").select("id").eq("id", attempt1Id).maybeSingle();
+      expect(deletedOld).toBeNull();
+
+      // 2. Expired-pending obsolete attempt also recovers cleanly on restart after a second bump.
+      const { data: exMid } = await admin
+        .from("exercises")
+        .select("content_revision")
+        .eq("id", disposableId)
+        .single();
+      const bump2 = await admin
+        .from("exercises")
+        .update({ content_revision: (exMid?.content_revision ?? 2) + 1 })
+        .eq("id", disposableId);
+      expect(bump2.error).toBeNull();
+
+      const pastAttempt2Expiry = new Date(t0.getTime() + 30 * 60_000);
+      const restartedAfterExpiry = await startTimedAttempt(
+        admin,
+        { userId: studentAId, exerciseId: disposableId, durationMinutes: 15 },
+        pastAttempt2Expiry,
+      );
+      expect(restartedAfterExpiry.ok).toBe(true);
+      if (!restartedAfterExpiry.ok || restartedAfterExpiry.state.status !== "active") {
+        throw new Error("Expected fresh active start after expired-pending supersede");
+      }
+      const attempt3Id = restartedAfterExpiry.state.attempt.attemptId;
+      expect(attempt3Id).not.toBe(attempt2Id);
+
+      const saveFresh = await saveTimedAttemptAnswers(
+        admin,
+        { attemptId: attempt3Id, userId: studentAId, responses: [{ exerciseItemId: q1Id, optionId: "opt-b" }] },
+        new Date(pastAttempt2Expiry.getTime() + 5_000),
+      );
+      expect(saveFresh).toMatchObject({ ok: true, status: "saved" });
+
+      const finalizedFresh = await finalizeTimedAttempt(
+        admin,
+        { attemptId: attempt3Id, userId: studentAId, reason: "manual" },
+        new Date(pastAttempt2Expiry.getTime() + 10_000),
+      );
+      expect(finalizedFresh).toMatchObject({ ok: true, attemptId: attempt3Id, score: 1, maxScore: 3 });
+    } finally {
+      await admin.from("exercises").delete().eq("id", disposableId);
     }
   });
 });

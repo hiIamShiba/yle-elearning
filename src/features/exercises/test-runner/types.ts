@@ -26,7 +26,7 @@ export type FinalizedTimedTestResult = {
 };
 
 export type TimedTestInitialState =
-  | { status: "setup" }
+  | { status: "setup"; notice?: string }
   | { status: "active"; attempt: ActiveTimedAttempt }
   | { status: "expired_finalized"; result: FinalizedTimedTestResult };
 
@@ -35,8 +35,9 @@ export type StartTimedTestResult =
   | { ok: false; error: string };
 
 type TimedAnswerFailure =
-  | { ok: false; conflict: true; error: string; answers: Record<string, SavedTestResponse> }
-  | { ok: false; conflict?: false; error: string };
+  | { ok: false; conflict: true; superseded?: false; error: string; answers: Record<string, SavedTestResponse> }
+  | { ok: false; superseded: true; conflict?: false; error: string }
+  | { ok: false; conflict?: false; superseded?: false; error: string };
 
 export type SaveTimedAnswersResult =
   | { ok: true; status: "saved"; savedAt: string }

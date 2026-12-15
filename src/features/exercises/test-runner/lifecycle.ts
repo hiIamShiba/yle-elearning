@@ -20,6 +20,8 @@ import type { getSupabaseAdminClient } from "@/lib/supabase/admin";
 
 type AdminClient = ReturnType<typeof getSupabaseAdminClient>;
 
+const EXERCISE_UPDATED_NOTICE = "This exercise was updated after your attempt started. Start a new attempt.";
+
 const rpcAnswersSchema = z.array(
   z.object({
     exerciseItemId: z.string(),
@@ -84,6 +86,9 @@ export async function loadActiveTimedAttempt(
   const payload = data as Record<string, unknown>;
   if (payload.status === "none") {
     return { status: "setup" };
+  }
+  if (payload.status === "superseded") {
+    return { status: "setup", notice: EXERCISE_UPDATED_NOTICE };
   }
 
   const attemptId = String(payload.attemptId ?? "");
@@ -254,6 +259,10 @@ export async function saveTimedAttemptAnswers(
     return { ok: true, status: "expired" };
   }
 
+  if (result.status === "superseded") {
+    return { ok: false, superseded: true, error: EXERCISE_UPDATED_NOTICE };
+  }
+
   if (result.status === "conflict") {
     return {
       ok: false,
@@ -310,7 +319,7 @@ export async function finalizeTimedAttempt(
     return { ok: false, error: "Exercise unavailable." };
   }
   if (attemptRow.exercise_version && exMeta.content_revision !== attemptRow.exercise_version) {
-    return { ok: false, error: "This exercise was updated after your attempt started. Start a new attempt." };
+    return { ok: false, superseded: true, error: EXERCISE_UPDATED_NOTICE };
   }
 
   const { data: enrollment } = await admin

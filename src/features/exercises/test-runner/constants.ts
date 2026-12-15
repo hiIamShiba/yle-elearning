@@ -76,3 +76,17 @@ export function resolveTimerMilestoneAnnouncement(remainingSeconds: number): {
   }
   return null;
 }
+
+/**
+ * Computes `serverNow - clientNow` so client timer ticks stay aligned with
+ * server deadlines even when the device clock is skewed.
+ */
+export function computeServerClockOffsetMs(serverNowIso: string, clientNowMs: number): number {
+  const parsed = Date.parse(serverNowIso);
+  return Number.isFinite(parsed) ? parsed - clientNowMs : 0;
+}
+
+/** Applies a previously computed server-clock offset to a client timestamp. */
+export function computeAdjustedNowMs(clientNowMs: number, clockOffsetMs: number): number {
+  return clientNowMs + clockOffsetMs;
+}
