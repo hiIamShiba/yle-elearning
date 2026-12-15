@@ -91,10 +91,10 @@ describe("TimedTestRunner rendering", () => {
     expect(html).toContain("Start test");
   });
 
-  it("disables options used by other questions in generic matching selects when uniqueOptions is true", () => {
+  it.each(["reading_test", "listening_test"] as const)("disables used options in %s when uniqueOptions is true", (exerciseType) => {
     const html = renderToStaticMarkup(
       <TimedTestRunner
-        payload={makeGenericUniqueMatchingPayload()}
+        payload={{ ...makeGenericUniqueMatchingPayload(), exerciseType }}
         initialState={{
           status: "active",
           attempt: {
@@ -146,16 +146,20 @@ describe("TimedTestRunner rendering", () => {
     expect(html).toContain('<option value="cat-a" disabled="">A — Category Alpha (Used in Q1)</option>');
   });
 
-  it("allows option reuse on b1_six_part position 2 fallback when metadata.uniqueOptions is false", () => {
+  it.each([
+    ["reading_test", false],
+    ["listening_test", false],
+    ["listening_test", "omit"],
+  ] as const)("allows option reuse in %s with uniqueOptions=%s", (exerciseType, uniqueOptions) => {
     const payload = makeGenericUniqueMatchingPayload({
       readingLayout: "b1_six_part",
       partPosition: 2,
-      uniqueOptions: false,
+      uniqueOptions,
     });
 
     const html = renderToStaticMarkup(
       <TimedTestRunner
-        payload={payload}
+        payload={{ ...payload, exerciseType }}
         initialState={{
           status: "active",
           attempt: {

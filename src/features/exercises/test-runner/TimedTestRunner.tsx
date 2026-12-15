@@ -231,7 +231,11 @@ export function TimedTestRunner({
   );
 
   const enforceUniqueActivePart = useMemo(
-    () => (activePart ? isUniqueOptionReadingPart(payload, activePart) : false),
+    () => {
+      if (!activePart) return false;
+      if (payload.exerciseType === "listening_test") return activePart.metadata?.uniqueOptions === true;
+      return isUniqueOptionReadingPart(payload, activePart);
+    },
     [payload, activePart],
   );
 

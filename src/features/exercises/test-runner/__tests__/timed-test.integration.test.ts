@@ -330,14 +330,35 @@ describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
       { attemptId, userId: studentBId, responses: [{ exerciseItemId: q1Id, optionId: "opt-b" }] },
       t0,
     );
-    expect(stolenSave).toEqual({ ok: false, error: "Could not save your answers." });
+    const missingId = randomUUID();
+    const missingSave = await saveTimedAttemptAnswers(
+      admin,
+      { attemptId: missingId, userId: studentBId, responses: [{ exerciseItemId: q1Id, optionId: "opt-b" }] },
+      t0,
+    );
+    expect(missingSave).toMatchObject({ ok: false, superseded: true });
+    expect(stolenSave).toEqual(missingSave);
 
     const stolenFinalize = await finalizeTimedAttempt(
       admin,
       { attemptId, userId: studentBId, reason: "manual" },
       t0,
     );
-    expect(stolenFinalize).toEqual({ ok: false, error: "Attempt unavailable." });
+    const missingFinalize = await finalizeTimedAttempt(
+      admin,
+      { attemptId: missingId, userId: studentBId, reason: "manual" },
+      t0,
+    );
+    expect(missingFinalize).toEqual(missingSave);
+    expect(stolenFinalize).toEqual(missingFinalize);
+
+    // A rejected save on an owned attempt must not trigger a destructive reload.
+    const invalidSave = await saveTimedAttemptAnswers(
+      admin,
+      { attemptId, userId: studentAId, responses: [{ exerciseItemId: randomUUID(), optionId: "opt-b" }] },
+      t0,
+    );
+    expect(invalidSave).toEqual({ ok: false, error: "Could not save your answers." });
 
     // Once real wall-clock deadline passes, RLS blocks direct client inserts into attempt_answers.
     await admin

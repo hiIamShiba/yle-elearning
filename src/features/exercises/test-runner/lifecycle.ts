@@ -58,10 +58,11 @@ async function readFinalizedReceipt(
 ): Promise<FinalizedTimedTestResult | null> {
   const { data, error } = await admin
     .from("exercise_submission_receipts")
-    .select("user_id, result")
+    .select("result")
     .eq("submission_id", attemptId)
+    .eq("user_id", userId)
     .maybeSingle();
-  if (error || !data || data.user_id !== userId) return null;
+  if (error || !data) return null;
   const { data: attempt } = await admin
     .from("attempts")
     .select("review_unlocked")
@@ -247,14 +248,20 @@ export async function saveTimedAttemptAnswers(
     ...(nowIso ? { p_now: nowIso } : {}),
   });
 
-  if (error || !data || typeof data !== "object" || Array.isArray(data)) {
+  const result = data && typeof data === "object" && !Array.isArray(data) ? data : null;
+  if (error || !result || result.status === "attempt_unavailable") {
+    // The service-only RPC rejects foreign attempts but reports deleted ones.
+    // Use the same owner-scoped lookup for both, without delaying successful saves.
+    const { data: owned, error: lookupError } = await admin
+      .from("attempts")
+      .select("id")
+      .eq("id", args.attemptId)
+      .eq("user_id", args.userId)
+      .maybeSingle();
+    if (!lookupError && !owned) return unavailableAttempt;
     return { ok: false, error: "Could not save your answers." };
   }
 
-  const result = data as Record<string, unknown>;
-  if (result.status === "attempt_unavailable") {
-    return unavailableAttempt;
-  }
   if (result.status === "already_finalized") {
     const receipt = await readFinalizedReceipt(admin, args.attemptId, args.userId);
     if (receipt) {
@@ -301,17 +308,15 @@ export async function finalizeTimedAttempt(
 
   const { data: attemptRow, error: attemptError } = await admin
     .from("attempts")
-    .select("id, user_id, exercise_id, course_id, assignment_id, started_at, expires_at, submitted_at, exercise_version, metadata")
+    .select("id, exercise_id, course_id, assignment_id, started_at, expires_at, submitted_at, exercise_version, metadata")
     .eq("id", args.attemptId)
+    .eq("user_id", args.userId)
     .maybeSingle();
 
   if (attemptError) {
     return { ok: false, error: "Attempt unavailable." };
   }
   if (!attemptRow) return unavailableAttempt;
-  if (attemptRow.user_id !== args.userId) {
-    return { ok: false, error: "Attempt unavailable." };
-  }
 
   const meta =
     attemptRow.metadata && typeof attemptRow.metadata === "object" && !Array.isArray(attemptRow.metadata)

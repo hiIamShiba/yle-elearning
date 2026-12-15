@@ -2,9 +2,18 @@ import { describe, expect, it } from "vitest";
 import { finalizeTimedAttempt } from "@/features/exercises/test-runner/lifecycle";
 
 function makeConflictMockAdmin() {
+  function ownerFilter(query: { maybeSingle: () => Promise<unknown> }) {
+    return {
+      eq(column: string, value: string) {
+        expect([column, value]).toEqual(["user_id", "user-1"]);
+        return query;
+      },
+    };
+  }
+
   const attemptsTable = {
     select: () => ({
-      eq: () => ({
+      eq: () => ownerFilter({
         maybeSingle: async () => ({
           data: {
             id: "att-1",
@@ -26,7 +35,7 @@ function makeConflictMockAdmin() {
 
   const receiptsTable = {
     select: () => ({
-      eq: () => ({
+      eq: () => ownerFilter({
         maybeSingle: async () => ({ data: null, error: null }),
       }),
     }),
