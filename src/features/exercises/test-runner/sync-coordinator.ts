@@ -175,6 +175,8 @@ export function createTimedSyncCoordinator(initialDeps?: TimedSyncCoordinatorDep
               bumpSession();
               postDeps.onSuperseded();
             } else if (saved.conflict) {
+              // A correction made during this request may already resolve the conflict.
+              if (postDeps.getEditRevision() !== snapshotRevision) continue;
               postDeps.onConflict(saved.answers, saved.error);
             } else {
               postDeps.onSaveStatus("error");

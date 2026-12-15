@@ -94,6 +94,38 @@ function setupCoordinator(overrides: Partial<TimedSyncCoordinatorDeps> = {}) {
 }
 
 describe("createTimedSyncCoordinator", () => {
+  it("retries a correction made while an older matching choice was rejected", async () => {
+    const harness = setupCoordinator();
+    const pending = createDeferred<SaveTimedAnswersResult>();
+    harness.saveMock.mockReturnValueOnce(pending.promise);
+    const saving = harness.coordinator.persist("att-1");
+    const correction = [{ exerciseItemId: "item-1", optionId: "opt-b" }];
+    harness.setEntries(correction);
+    harness.setEditRevision(2);
+    pending.resolve({
+      ok: false,
+      conflict: true,
+      error: "Option already used",
+      answers: { "item-2": { optionId: "opt-a" } },
+    });
+    await saving;
+
+    expect(harness.conflicts).toEqual([]);
+    expect(harness.saveMock).toHaveBeenCalledTimes(2);
+    expect(harness.saveMock).toHaveBeenLastCalledWith({ attemptId: "att-1", responses: correction });
+    expect(harness.saveStatuses.at(-1)).toBe("saved");
+  });
+
+  it("reports a conflict for the current edit without retrying", async () => {
+    const harness = setupCoordinator();
+    const answers = { "item-2": { optionId: "opt-a" } };
+    const error = "Option already used";
+    harness.saveMock.mockResolvedValueOnce({ ok: false, conflict: true, answers, error });
+    await harness.coordinator.persist("att-1");
+    expect(harness.conflicts).toEqual([{ answers, error }]);
+    expect(harness.saveMock).toHaveBeenCalledTimes(1);
+  });
+
   it("awaits an in-flight autosave before manual finalize and ignores stale save conflicts/errors", async () => {
     const deferredSave = createDeferred<SaveTimedAnswersResult>();
     const harness = setupCoordinator({

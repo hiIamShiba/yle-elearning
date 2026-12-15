@@ -1831,6 +1831,7 @@ export type Database = {
           p_assignment_id: string
           p_duration_minutes: number
           p_exercise_id: string
+          p_expected_revision?: number
           p_now?: string
           p_user_id: string
         }

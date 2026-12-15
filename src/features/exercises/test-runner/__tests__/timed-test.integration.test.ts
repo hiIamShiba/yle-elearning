@@ -808,9 +808,28 @@ describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
       const previousRevision = await paperRevision(disposableId);
       const bump1 = await admin
         .from("exercises")
-        .update({ content_revision: previousRevision + 1 })
+        .update({ content_revision: previousRevision + 1, settings: { maxDurationMinutes: 30 } })
         .eq("id", disposableId);
       expect(bump1.error).toBeNull();
+
+      // Publication landed after the server validated the old 60-minute choice.
+      const startArgs = {
+        p_user_id: studentAId,
+        p_exercise_id: disposableId,
+        p_assignment_id: null as unknown as string,
+        p_duration_minutes: 60,
+      };
+      const raced = await admin.rpc("start_timed_attempt", {
+        ...startArgs,
+        p_expected_revision: previousRevision,
+      });
+      expect(raced.error).toBeNull();
+      expect(raced.data).toEqual({ status: "superseded" });
+      // Older callers must also respect the new cap during rollout.
+      const overLimit = await admin.rpc("start_timed_attempt", startArgs);
+      expect(overLimit.error?.message).toContain("invalid test duration");
+      const drafts = await admin.from("attempts").select("id").eq("exercise_id", disposableId);
+      expect(drafts.data).toEqual([{ id: attempt1Id }]);
 
       const staleStart = await startTimedAttempt(
         admin,

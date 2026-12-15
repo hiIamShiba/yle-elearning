@@ -203,6 +203,7 @@ export async function startTimedAttempt(
 
   const nowIso = nowOverride?.toISOString() ?? null;
   const { data, error } = await admin.rpc("start_timed_attempt", {
+    p_expected_revision: args.expectedRevision,
     p_user_id: args.userId,
     p_exercise_id: args.exerciseId,
     p_assignment_id: args.assignmentId ?? (null as unknown as string),
@@ -215,6 +216,9 @@ export async function startTimedAttempt(
   }
 
   const payload = data as Record<string, unknown>;
+  if (payload.status === "superseded") {
+    return { ok: false, superseded: true, error: EXERCISE_UPDATED_NOTICE };
+  }
   const attemptId = String(payload.attemptId ?? "");
   if (!attemptId) {
     return { ok: false, error: "Could not start the test." };
