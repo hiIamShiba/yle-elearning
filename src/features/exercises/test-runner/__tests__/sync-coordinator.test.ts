@@ -132,6 +132,41 @@ describe("createTimedSyncCoordinator", () => {
     expect(harness.submittingStates).toEqual([true, false]);
   });
 
+  it.each(["returned", "thrown"])("allows retry after an in-flight save and submit both fail (%s)", async (failure) => {
+    const harness = setupCoordinator();
+    const save = createDeferred<SaveTimedAnswersResult>();
+    harness.saveMock.mockReturnValueOnce(save.promise);
+    if (failure === "returned") {
+      harness.finalizeMock.mockResolvedValueOnce({ ok: false, error: "Submission failed" });
+    } else {
+      harness.finalizeMock.mockRejectedValueOnce(new Error("Offline"));
+    }
+    const pending = harness.coordinator.persist("att-1");
+    harness.setEditRevision(2);
+    const latest = [{ exerciseItemId: "item-1", optionId: "opt-b" }];
+    harness.setEntries(latest);
+    const submission = harness.coordinator.finalize("att-1", "manual");
+    save.resolve({ ok: false, error: "Save failed" });
+    await Promise.all([pending, submission]);
+
+    expect(harness.saveStatuses.at(-1)).toBe("error");
+    expect(harness.submittingStates.at(-1)).toBe(false);
+    await harness.coordinator.persist("att-1");
+    expect(harness.saveMock).toHaveBeenLastCalledWith({ attemptId: "att-1", responses: latest });
+    expect(harness.saveStatuses.at(-1)).toBe("saved");
+  });
+
+  it("keeps a confirmed save when only submission fails", async () => {
+    const harness = setupCoordinator();
+    harness.finalizeMock.mockResolvedValueOnce({ ok: false, error: "Submission failed" });
+    await Promise.all([
+      harness.coordinator.persist("att-1"),
+      harness.coordinator.finalize("att-1", "manual"),
+    ]);
+    expect(harness.saveStatuses.at(-1)).toBe("saved");
+    expect(harness.actionErrors.at(-1)).toBe("Submission failed");
+  });
+
   it("triggers expiry finalization automatically when save reports expired without deadlocking", async () => {
     const expiredResult: FinalizedTimedTestResult = {
       ...makeFinalizedResult("att-1"),

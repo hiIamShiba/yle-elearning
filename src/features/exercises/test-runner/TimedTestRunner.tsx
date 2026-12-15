@@ -46,6 +46,7 @@ type TimedTestRunnerProps = {
 };
 
 type RunnerViewState =
+  | { view: "reloading" }
   | { view: "setup" }
   | { view: "active"; attempt: ActiveTimedAttempt }
   | { view: "result"; result: FinalizedTimedTestResult };
@@ -232,8 +233,11 @@ export function TimedTestRunner({
     [],
   );
 
-  const resetLocalAttemptState = useCallback(
-    (notice?: string | null) => {
+  const [syncCoordinator] = useState(() => createTimedSyncCoordinator());
+
+  const resetToSetup = useCallback(
+    () => {
+      syncCoordinator.bumpSession();
       clearAutosaveTimer();
       announcedMilestoneRef.current = null;
       touchedItemIdsRef.current = new Set();
@@ -244,13 +248,11 @@ export function TimedTestRunner({
       setSaveStatus("idle");
       setActionError(null);
       setSetupError(null);
-      setSetupNotice(notice ?? null);
+      setSetupNotice(null);
       setViewState({ view: "setup" });
     },
-    [clearAutosaveTimer],
+    [clearAutosaveTimer, syncCoordinator],
   );
-
-  const [syncCoordinator] = useState(() => createTimedSyncCoordinator());
 
   useEffect(() => {
     syncCoordinator.setDeps({
@@ -263,18 +265,15 @@ export function TimedTestRunner({
       onSubmittingChange: setSubmitting,
       onActionError: setActionError,
       onConflict: applyConflictRecovery,
-      onSuperseded: (error) => resetLocalAttemptState(error),
+      onSuperseded: () => {
+        // Fetch the paper and current attempt together before allowing another start.
+        clearAutosaveTimer();
+        setViewState({ view: "reloading" });
+        window.location.reload();
+      },
       onResult: (result) => setViewState({ view: "result", result }),
     });
-  }, [applyConflictRecovery, clearAutosaveTimer, resetLocalAttemptState, syncCoordinator]);
-
-  const resetToSetup = useCallback(
-    (notice?: string | null) => {
-      syncCoordinator.bumpSession();
-      resetLocalAttemptState(notice);
-    },
-    [resetLocalAttemptState, syncCoordinator],
-  );
+  }, [applyConflictRecovery, clearAutosaveTimer, syncCoordinator]);
 
   const persistCurrentAnswers = useCallback(
     (attemptId: string) => syncCoordinator.persist(attemptId),
@@ -427,6 +426,10 @@ export function TimedTestRunner({
     } finally {
       setStarting(false);
     }
+  }
+
+  if (viewState.view === "reloading") {
+    return <p role="status">Loading the latest test…</p>;
   }
 
   if (viewState.view === "setup") {
@@ -588,7 +591,7 @@ export function TimedTestRunner({
             <Button
               type="button"
               variant="outline"
-              onClick={() => resetToSetup()}
+              onClick={resetToSetup}
             >
               Start a new test
             </Button>
@@ -695,6 +698,17 @@ export function TimedTestRunner({
                   ? "Auto-save failed — answers stay queued locally"
                   : "Answers auto-save when switching parts"}
           </p>
+          {saveStatus === "error" && activeAttempt && (
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              disabled={submitting}
+              onClick={() => flushAutosave(activeAttempt.attemptId)}
+            >
+              Retry save
+            </Button>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center gap-3">

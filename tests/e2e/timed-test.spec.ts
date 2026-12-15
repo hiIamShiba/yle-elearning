@@ -290,4 +290,52 @@ test.describe("timed reading and listening test runner", () => {
     await expect(page.getByText("Answered: 1 · Unanswered: 1")).toBeVisible();
     await expect(page.getByText("Unanswered", { exact: true }).first()).toBeVisible();
   });
+
+  test("reloads revised questions and resumes the replacement attempt in a stale tab", async ({ page }) => {
+    test.setTimeout(90_000);
+    await page.goto("/login");
+    await page.getByLabel("Email").fill(studentEmail);
+    await page.getByLabel("Password").fill(PASSWORD);
+    await page.getByRole("button", { name: "Sign in", exact: true }).click();
+    await expect(page).toHaveURL(/\/dashboard$/, { timeout: 30_000 });
+    const path = `/learn/exercises/${readingExerciseId}`;
+    await page.goto(path);
+    const start = page.getByRole("button", { name: "Start test" });
+    await start.click();
+    const original = /What must visitors do in the Quiet Study Room/;
+    await expect(page.getByText(original)).toBeVisible();
+    const other = await page.context().newPage();
+    await other.goto(path);
+    await expect(other.getByText(original)).toBeVisible();
+
+    const db = admin();
+    const draft = await db.from("exercises").update({ is_published: false }).eq("id", readingExerciseId);
+    if (draft.error) throw draft.error;
+    const item = await db
+      .from("exercise_items")
+      .select("id, content")
+      .eq("exercise_id", readingExerciseId)
+      .eq("position", 1)
+      .single();
+    if (item.error) throw item.error;
+    const revised = "Which rule applies to library visitors?";
+    const edit = await db
+      .from("exercise_items")
+      .update({ content: { ...item.data.content, stem: revised } })
+      .eq("id", item.data.id);
+    if (edit.error) throw edit.error;
+    await publishExercise(db, readingExerciseId, { id: teacherId, role: "teacher" });
+
+    await page.getByLabel(/Leave their phones/).check();
+    await expect(page.getByText(/updated after your attempt started/)).toBeVisible({ timeout: 15_000 });
+    await start.click();
+    await expect(page.getByText(revised)).toBeVisible();
+    await page.getByLabel(/Turn off phone sounds/).check();
+    await expect(page.getByText("Answers saved")).toBeVisible();
+
+    await other.getByLabel(/Leave their phones/).check();
+    await expect(other.getByText(revised)).toBeVisible({ timeout: 15_000 });
+    await expect(other.getByLabel(/Turn off phone sounds/)).toBeChecked();
+    await other.close();
+  });
 });

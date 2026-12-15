@@ -21,6 +21,11 @@ import type { getSupabaseAdminClient } from "@/lib/supabase/admin";
 type AdminClient = ReturnType<typeof getSupabaseAdminClient>;
 
 const EXERCISE_UPDATED_NOTICE = "This exercise was updated after your attempt started. Start a new attempt.";
+const unavailableAttempt = {
+  ok: false,
+  superseded: true,
+  error: "Attempt unavailable. Reloading the current test.",
+} as const;
 
 const rpcAnswersSchema = z.array(
   z.object({
@@ -242,6 +247,11 @@ export async function saveTimedAttemptAnswers(
     ...(nowIso ? { p_now: nowIso } : {}),
   });
 
+  // A restart in another tab removes the obsolete attempt. Only the RPC's
+  // terminal rejection should reload the paper, never a transient save error.
+  if (error?.code === "P0001" && error.message === "attempt unavailable") {
+    return unavailableAttempt;
+  }
   if (error || !data || typeof data !== "object" || Array.isArray(data)) {
     return { ok: false, error: "Could not save your answers." };
   }
@@ -297,9 +307,10 @@ export async function finalizeTimedAttempt(
     .eq("id", args.attemptId)
     .maybeSingle();
 
-  if (attemptError || !attemptRow || attemptRow.user_id !== args.userId) {
+  if (attemptError) {
     return { ok: false, error: "Attempt unavailable." };
   }
+  if (!attemptRow || attemptRow.user_id !== args.userId) return unavailableAttempt;
 
   const meta =
     attemptRow.metadata && typeof attemptRow.metadata === "object" && !Array.isArray(attemptRow.metadata)

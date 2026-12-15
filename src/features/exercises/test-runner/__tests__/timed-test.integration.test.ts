@@ -217,14 +217,6 @@ describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
   it("enforces RLS and cross-user isolation for active and expired timed attempts", async () => {
     const q1Id = itemIdsByKey.get("r-q1")!;
     const t0 = new Date("2026-11-28T11:00:00.000Z");
-    const started = await startTimedAttempt(
-      admin,
-      { userId: studentAId, exerciseId, durationMinutes: 5 },
-      t0,
-    );
-    if (!started.ok || started.state.status !== "active") throw new Error("Expected active start");
-    const attemptId = started.state.attempt.attemptId;
-
     const studentClient = createClient<Database>(url!, anonKey!, {
       auth: { persistSession: false, autoRefreshToken: false },
     });
@@ -233,6 +225,22 @@ describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
       password,
     });
     if (signIn.error) throw signIn.error;
+
+    // Check RLS before the unique active-attempt index could reject the same insert.
+    const timedInsert = await studentClient.from("attempts").insert({
+      user_id: studentAId,
+      exercise_id: exerciseId,
+      metadata: { runner: "timed_test" },
+    });
+    expect(timedInsert.error?.code).toBe("42501");
+
+    const started = await startTimedAttempt(
+      admin,
+      { userId: studentAId, exerciseId, durationMinutes: 5 },
+      t0,
+    );
+    if (!started.ok || started.state.status !== "active") throw new Error("Expected active start");
+    const attemptId = started.state.attempt.attemptId;
 
     // Student cannot tamper with timed_test attempt metadata or submitted_at directly via client SDK.
     const metaUpdate = await studentClient
@@ -247,14 +255,6 @@ describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
       .update({ submitted_at: new Date().toISOString() })
       .eq("id", attemptId);
     expect(colUpdate.error).not.toBeNull();
-
-    // Direct authenticated INSERT of a timed_test attempt is blocked by RLS, while non-timed attempts remain allowed.
-    const timedInsert = await studentClient.from("attempts").insert({
-      user_id: studentAId,
-      exercise_id: exerciseId,
-      metadata: { runner: "timed_test" },
-    });
-    expect(timedInsert.error).not.toBeNull();
 
     const legitAttemptInsert = await studentClient
       .from("attempts")
@@ -826,6 +826,17 @@ describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
 
       const { data: deletedOld } = await admin.from("attempts").select("id").eq("id", attempt1Id).maybeSingle();
       expect(deletedOld).toBeNull();
+
+      // The old tab can still be saving or ticking past its deadline after replacement.
+      const staleAttempt = { attemptId: attempt1Id, userId: studentAId };
+      expect(await saveTimedAttemptAnswers(admin, {
+        ...staleAttempt,
+        responses: [{ exerciseItemId: q1Id, optionId: "opt-a" }],
+      })).toMatchObject({ ok: false, superseded: true });
+      expect(await finalizeTimedAttempt(admin, {
+        ...staleAttempt,
+        reason: "expired",
+      })).toMatchObject({ ok: false, superseded: true });
 
       // 2. Expired-pending obsolete attempt also recovers cleanly on restart after a second bump.
       const { data: exMid } = await admin

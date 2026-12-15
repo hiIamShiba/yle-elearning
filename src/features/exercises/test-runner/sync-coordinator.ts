@@ -76,6 +76,15 @@ export function createTimedSyncCoordinator(initialDeps?: TimedSyncCoordinatorDep
     deps.onSubmittingChange(true);
     deps.onActionError(null);
 
+    function reportFailure(message: string) {
+      finalizing = false;
+      const current = requireDeps();
+      if (reason === "manual" && current.getEditRevision() !== lastSavedRevision) {
+        current.onSaveStatus("error");
+      }
+      current.onActionError(message);
+    }
+
     try {
       if (savePromise) {
         await savePromise.catch(() => {});
@@ -104,8 +113,7 @@ export function createTimedSyncCoordinator(initialDeps?: TimedSyncCoordinatorDep
           finalizing = false;
           postDeps.onConflict(res.answers, res.error);
         } else {
-          finalizing = false;
-          postDeps.onActionError(res.error);
+          reportFailure(res.error);
         }
         return;
       }
@@ -114,8 +122,7 @@ export function createTimedSyncCoordinator(initialDeps?: TimedSyncCoordinatorDep
       postDeps.onResult(res);
     } catch {
       if (sessionId === activeSession) {
-        finalizing = false;
-        requireDeps().onActionError("Could not finalize your test. Please try again.");
+        reportFailure("Could not finalize your test. Please try again.");
       }
     } finally {
       requireDeps().onSubmittingChange(false);
@@ -158,11 +165,10 @@ export function createTimedSyncCoordinator(initialDeps?: TimedSyncCoordinatorDep
             responses: entries,
           });
 
-          if (finalizing || sessionId !== activeSession) {
-            return;
-          }
-
+          if (sessionId !== activeSession) return;
           const postDeps = requireDeps();
+          // Keep a confirmed save if submit fails, without applying stale conflicts.
+          if (finalizing && (!saved.ok || saved.status !== "saved")) return;
           if (!saved.ok) {
             if (saved.superseded) {
               bumpSession();
@@ -187,12 +193,11 @@ export function createTimedSyncCoordinator(initialDeps?: TimedSyncCoordinatorDep
             return;
           }
 
+          lastSavedRevision = snapshotRevision;
           if (postDeps.getEditRevision() === snapshotRevision) {
-            lastSavedRevision = snapshotRevision;
             postDeps.onSaveStatus("saved");
             return;
           }
-          lastSavedRevision = snapshotRevision;
           postDeps.onSaveStatus("pending");
         }
       } catch {
