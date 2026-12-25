@@ -1,4 +1,5 @@
 import type { GradedStructuredItem } from "@/features/exercises/grading/grade-item";
+import type { ListeningCheckpoint, PartScoreSummary } from "@/features/exercises/listening/types";
 
 export type SavedTestResponse = {
   optionId?: string;
@@ -7,6 +8,8 @@ export type SavedTestResponse = {
 
 export type ActiveTimedAttempt = {
   attemptId: string;
+  digitalListening?: boolean;
+  listeningCheckpoint?: ListeningCheckpoint | null;
   startedAt: string;
   serverNow: string;
   expiresAt: string | null;
@@ -16,6 +19,8 @@ export type ActiveTimedAttempt = {
 
 export type FinalizedTimedTestResult = {
   ok: true;
+  digitalListening?: boolean;
+  partScores?: PartScoreSummary[];
   attemptId: string;
   finalizationReason: "manual" | "expired";
   score: number;
@@ -42,6 +47,7 @@ type TimedAnswerFailure =
 export type SaveTimedAnswersResult =
   | { ok: true; status: "saved"; savedAt: string }
   | { ok: true; status: "expired" }
+  | { ok: true; status: "locked"; answers: Record<string, SavedTestResponse>; lockedAt: string }
   | { ok: true; status: "already_finalized"; result: FinalizedTimedTestResult }
   | TimedAnswerFailure;
 

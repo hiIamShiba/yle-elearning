@@ -14,9 +14,13 @@ import {
   loadStructuredExercise,
   loadVocabWorkspaceMeta,
 } from "@/features/exercises/structured/loader";
+import { DigitalListeningRunner } from "@/features/exercises/listening/DigitalListeningRunner";
+import { buildListeningPaperModel } from "@/features/exercises/listening/presentation";
+import { isDigitalListeningEnabled } from "@/features/exercises/listening/rollout";
 import { TimedTestRunner } from "@/features/exercises/test-runner/TimedTestRunner";
 import { loadActiveTimedAttempt } from "@/features/exercises/test-runner/lifecycle";
 import { VocabDeckWorkspace, type VocabMode } from "@/features/exercises/vocab/VocabDeckWorkspace";
+import { getProfile } from "@/lib/auth/get-profile";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -145,6 +149,60 @@ export async function renderExerciseRunner(args: {
       exerciseId: exercise.id,
       assignmentId: args.assignmentId ?? null,
     });
+
+    if (exercise.exercise_type === "listening_test") {
+      const hasActiveDigital =
+        initialState.status === "active" && initialState.attempt.digitalListening === true;
+      const hasActiveLegacy =
+        initialState.status === "active" && initialState.attempt.digitalListening !== true;
+
+      if (!hasActiveLegacy) {
+        const built = buildListeningPaperModel(payload);
+        const enabled = isDigitalListeningEnabled(payload.slug);
+
+        if (hasActiveDigital && built.ok) {
+          const profile = await getProfile();
+          const learnerLabel = profile?.display_name?.trim() || "Candidate";
+          return (
+            <DigitalListeningRunner
+              userId={args.userId}
+              learnerLabel={learnerLabel}
+              paperRevision={exercise.content_revision}
+              model={built.model}
+              initialAttempt={initialState.attempt}
+              assignmentId={args.assignmentId ?? null}
+            />
+          );
+        }
+
+        if (enabled && !built.ok && built.reason === "missing_audio") {
+          return (
+            <section className="mx-auto my-8 max-w-xl space-y-3 rounded-lg border border-destructive/40 bg-card p-6">
+              <h1 className="text-xl font-bold">{payload.title}</h1>
+              <p role="alert" className="text-sm text-destructive">
+                {built.message ?? "Required audio recordings for this listening paper are unavailable."}
+              </p>
+            </section>
+          );
+        }
+
+        if (enabled && built.ok) {
+          const profile = await getProfile();
+          const learnerLabel = profile?.display_name?.trim() || "Candidate";
+          return (
+            <DigitalListeningRunner
+              userId={args.userId}
+              learnerLabel={learnerLabel}
+              paperRevision={exercise.content_revision}
+              model={built.model}
+              initialAttempt={initialState.status === "active" ? initialState.attempt : null}
+              assignmentId={args.assignmentId ?? null}
+            />
+          );
+        }
+      }
+    }
+
     return (
       <TimedTestRunner
         paperRevision={exercise.content_revision}

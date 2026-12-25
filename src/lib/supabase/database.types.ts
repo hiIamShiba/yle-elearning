@@ -1480,6 +1480,106 @@ export type Database = {
           },
         ]
       }
+      listening_attempt_checkpoints: {
+        Row: {
+          active_owner_id: string | null
+          attempt_id: string
+          bookmarked_item_ids: string[]
+          checkpoint_revision: number
+          created_at: string
+          current_item_id: string | null
+          exercise_id: string
+          last_answer_revision: number
+          locked_at: string | null
+          media_asset_id: string
+          media_sequence: string
+          offset_ms: number
+          paper_revision: number
+          phase: string
+          track_index: number
+          updated_at: string
+          user_id: string
+          volume: number
+        }
+        ComputedFields: never
+        Insert: {
+          active_owner_id?: string | null
+          attempt_id: string
+          bookmarked_item_ids?: string[]
+          checkpoint_revision?: number
+          created_at?: string
+          current_item_id?: string | null
+          exercise_id: string
+          last_answer_revision?: number
+          locked_at?: string | null
+          media_asset_id: string
+          media_sequence: string
+          offset_ms?: number
+          paper_revision: number
+          phase?: string
+          track_index?: number
+          updated_at?: string
+          user_id: string
+          volume?: number
+        }
+        Update: {
+          active_owner_id?: string | null
+          attempt_id?: string
+          bookmarked_item_ids?: string[]
+          checkpoint_revision?: number
+          created_at?: string
+          current_item_id?: string | null
+          exercise_id?: string
+          last_answer_revision?: number
+          locked_at?: string | null
+          media_asset_id?: string
+          media_sequence?: string
+          offset_ms?: number
+          paper_revision?: number
+          phase?: string
+          track_index?: number
+          updated_at?: string
+          user_id?: string
+          volume?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "listening_attempt_checkpoints_attempt_id_fkey"
+            columns: ["attempt_id"]
+            isOneToOne: true
+            referencedRelation: "attempts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "listening_attempt_checkpoints_current_item_id_fkey"
+            columns: ["current_item_id"]
+            isOneToOne: false
+            referencedRelation: "exercise_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "listening_attempt_checkpoints_exercise_id_fkey"
+            columns: ["exercise_id"]
+            isOneToOne: false
+            referencedRelation: "exercises"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "listening_attempt_checkpoints_media_asset_id_fkey"
+            columns: ["media_asset_id"]
+            isOneToOne: false
+            referencedRelation: "media_assets"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "listening_attempt_checkpoints_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       teacher_courses: {
         Row: {
           assigned_by: string | null
@@ -1742,6 +1842,20 @@ export type Database = {
         }
         Returns: Json
       }
+      lock_listening_attempt: {
+        Args: {
+          p_answer_revision: number
+          p_answers?: Json
+          p_attempt_id: string
+          p_claim_ownership: boolean
+          p_media_asset_id: string
+          p_now?: string
+          p_offset_ms: number
+          p_owner_id: string
+          p_user_id: string
+        }
+        Returns: Json
+      }
       mutate_dictation_practice: {
         Args: {
           p_input?: Json
@@ -1798,6 +1912,27 @@ export type Database = {
         }
         Returns: Json
       }
+      save_listening_checkpoint: {
+        Args: {
+          p_answer_revision?: number
+          p_answers?: Json
+          p_attempt_id: string
+          p_bookmarked_item_ids: string[]
+          p_claim_ownership: boolean
+          p_current_item_id: string
+          p_expected_checkpoint_revision: number
+          p_media_asset_id: string
+          p_now?: string
+          p_offset_ms: number
+          p_owner_id: string
+          p_paper_revision: number
+          p_phase: string
+          p_track_index: number
+          p_user_id: string
+          p_volume: number
+        }
+        Returns: Json
+      }
       save_structured_section_progress: {
         Args: {
           p_answers: Json
@@ -1829,10 +1964,15 @@ export type Database = {
       start_timed_attempt: {
         Args: {
           p_assignment_id: string
+          p_digital_listening?: boolean
           p_duration_minutes: number
           p_exercise_id: string
           p_expected_revision?: number
+          p_initial_item_id?: string
+          p_initial_media_asset_id?: string
+          p_media_sequence?: string
           p_now?: string
+          p_owner_id?: string
           p_user_id: string
         }
         Returns: Json
