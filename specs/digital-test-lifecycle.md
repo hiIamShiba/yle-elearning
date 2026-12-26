@@ -1,10 +1,10 @@
 # B1 Preliminary for Schools · Digital test lifecycle
 
-This is the target behavior for future Y.L.E. Reading and Listening tests, based on the supplied screenshots and walkthrough. Use the [Reading](reading-exercises/interface-reference.md) and [Listening](listening-exercises/interface-reference.md) references for layouts. Where earlier practice documents describe a different flow, follow this specification for the digital tests.
+This is the target behavior for future Y.L.E. Reading and Listening tests, based on the supplied screenshots and walkthrough. Use the [Reading specification](reading-exercises/specification.md) (the digital Reading interface reference lives on the separate digital Reading branch) and [Listening](listening-exercises/interface-reference.md) references for layouts. Where earlier practice documents describe a different flow, follow this specification for the digital tests.
 
 **Reading** keeps timing configurable before the paper opens. The first test screen is Question 1. A student can return from confirmation and change answers while the attempt remains editable. **Listening** starts with one Play action. Students can edit while the recording plays and continue from an automatic checkpoint after a refresh or interruption. The end of the recording locks answers and opens confirmation. Both papers require explicit submission before showing results.
 
-Use the separate [Reading implementation plan](reading-exercises/digital-implementation-plan.md) and [Listening implementation plan](listening-exercises/digital-implementation-plan.md) for sequencing, proposed technical decisions and acceptance checks.
+Use the separate [Reading plan](reading-exercises/plan.md) (the digital Reading implementation plan lives on the separate digital Reading branch) and [Listening implementation plan](listening-exercises/digital-implementation-plan.md) for sequencing, proposed technical decisions and acceptance checks.
 
 ## Screen transitions
 

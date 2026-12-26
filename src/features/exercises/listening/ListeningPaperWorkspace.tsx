@@ -80,6 +80,8 @@ export function ListeningPaperWorkspace({
   saveStatus,
   playbackError,
   staleOwnerNotice,
+  takingOver = false,
+  takeOverError = null,
   waitNotice,
   focusRequestSeq,
   scrollRequestSeq,
@@ -115,6 +117,8 @@ export function ListeningPaperWorkspace({
   saveStatus: "idle" | "pending" | "saving" | "saved" | "error";
   playbackError: string | null;
   staleOwnerNotice: boolean;
+  takingOver?: boolean;
+  takeOverError?: string | null;
   waitNotice: string | null;
   focusRequestSeq: number;
   scrollRequestSeq: number;
@@ -318,21 +322,26 @@ export function ListeningPaperWorkspace({
               role="alert"
               className="flex flex-wrap items-center justify-between gap-3 rounded border border-amber-600 bg-amber-50 px-4 py-3 text-sm text-amber-950"
             >
-              <p>This test is open in another browser tab.</p>
+              <div className="space-y-1">
+                <p>This test is open in another browser tab.</p>
+                {takeOverError && <p className="text-xs font-medium text-red-900">{takeOverError}</p>}
+              </div>
               <div className="flex flex-wrap gap-2">
                 <button
                   type="button"
+                  disabled={takingOver}
                   onClick={onReloadLatest}
-                  className="min-h-10 rounded border border-amber-800 bg-white px-3 text-sm font-semibold text-amber-950 hover:bg-amber-100"
+                  className="min-h-10 rounded border border-amber-800 bg-white px-3 text-sm font-semibold text-amber-950 hover:bg-amber-100 disabled:opacity-60"
                 >
                   Reload latest
                 </button>
                 <button
                   type="button"
+                  disabled={takingOver}
                   onClick={onTakeOverTab}
-                  className="min-h-10 rounded bg-[#007E86] px-3 text-sm font-semibold text-white hover:bg-[#006970]"
+                  className="min-h-10 rounded bg-[#007E86] px-3 text-sm font-semibold text-white hover:bg-[#006970] disabled:opacity-60"
                 >
-                  Continue here
+                  {takingOver ? "Switching…" : "Continue here"}
                 </button>
               </div>
             </div>

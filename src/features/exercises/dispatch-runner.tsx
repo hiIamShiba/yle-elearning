@@ -17,6 +17,7 @@ import {
 import { DigitalListeningRunner } from "@/features/exercises/listening/DigitalListeningRunner";
 import { buildListeningPaperModel } from "@/features/exercises/listening/presentation";
 import { isDigitalListeningEnabled } from "@/features/exercises/listening/rollout";
+import { selectListeningRunnerBranch } from "@/features/exercises/listening/runner-routing";
 import { TimedTestRunner } from "@/features/exercises/test-runner/TimedTestRunner";
 import { loadActiveTimedAttempt } from "@/features/exercises/test-runner/lifecycle";
 import { VocabDeckWorkspace, type VocabMode } from "@/features/exercises/vocab/VocabDeckWorkspace";
@@ -151,55 +152,36 @@ export async function renderExerciseRunner(args: {
     });
 
     if (exercise.exercise_type === "listening_test") {
-      const hasActiveDigital =
-        initialState.status === "active" && initialState.attempt.digitalListening === true;
-      const hasActiveLegacy =
-        initialState.status === "active" && initialState.attempt.digitalListening !== true;
+      const route = selectListeningRunnerBranch({
+        initialState,
+        enabled: isDigitalListeningEnabled(payload.slug),
+        built: buildListeningPaperModel(payload),
+      });
 
-      if (!hasActiveLegacy) {
-        const built = buildListeningPaperModel(payload);
-        const enabled = isDigitalListeningEnabled(payload.slug);
+      if (route.kind === "missing_audio") {
+        return (
+          <section className="mx-auto my-8 max-w-xl space-y-3 rounded-lg border border-destructive/40 bg-card p-6">
+            <h1 className="text-xl font-bold">{payload.title}</h1>
+            <p role="alert" className="text-sm text-destructive">
+              {route.message}
+            </p>
+          </section>
+        );
+      }
 
-        if (hasActiveDigital && built.ok) {
-          const profile = await getProfile();
-          const learnerLabel = profile?.display_name?.trim() || "Candidate";
-          return (
-            <DigitalListeningRunner
-              userId={args.userId}
-              learnerLabel={learnerLabel}
-              paperRevision={exercise.content_revision}
-              model={built.model}
-              initialAttempt={initialState.attempt}
-              assignmentId={args.assignmentId ?? null}
-            />
-          );
-        }
-
-        if (enabled && !built.ok && built.reason === "missing_audio") {
-          return (
-            <section className="mx-auto my-8 max-w-xl space-y-3 rounded-lg border border-destructive/40 bg-card p-6">
-              <h1 className="text-xl font-bold">{payload.title}</h1>
-              <p role="alert" className="text-sm text-destructive">
-                {built.message ?? "Required audio recordings for this listening paper are unavailable."}
-              </p>
-            </section>
-          );
-        }
-
-        if (enabled && built.ok) {
-          const profile = await getProfile();
-          const learnerLabel = profile?.display_name?.trim() || "Candidate";
-          return (
-            <DigitalListeningRunner
-              userId={args.userId}
-              learnerLabel={learnerLabel}
-              paperRevision={exercise.content_revision}
-              model={built.model}
-              initialAttempt={initialState.status === "active" ? initialState.attempt : null}
-              assignmentId={args.assignmentId ?? null}
-            />
-          );
-        }
+      if (route.kind === "digital") {
+        const profile = await getProfile();
+        const learnerLabel = profile?.display_name?.trim() || "Candidate";
+        return (
+          <DigitalListeningRunner
+            userId={args.userId}
+            learnerLabel={learnerLabel}
+            paperRevision={exercise.content_revision}
+            model={route.model}
+            initialAttempt={route.initialAttempt}
+            assignmentId={args.assignmentId ?? null}
+          />
+        );
       }
     }
 

@@ -1,13 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { renewListeningMediaUrlAction } from "@/features/exercises/listening/actions";
 import {
   CHECKPOINT_INTERVAL_MS,
   STALL_SUSPEND_THRESHOLD_MS,
+  bindGenerationAudioEvents,
   clampTrackOffsetMs,
-  isCurrentTrackEvent,
-  resolveTrackEndedAction,
   shouldPrepareNextTrack,
 } from "@/features/exercises/listening/playback-engine";
 import type { ListeningPhase, ListeningTrack } from "@/features/exercises/listening/types";
@@ -27,6 +26,7 @@ export type UseListeningPlaybackArgs = {
   initialOffsetMs: number;
   initialVolume: number;
   isLocked: boolean;
+  autoResumeOnMount?: boolean;
   onCheckpointTick: (snapshot: {
     phase: Exclude<ListeningPhase, "locked">;
     trackIndex: number;
@@ -62,16 +62,36 @@ export type ListeningPlaybackController = {
     volume: number;
   };
   forcePauseForTakeover: () => void;
+  resumeFromAuthoritativeState: (next: {
+    phase: Exclude<ListeningPhase, "locked">;
+    trackIndex: number;
+    offsetMs: number;
+    volume: number;
+  }) => Promise<void>;
   audioEventHandlers: {
-    onEnded: () => void;
-    onError: () => void;
     onPlaying: () => void;
     onWaiting: () => void;
     onStalled: () => void;
     onTimeUpdate: () => void;
-    onLoadedMetadata: () => void;
   };
 };
+
+function subscribeOnlineStatus(callback: () => void): () => void {
+  window.addEventListener("online", callback);
+  window.addEventListener("offline", callback);
+  return () => {
+    window.removeEventListener("online", callback);
+    window.removeEventListener("offline", callback);
+  };
+}
+
+function getOnlineSnapshot(): boolean {
+  return typeof navigator === "undefined" ? true : navigator.onLine !== false;
+}
+
+function getServerOnlineSnapshot(): boolean {
+  return true;
+}
 
 /**
  * Attempt-level continuous playback controller for digital Listening.
@@ -87,6 +107,7 @@ export function useListeningPlayback(args: UseListeningPlaybackArgs): ListeningP
     initialOffsetMs,
     initialVolume,
     isLocked,
+    autoResumeOnMount = true,
     onCheckpointTick,
     onFinalTrackEnded,
   } = args;
@@ -95,7 +116,12 @@ export function useListeningPlayback(args: UseListeningPlaybackArgs): ListeningP
   const clampedInitOffset = Math.max(0, Math.round(initialOffsetMs));
   const clampedInitVolume = Math.min(1, Math.max(0, initialVolume));
 
+  const attemptIdRef = useRef(attemptId);
   const generationRef = useRef(1);
+  const loadAbortRef = useRef<AbortController | null>(null);
+  const handledEndedGenRef = useRef<number>(0);
+  const switchingTrackRef = useRef<boolean>(false);
+
   const phaseRef = useRef<ListeningPhase>(isLocked ? "locked" : initialPhase);
   const trackIndexRef = useRef<number>(clampedInitTrack);
   const offsetMsRef = useRef<number>(clampedInitOffset);
@@ -121,13 +147,15 @@ export function useListeningPlayback(args: UseListeningPlaybackArgs): ListeningP
   const [starting, setStarting] = useState(false);
   const [stalled, setStalled] = useState(false);
   const [needsContinueGesture, setNeedsContinueGesture] = useState(false);
-  const [offline, setOffline] = useState(
-    () => typeof navigator !== "undefined" && navigator.onLine === false,
-  );
+  const online = useSyncExternalStore(subscribeOnlineStatus, getOnlineSnapshot, getServerOnlineSnapshot);
+  const offline = !online;
   const [playbackError, setPlaybackError] = useState<string | null>(null);
 
   const onCheckpointTickRef = useRef(onCheckpointTick);
   const onFinalTrackEndedRef = useRef(onFinalTrackEnded);
+  useEffect(() => {
+    attemptIdRef.current = attemptId;
+  }, [attemptId]);
   useEffect(() => {
     onCheckpointTickRef.current = onCheckpointTick;
     onFinalTrackEndedRef.current = onFinalTrackEnded;
@@ -138,6 +166,8 @@ export function useListeningPlayback(args: UseListeningPlaybackArgs): ListeningP
     if (isLocked) {
       finalCutoffFiredRef.current = true;
       phaseRef.current = "locked";
+      loadAbortRef.current?.abort();
+      loadAbortRef.current = null;
       if (stallTimerRef.current !== null) {
         window.clearTimeout(stallTimerRef.current);
         stallTimerRef.current = null;
@@ -196,13 +226,27 @@ export function useListeningPlayback(args: UseListeningPlaybackArgs): ListeningP
     }
   }, []);
 
+  const loadTrackSourceRef = useRef<
+    (idx: number, resumeMs: number, autoPlay: boolean, forceRenew?: boolean) => Promise<boolean>
+  >(async () => false);
+
   const loadTrackSource = useCallback(async (idx: number, resumeMs: number, autoPlay: boolean, forceRenew = false) => {
     const audio = audioRef.current;
     const track = tracks[idx];
     if (!audio || !track || lockedRef.current) return false;
 
+    // Synchronously bump generation and abort any prior track listeners BEFORE awaiting URL renewal.
+    const loadGen = ++generationRef.current;
+    loadAbortRef.current?.abort();
+    loadAbortRef.current = null;
+    switchingTrackRef.current = true;
+
     const fresh = await ensureFreshUrl(track.mediaAssetId, forceRenew);
+    if (lockedRef.current || generationRef.current !== loadGen) {
+      return false;
+    }
     if (!fresh) {
+      switchingTrackRef.current = false;
       setPlaybackError("Audio connection is temporarily unavailable. Check your internet connection and retry.");
       setStalled(true);
       phaseRef.current = "interrupted";
@@ -211,7 +255,12 @@ export function useListeningPlayback(args: UseListeningPlaybackArgs): ListeningP
       return false;
     }
 
-    generationRef.current += 1;
+    const controller = new AbortController();
+    loadAbortRef.current = controller;
+    const boundAttemptId = attemptIdRef.current;
+    const boundGeneration = loadGen;
+    const boundTrackIndex = idx;
+
     const clampedMs = clampTrackOffsetMs(resumeMs, track);
     trackIndexRef.current = idx;
     offsetMsRef.current = clampedMs;
@@ -220,14 +269,131 @@ export function useListeningPlayback(args: UseListeningPlaybackArgs): ListeningP
     pendingSeekSecRef.current = clampedMs > 0 ? clampedMs / 1000 : null;
     shouldPlayAfterLoadRef.current = autoPlay;
 
+    bindGenerationAudioEvents({
+      target: audio,
+      signal: controller.signal,
+      boundAttemptId,
+      boundGeneration,
+      boundTrackIndex,
+      totalTracks: tracks.length,
+      getState: () => ({
+        activeAttemptId: attemptIdRef.current,
+        activeGeneration: generationRef.current,
+        activeTrackIndex: trackIndexRef.current,
+        alreadyLocked: lockedRef.current || finalCutoffFiredRef.current,
+        alreadyHandledEnded: handledEndedGenRef.current === boundGeneration,
+      }),
+      markEndedHandled: (gen) => {
+        handledEndedGenRef.current = gen;
+      },
+      onLoadedMetadata: () => {
+        if (pendingSeekSecRef.current !== null && pendingSeekSecRef.current > 0) {
+          const target =
+            Number.isFinite(audio.duration) && audio.duration > 0
+              ? Math.min(pendingSeekSecRef.current, Math.max(0, audio.duration - 0.1))
+              : pendingSeekSecRef.current;
+          try {
+            audio.currentTime = target;
+          } catch {
+            // Ignore seek errors on streaming sources until seekable.
+          }
+          pendingSeekSecRef.current = null;
+        }
+        switchingTrackRef.current = false;
+        audio.volume = volumeRef.current;
+        if (shouldPlayAfterLoadRef.current && !lockedRef.current && audio.paused) {
+          shouldPlayAfterLoadRef.current = false;
+          void audio.play().catch((err) => {
+            if (generationRef.current !== boundGeneration) return;
+            if (err instanceof Error && err.name === "NotAllowedError") {
+              setNeedsContinueGesture(true);
+              phaseRef.current = "interrupted";
+              setPhase("interrupted");
+            }
+          });
+        }
+      },
+      onError: () => {
+        if (phaseRef.current === "waiting_play") return;
+        const attempts = errorRenewalAttemptRef.current.get(boundTrackIndex) ?? 0;
+        if (attempts < 2) {
+          errorRenewalAttemptRef.current.set(boundTrackIndex, attempts + 1);
+          const resumeOffset = offsetMsRef.current;
+          void (async () => {
+            const targetTrack = tracks[boundTrackIndex];
+            if (!targetTrack) return;
+            const renewed = await ensureFreshUrl(targetTrack.mediaAssetId, true);
+            if (
+              lockedRef.current ||
+              generationRef.current !== boundGeneration ||
+              trackIndexRef.current !== boundTrackIndex
+            ) {
+              return;
+            }
+            if (renewed) {
+              await loadTrackSourceRef.current(boundTrackIndex, resumeOffset, true, false);
+            } else {
+              switchingTrackRef.current = false;
+              setStalled(true);
+              setPlaybackError("Could not refresh audio access. Please retry.");
+              phaseRef.current = "interrupted";
+              setPhase("interrupted");
+              emitCheckpoint("interrupted");
+            }
+          })();
+          return;
+        }
+
+        clearStallTimer();
+        switchingTrackRef.current = false;
+        setStalled(true);
+        setPlaybackError("Audio playback stopped unexpectedly. Press Retry audio to continue from your saved position.");
+        phaseRef.current = "interrupted";
+        setPhase("interrupted");
+        emitCheckpoint("interrupted");
+      },
+      onAdvance: (nextTrackIndex) => {
+        clearStallTimer();
+        void loadTrackSourceRef.current(nextTrackIndex, 0, true, false);
+      },
+      onFinalCutoff: () => {
+        finalCutoffFiredRef.current = true;
+        lockedRef.current = true;
+        switchingTrackRef.current = false;
+        clearStallTimer();
+        loadAbortRef.current?.abort();
+        loadAbortRef.current = null;
+        const finalTrack = tracks[3];
+        const audioDurationMs =
+          Number.isFinite(audio.duration) && audio.duration > 0
+            ? Math.round(audio.duration * 1000)
+            : 0;
+        const measuredMs = Math.max(audioDurationMs, offsetMsRef.current);
+        const clampedFinalMs = clampTrackOffsetMs(measuredMs, finalTrack);
+        offsetMsRef.current = clampedFinalMs;
+        setOffsetMs(clampedFinalMs);
+        phaseRef.current = "locked";
+        setPhase("locked");
+        setStalled(false);
+        setNeedsContinueGesture(false);
+        onFinalTrackEndedRef.current(clampedFinalMs);
+      },
+    });
+
     audio.volume = volumeRef.current;
     audio.src = fresh.url;
     audio.load();
 
-    if (!autoPlay) return true;
+    if (!autoPlay) {
+      switchingTrackRef.current = false;
+      return true;
+    }
 
     try {
       await audio.play();
+      if (generationRef.current !== boundGeneration || lockedRef.current) {
+        return false;
+      }
       errorRenewalAttemptRef.current.delete(idx);
       setPlaybackError(null);
       setStalled(false);
@@ -237,6 +403,10 @@ export function useListeningPlayback(args: UseListeningPlaybackArgs): ListeningP
       emitCheckpoint("playing");
       return true;
     } catch (err) {
+      if (generationRef.current !== boundGeneration || lockedRef.current) {
+        return false;
+      }
+      switchingTrackRef.current = false;
       const name = err instanceof Error ? err.name : "";
       if (name === "NotAllowedError") {
         setNeedsContinueGesture(true);
@@ -250,7 +420,11 @@ export function useListeningPlayback(args: UseListeningPlaybackArgs): ListeningP
       setPhase(phaseRef.current);
       return false;
     }
-  }, [audioRef, emitCheckpoint, ensureFreshUrl, tracks]);
+  }, [audioRef, clearStallTimer, emitCheckpoint, ensureFreshUrl, tracks]);
+
+  useEffect(() => {
+    loadTrackSourceRef.current = loadTrackSource;
+  }, [loadTrackSource]);
 
   const startPlay = useCallback(async () => {
     if (lockedRef.current || starting || phaseRef.current === "playing") return;
@@ -313,12 +487,56 @@ export function useListeningPlayback(args: UseListeningPlaybackArgs): ListeningP
 
   const forcePauseForTakeover = useCallback(() => {
     clearStallTimer();
+    loadAbortRef.current?.abort();
+    loadAbortRef.current = null;
+    generationRef.current += 1;
+    switchingTrackRef.current = false;
     const audio = audioRef.current;
     if (audio) audio.pause();
     phaseRef.current = "interrupted";
     setPhase("interrupted");
     setStalled(false);
   }, [audioRef, clearStallTimer]);
+
+  const resumeFromAuthoritativeState = useCallback(
+    async (next: {
+      phase: Exclude<ListeningPhase, "locked">;
+      trackIndex: number;
+      offsetMs: number;
+      volume: number;
+    }) => {
+      if (lockedRef.current) return;
+      clearStallTimer();
+      setPlaybackError(null);
+      setStalled(false);
+      setNeedsContinueGesture(false);
+
+      const clampedTrack = Math.min(3, Math.max(0, next.trackIndex));
+      const targetTrack = tracks[clampedTrack];
+      const clampedOffset = clampTrackOffsetMs(next.offsetMs, targetTrack);
+      const clampedVolume = Math.min(1, Math.max(0, Number.isFinite(next.volume) ? next.volume : 1));
+
+      if (clampedVolume > 0) lastNonZeroVolumeRef.current = clampedVolume;
+      trackIndexRef.current = clampedTrack;
+      offsetMsRef.current = clampedOffset;
+      volumeRef.current = clampedVolume;
+      setTrackIndex(clampedTrack);
+      setOffsetMs(clampedOffset);
+      setVolumeState(clampedVolume);
+      if (audioRef.current) {
+        audioRef.current.volume = clampedVolume;
+      }
+
+      if (next.phase === "waiting_play") {
+        phaseRef.current = "waiting_play";
+        setPhase("waiting_play");
+        return;
+      }
+
+      await loadTrackSource(clampedTrack, clampedOffset, true, false);
+    },
+    [audioRef, clearStallTimer, loadTrackSource, tracks],
+  );
 
   const getSnapshot = useCallback(() => {
     const idx = trackIndexRef.current;
@@ -335,12 +553,12 @@ export function useListeningPlayback(args: UseListeningPlaybackArgs): ListeningP
   // Recover interrupted attempts automatically where browser autoplay policy permits.
   const attemptedInitialResumeRef = useRef(false);
   useEffect(() => {
-    if (attemptedInitialResumeRef.current || lockedRef.current) return;
+    if (!autoResumeOnMount || attemptedInitialResumeRef.current || lockedRef.current) return;
     attemptedInitialResumeRef.current = true;
     if (initialPhase === "interrupted" || initialPhase === "playing") {
       void loadTrackSource(trackIndexRef.current, offsetMsRef.current, true, false);
     }
-  }, [initialPhase, loadTrackSource]);
+  }, [autoResumeOnMount, initialPhase, loadTrackSource]);
 
   // Keep current track URL refreshed proactively without interrupting playback unless reload is required.
   useEffect(() => {
@@ -366,16 +584,12 @@ export function useListeningPlayback(args: UseListeningPlaybackArgs): ListeningP
     return () => window.clearInterval(timer);
   }, [emitCheckpoint, isLocked, phase]);
 
-  // Track online/offline state and flush checkpoint on visibility loss.
+  // Retry audio on reconnect and flush checkpoint on visibility loss.
   useEffect(() => {
     function handleOnline() {
-      setOffline(false);
       if (!lockedRef.current && (stalled || phaseRef.current === "interrupted") && !needsContinueGesture) {
         void retryAudio();
       }
-    }
-    function handleOffline() {
-      setOffline(true);
     }
     function handleVisibilityChange() {
       if (document.visibilityState === "hidden" && !lockedRef.current) {
@@ -383,11 +597,9 @@ export function useListeningPlayback(args: UseListeningPlaybackArgs): ListeningP
       }
     }
     window.addEventListener("online", handleOnline);
-    window.addEventListener("offline", handleOffline);
     document.addEventListener("visibilitychange", handleVisibilityChange);
     return () => {
       window.removeEventListener("online", handleOnline);
-      window.removeEventListener("offline", handleOffline);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
   }, [emitCheckpoint, needsContinueGesture, retryAudio, stalled]);
@@ -396,41 +608,17 @@ export function useListeningPlayback(args: UseListeningPlaybackArgs): ListeningP
     const audio = audioRef.current;
     return () => {
       clearStallTimer();
+      loadAbortRef.current?.abort();
+      loadAbortRef.current = null;
       if (audio) audio.pause();
     };
   }, [audioRef, clearStallTimer]);
 
-  const handleLoadedMetadata = useCallback(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    if (pendingSeekSecRef.current !== null && pendingSeekSecRef.current > 0) {
-      const target =
-        Number.isFinite(audio.duration) && audio.duration > 0
-          ? Math.min(pendingSeekSecRef.current, Math.max(0, audio.duration - 0.1))
-          : pendingSeekSecRef.current;
-      try {
-        audio.currentTime = target;
-      } catch {
-        // Ignore seek errors on streaming sources until seekable.
-      }
-      pendingSeekSecRef.current = null;
-    }
-    audio.volume = volumeRef.current;
-    if (shouldPlayAfterLoadRef.current && !lockedRef.current && audio.paused) {
-      shouldPlayAfterLoadRef.current = false;
-      void audio.play().catch((err) => {
-        if (err instanceof Error && err.name === "NotAllowedError") {
-          setNeedsContinueGesture(true);
-          phaseRef.current = "interrupted";
-          setPhase("interrupted");
-        }
-      });
-    }
-  }, [audioRef]);
-
   const handleTimeUpdate = useCallback(() => {
     const audio = audioRef.current;
-    if (!audio || lockedRef.current) return;
+    if (!audio || lockedRef.current || switchingTrackRef.current || pendingSeekSecRef.current !== null) {
+      return;
+    }
     const currentMs = Math.max(0, Math.round(audio.currentTime * 1000));
     if (currentMs > offsetMsRef.current || trackIndexRef.current !== trackIndex) {
       offsetMsRef.current = currentMs;
@@ -457,6 +645,7 @@ export function useListeningPlayback(args: UseListeningPlaybackArgs): ListeningP
 
   const handlePlaying = useCallback(() => {
     clearStallTimer();
+    switchingTrackRef.current = false;
     if (lockedRef.current) return;
     setStalled(false);
     setPlaybackError(null);
@@ -477,97 +666,6 @@ export function useListeningPlayback(args: UseListeningPlaybackArgs): ListeningP
       emitCheckpoint("interrupted");
     }, STALL_SUSPEND_THRESHOLD_MS);
   }, [emitCheckpoint]);
-
-  const handleError = useCallback(() => {
-    const eventGen = generationRef.current;
-    const eventIdx = trackIndexRef.current;
-    if (lockedRef.current || phaseRef.current === "waiting_play") return;
-    if (
-      !isCurrentTrackEvent({
-        activeAttemptId: attemptId,
-        eventAttemptId: attemptId,
-        activeGeneration: generationRef.current,
-        eventGeneration: eventGen,
-        activeTrackIndex: trackIndexRef.current,
-        eventTrackIndex: eventIdx,
-      })
-    ) {
-      return;
-    }
-
-    const attempts = errorRenewalAttemptRef.current.get(eventIdx) ?? 0;
-    if (attempts < 2) {
-      errorRenewalAttemptRef.current.set(eventIdx, attempts + 1);
-      const resumeOffset = offsetMsRef.current;
-      void (async () => {
-        const track = tracks[eventIdx];
-        if (!track) return;
-        const fresh = await ensureFreshUrl(track.mediaAssetId, true);
-        if (lockedRef.current || generationRef.current !== eventGen || trackIndexRef.current !== eventIdx) {
-          return;
-        }
-        if (fresh) {
-          await loadTrackSource(eventIdx, resumeOffset, true, false);
-        } else {
-          setStalled(true);
-          setPlaybackError("Could not refresh audio access. Please retry.");
-          phaseRef.current = "interrupted";
-          setPhase("interrupted");
-          emitCheckpoint("interrupted");
-        }
-      })();
-      return;
-    }
-
-    clearStallTimer();
-    setStalled(true);
-    setPlaybackError("Audio playback stopped unexpectedly. Press Retry audio to continue from your saved position.");
-    phaseRef.current = "interrupted";
-    setPhase("interrupted");
-    emitCheckpoint("interrupted");
-  }, [attemptId, clearStallTimer, emitCheckpoint, ensureFreshUrl, loadTrackSource, tracks]);
-
-  const handleEnded = useCallback(() => {
-    const eventGen = generationRef.current;
-    const eventIdx = trackIndexRef.current;
-    const action = resolveTrackEndedAction({
-      activeAttemptId: attemptId,
-      eventAttemptId: attemptId,
-      activeGeneration: generationRef.current,
-      eventGeneration: eventGen,
-      activeTrackIndex: trackIndexRef.current,
-      eventTrackIndex: eventIdx,
-      totalTracks: tracks.length,
-      alreadyLocked: lockedRef.current || finalCutoffFiredRef.current,
-    });
-
-    if (action.kind === "ignore") return;
-
-    if (action.kind === "advance") {
-      clearStallTimer();
-      void loadTrackSource(action.nextTrackIndex, 0, true, false);
-      return;
-    }
-
-    // Valid final track ended -> run L6 cutoff exactly once.
-    finalCutoffFiredRef.current = true;
-    lockedRef.current = true;
-    clearStallTimer();
-    const audio = audioRef.current;
-    const finalTrack = tracks[3];
-    const measuredMs =
-      audio && Number.isFinite(audio.duration) && audio.duration > 0
-        ? Math.round(audio.duration * 1000)
-        : offsetMsRef.current;
-    const clampedFinalMs = clampTrackOffsetMs(measuredMs, finalTrack);
-    offsetMsRef.current = clampedFinalMs;
-    setOffsetMs(clampedFinalMs);
-    phaseRef.current = "locked";
-    setPhase("locked");
-    setStalled(false);
-    setNeedsContinueGesture(false);
-    onFinalTrackEndedRef.current(clampedFinalMs);
-  }, [attemptId, audioRef, clearStallTimer, loadTrackSource, tracks]);
 
   const currentTrack = tracks[trackIndex] ?? tracks[0];
 
@@ -590,14 +688,12 @@ export function useListeningPlayback(args: UseListeningPlaybackArgs): ListeningP
     toggleMute,
     getSnapshot,
     forcePauseForTakeover,
+    resumeFromAuthoritativeState,
     audioEventHandlers: {
-      onEnded: handleEnded,
-      onError: handleError,
       onPlaying: handlePlaying,
       onWaiting: scheduleStall,
       onStalled: scheduleStall,
       onTimeUpdate: handleTimeUpdate,
-      onLoadedMetadata: handleLoadedMetadata,
     },
   };
 }

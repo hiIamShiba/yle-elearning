@@ -5,7 +5,9 @@ import {
   lockListeningAttemptAction,
   prepareDigitalListeningAttemptAction,
   renewListeningMediaUrlAction,
+  saveListeningAnswersAction,
   saveListeningCheckpointAction,
+  takeOverListeningAttemptAction,
 } from "@/features/exercises/listening/actions";
 import {
   clearLocalListeningRecovery,
@@ -25,7 +27,7 @@ import type {
   ListeningPaperModel,
   ListeningPhase,
 } from "@/features/exercises/listening/types";
-import { finalizeTimedTestAction, saveTimedTestAnswersAction } from "@/features/exercises/test-runner/actions";
+import { finalizeTimedTestAction } from "@/features/exercises/test-runner/actions";
 import { buildPaperNavigation } from "@/features/exercises/test-runner/paper-navigation";
 import { PaperConfirmation } from "@/features/exercises/test-runner/PaperConfirmation";
 import { PaperResult } from "@/features/exercises/test-runner/PaperResult";
@@ -100,50 +102,62 @@ function ListeningSessionView({
     [attempt, model, ownerId, paperRevision],
   );
 
-  const reconciled = useMemo(() => {
-    const localCopy = loadLocalListeningRecovery(userId, attempt.attemptId);
-    return reconcileListeningRecovery({
-      userId,
-      attemptId: attempt.attemptId,
-      paperRevision,
-      mediaSequence: model.mediaSequence,
-      serverCheckpoint: initialServerCheckpoint,
-      serverAnswers: attempt.answers,
-      localCopy,
-      validItemIds,
-    });
-  }, [attempt.answers, attempt.attemptId, initialServerCheckpoint, model.mediaSequence, paperRevision, userId, validItemIds]);
+  // Use server-only state for SSR and the initial client hydration pass so markup always matches.
+  // Local recovery (`localStorage`) is reconciled in the mount effect immediately after hydration.
+  const serverInitial = useMemo(
+    () =>
+      reconcileListeningRecovery({
+        userId,
+        attemptId: attempt.attemptId,
+        paperRevision,
+        mediaSequence: model.mediaSequence,
+        serverCheckpoint: initialServerCheckpoint,
+        serverAnswers: attempt.answers,
+        localCopy: null,
+        validItemIds,
+      }),
+    [attempt.answers, attempt.attemptId, initialServerCheckpoint, model.mediaSequence, paperRevision, userId, validItemIds],
+  );
+  const initialDisplayPhase: ListeningPhase =
+    serverInitial.phase === "playing" ? "interrupted" : serverInitial.phase;
 
-  const [responses, setResponses] = useState<Record<string, SavedTestResponse>>(reconciled.answers);
+  const [responses, setResponses] = useState<Record<string, SavedTestResponse>>(serverInitial.answers);
   const [currentItemId, setCurrentItemId] = useState<string>(
-    reconciled.currentItemId ?? model.itemOrder[0]!,
+    serverInitial.currentItemId ?? model.itemOrder[0]!,
   );
   const [lastVisitedByPart, setLastVisitedByPart] = useState<Record<string, string>>({});
-  const [bookmarkedItemIds, setBookmarkedItemIds] = useState<string[]>(reconciled.bookmarkedItemIds);
+  const [bookmarkedItemIds, setBookmarkedItemIds] = useState<string[]>(serverInitial.bookmarkedItemIds);
   const [saveStatus, setSaveStatus] = useState<"idle" | "pending" | "saving" | "saved" | "error">("idle");
   const [waitNotice, setWaitNotice] = useState<string | null>(null);
   const [staleOwnerNotice, setStaleOwnerNotice] = useState(false);
+  const [takingOver, setTakingOver] = useState(false);
+  const [takeOverError, setTakeOverError] = useState<string | null>(null);
   const [focusRequestSeq, setFocusRequestSeq] = useState(0);
   const [scrollRequestSeq, setScrollRequestSeq] = useState(0);
 
-  const [isLocked, setIsLocked] = useState(reconciled.phase === "locked");
-  const [locking, setLocking] = useState(Boolean(reconciled.pendingLock && initialServerCheckpoint.phase !== "locked"));
+  const [isLocked, setIsLocked] = useState(initialDisplayPhase === "locked");
+  const [locking, setLocking] = useState(false);
   const [lockError, setLockError] = useState<string | null>(null);
-  const [pendingLock, setPendingLock] = useState(reconciled.pendingLock);
+  const [pendingLock, setPendingLock] = useState<NonNullable<typeof pendingLockRef.current> | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [result, setResult] = useState<FinalizedTimedTestResult | null>(null);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const responsesRef = useRef<Record<string, SavedTestResponse>>(reconciled.answers);
-  const touchedItemIdsRef = useRef<Set<string>>(new Set(Object.keys(reconciled.answers)));
-  const currentItemIdRef = useRef<string>(reconciled.currentItemId ?? model.itemOrder[0]!);
-  const bookmarksRef = useRef<string[]>(reconciled.bookmarkedItemIds);
+  const responsesRef = useRef<Record<string, SavedTestResponse>>(serverInitial.answers);
+  const touchedItemIdsRef = useRef<Set<string>>(new Set(Object.keys(serverInitial.answers)));
+  const currentItemIdRef = useRef<string>(serverInitial.currentItemId ?? model.itemOrder[0]!);
+  const bookmarksRef = useRef<string[]>(serverInitial.bookmarkedItemIds);
   const checkpointRevRef = useRef<number>(initialServerCheckpoint.checkpointRevision);
-  const answerRevRef = useRef<number>(reconciled.pendingAnswerRevision);
+  const answerRevRef = useRef<number>(serverInitial.pendingAnswerRevision);
+  const lastAckedAnswerRevRef = useRef<number>(initialServerCheckpoint.lastAnswerRevision);
   const autosaveTimerRef = useRef<number | null>(null);
   const saveInFlightRef = useRef<Promise<void> | null>(null);
   const checkpointInFlightRef = useRef(false);
+  const hydratedRecoveryRef = useRef(false);
+  const staleOwnerRef = useRef(false);
+  const forcePauseRef = useRef<() => void>(() => undefined);
+  const pendingLockClaimRef = useRef(false);
   const pendingCheckpointRef = useRef<{
     phase: Exclude<ListeningPhase, "locked">;
     trackIndex: number;
@@ -152,8 +166,8 @@ function ListeningSessionView({
     volume: number;
     claimOwnership?: boolean;
   } | null>(null);
-  const lockedRef = useRef(reconciled.phase === "locked");
-  const pendingLockRef = useRef(reconciled.pendingLock);
+  const lockedRef = useRef(initialDisplayPhase === "locked");
+  const pendingLockRef = useRef<ReturnType<typeof reconcileListeningRecovery>["pendingLock"]>(null);
   const claimOwnershipNextRef = useRef(true);
   const playbackSnapshotRef = useRef<{
     phase: Exclude<ListeningPhase, "locked">;
@@ -162,11 +176,11 @@ function ListeningSessionView({
     offsetMs: number;
     volume: number;
   }>({
-    phase: reconciled.phase === "locked" ? "interrupted" : reconciled.phase,
-    trackIndex: reconciled.trackIndex,
-    mediaAssetId: reconciled.mediaAssetId,
-    offsetMs: reconciled.offsetMs,
-    volume: reconciled.volume,
+    phase: initialDisplayPhase === "locked" ? "interrupted" : initialDisplayPhase,
+    trackIndex: serverInitial.trackIndex,
+    mediaAssetId: serverInitial.mediaAssetId,
+    offsetMs: serverInitial.offsetMs,
+    volume: serverInitial.volume,
   });
 
   const persistLocalSnapshot = useCallback(
@@ -210,6 +224,7 @@ function ListeningSessionView({
       claimOwnership?: boolean;
     }) => {
       if (lockedRef.current) return;
+      if (staleOwnerRef.current && !snapshot.claimOwnership) return;
       persistLocalSnapshot(snapshot);
       if (checkpointInFlightRef.current) {
         pendingCheckpointRef.current = snapshot;
@@ -219,6 +234,8 @@ function ListeningSessionView({
       checkpointInFlightRef.current = true;
       try {
         const claim = snapshot.claimOwnership ?? claimOwnershipNextRef.current;
+        const shouldSendAnswers = answerRevRef.current > lastAckedAnswerRevRef.current;
+        const sentAnswerRev = shouldSendAnswers ? answerRevRef.current : null;
         const res = await saveListeningCheckpointAction({
           attemptId: attempt.attemptId,
           ownerId,
@@ -232,18 +249,29 @@ function ListeningSessionView({
           currentItemId: currentItemIdRef.current,
           bookmarkedItemIds: bookmarksRef.current,
           volume: snapshot.volume,
-          answerRevision: answerRevRef.current,
-          answers: toEntries(responsesRef.current, touchedItemIdsRef.current),
+          ...(sentAnswerRev !== null
+            ? {
+                answerRevision: sentAnswerRev,
+                answers: toEntries(responsesRef.current, touchedItemIdsRef.current),
+              }
+            : {}),
         });
 
         claimOwnershipNextRef.current = false;
 
         if (!res.ok) {
           if (res.reason === "stale_owner") {
+            staleOwnerRef.current = true;
             setStaleOwnerNotice(true);
-            audioRef.current?.pause();
+            forcePauseRef.current();
           } else if (res.reason === "stale_revision") {
-            checkpointRevRef.current = res.checkpoint.checkpointRevision;
+            if (res.checkpoint.activeOwnerId && res.checkpoint.activeOwnerId !== ownerId) {
+              staleOwnerRef.current = true;
+              setStaleOwnerNotice(true);
+              forcePauseRef.current();
+            } else {
+              checkpointRevRef.current = res.checkpoint.checkpointRevision;
+            }
           } else if (res.reason === "superseded") {
             onReloadPage();
           }
@@ -266,6 +294,10 @@ function ListeningSessionView({
         }
 
         checkpointRevRef.current = res.checkpoint.checkpointRevision;
+        if (sentAnswerRev !== null) {
+          lastAckedAnswerRevRef.current = Math.max(lastAckedAnswerRevRef.current, sentAnswerRev);
+        }
+        staleOwnerRef.current = false;
         setStaleOwnerNotice(false);
         setSaveStatus("saved");
       } catch {
@@ -274,7 +306,7 @@ function ListeningSessionView({
         checkpointInFlightRef.current = false;
         const queued = pendingCheckpointRef.current;
         pendingCheckpointRef.current = null;
-        if (queued && !lockedRef.current) {
+        if (queued && !lockedRef.current && (!staleOwnerRef.current || queued.claimOwnership)) {
           void flushCheckpoint(queued);
         }
       }
@@ -283,7 +315,8 @@ function ListeningSessionView({
   );
 
   const commitLock = useCallback(
-    async (lockPayload: NonNullable<typeof pendingLockRef.current>, claimOwnership = true) => {
+    async (lockPayload: NonNullable<typeof pendingLockRef.current>, claimOwnership = false) => {
+      pendingLockClaimRef.current = claimOwnership;
       pendingLockRef.current = lockPayload;
       setPendingLock(lockPayload);
       setLocking(true);
@@ -307,6 +340,7 @@ function ListeningSessionView({
           attemptId: attempt.attemptId,
           ownerId,
           claimOwnership,
+          expectedCheckpointRevision: checkpointRevRef.current,
           mediaAssetId: lockPayload.mediaAssetId,
           offsetMs: lockPayload.offsetMs,
           answerRevision: lockPayload.answerRevision,
@@ -315,7 +349,31 @@ function ListeningSessionView({
 
         if (!res.ok) {
           if (res.reason === "stale_owner") {
-            setLockError("Another tab was active when the recording ended. Retry to confirm your final answers.");
+            lockedRef.current = false;
+            setIsLocked(false);
+            pendingLockRef.current = null;
+            setPendingLock(null);
+            staleOwnerRef.current = true;
+            setStaleOwnerNotice(true);
+            setLockError(null);
+            clearLocalListeningRecovery(userId, attempt.attemptId);
+            forcePauseRef.current();
+          } else if (res.reason === "stale_revision") {
+            lockedRef.current = false;
+            setIsLocked(false);
+            pendingLockRef.current = null;
+            setPendingLock(null);
+            setLockError(null);
+            responsesRef.current = res.answers;
+            setResponses(res.answers);
+            checkpointRevRef.current = res.checkpoint.checkpointRevision;
+            answerRevRef.current = res.checkpoint.lastAnswerRevision;
+            lastAckedAnswerRevRef.current = res.checkpoint.lastAnswerRevision;
+            if (res.checkpoint.activeOwnerId && res.checkpoint.activeOwnerId !== ownerId) {
+              staleOwnerRef.current = true;
+              setStaleOwnerNotice(true);
+              forcePauseRef.current();
+            }
           } else {
             setLockError(res.error);
           }
@@ -331,6 +389,11 @@ function ListeningSessionView({
         pendingLockRef.current = null;
         setPendingLock(null);
         checkpointRevRef.current = res.checkpoint.checkpointRevision;
+        answerRevRef.current = Math.max(answerRevRef.current, res.checkpoint.lastAnswerRevision);
+        lastAckedAnswerRevRef.current = Math.max(
+          lastAckedAnswerRevRef.current,
+          res.checkpoint.lastAnswerRevision,
+        );
         responsesRef.current = res.answers;
         setResponses(res.answers);
         clearLocalListeningRecovery(userId, attempt.attemptId);
@@ -346,6 +409,7 @@ function ListeningSessionView({
 
   const handleFinalTrackEnded = useCallback(
     (finalOffsetMs: number) => {
+      if (staleOwnerRef.current) return;
       // Synchronously capture the latest answer snapshot and lock editing immediately.
       if (autosaveTimerRef.current !== null) {
         window.clearTimeout(autosaveTimerRef.current);
@@ -372,7 +436,7 @@ function ListeningSessionView({
         responses: snapshotResponses,
         endedAt: new Date().toISOString(),
       };
-      void commitLock(lockPayload, true);
+      void commitLock(lockPayload, false);
     },
     [commitLock, model.itemOrder, model.tracks],
   );
@@ -381,17 +445,22 @@ function ListeningSessionView({
     audioRef,
     attemptId: attempt.attemptId,
     tracks: model.tracks,
-    initialPhase: reconciled.phase,
-    initialTrackIndex: reconciled.trackIndex,
-    initialOffsetMs: reconciled.offsetMs,
-    initialVolume: reconciled.volume,
+    initialPhase: initialDisplayPhase,
+    initialTrackIndex: serverInitial.trackIndex,
+    initialOffsetMs: serverInitial.offsetMs,
+    initialVolume: serverInitial.volume,
     isLocked,
+    autoResumeOnMount: false,
     onCheckpointTick: (snapshot) => {
       playbackSnapshotRef.current = snapshot;
       void flushCheckpoint(snapshot);
     },
     onFinalTrackEnded: handleFinalTrackEnded,
   });
+
+  useEffect(() => {
+    forcePauseRef.current = playback.forcePauseForTakeover;
+  }, [playback.forcePauseForTakeover]);
 
   useEffect(() => {
     playbackSnapshotRef.current = {
@@ -403,30 +472,128 @@ function ListeningSessionView({
     };
   }, [playback.mediaAssetId, playback.offsetMs, playback.phase, playback.trackIndex, playback.volume]);
 
-  // If the client finished audio offline before reload, retry the server lock automatically on mount/reconnect.
+  // Reconcile localStorage strictly after hydration so SSR and first client render never diverge.
+  // If audio finished offline before reload, lock immediately without resuming playback.
   useEffect(() => {
-    if (!reconciled.pendingLock || initialServerCheckpoint.phase === "locked") return;
+    if (hydratedRecoveryRef.current) return;
+    if (initialServerCheckpoint.phase === "locked") {
+      hydratedRecoveryRef.current = true;
+      return;
+    }
+
     const timer = window.setTimeout(() => {
-      void commitLock(reconciled.pendingLock!, true);
+      if (hydratedRecoveryRef.current) return;
+      hydratedRecoveryRef.current = true;
+
+      const localCopy = loadLocalListeningRecovery(userId, attempt.attemptId);
+      const reconciled = reconcileListeningRecovery({
+        userId,
+        attemptId: attempt.attemptId,
+        paperRevision,
+        mediaSequence: model.mediaSequence,
+        serverCheckpoint: initialServerCheckpoint,
+        serverAnswers: attempt.answers,
+        localCopy,
+        validItemIds,
+      });
+
+      responsesRef.current = reconciled.answers;
+      touchedItemIdsRef.current = new Set(Object.keys(reconciled.answers));
+      const nextCurrent = reconciled.currentItemId ?? model.itemOrder[0]!;
+      currentItemIdRef.current = nextCurrent;
+      bookmarksRef.current = reconciled.bookmarkedItemIds;
+      answerRevRef.current = reconciled.pendingAnswerRevision;
+      playbackSnapshotRef.current = {
+        phase: reconciled.phase === "locked" ? "interrupted" : reconciled.phase,
+        trackIndex: reconciled.trackIndex,
+        mediaAssetId: reconciled.mediaAssetId,
+        offsetMs: reconciled.offsetMs,
+        volume: reconciled.volume,
+      };
+
+      setResponses(reconciled.answers);
+      setCurrentItemId(nextCurrent);
+      setBookmarkedItemIds(reconciled.bookmarkedItemIds);
+
+      if (reconciled.pendingLock) {
+        lockedRef.current = true;
+        pendingLockRef.current = reconciled.pendingLock;
+        setIsLocked(true);
+        setPendingLock(reconciled.pendingLock);
+        setLocking(true);
+        void commitLock(reconciled.pendingLock, true);
+        return;
+      }
+
+      if (reconciled.hasPendingAnswers) {
+        void flushCheckpoint(playbackSnapshotRef.current);
+      }
+
+      if (reconciled.phase === "interrupted" || reconciled.phase === "playing") {
+        void playback.resumeFromAuthoritativeState({
+          phase: "interrupted",
+          trackIndex: reconciled.trackIndex,
+          offsetMs: reconciled.offsetMs,
+          volume: reconciled.volume,
+        });
+      }
     }, 0);
+
     return () => window.clearTimeout(timer);
-  }, [commitLock, initialServerCheckpoint.phase, reconciled.pendingLock]);
+  }, [
+    attempt.answers,
+    attempt.attemptId,
+    commitLock,
+    flushCheckpoint,
+    initialServerCheckpoint,
+    model.itemOrder,
+    model.mediaSequence,
+    paperRevision,
+    playback,
+    userId,
+    validItemIds,
+  ]);
 
   const flushAnswersNow = useCallback(async () => {
-    if (lockedRef.current || staleOwnerNotice) return;
+    if (lockedRef.current || staleOwnerRef.current) return;
     if (saveInFlightRef.current) return;
     const entries = toEntries(responsesRef.current, touchedItemIdsRef.current);
     if (!entries.length) return;
 
+    const sentRev = answerRevRef.current;
     setSaveStatus("saving");
     const run = (async () => {
       try {
-        const res = await saveTimedTestAnswersAction({
+        const res = await saveListeningAnswersAction({
           attemptId: attempt.attemptId,
+          ownerId,
+          answerRevision: sentRev,
           responses: entries,
         });
         if (!res.ok) {
-          if (res.superseded) {
+          if (res.reason === "stale_owner") {
+            staleOwnerRef.current = true;
+            setStaleOwnerNotice(true);
+            forcePauseRef.current();
+            setSaveStatus("idle");
+            return;
+          }
+          if (res.reason === "stale_revision") {
+            checkpointRevRef.current = res.checkpoint.checkpointRevision;
+            answerRevRef.current = res.checkpoint.lastAnswerRevision;
+            lastAckedAnswerRevRef.current = res.checkpoint.lastAnswerRevision;
+            responsesRef.current = res.answers;
+            setResponses(res.answers);
+            touchedItemIdsRef.current = new Set(Object.keys(res.answers));
+            if (res.checkpoint.activeOwnerId && res.checkpoint.activeOwnerId !== ownerId) {
+              staleOwnerRef.current = true;
+              setStaleOwnerNotice(true);
+              forcePauseRef.current();
+            }
+            setSaveStatus("idle");
+            return;
+          }
+          if (res.reason === "superseded") {
             onReloadPage();
             return;
           }
@@ -446,26 +613,21 @@ function ListeningSessionView({
           setResult(res.result);
           return;
         }
+        lastAckedAnswerRevRef.current = Math.max(lastAckedAnswerRevRef.current, sentRev);
         setSaveStatus("saved");
       } catch {
         setSaveStatus("error");
       } finally {
         saveInFlightRef.current = null;
+        if (!lockedRef.current && !staleOwnerRef.current && answerRevRef.current > sentRev) {
+          void flushAnswersNow();
+        }
       }
     })();
 
     saveInFlightRef.current = run;
     await run;
-  }, [attempt.attemptId, onReloadPage, staleOwnerNotice, userId]);
-
-  // Flush pending local edits if the page reconnected after an offline session.
-  useEffect(() => {
-    if (!reconciled.hasPendingAnswers || lockedRef.current) return;
-    const timer = window.setTimeout(() => {
-      void flushCheckpoint(playbackSnapshotRef.current);
-    }, 0);
-    return () => window.clearTimeout(timer);
-  }, [flushCheckpoint, reconciled.hasPendingAnswers]);
+  }, [attempt.attemptId, onReloadPage, ownerId, userId]);
 
   const navigation = useMemo(
     () =>
@@ -503,7 +665,7 @@ function ListeningSessionView({
 
   const handleUpdateAnswer = useCallback(
     (itemId: string, nextValue: SavedTestResponse) => {
-      if (lockedRef.current || staleOwnerNotice) return;
+      if (lockedRef.current || staleOwnerRef.current || staleOwnerNotice) return;
       touchedItemIdsRef.current.add(itemId);
       const nextResponses = {
         ...responsesRef.current,
@@ -540,6 +702,88 @@ function ListeningSessionView({
     },
     [flushCheckpoint],
   );
+
+  const handleTakeOverTab = useCallback(async () => {
+    if (takingOver || lockedRef.current) return;
+    if (autosaveTimerRef.current !== null) {
+      window.clearTimeout(autosaveTimerRef.current);
+      autosaveTimerRef.current = null;
+    }
+    setTakingOver(true);
+    setTakeOverError(null);
+    try {
+      const res = await takeOverListeningAttemptAction({
+        attemptId: attempt.attemptId,
+        ownerId,
+      });
+      if (!res.ok) {
+        if (res.reason === "superseded") {
+          onReloadPage();
+          return;
+        }
+        setTakeOverError(res.error);
+        return;
+      }
+      if (res.status === "already_finalized") {
+        clearLocalListeningRecovery(userId, attempt.attemptId);
+        onReloadPage();
+        return;
+      }
+
+      checkpointRevRef.current = res.checkpoint.checkpointRevision;
+      answerRevRef.current = res.checkpoint.lastAnswerRevision;
+      lastAckedAnswerRevRef.current = res.checkpoint.lastAnswerRevision;
+      responsesRef.current = res.answers;
+      touchedItemIdsRef.current = new Set(Object.keys(res.answers));
+      setResponses(res.answers);
+
+      const nextBookmarks = res.checkpoint.bookmarkedItemIds.filter((id) => validItemIds.has(id));
+      bookmarksRef.current = nextBookmarks;
+      setBookmarkedItemIds(nextBookmarks);
+
+      const nextCurrent =
+        res.checkpoint.currentItemId && validItemIds.has(res.checkpoint.currentItemId)
+          ? res.checkpoint.currentItemId
+          : currentItemIdRef.current;
+      currentItemIdRef.current = nextCurrent;
+      setCurrentItemId(nextCurrent);
+
+      if (res.status === "locked") {
+        lockedRef.current = true;
+        setIsLocked(true);
+        staleOwnerRef.current = false;
+        setStaleOwnerNotice(false);
+        clearLocalListeningRecovery(userId, attempt.attemptId);
+        return;
+      }
+
+      const nextPhase = res.checkpoint.phase === "locked" ? "interrupted" : res.checkpoint.phase;
+      playbackSnapshotRef.current = {
+        phase: nextPhase,
+        trackIndex: res.checkpoint.trackIndex,
+        mediaAssetId: res.checkpoint.mediaAssetId,
+        offsetMs: res.checkpoint.offsetMs,
+        volume: res.checkpoint.volume,
+      };
+      persistLocalSnapshot(playbackSnapshotRef.current);
+
+      staleOwnerRef.current = false;
+      setStaleOwnerNotice(false);
+      setTakeOverError(null);
+      setSaveStatus("saved");
+
+      await playback.resumeFromAuthoritativeState({
+        phase: nextPhase,
+        trackIndex: res.checkpoint.trackIndex,
+        offsetMs: res.checkpoint.offsetMs,
+        volume: res.checkpoint.volume,
+      });
+    } catch {
+      setTakeOverError("Could not switch playback to this tab. Please try again.");
+    } finally {
+      setTakingOver(false);
+    }
+  }, [attempt.attemptId, onReloadPage, ownerId, persistLocalSnapshot, playback, takingOver, userId, validItemIds]);
 
   const handleSubmit = useCallback(async () => {
     if (submitting || locking || lockError) return;
@@ -585,7 +829,7 @@ function ListeningSessionView({
           submitting={submitting}
           submitError={submitError}
           onRetryLock={
-            pendingLock ? () => void commitLock(pendingLock, true) : undefined
+            pendingLock ? () => void commitLock(pendingLock, pendingLockClaimRef.current) : undefined
           }
           onSubmit={() => void handleSubmit()}
         />
@@ -606,6 +850,8 @@ function ListeningSessionView({
           saveStatus={saveStatus}
           playbackError={playback.playbackError}
           staleOwnerNotice={staleOwnerNotice}
+          takingOver={takingOver}
+          takeOverError={takeOverError}
           waitNotice={waitNotice}
           focusRequestSeq={focusRequestSeq}
           scrollRequestSeq={scrollRequestSeq}
@@ -640,11 +886,7 @@ function ListeningSessionView({
             }
           }}
           onReloadLatest={onReloadPage}
-          onTakeOverTab={() => {
-            claimOwnershipNextRef.current = true;
-            setStaleOwnerNotice(false);
-            void flushCheckpoint({ ...playback.getSnapshot(), claimOwnership: true });
-          }}
+          onTakeOverTab={() => void handleTakeOverTab()}
           onRenewImageUrl={renewListeningMediaUrlAction}
         />
       )}

@@ -6,7 +6,9 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { importExerciseDraft } from "@/features/content/import-exercise";
 import type { StructuredExerciseImport } from "@/features/exercises/contracts/types";
 import {
+  claimListeningOwnership,
   lockListeningAttempt,
+  saveListeningAnswers,
   saveListeningCheckpoint,
 } from "@/features/exercises/listening/lifecycle";
 import {
@@ -128,7 +130,7 @@ describe.skipIf(!runIntegration)("digital Listening checkpoints, lock, RLS, and 
         mime_type: "audio/mpeg",
         asset_kind: "audio",
         size_bytes: 100000,
-        duration_ms: 600_000,
+        duration_ms: 500_000,
         upload_state: "ready",
         created_by: teacherId,
       });
@@ -193,252 +195,435 @@ describe.skipIf(!runIntegration)("digital Listening checkpoints, lock, RLS, and 
     }
   });
 
-  it("enforces checkpoint RLS, tab ownership, monotonic offset, post-30-minute saves, atomic lock, and 7/6/6/6 grading", async () => {
+  it("enforces checkpoint RLS, tab ownership, plausible progress, post-30-minute saves, atomic lock, central eligibility, and 7/6/6/6 grading", async () => {
     const q1Id = itemIdsByKey.get("l01-q01")!;
     const q14Id = itemIdsByKey.get("l01-q14")!;
     const q18Id = itemIdsByKey.get("l01-q18")!;
-    const mediaSequence = mediaAssetIds.join(",");
     const t0 = new Date("2026-12-26T10:00:00.000Z");
+    const prevAllowlist = process.env.DIGITAL_LISTENING_SLUGS;
+    process.env.DIGITAL_LISTENING_SLUGS = exerciseSlug;
 
-    const startConfig = {
-      userId: studentAId,
-      exerciseId,
-      expectedRevision: revision,
-      durationMinutes: null,
-      resolveDigitalListening: async () => ({
-        enabled: true as const,
-        mediaSequence,
-        initialMediaAssetId: mediaAssetIds[0]!,
-        initialItemId: q1Id,
+    try {
+      // Legacy start without explicit resolver still enforces digital Listening when allowlisted.
+      const legacyBlocked = await startTimedAttempt(
+        admin,
+        {
+          userId: studentBId,
+          exerciseId,
+          expectedRevision: revision,
+          durationMinutes: 30,
+          legacyOnly: true,
+        },
+        t0,
+      );
+      expect(legacyBlocked).toMatchObject({ ok: false, superseded: true });
+
+      const centralStart = await startTimedAttempt(
+        admin,
+        {
+          userId: studentBId,
+          exerciseId,
+          expectedRevision: revision,
+          durationMinutes: 30,
+          ownerId: "central-tab",
+        },
+        t0,
+      );
+      expect(centralStart.ok).toBe(true);
+      if (!centralStart.ok || centralStart.state.status !== "active") {
+        throw new Error("Expected active central start");
+      }
+      expect(centralStart.state.attempt.digitalListening).toBe(true);
+      expect(centralStart.state.attempt.expiresAt).toBeNull();
+      expect(centralStart.state.attempt.durationMinutes).toBeNull();
+      await admin.from("attempts").delete().eq("id", centralStart.state.attempt.attemptId);
+
+      const startConfig = {
+        userId: studentAId,
+        exerciseId,
+        expectedRevision: revision,
+        durationMinutes: null,
         ownerId: "tab-1",
-      }),
-    };
+      };
 
-    // Duplicate concurrent start creates only one attempt and checkpoint.
-    const [s1, s2] = await Promise.all([
-      startTimedAttempt(admin, startConfig, t0),
-      startTimedAttempt(admin, startConfig, t0),
-    ]);
-    expect(s1.ok).toBe(true);
-    expect(s2.ok).toBe(true);
-    if (!s1.ok || s1.state.status !== "active" || !s2.ok || s2.state.status !== "active") {
-      throw new Error("Expected active start");
-    }
-    expect(s2.state.attempt.attemptId).toBe(s1.state.attempt.attemptId);
-    expect(s1.state.attempt.digitalListening).toBe(true);
-    expect(s1.state.attempt.expiresAt).toBeNull();
-    expect(s1.state.attempt.durationMinutes).toBeNull();
+      // Duplicate concurrent start creates only one attempt and checkpoint.
+      const [s1, s2] = await Promise.all([
+        startTimedAttempt(admin, startConfig, t0),
+        startTimedAttempt(admin, startConfig, t0),
+      ]);
+      expect(s1.ok).toBe(true);
+      expect(s2.ok).toBe(true);
+      if (!s1.ok || s1.state.status !== "active" || !s2.ok || s2.state.status !== "active") {
+        throw new Error("Expected active start");
+      }
+      expect(s2.state.attempt.attemptId).toBe(s1.state.attempt.attemptId);
+      expect(s1.state.attempt.digitalListening).toBe(true);
+      expect(s1.state.attempt.expiresAt).toBeNull();
+      expect(s1.state.attempt.durationMinutes).toBeNull();
 
-    const attemptId = s1.state.attempt.attemptId;
+      const attemptId = s1.state.attempt.attemptId;
 
-    // RLS: anon sees nothing and cannot write; student B sees nothing and cannot write; student A can read only own.
-    const anonClient = createClient<Database>(url!, anonKey!, {
-      auth: { persistSession: false, autoRefreshToken: false },
-    });
-    const anonRead = await anonClient.from("listening_attempt_checkpoints").select("*");
-    expect(anonRead.error).not.toBeNull();
+      // RLS: anon sees nothing and cannot write; student B sees nothing and cannot write; student A can read only own.
+      const anonClient = createClient<Database>(url!, anonKey!, {
+        auth: { persistSession: false, autoRefreshToken: false },
+      });
+      const anonRead = await anonClient.from("listening_attempt_checkpoints").select("*");
+      expect(anonRead.error).not.toBeNull();
 
-    const studentAClient = createClient<Database>(url!, anonKey!, {
-      auth: { persistSession: false, autoRefreshToken: false },
-    });
-    await studentAClient.auth.signInWithPassword({ email: studentAEmail, password });
-    const aRead = await studentAClient
-      .from("listening_attempt_checkpoints")
-      .select("attempt_id, phase")
-      .eq("attempt_id", attemptId);
-    expect(aRead.error).toBeNull();
-    expect(aRead.data).toHaveLength(1);
+      const studentAClient = createClient<Database>(url!, anonKey!, {
+        auth: { persistSession: false, autoRefreshToken: false },
+      });
+      const signInA = await studentAClient.auth.signInWithPassword({ email: studentAEmail, password });
+      expect(signInA.error).toBeNull();
+      expect(signInA.data.user?.id).toBe(studentAId);
+      const aRead = await studentAClient
+        .from("listening_attempt_checkpoints")
+        .select("attempt_id, phase")
+        .eq("attempt_id", attemptId);
+      expect(aRead.error).toBeNull();
+      expect(aRead.data).toHaveLength(1);
 
-    const aDirectUpdate = await studentAClient
-      .from("listening_attempt_checkpoints")
-      .update({ phase: "locked" })
-      .eq("attempt_id", attemptId);
-    expect(aDirectUpdate.error).not.toBeNull();
+      const aDirectUpdate = await studentAClient
+        .from("listening_attempt_checkpoints")
+        .update({ phase: "locked" })
+        .eq("attempt_id", attemptId);
+      expect(aDirectUpdate.error).not.toBeNull();
 
-    const studentBClient = createClient<Database>(url!, anonKey!, {
-      auth: { persistSession: false, autoRefreshToken: false },
-    });
-    await studentBClient.auth.signInWithPassword({ email: studentBEmail, password });
-    const bRead = await studentBClient
-      .from("listening_attempt_checkpoints")
-      .select("attempt_id")
-      .eq("attempt_id", attemptId);
-    expect(bRead.data ?? []).toHaveLength(0);
+      const studentBClient = createClient<Database>(url!, anonKey!, {
+        auth: { persistSession: false, autoRefreshToken: false },
+      });
+      const signInB = await studentBClient.auth.signInWithPassword({ email: studentBEmail, password });
+      expect(signInB.error).toBeNull();
+      expect(signInB.data.user?.id).toBe(studentBId);
+      const bRead = await studentBClient
+        .from("listening_attempt_checkpoints")
+        .select("attempt_id")
+        .eq("attempt_id", attemptId);
+      expect(bRead.error).toBeNull();
+      expect(bRead.data).toEqual([]);
 
-    // Direct early finalization before lock is rejected.
-    const earlyFinalize = await finalizeTimedAttempt(
-      admin,
-      { attemptId, userId: studentAId, reason: "manual" },
-      new Date(t0.getTime() + 60_000),
-    );
-    expect(earlyFinalize.ok).toBe(false);
+      const bDirectUpdate = await studentBClient
+        .from("listening_attempt_checkpoints")
+        .update({ phase: "locked" })
+        .eq("attempt_id", attemptId);
+      expect(bDirectUpdate.error).not.toBeNull();
 
-    // Checkpoint advance to playing on track 1 at 120s.
-    const cp1 = await saveListeningCheckpoint(
-      admin,
-      {
-        attemptId,
-        userId: studentAId,
-        ownerId: "tab-1",
-        claimOwnership: false,
-        expectedCheckpointRevision: 1,
-        paperRevision: revision,
-        phase: "playing",
-        trackIndex: 0,
-        mediaAssetId: mediaAssetIds[0]!,
-        offsetMs: 120_000,
-        currentItemId: q1Id,
-        bookmarkedItemIds: [q14Id],
-        volume: 0.75,
-        answerRevision: 1,
-        answers: [{ exerciseItemId: q1Id, optionId: "a" }],
-      },
-      new Date(t0.getTime() + 120_000),
-    );
-    expect(cp1).toMatchObject({ ok: true, status: "saved", checkpoint: { checkpointRevision: 2, phase: "playing" } });
+      // Direct early finalization before lock is rejected.
+      const earlyFinalize = await finalizeTimedAttempt(
+        admin,
+        { attemptId, userId: studentAId, reason: "manual" },
+        new Date(t0.getTime() + 60_000),
+      );
+      expect(earlyFinalize.ok).toBe(false);
 
-    // Stale tab writer is rejected.
-    const staleOwner = await saveListeningCheckpoint(
-      admin,
-      {
-        attemptId,
-        userId: studentAId,
-        ownerId: "tab-2",
-        claimOwnership: false,
-        expectedCheckpointRevision: 2,
-        paperRevision: revision,
-        phase: "playing",
-        trackIndex: 0,
-        mediaAssetId: mediaAssetIds[0]!,
-        offsetMs: 125_000,
-        currentItemId: q1Id,
-        bookmarkedItemIds: [],
-        volume: 1,
-      },
-      new Date(t0.getTime() + 125_000),
-    );
-    expect(staleOwner).toMatchObject({ ok: false, reason: "stale_owner" });
+      // Checkpoint advance to playing on track 1 at 120s.
+      const cp1 = await saveListeningCheckpoint(
+        admin,
+        {
+          attemptId,
+          userId: studentAId,
+          ownerId: "tab-1",
+          claimOwnership: false,
+          expectedCheckpointRevision: 1,
+          paperRevision: revision,
+          phase: "playing",
+          trackIndex: 0,
+          mediaAssetId: mediaAssetIds[0]!,
+          offsetMs: 120_000,
+          currentItemId: q1Id,
+          bookmarkedItemIds: [q14Id],
+          volume: 0.75,
+          answerRevision: 1,
+          answers: [{ exerciseItemId: q1Id, optionId: "a" }],
+        },
+        new Date(t0.getTime() + 120_000),
+      );
+      expect(cp1).toMatchObject({ ok: true, status: "saved", checkpoint: { checkpointRevision: 2, phase: "playing" } });
 
-    // Backward offset from same owner is rejected.
-    const backward = await saveListeningCheckpoint(
-      admin,
-      {
-        attemptId,
-        userId: studentAId,
-        ownerId: "tab-1",
-        claimOwnership: false,
-        expectedCheckpointRevision: 2,
-        paperRevision: revision,
-        phase: "playing",
-        trackIndex: 0,
-        mediaAssetId: mediaAssetIds[0]!,
-        offsetMs: 10_000,
-        currentItemId: q1Id,
-        bookmarkedItemIds: [],
-        volume: 0.75,
-      },
-      new Date(t0.getTime() + 130_000),
-    );
-    expect(backward).toMatchObject({ ok: false, reason: "stale_revision" });
+      // Implausibly early completion is rejected (offset 0 and full offset immediately after starting).
+      const earlyLockZero = await lockListeningAttempt(
+        admin,
+        {
+          attemptId,
+          userId: studentAId,
+          ownerId: "tab-1",
+          claimOwnership: false,
+          expectedCheckpointRevision: 2,
+          mediaAssetId: mediaAssetIds[3]!,
+          offsetMs: 0,
+          answerRevision: 1,
+          responses: [{ exerciseItemId: q1Id, optionId: "a" }],
+        },
+        new Date(t0.getTime() + 121_000),
+      );
+      expect(earlyLockZero.ok).toBe(false);
 
-    // Save past minute 30 succeeds while playing!
-    const past30 = new Date(t0.getTime() + 35 * 60_000);
-    const lateSave = await saveTimedAttemptAnswers(
-      admin,
-      {
-        attemptId,
-        userId: studentAId,
-        responses: [{ exerciseItemId: q18Id, text: "six" }],
-      },
-      past30,
-    );
-    expect(lateSave).toMatchObject({ ok: true, status: "saved" });
+      const earlyLockFast = await lockListeningAttempt(
+        admin,
+        {
+          attemptId,
+          userId: studentAId,
+          ownerId: "tab-1",
+          claimOwnership: false,
+          expectedCheckpointRevision: 2,
+          mediaAssetId: mediaAssetIds[3]!,
+          offsetMs: 500_000,
+          answerRevision: 1,
+          responses: [{ exerciseItemId: q1Id, optionId: "a" }],
+        },
+        new Date(t0.getTime() + 122_000),
+      );
+      expect(earlyLockFast.ok).toBe(false);
 
-    // Atomic lock commits final keystroke in q14 and locks attempt.
-    const locked = await lockListeningAttempt(
-      admin,
-      {
-        attemptId,
-        userId: studentAId,
-        ownerId: "tab-1",
-        claimOwnership: true,
-        mediaAssetId: mediaAssetIds[3]!,
-        offsetMs: 590_000,
-        answerRevision: 5,
-        responses: [
-          { exerciseItemId: q1Id, optionId: "a" },
-          { exerciseItemId: q14Id, text: "rainforest" },
-          { exerciseItemId: q18Id, text: "six" },
+      // Stale tab writer is rejected on checkpoint and answer save.
+      const staleOwner = await saveListeningCheckpoint(
+        admin,
+        {
+          attemptId,
+          userId: studentAId,
+          ownerId: "tab-2",
+          claimOwnership: false,
+          expectedCheckpointRevision: 2,
+          paperRevision: revision,
+          phase: "playing",
+          trackIndex: 0,
+          mediaAssetId: mediaAssetIds[0]!,
+          offsetMs: 125_000,
+          currentItemId: q1Id,
+          bookmarkedItemIds: [],
+          volume: 1,
+        },
+        new Date(t0.getTime() + 125_000),
+      );
+      expect(staleOwner).toMatchObject({ ok: false, reason: "stale_owner" });
+
+      // Backward offset from same owner is rejected.
+      const backward = await saveListeningCheckpoint(
+        admin,
+        {
+          attemptId,
+          userId: studentAId,
+          ownerId: "tab-1",
+          claimOwnership: false,
+          expectedCheckpointRevision: 2,
+          paperRevision: revision,
+          phase: "playing",
+          trackIndex: 0,
+          mediaAssetId: mediaAssetIds[0]!,
+          offsetMs: 10_000,
+          currentItemId: q1Id,
+          bookmarkedItemIds: [],
+          volume: 0.75,
+        },
+        new Date(t0.getTime() + 130_000),
+      );
+      expect(backward).toMatchObject({ ok: false, reason: "stale_revision" });
+
+      // Legacy saveTimedAttemptAnswers (missing owner/revision) is rejected on digital Listening.
+      const legacySave = await saveTimedAttemptAnswers(
+        admin,
+        {
+          attemptId,
+          userId: studentAId,
+          responses: [{ exerciseItemId: q18Id, text: "bypass" }],
+        },
+        new Date(t0.getTime() + 135_000),
+      );
+      expect(legacySave.ok).toBe(false);
+
+      // Owner- and revision-checked save past minute 30 succeeds while playing!
+      // Total audio duration = 4 * 500_000 = 2_000_000 ms (33m20s); past30 = 35m after playback_started_at.
+      const past30 = new Date(t0.getTime() + 37 * 60_000);
+      const lateSave = await saveListeningAnswers(
+        admin,
+        {
+          attemptId,
+          userId: studentAId,
+          ownerId: "tab-1",
+          answerRevision: 2,
+          responses: [{ exerciseItemId: q18Id, text: "six" }],
+        },
+        past30,
+      );
+      expect(lateSave).toMatchObject({ ok: true, status: "saved" });
+
+      // Explicit tab takeover switches owner without overwriting answers.
+      const claimed = await claimListeningOwnership(
+        admin,
+        { attemptId, userId: studentAId, ownerId: "tab-2" },
+        new Date(past30.getTime() + 1_000),
+      );
+      expect(claimed).toMatchObject({
+        ok: true,
+        status: "claimed",
+        checkpoint: { activeOwnerId: "tab-2", checkpointRevision: 3, lastAnswerRevision: 2 },
+        answers: expect.objectContaining({
+          [q1Id]: { optionId: "a" },
+          [q18Id]: { text: "six" },
+        }),
+      });
+
+      // Stale tab-1 answer save and stale lock (even claiming with old revision) are rejected.
+      const staleAnswerSave = await saveListeningAnswers(
+        admin,
+        {
+          attemptId,
+          userId: studentAId,
+          ownerId: "tab-1",
+          answerRevision: 3,
+          responses: [{ exerciseItemId: q18Id, text: "OVERWRITTEN" }],
+        },
+        new Date(past30.getTime() + 2_000),
+      );
+      expect(staleAnswerSave).toMatchObject({ ok: false, reason: "stale_owner" });
+
+      const staleRevisionSave = await saveListeningAnswers(
+        admin,
+        {
+          attemptId,
+          userId: studentAId,
+          ownerId: "tab-2",
+          answerRevision: 1,
+          responses: [{ exerciseItemId: q18Id, text: "OLD_REV" }],
+        },
+        new Date(past30.getTime() + 3_000),
+      );
+      expect(staleRevisionSave).toMatchObject({ ok: false, reason: "stale_revision" });
+
+      const staleLock = await lockListeningAttempt(
+        admin,
+        {
+          attemptId,
+          userId: studentAId,
+          ownerId: "tab-1",
+          claimOwnership: true,
+          expectedCheckpointRevision: 2,
+          mediaAssetId: mediaAssetIds[3]!,
+          offsetMs: 495_000,
+          answerRevision: 4,
+          responses: [{ exerciseItemId: q18Id, text: "STALE_LOCK" }],
+        },
+        new Date(past30.getTime() + 4_000),
+      );
+      expect(staleLock).toMatchObject({ ok: false, reason: "stale_owner" });
+
+      // Implausible final offset 0 even after elapsed duration is rejected.
+      const zeroOffsetLock = await lockListeningAttempt(
+        admin,
+        {
+          attemptId,
+          userId: studentAId,
+          ownerId: "tab-2",
+          claimOwnership: false,
+          expectedCheckpointRevision: 3,
+          mediaAssetId: mediaAssetIds[3]!,
+          offsetMs: 0,
+          answerRevision: 5,
+          responses: [{ exerciseItemId: q14Id, text: "rainforest" }],
+        },
+        new Date(past30.getTime() + 5_000),
+      );
+      expect(zeroOffsetLock.ok).toBe(false);
+
+      // Atomic lock by active owner commits final keystroke in q14 and locks attempt.
+      const locked = await lockListeningAttempt(
+        admin,
+        {
+          attemptId,
+          userId: studentAId,
+          ownerId: "tab-2",
+          claimOwnership: false,
+          expectedCheckpointRevision: 3,
+          mediaAssetId: mediaAssetIds[3]!,
+          offsetMs: 495_000,
+          answerRevision: 5,
+          responses: [
+            { exerciseItemId: q1Id, optionId: "a" },
+            { exerciseItemId: q14Id, text: "rainforest" },
+            { exerciseItemId: q18Id, text: "six" },
+          ],
+        },
+        new Date(past30.getTime() + 10_000),
+      );
+      expect(locked).toMatchObject({ ok: true, status: "locked", checkpoint: { phase: "locked", activeOwnerId: "tab-2" } });
+
+      // Claiming ownership on a locked attempt never reopens it.
+      const claimLocked = await claimListeningOwnership(
+        admin,
+        { attemptId, userId: studentAId, ownerId: "tab-1" },
+        new Date(past30.getTime() + 12_000),
+      );
+      expect(claimLocked).toMatchObject({ ok: true, status: "locked", checkpoint: { phase: "locked" } });
+
+      // Idempotent retry returns already_locked without mutating answers.
+      const lockRetry = await lockListeningAttempt(
+        admin,
+        {
+          attemptId,
+          userId: studentAId,
+          ownerId: "tab-2",
+          claimOwnership: false,
+          expectedCheckpointRevision: 4,
+          mediaAssetId: mediaAssetIds[3]!,
+          offsetMs: 495_000,
+          answerRevision: 9,
+          responses: [{ exerciseItemId: q14Id, text: "WRONG" }],
+        },
+        new Date(past30.getTime() + 15_000),
+      );
+      expect(lockRetry).toMatchObject({
+        ok: true,
+        status: "already_locked",
+        answers: expect.objectContaining({ [q14Id]: { text: "rainforest" } }),
+      });
+
+      // Post-lock answer save is rejected.
+      const postLockSave = await saveTimedAttemptAnswers(
+        admin,
+        { attemptId, userId: studentAId, responses: [{ exerciseItemId: q14Id, text: "tampered" }] },
+        new Date(past30.getTime() + 20_000),
+      );
+      expect(postLockSave).toMatchObject({ ok: true, status: "locked" });
+
+      // Reload keeps locked confirmation phase.
+      const reloaded = await loadActiveTimedAttempt(
+        admin,
+        { userId: studentAId, exerciseId, expectedRevision: revision },
+        new Date(past30.getTime() + 25_000),
+      );
+      expect(reloaded).toMatchObject({
+        status: "active",
+        attempt: { digitalListening: true, listeningCheckpoint: { phase: "locked" } },
+      });
+
+      // Explicit submission ignores replacement responses and returns 7/6/6/6 + /25.
+      const finalized = await finalizeTimedAttempt(
+        admin,
+        {
+          attemptId,
+          userId: studentAId,
+          reason: "manual",
+          responses: [{ exerciseItemId: q14Id, text: "tampered" }],
+        },
+        new Date(past30.getTime() + 30_000),
+      );
+      expect(finalized).toMatchObject({
+        ok: true,
+        digitalListening: true,
+        score: 3,
+        maxScore: 25,
+        answeredCount: 3,
+        unansweredCount: 22,
+        partScores: [
+          expect.objectContaining({ position: 1, correct: 1, total: 7 }),
+          expect.objectContaining({ position: 2, correct: 0, total: 6 }),
+          expect.objectContaining({ position: 3, correct: 2, total: 6 }),
+          expect.objectContaining({ position: 4, correct: 0, total: 6 }),
         ],
-      },
-      new Date(past30.getTime() + 10_000),
-    );
-    expect(locked).toMatchObject({ ok: true, status: "locked", checkpoint: { phase: "locked" } });
-
-    // Idempotent retry returns already_locked without mutating answers.
-    const lockRetry = await lockListeningAttempt(
-      admin,
-      {
-        attemptId,
-        userId: studentAId,
-        ownerId: "tab-1",
-        claimOwnership: true,
-        mediaAssetId: mediaAssetIds[3]!,
-        offsetMs: 590_000,
-        answerRevision: 9,
-        responses: [{ exerciseItemId: q14Id, text: "WRONG" }],
-      },
-      new Date(past30.getTime() + 15_000),
-    );
-    expect(lockRetry).toMatchObject({
-      ok: true,
-      status: "already_locked",
-      answers: expect.objectContaining({ [q14Id]: { text: "rainforest" } }),
-    });
-
-    // Post-lock answer save is rejected.
-    const postLockSave = await saveTimedAttemptAnswers(
-      admin,
-      { attemptId, userId: studentAId, responses: [{ exerciseItemId: q14Id, text: "tampered" }] },
-      new Date(past30.getTime() + 20_000),
-    );
-    expect(postLockSave).toMatchObject({ ok: true, status: "locked" });
-
-    // Reload keeps locked confirmation phase.
-    const reloaded = await loadActiveTimedAttempt(
-      admin,
-      { userId: studentAId, exerciseId, expectedRevision: revision },
-      new Date(past30.getTime() + 25_000),
-    );
-    expect(reloaded).toMatchObject({
-      status: "active",
-      attempt: { digitalListening: true, listeningCheckpoint: { phase: "locked" } },
-    });
-
-    // Explicit submission ignores replacement responses and returns 7/6/6/6 + /25.
-    const finalized = await finalizeTimedAttempt(
-      admin,
-      {
-        attemptId,
-        userId: studentAId,
-        reason: "manual",
-        responses: [{ exerciseItemId: q14Id, text: "tampered" }],
-      },
-      new Date(past30.getTime() + 30_000),
-    );
-    expect(finalized).toMatchObject({
-      ok: true,
-      digitalListening: true,
-      score: 3,
-      maxScore: 25,
-      answeredCount: 3,
-      unansweredCount: 22,
-      partScores: [
-        expect.objectContaining({ position: 1, correct: 1, total: 7 }),
-        expect.objectContaining({ position: 2, correct: 0, total: 6 }),
-        expect.objectContaining({ position: 3, correct: 2, total: 6 }),
-        expect.objectContaining({ position: 4, correct: 0, total: 6 }),
-      ],
-    });
+      });
+    } finally {
+      if (prevAllowlist === undefined) delete process.env.DIGITAL_LISTENING_SLUGS;
+      else process.env.DIGITAL_LISTENING_SLUGS = prevAllowlist;
+    }
   });
 });

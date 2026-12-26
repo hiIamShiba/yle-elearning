@@ -2,14 +2,15 @@
 
 import { z } from "zod";
 import {
+  claimListeningOwnership,
   lockListeningAttempt,
+  saveListeningAnswers,
   saveListeningCheckpoint,
+  type ClaimListeningOwnershipResult,
   type LockListeningAttemptResult,
+  type SaveListeningAnswersResult,
   type SaveListeningCheckpointResult,
 } from "@/features/exercises/listening/lifecycle";
-import { buildListeningPaperModel } from "@/features/exercises/listening/presentation";
-import { isDigitalListeningEnabled } from "@/features/exercises/listening/rollout";
-import { loadStructuredExercise } from "@/features/exercises/structured/loader";
 import { startTimedAttempt } from "@/features/exercises/test-runner/lifecycle";
 import type { StartTimedTestResult } from "@/features/exercises/test-runner/types";
 import { requireAuth } from "@/lib/auth/require-auth";
@@ -46,10 +47,23 @@ const saveCheckpointSchema = z.object({
   answers: z.array(responseEntrySchema).max(25).nullable().optional(),
 });
 
+const saveAnswersSchema = z.object({
+  attemptId: z.uuid(),
+  ownerId: z.string().trim().min(1).max(120),
+  answerRevision: z.number().int().min(0),
+  responses: z.array(responseEntrySchema).max(25),
+});
+
+const takeOverSchema = z.object({
+  attemptId: z.uuid(),
+  ownerId: z.string().trim().min(1).max(120),
+});
+
 const lockSchema = z.object({
   attemptId: z.uuid(),
   ownerId: z.string().trim().min(1).max(120),
   claimOwnership: z.boolean().default(false),
+  expectedCheckpointRevision: z.number().int().positive().nullable().optional(),
   mediaAssetId: z.uuid(),
   offsetMs: z.number().int().min(0).max(7_200_000),
   answerRevision: z.number().int().min(0),
@@ -72,23 +86,7 @@ export async function prepareDigitalListeningAttemptAction(
     expectedRevision: parsed.data.expectedRevision,
     assignmentId: parsed.data.assignmentId ?? null,
     durationMinutes: null,
-    async resolveDigitalListening(exerciseId) {
-      const payload = await loadStructuredExercise(exerciseId);
-      if (!isDigitalListeningEnabled(payload.slug)) {
-        return { enabled: false as const };
-      }
-      const built = buildListeningPaperModel(payload);
-      if (!built.ok) {
-        return { enabled: false as const, error: built.message };
-      }
-      return {
-        enabled: true as const,
-        mediaSequence: built.model.mediaSequence,
-        initialMediaAssetId: built.model.tracks[0].mediaAssetId,
-        initialItemId: built.model.itemOrder[0] ?? null,
-        ownerId: parsed.data.ownerId,
-      };
-    },
+    ownerId: parsed.data.ownerId,
   });
 }
 
@@ -113,6 +111,46 @@ export async function saveListeningCheckpointAction(
 
   const admin = getSupabaseAdminClient();
   return saveListeningCheckpoint(admin, {
+    ...parsed.data,
+    userId: user.id,
+  });
+}
+
+export async function saveListeningAnswersAction(
+  input: unknown,
+): Promise<SaveListeningAnswersResult> {
+  const user = await requireAuth();
+  const parsed = saveAnswersSchema.safeParse(input);
+  if (!parsed.success) {
+    return { ok: false, reason: "error", error: "Invalid answer payload." };
+  }
+
+  const seen = new Set<string>();
+  for (const entry of parsed.data.responses) {
+    if (seen.has(entry.exerciseItemId)) {
+      return { ok: false, reason: "error", error: "Duplicate item in answer payload." };
+    }
+    seen.add(entry.exerciseItemId);
+  }
+
+  const admin = getSupabaseAdminClient();
+  return saveListeningAnswers(admin, {
+    ...parsed.data,
+    userId: user.id,
+  });
+}
+
+export async function takeOverListeningAttemptAction(
+  input: unknown,
+): Promise<ClaimListeningOwnershipResult> {
+  const user = await requireAuth();
+  const parsed = takeOverSchema.safeParse(input);
+  if (!parsed.success) {
+    return { ok: false, reason: "error", error: "Invalid takeover request." };
+  }
+
+  const admin = getSupabaseAdminClient();
+  return claimListeningOwnership(admin, {
     ...parsed.data,
     userId: user.id,
   });

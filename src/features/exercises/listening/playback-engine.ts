@@ -92,3 +92,114 @@ export function resolvePlaybackStatusLabel(args: {
   if (args.phase === "interrupted") return "Restoring audio…";
   return "Ready to play";
 }
+
+/**
+ * Attaches generation- and attempt-bound `ended`, `error`, and `loadedmetadata`
+ * listeners to an HTMLAudioElement (or EventTarget) and cancels them via AbortSignal
+ * when a new track load supersedes this one. Captures the bound generation/track at
+ * bind time rather than reading current mutable refs inside the handler.
+ */
+export function bindGenerationAudioEvents(args: {
+  target: Pick<EventTarget, "addEventListener">;
+  signal: AbortSignal;
+  boundAttemptId: string;
+  boundGeneration: number;
+  boundTrackIndex: number;
+  totalTracks: number;
+  getState: () => {
+    activeAttemptId: string;
+    activeGeneration: number;
+    activeTrackIndex: number;
+    alreadyLocked: boolean;
+    alreadyHandledEnded: boolean;
+  };
+  onLoadedMetadata: () => void;
+  onError: () => void;
+  onAdvance: (nextTrackIndex: 1 | 2 | 3) => void;
+  onFinalCutoff: () => void;
+  markEndedHandled: (generation: number) => void;
+}): void {
+  const {
+    target,
+    signal,
+    boundAttemptId,
+    boundGeneration,
+    boundTrackIndex,
+    totalTracks,
+    getState,
+    onLoadedMetadata,
+    onError,
+    onAdvance,
+    onFinalCutoff,
+    markEndedHandled,
+  } = args;
+
+  target.addEventListener(
+    "loadedmetadata",
+    () => {
+      const state = getState();
+      if (
+        !isCurrentTrackEvent({
+          activeAttemptId: state.activeAttemptId,
+          eventAttemptId: boundAttemptId,
+          activeGeneration: state.activeGeneration,
+          eventGeneration: boundGeneration,
+          activeTrackIndex: state.activeTrackIndex,
+          eventTrackIndex: boundTrackIndex,
+        })
+      ) {
+        return;
+      }
+      onLoadedMetadata();
+    },
+    { signal },
+  );
+
+  target.addEventListener(
+    "error",
+    () => {
+      const state = getState();
+      if (state.alreadyLocked) return;
+      if (
+        !isCurrentTrackEvent({
+          activeAttemptId: state.activeAttemptId,
+          eventAttemptId: boundAttemptId,
+          activeGeneration: state.activeGeneration,
+          eventGeneration: boundGeneration,
+          activeTrackIndex: state.activeTrackIndex,
+          eventTrackIndex: boundTrackIndex,
+        })
+      ) {
+        return;
+      }
+      onError();
+    },
+    { signal },
+  );
+
+  target.addEventListener(
+    "ended",
+    () => {
+      const state = getState();
+      if (state.alreadyHandledEnded) return;
+      const action = resolveTrackEndedAction({
+        activeAttemptId: state.activeAttemptId,
+        eventAttemptId: boundAttemptId,
+        activeGeneration: state.activeGeneration,
+        eventGeneration: boundGeneration,
+        activeTrackIndex: state.activeTrackIndex,
+        eventTrackIndex: boundTrackIndex,
+        totalTracks,
+        alreadyLocked: state.alreadyLocked,
+      });
+      if (action.kind === "ignore") return;
+      markEndedHandled(boundGeneration);
+      if (action.kind === "advance") {
+        onAdvance(action.nextTrackIndex);
+        return;
+      }
+      onFinalCutoff();
+    },
+    { signal },
+  );
+}

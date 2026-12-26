@@ -2,7 +2,7 @@
 
 **Goal** — Deliver the [four sample layouts and Play overlay](interface-reference.md) for all four B1 Listening papers. Follow the [digital test lifecycle](../digital-test-lifecycle.md). One Play action starts continuous audio. Navigation is independent, interruptions recover from automatic checkpoints, and only the end of the full recording locks the answers and opens confirmation.
 
-**Delivery order** — Start L1 and L2 together. Prove L3–L4 with four short test tracks before integrating the L5 question views. L6 handles the cutoff and submission. Complete L7 before enabling the new flow. Listening has its own release decision. Share the frame, navigation, confirmation and score components described in [Reading step R2](../reading-exercises/digital-implementation-plan.md). Keep playback and Reading timing independent.
+**Delivery order** — Start L1 and L2 together. Prove L3–L4 with four short test tracks before integrating the L5 question views. L6 handles the cutoff and submission. Complete L7 before enabling the new flow. Listening has its own release decision. Share the navigation, confirmation and score components implemented on this branch (`src/features/exercises/test-runner/paper-navigation.ts`, `PaperConfirmation.tsx` and `PaperResult.tsx`), which are shared with digital Reading. Keep playback and Reading timing independent.
 
 ## Confirmed Implementation Decisions
 

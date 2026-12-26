@@ -58,5 +58,11 @@ export default defineConfig({
         url: baseURL,
         reuseExistingServer: !process.env.CI,
         timeout: 120_000,
+        env: {
+          ...process.env,
+          ...(process.env.E2E_AUTH === "1" && process.env.DIGITAL_LISTENING_SLUGS === undefined
+            ? { DIGITAL_LISTENING_SLUGS: "*" }
+            : {}),
+        },
       },
 });

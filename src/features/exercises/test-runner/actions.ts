@@ -54,6 +54,7 @@ export async function startTimedTestAction(input: unknown): Promise<StartTimedTe
     exerciseId: parsed.data.exerciseId,
     assignmentId: parsed.data.assignmentId ?? null,
     durationMinutes: parsed.data.durationMinutes,
+    legacyOnly: true,
   });
   return result;
 }

@@ -1,12 +1,18 @@
-import { describe, expect, it } from "vitest";
-import { reconcileListeningRecovery } from "@/features/exercises/listening/local-recovery";
+import { describe, expect, it, vi } from "vitest";
 import {
+  loadLocalListeningRecovery,
+  listeningRecoveryKey,
+  reconcileListeningRecovery,
+} from "@/features/exercises/listening/local-recovery";
+import {
+  bindGenerationAudioEvents,
   clampTrackOffsetMs,
   isCurrentTrackEvent,
   resolvePlaybackStatusLabel,
   resolveTrackEndedAction,
   shouldPrepareNextTrack,
 } from "@/features/exercises/listening/playback-engine";
+import { selectListeningRunnerBranch } from "@/features/exercises/listening/runner-routing";
 import type { ListeningCheckpoint, ListeningLocalRecovery } from "@/features/exercises/listening/types";
 
 const baseCheckpoint: ListeningCheckpoint = {
@@ -292,5 +298,321 @@ describe("Listening local recovery reconciliation", () => {
     expect(res.pendingLock?.responses["item-1"]).toEqual({ optionId: "a" });
     expect(res.pendingLock?.responses["item-14"]).toEqual({ text: "rainforest" });
     expect(res.needsCheckpointSync).toBe(true);
+  });
+
+  it("rejects malformed local recovery payloads without crashing and falls back to server state", () => {
+    const store = new Map<string, string>();
+    const originalWindow = (globalThis as { window?: unknown }).window;
+    (globalThis as { window?: unknown }).window = {
+      localStorage: {
+        getItem: (key: string) => store.get(key) ?? null,
+        setItem: (key: string, value: string) => void store.set(key, value),
+        removeItem: (key: string) => void store.delete(key),
+      },
+    };
+
+    try {
+      const key = listeningRecoveryKey("u1", "att-1");
+      const malformedPayloads: unknown[] = [
+        null,
+        123,
+        "oops",
+        {
+          version: 1,
+          userId: "u1",
+          attemptId: "att-1",
+          paperRevision: 2,
+          mediaSequence: "m1,m2,m3,m4",
+          phase: "playing",
+          trackIndex: 1,
+          mediaAssetId: "m2",
+          offsetMs: 60_000,
+          // missing bookmarkedItemIds
+          currentItemId: "item-14",
+          volume: 0.5,
+          pendingAnswerRevision: 9,
+          pendingAnswers: {},
+          pendingLock: null,
+          updatedAt: "2026-12-25T10:10:00.000Z",
+        },
+        {
+          version: 1,
+          userId: "u1",
+          attemptId: "att-1",
+          paperRevision: 2,
+          mediaSequence: "m1,m2,m3,m4",
+          phase: "playing",
+          trackIndex: 1,
+          mediaAssetId: "m2",
+          offsetMs: 60_000,
+          currentItemId: "item-14",
+          bookmarkedItemIds: [],
+          volume: 0.5,
+          pendingAnswerRevision: 9,
+          // missing pendingAnswers
+          pendingLock: null,
+          updatedAt: "2026-12-25T10:10:00.000Z",
+        },
+        {
+          version: 1,
+          userId: "u1",
+          attemptId: "att-1",
+          paperRevision: 2,
+          mediaSequence: "m1,m2,m3,m4",
+          phase: "invalid_phase",
+          trackIndex: 5,
+          mediaAssetId: "m2",
+          offsetMs: -10,
+          currentItemId: null,
+          bookmarkedItemIds: [],
+          volume: 2,
+          pendingAnswerRevision: 1,
+          pendingAnswers: {},
+          pendingLock: { trackIndex: 2 },
+          updatedAt: "2026-12-25T10:10:00.000Z",
+        },
+      ];
+
+      store.set(key, "{invalid json");
+      expect(loadLocalListeningRecovery("u1", "att-1")).toBeNull();
+
+      for (const payload of malformedPayloads) {
+        store.set(key, JSON.stringify(payload));
+        expect(loadLocalListeningRecovery("u1", "att-1")).toBeNull();
+
+        const reconciled = reconcileListeningRecovery({
+          userId: "u1",
+          attemptId: "att-1",
+          paperRevision: 2,
+          mediaSequence: "m1,m2,m3,m4",
+          serverCheckpoint: baseCheckpoint,
+          serverAnswers: { "item-1": { optionId: "a" } },
+          localCopy: payload as ListeningLocalRecovery,
+          validItemIds: validItems,
+        });
+        expect(reconciled.trackIndex).toBe(baseCheckpoint.trackIndex);
+        expect(reconciled.offsetMs).toBe(baseCheckpoint.offsetMs);
+        expect(reconciled.bookmarkedItemIds).toEqual(baseCheckpoint.bookmarkedItemIds);
+        expect(reconciled.answers).toEqual({ "item-1": { optionId: "a" } });
+        expect(reconciled.pendingLock).toBeNull();
+      }
+    } finally {
+      if (originalWindow === undefined) {
+        delete (globalThis as { window?: unknown }).window;
+      } else {
+        (globalThis as { window?: unknown }).window = originalWindow;
+      }
+    }
+  });
+});
+
+describe("generation-bound audio event guards", () => {
+  it("ignores delayed ended/error events from superseded track loads and duplicate ended events", () => {
+    const audio = new EventTarget();
+    let activeGeneration = 1;
+    let activeTrackIndex = 0;
+    let handledEndedGen = 0;
+    const onAdvance = vi.fn();
+    const onFinalCutoff = vi.fn();
+    const onError = vi.fn();
+
+    const ctrl0 = new AbortController();
+    bindGenerationAudioEvents({
+      target: audio,
+      signal: ctrl0.signal,
+      boundAttemptId: "att-1",
+      boundGeneration: 1,
+      boundTrackIndex: 0,
+      totalTracks: 4,
+      getState: () => ({
+        activeAttemptId: "att-1",
+        activeGeneration,
+        activeTrackIndex,
+        alreadyLocked: false,
+        alreadyHandledEnded: handledEndedGen === 1,
+      }),
+      markEndedHandled: (gen) => {
+        handledEndedGen = gen;
+      },
+      onLoadedMetadata: vi.fn(),
+      onError,
+      onAdvance,
+      onFinalCutoff,
+    });
+
+    // Simulate track 0 advancing to track 1, then track 0 firing duplicate ended & delayed error.
+    audio.dispatchEvent(new Event("ended"));
+    expect(onAdvance).toHaveBeenCalledTimes(1);
+    expect(onAdvance).toHaveBeenCalledWith(1);
+
+    audio.dispatchEvent(new Event("ended"));
+    expect(onAdvance).toHaveBeenCalledTimes(1);
+
+    // Move active state to track 3 (generation 4) without aborting ctrl0 to prove generation guard works alone too.
+    activeGeneration = 4;
+    activeTrackIndex = 3;
+    audio.dispatchEvent(new Event("ended"));
+    audio.dispatchEvent(new Event("error"));
+    expect(onFinalCutoff).not.toHaveBeenCalled();
+    expect(onError).not.toHaveBeenCalled();
+
+    // Abort prior load and bind track 3 (generation 4); only one ended triggers final cutoff.
+    ctrl0.abort();
+    const ctrl3 = new AbortController();
+    bindGenerationAudioEvents({
+      target: audio,
+      signal: ctrl3.signal,
+      boundAttemptId: "att-1",
+      boundGeneration: 4,
+      boundTrackIndex: 3,
+      totalTracks: 4,
+      getState: () => ({
+        activeAttemptId: "att-1",
+        activeGeneration,
+        activeTrackIndex,
+        alreadyLocked: false,
+        alreadyHandledEnded: handledEndedGen === 4,
+      }),
+      markEndedHandled: (gen) => {
+        handledEndedGen = gen;
+      },
+      onLoadedMetadata: vi.fn(),
+      onError,
+      onAdvance,
+      onFinalCutoff,
+    });
+
+    audio.dispatchEvent(new Event("ended"));
+    audio.dispatchEvent(new Event("ended"));
+    expect(onFinalCutoff).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("listening rollout and runner routing", () => {
+  const validBuilt = {
+    ok: true as const,
+    model: {
+      exerciseId: "ex-1",
+      slug: "listening-test-01",
+      title: "Listening 1",
+      totalQuestions: 25 as const,
+      parts: [] as never,
+      tracks: [] as never,
+      mediaSequence: "m1,m2,m3,m4",
+      itemOrder: [],
+    },
+  };
+
+  it("defaults DIGITAL_LISTENING_SLUGS closed until explicitly enabled", async () => {
+    const prev = { ...process.env };
+    try {
+      process.env.SUPABASE_SERVICE_ROLE_KEY = "sb_service_role_test";
+      process.env.R2_ACCOUNT_ID = "acc";
+      process.env.R2_ACCESS_KEY_ID = "key";
+      process.env.R2_SECRET_ACCESS_KEY = "secret";
+      process.env.R2_BUCKET_NAME = "bucket";
+
+      vi.resetModules();
+      vi.doMock("server-only", () => ({}));
+      const { isDigitalListeningEnabled } = await import("@/features/exercises/listening/rollout");
+
+      delete process.env.DIGITAL_LISTENING_SLUGS;
+      expect(isDigitalListeningEnabled("listening-test-01")).toBe(false);
+
+      process.env.DIGITAL_LISTENING_SLUGS = "   ";
+      expect(isDigitalListeningEnabled("listening-test-01")).toBe(false);
+
+      process.env.DIGITAL_LISTENING_SLUGS = "none";
+      expect(isDigitalListeningEnabled("listening-test-01")).toBe(false);
+
+      process.env.DIGITAL_LISTENING_SLUGS = "false";
+      expect(isDigitalListeningEnabled("listening-test-01")).toBe(false);
+
+      process.env.DIGITAL_LISTENING_SLUGS = "listening-test-01, listening-test-02";
+      expect(isDigitalListeningEnabled("listening-test-01")).toBe(true);
+      expect(isDigitalListeningEnabled("listening-test-03")).toBe(false);
+
+      process.env.DIGITAL_LISTENING_SLUGS = "*";
+      expect(isDigitalListeningEnabled("listening-test-04")).toBe(true);
+    } finally {
+      vi.doUnmock("server-only");
+      process.env = prev;
+    }
+  });
+
+  it("routes expired_finalized and active legacy attempts to TimedTestRunner while resuming active digital attempts", () => {
+    expect(
+      selectListeningRunnerBranch({
+        initialState: {
+          status: "expired_finalized",
+          result: {
+            ok: true,
+            attemptId: "att-exp",
+            finalizationReason: "expired",
+            score: 10,
+            maxScore: 25,
+            answeredCount: 20,
+            unansweredCount: 5,
+            items: [],
+          },
+        },
+        enabled: true,
+        built: validBuilt,
+      }),
+    ).toEqual({ kind: "legacy" });
+
+    expect(
+      selectListeningRunnerBranch({
+        initialState: {
+          status: "active",
+          attempt: {
+            attemptId: "att-legacy",
+            startedAt: "2026-12-25T10:00:00.000Z",
+            serverNow: "2026-12-25T10:05:00.000Z",
+            expiresAt: "2026-12-25T10:30:00.000Z",
+            durationMinutes: 30,
+            answers: {},
+          },
+        },
+        enabled: true,
+        built: validBuilt,
+      }),
+    ).toEqual({ kind: "legacy" });
+
+    expect(
+      selectListeningRunnerBranch({
+        initialState: {
+          status: "active",
+          attempt: {
+            attemptId: "att-dig",
+            digitalListening: true,
+            listeningCheckpoint: baseCheckpoint,
+            startedAt: "2026-12-25T10:00:00.000Z",
+            serverNow: "2026-12-25T10:05:00.000Z",
+            expiresAt: null,
+            durationMinutes: null,
+            answers: {},
+          },
+        },
+        enabled: false,
+        built: validBuilt,
+      }),
+    ).toMatchObject({ kind: "digital", initialAttempt: { attemptId: "att-dig" } });
+
+    expect(
+      selectListeningRunnerBranch({
+        initialState: { status: "setup" },
+        enabled: false,
+        built: validBuilt,
+      }),
+    ).toEqual({ kind: "legacy" });
+
+    expect(
+      selectListeningRunnerBranch({
+        initialState: { status: "setup" },
+        enabled: true,
+        built: { ok: false, reason: "missing_audio", message: "Missing Part 2" },
+      }),
+    ).toEqual({ kind: "missing_audio", message: "Missing Part 2" });
   });
 });

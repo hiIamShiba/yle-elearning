@@ -1,7 +1,11 @@
 import { z } from "zod";
 import { itemAnswerKeySchema } from "@/features/exercises/contracts/schemas";
 import { gradeStructuredSubmission } from "@/features/exercises/grading/grade-item";
-import { parseListeningCheckpoint } from "@/features/exercises/listening/lifecycle";
+import {
+  parseListeningCheckpoint,
+  resolveDigitalListeningStartConfig,
+  type ResolvedDigitalListeningConfig,
+} from "@/features/exercises/listening/lifecycle";
 import type { PartScoreSummary } from "@/features/exercises/listening/types";
 import { loadStructuredReviewContexts, reviewItemColumns } from "@/features/learning/review-context-loader";
 import {
@@ -160,15 +164,7 @@ export async function loadActiveTimedAttempt(
   return { status: "setup" };
 }
 
-export type DigitalListeningStartConfig =
-  | { enabled: false; error?: string }
-  | {
-      enabled: true;
-      mediaSequence: string;
-      initialMediaAssetId: string;
-      initialItemId: string | null;
-      ownerId: string;
-    };
+export type DigitalListeningStartConfig = ResolvedDigitalListeningConfig;
 
 export async function startTimedAttempt(
   admin: AdminClient,
@@ -178,13 +174,15 @@ export async function startTimedAttempt(
     assignmentId?: string | null;
     durationMinutes: number | null;
     expectedRevision: number;
+    ownerId?: string | null;
+    legacyOnly?: boolean;
     resolveDigitalListening?: (exerciseId: string) => Promise<DigitalListeningStartConfig>;
   },
   nowOverride?: Date,
 ): Promise<StartTimedTestResult> {
   const { data: exercise, error: exerciseError } = await admin
     .from("exercises")
-    .select("id, course_id, exercise_type, settings, is_published, content_revision")
+    .select("id, slug, title, instructions, difficulty, course_id, exercise_type, settings, is_published, content_revision")
     .eq("id", args.exerciseId)
     .maybeSingle();
 
@@ -213,19 +211,37 @@ export async function startTimedAttempt(
     return { ok: false, superseded: true, error: EXERCISE_UPDATED_NOTICE };
   }
 
+  const settings =
+    exercise.settings && typeof exercise.settings === "object" && !Array.isArray(exercise.settings)
+      ? (exercise.settings as Record<string, unknown>)
+      : {};
+
   let digitalConfig: DigitalListeningStartConfig = { enabled: false };
-  if (exercise.exercise_type === "listening_test" && args.resolveDigitalListening) {
-    digitalConfig = await args.resolveDigitalListening(args.exerciseId);
+  if (exercise.exercise_type === "listening_test") {
+    digitalConfig = args.resolveDigitalListening
+      ? await args.resolveDigitalListening(args.exerciseId)
+      : await resolveDigitalListeningStartConfig(admin, {
+          exerciseId: exercise.id,
+          slug: exercise.slug,
+          title: exercise.title,
+          instructions: exercise.instructions,
+          difficulty: exercise.difficulty,
+          settings,
+          ownerId: args.ownerId ?? null,
+        });
     if (!digitalConfig.enabled && digitalConfig.error) {
       return { ok: false, error: digitalConfig.error };
+    }
+    if (digitalConfig.enabled && args.legacyOnly) {
+      return {
+        ok: false,
+        superseded: true,
+        error: "This listening paper uses the digital Listening workspace. Reloading the test.",
+      };
     }
   }
 
   if (!digitalConfig.enabled && args.durationMinutes !== null) {
-    const settings =
-      exercise.settings && typeof exercise.settings === "object" && !Array.isArray(exercise.settings)
-        ? (exercise.settings as Record<string, unknown>)
-        : {};
     const maxAllowed = resolveMaxDurationMinutes(settings);
     const valid = validateTestDurationMinutes(args.durationMinutes, maxAllowed);
     if (!valid.ok) {
@@ -246,7 +262,7 @@ export async function startTimedAttempt(
           p_media_sequence: digitalConfig.mediaSequence,
           p_initial_media_asset_id: digitalConfig.initialMediaAssetId,
           p_initial_item_id: digitalConfig.initialItemId ?? (null as unknown as string),
-          p_owner_id: digitalConfig.ownerId,
+          p_owner_id: digitalConfig.ownerId ?? (null as unknown as string),
         }
       : {}),
     ...(nowIso ? { p_now: nowIso } : {}),

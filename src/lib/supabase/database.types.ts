@@ -1496,6 +1496,7 @@ export type Database = {
           offset_ms: number
           paper_revision: number
           phase: string
+          playback_started_at: string | null
           track_index: number
           updated_at: string
           user_id: string
@@ -1517,6 +1518,7 @@ export type Database = {
           offset_ms?: number
           paper_revision: number
           phase?: string
+          playback_started_at?: string | null
           track_index?: number
           updated_at?: string
           user_id: string
@@ -1537,6 +1539,7 @@ export type Database = {
           offset_ms?: number
           paper_revision?: number
           phase?: string
+          playback_started_at?: string | null
           track_index?: number
           updated_at?: string
           user_id?: string
@@ -1748,6 +1751,15 @@ export type Database = {
         }
         Returns: Json
       }
+      claim_listening_ownership: {
+        Args: {
+          p_attempt_id: string
+          p_now?: string
+          p_owner_id: string
+          p_user_id: string
+        }
+        Returns: Json
+      }
       commit_timed_attempt_finalization: {
         Args: {
           p_answers: Json
@@ -1848,6 +1860,7 @@ export type Database = {
           p_answers?: Json
           p_attempt_id: string
           p_claim_ownership: boolean
+          p_expected_checkpoint_revision?: number
           p_media_asset_id: string
           p_now?: string
           p_offset_ms: number
@@ -1945,9 +1958,11 @@ export type Database = {
       }
       save_timed_attempt_answers: {
         Args: {
+          p_answer_revision?: number
           p_answers: Json
           p_attempt_id: string
           p_now?: string
+          p_owner_id?: string
           p_user_id: string
         }
         Returns: Json

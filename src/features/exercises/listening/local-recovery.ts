@@ -1,7 +1,41 @@
+import { z } from "zod";
 import type { ListeningCheckpoint, ListeningLocalRecovery } from "@/features/exercises/listening/types";
 import type { SavedTestResponse } from "@/features/exercises/test-runner/types";
 
 const STORAGE_PREFIX = "yle:listening:v1";
+
+const savedTestResponseSchema = z.object({
+  optionId: z.string().optional(),
+  text: z.string().optional(),
+});
+
+const pendingLockSchema = z.object({
+  trackIndex: z.literal(3),
+  mediaAssetId: z.string().min(1),
+  offsetMs: z.number().finite().min(0),
+  answerRevision: z.number().int().min(0),
+  responses: z.record(z.string(), savedTestResponseSchema),
+  endedAt: z.string(),
+});
+
+export const listeningLocalRecoverySchema = z.object({
+  version: z.literal(1),
+  userId: z.string().min(1),
+  attemptId: z.string().min(1),
+  paperRevision: z.number().int().positive(),
+  mediaSequence: z.string().min(1),
+  phase: z.enum(["waiting_play", "playing", "interrupted", "locked"]),
+  trackIndex: z.number().int().min(0).max(3),
+  mediaAssetId: z.string().min(1),
+  offsetMs: z.number().finite().min(0),
+  currentItemId: z.string().nullable(),
+  bookmarkedItemIds: z.array(z.string()),
+  volume: z.number().finite().min(0).max(1),
+  pendingAnswerRevision: z.number().int().min(0),
+  pendingAnswers: z.record(z.string(), savedTestResponseSchema),
+  pendingLock: pendingLockSchema.nullable(),
+  updatedAt: z.string(),
+});
 
 export function listeningRecoveryKey(userId: string, attemptId: string): string {
   return `${STORAGE_PREFIX}:${userId}:${attemptId}`;
@@ -25,20 +59,13 @@ export function loadLocalListeningRecovery(
   try {
     const raw = storage.getItem(listeningRecoveryKey(userId, attemptId));
     if (!raw) return null;
-    const parsed = JSON.parse(raw) as Partial<ListeningLocalRecovery>;
-    if (
-      parsed.version !== 1 ||
-      parsed.userId !== userId ||
-      parsed.attemptId !== attemptId ||
-      typeof parsed.paperRevision !== "number" ||
-      typeof parsed.mediaSequence !== "string" ||
-      typeof parsed.trackIndex !== "number" ||
-      typeof parsed.mediaAssetId !== "string" ||
-      typeof parsed.offsetMs !== "number"
-    ) {
+    const parsed: unknown = JSON.parse(raw);
+    const validated = listeningLocalRecoverySchema.safeParse(parsed);
+    if (!validated.success) return null;
+    if (validated.data.userId !== userId || validated.data.attemptId !== attemptId) {
       return null;
     }
-    return parsed as ListeningLocalRecovery;
+    return validated.data;
   } catch {
     return null;
   }
@@ -82,6 +109,7 @@ export type ReconciledListeningState = {
 
 /**
  * Reconciles an attempt-scoped local recovery copy against the authoritative server state.
+ * - Validates the complete local recovery record and falls back to server state if malformed.
  * - Never reopens a server-locked attempt.
  * - Never rolls audio track or offset backward behind the server.
  * - Discards local copies belonging to another user, attempt, paper revision, or media sequence.
@@ -96,7 +124,7 @@ export function reconcileListeningRecovery(args: {
   localCopy: ListeningLocalRecovery | null;
   validItemIds: ReadonlySet<string>;
 }): ReconciledListeningState {
-  const { serverCheckpoint, serverAnswers, localCopy, validItemIds } = args;
+  const { serverCheckpoint, serverAnswers, validItemIds } = args;
 
   const baseBookmarks = serverCheckpoint.bookmarkedItemIds.filter((id) => validItemIds.has(id));
   const baseCurrent =
@@ -122,6 +150,11 @@ export function reconcileListeningRecovery(args: {
       needsCheckpointSync: false,
     };
   }
+
+  const parsedLocal = args.localCopy
+    ? listeningLocalRecoverySchema.safeParse(args.localCopy)
+    : null;
+  const localCopy = parsedLocal?.success ? parsedLocal.data : null;
 
   const localMatches =
     localCopy !== null &&
