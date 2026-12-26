@@ -13,6 +13,49 @@ import type { SavedTestResponse } from "@/features/exercises/test-runner/types";
 export const LISTENING_EARLY_FINISH_MESSAGE =
   "Please wait until the recording ends. You can keep answering questions while you listen.";
 
+export type ListeningWorkspacePlaybackProps = {
+  phase: ListeningPhase;
+  statusLabel: string;
+  volume: number;
+  muted: boolean;
+  starting: boolean;
+  stalled: boolean;
+  needsContinueGesture: boolean;
+  offline: boolean;
+  playbackError: string | null;
+  onStartPlay: () => void;
+  onContinueListening: () => void;
+  onRetryAudio: () => void;
+  onVolumeChange: (value: number) => void;
+  onToggleMute: () => void;
+};
+
+export type ListeningWorkspaceSessionProps = {
+  saveStatus: "idle" | "pending" | "saving" | "saved" | "error";
+  staleOwnerNotice: boolean;
+  takingOver?: boolean;
+  takeOverError?: string | null;
+  waitNotice: string | null;
+  onReloadLatest: () => void;
+  onTakeOverTab: () => void;
+};
+
+export type ListeningWorkspaceActionsProps = {
+  focusRequestSeq: number;
+  scrollRequestSeq: number;
+  onSelectQuestion: (itemId: string) => void;
+  onSelectPart: (partId: string) => void;
+  onPrevious: () => void;
+  onNext: () => void;
+  onAttemptFinish: () => void;
+  onUpdateAnswer: (itemId: string, response: SavedTestResponse) => void;
+  onToggleBookmark: (itemId: string) => void;
+  onFocusItem: (itemId: string) => void;
+  onRenewImageUrl?: (
+    mediaAssetId: string,
+  ) => Promise<{ ok: true; url: string; expiresAt: string } | { ok: false; error: string }>;
+};
+
 function SpeakerIcon({ muted }: { muted: boolean }) {
   return (
     <svg
@@ -69,112 +112,33 @@ export function ListeningPaperWorkspace({
   learnerLabel,
   navigation,
   responses,
-  phase,
-  statusLabel,
-  volume,
-  muted,
-  starting,
-  stalled,
-  needsContinueGesture,
-  offline,
-  saveStatus,
-  playbackError,
-  staleOwnerNotice,
-  takingOver = false,
-  takeOverError = null,
-  waitNotice,
-  focusRequestSeq,
-  scrollRequestSeq,
-  onStartPlay,
-  onContinueListening,
-  onRetryAudio,
-  onVolumeChange,
-  onToggleMute,
-  onSelectQuestion,
-  onSelectPart,
-  onPrevious,
-  onNext,
-  onAttemptFinish,
-  onUpdateAnswer,
-  onToggleBookmark,
-  onFocusItem,
-  onReloadLatest,
-  onTakeOverTab,
-  onRenewImageUrl,
+  playback,
+  session,
+  actions,
 }: {
   model: ListeningPaperModel;
   learnerLabel: string;
   navigation: PaperNavigation;
   responses: Readonly<Record<string, SavedTestResponse>>;
-  phase: ListeningPhase;
-  statusLabel: string;
-  volume: number;
-  muted: boolean;
-  starting: boolean;
-  stalled: boolean;
-  needsContinueGesture: boolean;
-  offline: boolean;
-  saveStatus: "idle" | "pending" | "saving" | "saved" | "error";
-  playbackError: string | null;
-  staleOwnerNotice: boolean;
-  takingOver?: boolean;
-  takeOverError?: string | null;
-  waitNotice: string | null;
-  focusRequestSeq: number;
-  scrollRequestSeq: number;
-  onStartPlay: () => void;
-  onContinueListening: () => void;
-  onRetryAudio: () => void;
-  onVolumeChange: (value: number) => void;
-  onToggleMute: () => void;
-  onSelectQuestion: (itemId: string) => void;
-  onSelectPart: (partId: string) => void;
-  onPrevious: () => void;
-  onNext: () => void;
-  onAttemptFinish: () => void;
-  onUpdateAnswer: (itemId: string, response: SavedTestResponse) => void;
-  onToggleBookmark: (itemId: string) => void;
-  onFocusItem: (itemId: string) => void;
-  onReloadLatest: () => void;
-  onTakeOverTab: () => void;
-  onRenewImageUrl?: (
-    mediaAssetId: string,
-  ) => Promise<{ ok: true; url: string; expiresAt: string } | { ok: false; error: string }>;
+  playback: ListeningWorkspacePlaybackProps;
+  session: ListeningWorkspaceSessionProps;
+  actions: ListeningWorkspaceActionsProps;
 }) {
-  const workspaceRef = useRef<HTMLDivElement>(null);
   const playButtonRef = useRef<HTMLButtonElement>(null);
   const continueButtonRef = useRef<HTMLButtonElement>(null);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const [volumeOpen, setVolumeOpen] = useState(false);
 
-  const showPlayOverlay = phase === "waiting_play";
-  const showContinueOverlay = !showPlayOverlay && needsContinueGesture && phase !== "locked";
+  const takingOver = session.takingOver ?? false;
+  const takeOverError = session.takeOverError ?? null;
+  const showPlayOverlay = playback.phase === "waiting_play";
+  const showContinueOverlay = !showPlayOverlay && playback.needsContinueGesture && playback.phase !== "locked";
   const editingDisabled =
-    showPlayOverlay || showContinueOverlay || stalled || staleOwnerNotice || phase === "locked";
-
-  // Keep background AppShell sidebar/header non-interactive and out of tab order while full-window exam is open.
-  useEffect(() => {
-    const node = workspaceRef.current;
-    if (!node) return;
-    const restored: Array<HTMLElement> = [];
-    let current: HTMLElement | null = node;
-    while (current && current !== document.body) {
-      const parent: HTMLElement | null = current.parentElement;
-      if (!parent) break;
-      for (const sibling of Array.from(parent.children)) {
-        if (sibling !== current && sibling instanceof HTMLElement && !sibling.hasAttribute("inert")) {
-          sibling.setAttribute("inert", "");
-          restored.push(sibling);
-        }
-      }
-      current = parent;
-    }
-    return () => {
-      for (const el of restored) {
-        el.removeAttribute("inert");
-      }
-    };
-  }, []);
+    showPlayOverlay ||
+    showContinueOverlay ||
+    playback.stalled ||
+    session.staleOwnerNotice ||
+    playback.phase === "locked";
 
   // Move focus to Play on fresh entry or Continue listening on autoplay-blocked resume.
   useEffect(() => {
@@ -201,9 +165,8 @@ export function ListeningPaperWorkspace({
 
   return (
     <div
-      ref={workspaceRef}
       data-testid="digital-listening-workspace"
-      className="fixed inset-0 z-40 flex flex-col overflow-hidden bg-[#F7FAFA] text-[#1A1A1A]"
+      className="digital-paper fixed inset-0 z-40 flex flex-col overflow-hidden bg-(--paper-area) text-[#1A1A1A]"
     >
       {/* 72 px Header */}
       <header className="flex h-[72px] shrink-0 items-center justify-between gap-4 border-b border-[#D5D5D5] bg-white px-4 sm:px-6">
@@ -219,23 +182,23 @@ export function ListeningPaperWorkspace({
                 aria-label="Audio volume"
                 aria-expanded={volumeOpen}
                 onClick={() => setVolumeOpen((open) => !open)}
-                className="inline-flex min-h-7 min-w-7 items-center justify-center rounded border border-transparent text-[#333333] hover:border-[#D5D5D5] hover:bg-[#F7FAFA] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007E86]"
+                className="inline-flex min-h-7 min-w-7 items-center justify-center rounded border border-transparent text-[#333333] hover:border-[#D5D5D5] hover:bg-(--paper-area) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--paper-teal)"
               >
-                <SpeakerIcon muted={muted} />
+                <SpeakerIcon muted={playback.muted} />
               </button>
               <span className="truncate text-xs font-medium text-[#333333]" data-testid="listening-status-label">
-                {statusLabel}
+                {playback.statusLabel}
               </span>
 
               {volumeOpen && (
                 <div className="absolute left-0 top-full z-50 mt-2 flex items-center gap-3 rounded-md border border-[#D5D5D5] bg-white p-3 shadow-md">
                   <button
                     type="button"
-                    aria-label={muted ? "Unmute audio" : "Mute audio"}
-                    onClick={onToggleMute}
-                    className="inline-flex min-h-8 min-w-8 items-center justify-center rounded border border-[#D5D5D5] text-[#1A1A1A] hover:bg-[#F7FAFA]"
+                    aria-label={playback.muted ? "Unmute audio" : "Mute audio"}
+                    onClick={playback.onToggleMute}
+                    className="inline-flex min-h-8 min-w-8 items-center justify-center rounded border border-[#D5D5D5] text-[#1A1A1A] hover:bg-(--paper-area)"
                   >
-                    <SpeakerIcon muted={muted} />
+                    <SpeakerIcon muted={playback.muted} />
                   </button>
                   <label className="flex items-center gap-2 text-xs font-medium text-[#1A1A1A]">
                     <span className="sr-only">Volume level</span>
@@ -244,12 +207,12 @@ export function ListeningPaperWorkspace({
                       min={0}
                       max={1}
                       step={0.05}
-                      value={volume}
+                      value={playback.volume}
                       aria-label="Volume level"
-                      onChange={(event) => onVolumeChange(Number(event.target.value))}
-                      className="w-28 accent-[#007E86]"
+                      onChange={(event) => playback.onVolumeChange(Number(event.target.value))}
+                      className="w-28 accent-(--paper-teal)"
                     />
-                    <span className="w-9 text-right tabular-nums">{Math.round(volume * 100)}%</span>
+                    <span className="w-9 text-right tabular-nums">{Math.round(playback.volume * 100)}%</span>
                   </label>
                 </div>
               )}
@@ -261,7 +224,7 @@ export function ListeningPaperWorkspace({
       {/* Main Work Area */}
       <main
         ref={scrollAreaRef}
-        className="relative flex-1 overflow-y-auto overflow-x-hidden bg-[#F7FAFA] px-4 pb-32 pt-4"
+        className="relative flex-1 overflow-y-auto overflow-x-hidden bg-(--paper-area) px-4 pb-32 pt-4"
       >
         {/* Instructions Panel */}
         <section
@@ -274,50 +237,50 @@ export function ListeningPaperWorkspace({
 
         {/* Live accessible notices (wait message, offline save warning, stall recovery, tab takeover) */}
         <div className="mb-4 space-y-2 empty:hidden">
-          {waitNotice && (
+          {session.waitNotice && (
             <p
               role="status"
               aria-live="polite"
               data-testid="listening-wait-notice"
-              className="rounded border border-[#007E86] bg-[#D9F1F2] px-4 py-2.5 text-sm font-medium text-[#0B3D42]"
+              className="rounded border border-(--paper-teal) bg-(--paper-current) px-4 py-2.5 text-sm font-medium text-[#0B3D42]"
             >
-              {waitNotice}
+              {session.waitNotice}
             </p>
           )}
 
-          {(offline || saveStatus === "error") && !staleOwnerNotice && (
+          {(playback.offline || session.saveStatus === "error") && !session.staleOwnerNotice && (
             <p
               role="status"
               aria-live="polite"
               className="rounded border border-amber-600 bg-amber-50 px-4 py-2.5 text-sm font-medium text-amber-950"
             >
-              {offline
+              {playback.offline
                 ? "You are offline. Your answers are saved on this device and will sync when you reconnect."
                 : "Could not save your latest answers yet. They are kept on this device and will retry automatically."}
             </p>
           )}
 
-          {stalled && (
+          {playback.stalled && (
             <div
               role="alert"
               className="flex flex-wrap items-center justify-between gap-3 rounded border border-red-600 bg-red-50 px-4 py-3 text-sm text-red-900"
             >
               <p>
-                {playbackError ??
+                {playback.playbackError ??
                   "Audio playback stalled. Answering is paused until the recording resumes."}
               </p>
               <button
                 type="button"
-                disabled={starting}
-                onClick={onRetryAudio}
-                className="min-h-10 rounded bg-[#007E86] px-4 text-sm font-semibold text-white hover:bg-[#006970] disabled:opacity-60"
+                disabled={playback.starting}
+                onClick={playback.onRetryAudio}
+                className="min-h-10 rounded bg-(--paper-teal) px-4 text-sm font-semibold text-white hover:bg-[#006970] disabled:opacity-60"
               >
-                {starting ? "Retrying…" : "Retry audio"}
+                {playback.starting ? "Retrying…" : "Retry audio"}
               </button>
             </div>
           )}
 
-          {staleOwnerNotice && (
+          {session.staleOwnerNotice && (
             <div
               role="alert"
               className="flex flex-wrap items-center justify-between gap-3 rounded border border-amber-600 bg-amber-50 px-4 py-3 text-sm text-amber-950"
@@ -330,7 +293,7 @@ export function ListeningPaperWorkspace({
                 <button
                   type="button"
                   disabled={takingOver}
-                  onClick={onReloadLatest}
+                  onClick={session.onReloadLatest}
                   className="min-h-10 rounded border border-amber-800 bg-white px-3 text-sm font-semibold text-amber-950 hover:bg-amber-100 disabled:opacity-60"
                 >
                   Reload latest
@@ -338,8 +301,8 @@ export function ListeningPaperWorkspace({
                 <button
                   type="button"
                   disabled={takingOver}
-                  onClick={onTakeOverTab}
-                  className="min-h-10 rounded bg-[#007E86] px-3 text-sm font-semibold text-white hover:bg-[#006970] disabled:opacity-60"
+                  onClick={session.onTakeOverTab}
+                  className="min-h-10 rounded bg-(--paper-teal) px-3 text-sm font-semibold text-white hover:bg-[#006970] disabled:opacity-60"
                 >
                   {takingOver ? "Switching…" : "Continue here"}
                 </button>
@@ -358,9 +321,9 @@ export function ListeningPaperWorkspace({
             selectedOptionId={responses[navigation.current.itemId]?.optionId ?? ""}
             bookmarked={navigation.current.bookmarked}
             disabled={editingDisabled}
-            onSelect={(response) => onUpdateAnswer(navigation.current.itemId, response)}
-            onToggleBookmark={() => onToggleBookmark(navigation.current.itemId)}
-            onRenewImageUrl={onRenewImageUrl}
+            onSelect={(response) => actions.onUpdateAnswer(navigation.current.itemId, response)}
+            onToggleBookmark={() => actions.onToggleBookmark(navigation.current.itemId)}
+            onRenewImageUrl={actions.onRenewImageUrl}
           />
         )}
 
@@ -373,8 +336,8 @@ export function ListeningPaperWorkspace({
             selectedOptionId={responses[navigation.current.itemId]?.optionId ?? ""}
             bookmarked={navigation.current.bookmarked}
             disabled={editingDisabled}
-            onSelect={(response) => onUpdateAnswer(navigation.current.itemId, response)}
-            onToggleBookmark={() => onToggleBookmark(navigation.current.itemId)}
+            onSelect={(response) => actions.onUpdateAnswer(navigation.current.itemId, response)}
+            onToggleBookmark={() => actions.onToggleBookmark(navigation.current.itemId)}
           />
         )}
 
@@ -386,10 +349,10 @@ export function ListeningPaperWorkspace({
             bookmarkedItemIds={bookmarkedItemIds}
             responses={responses}
             disabled={editingDisabled}
-            focusRequestSeq={focusRequestSeq}
-            onFocusItem={onFocusItem}
-            onChangeText={(itemId, text) => onUpdateAnswer(itemId, { text })}
-            onToggleBookmark={onToggleBookmark}
+            focusRequestSeq={actions.focusRequestSeq}
+            onFocusItem={actions.onFocusItem}
+            onChangeText={(itemId, text) => actions.onUpdateAnswer(itemId, { text })}
+            onToggleBookmark={actions.onToggleBookmark}
           />
         )}
 
@@ -400,10 +363,10 @@ export function ListeningPaperWorkspace({
             bookmarkedItemIds={bookmarkedItemIds}
             responses={responses}
             disabled={editingDisabled}
-            scrollRequestSeq={scrollRequestSeq}
-            onSelect={onUpdateAnswer}
-            onFocusItem={onFocusItem}
-            onToggleBookmark={onToggleBookmark}
+            scrollRequestSeq={actions.scrollRequestSeq}
+            onSelect={actions.onUpdateAnswer}
+            onFocusItem={actions.onFocusItem}
+            onToggleBookmark={actions.onToggleBookmark}
           />
         )}
       </main>
@@ -414,8 +377,8 @@ export function ListeningPaperWorkspace({
           type="button"
           aria-label="Previous question"
           disabled={!navigation.previous || showPlayOverlay || showContinueOverlay}
-          onClick={onPrevious}
-          className={`flex size-[52px] items-center justify-center rounded-l-[2px] text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007E86] sm:size-[56px] ${
+          onClick={actions.onPrevious}
+          className={`flex size-[52px] items-center justify-center rounded-l-[2px] text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--paper-teal) sm:size-[56px] ${
             !navigation.previous ? "cursor-not-allowed bg-[#DDDDDD] text-[#777777]" : "bg-[#666666] hover:bg-[#525252]"
           }`}
         >
@@ -427,8 +390,8 @@ export function ListeningPaperWorkspace({
           type="button"
           aria-label="Next question"
           disabled={showPlayOverlay || showContinueOverlay}
-          onClick={onNext}
-          className="flex size-[52px] items-center justify-center rounded-r-[2px] bg-[#007E86] text-white transition-colors hover:bg-[#006970] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007E86] disabled:opacity-60 sm:size-[56px]"
+          onClick={actions.onNext}
+          className="flex size-[52px] items-center justify-center rounded-r-[2px] bg-(--paper-teal) text-white transition-colors hover:bg-[#006970] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--paper-teal) disabled:opacity-60 sm:size-[56px]"
         >
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
             <polyline points="9 18 15 12 9 6" />
@@ -437,7 +400,7 @@ export function ListeningPaperWorkspace({
       </div>
 
       {/* 53 px Footer Navigation */}
-      <footer className="flex min-h-[53px] shrink-0 items-stretch border-t border-[#D5D5D5] bg-[#EFEFEF]">
+      <footer className="flex min-h-[53px] shrink-0 items-stretch border-t border-[#D5D5D5] bg-(--paper-inactive)">
         <nav aria-label="Test navigation" className="flex min-w-0 flex-1 overflow-x-auto">
           {navigation.sections.map((section) => {
             if (!section.active) {
@@ -446,8 +409,8 @@ export function ListeningPaperWorkspace({
                   key={section.partId}
                   type="button"
                   disabled={showPlayOverlay || showContinueOverlay}
-                  onClick={() => onSelectPart(section.partId)}
-                  className="flex min-w-[72px] flex-1 flex-col items-center justify-center border-r border-[#D5D5D5] bg-[#EFEFEF] px-1.5 py-1 text-center text-xs text-[#333333] hover:bg-[#E4E4E4] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#007E86] disabled:opacity-70 sm:flex-row sm:gap-2 sm:px-3"
+                  onClick={() => actions.onSelectPart(section.partId)}
+                  className="flex min-w-[72px] flex-1 flex-col items-center justify-center border-r border-[#D5D5D5] bg-(--paper-inactive) px-1.5 py-1 text-center text-xs text-[#333333] hover:bg-[#E4E4E4] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--paper-teal) disabled:opacity-70 sm:flex-row sm:gap-2 sm:px-3"
                 >
                   <span className="font-semibold">Part {section.position}</span>
                   <span className="text-[11px] text-[#555555] tabular-nums">
@@ -476,20 +439,21 @@ export function ListeningPaperWorkspace({
                         disabled={showPlayOverlay || showContinueOverlay}
                         aria-current={q.current ? "step" : undefined}
                         aria-label={`Question ${q.questionNumber}, ${stateParts.join(", ")}`}
-                        onClick={() => onSelectQuestion(q.itemId)}
-                        className={`relative flex h-[28px] min-w-[28px] items-center justify-center rounded-[2px] border px-1 text-xs font-semibold tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#007E86] ${
+                        onClick={() => actions.onSelectQuestion(q.itemId)}
+                        className={`relative flex h-[28px] min-w-[28px] items-center justify-center rounded-[2px] border px-1 text-xs font-semibold tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--paper-teal) ${
                           q.current
-                            ? "border-[#007E86] bg-[#D9F1F2] text-[#0B3D42]"
+                            ? "border-(--paper-teal) bg-(--paper-current) text-[#0B3D42]"
                             : q.answered
-                              ? "border-[#2D6A4F] bg-[#E8F5E9] text-[#1B4332]"
-                              : "border-[#BFBFBF] bg-white text-[#333333] hover:bg-[#F7FAFA]"
+                              ? "border-(--paper-answered) bg-[#E8F5E9] text-[#1B4332]"
+                              : "border-[#BFBFBF] bg-white text-[#333333] hover:bg-(--paper-area)"
                         }`}
                       >
                         {q.questionNumber}
-                        {q.answered && !q.current && (
+                        {q.answered && (
                           <span
                             aria-hidden="true"
-                            className="absolute bottom-[1px] left-1/2 h-[2px] w-3 -translate-x-1/2 rounded-full bg-[#2D6A4F]"
+                            data-testid={`answered-indicator-${q.questionNumber}`}
+                            className="absolute bottom-[1px] left-1/2 h-[2px] w-3 -translate-x-1/2 rounded-full bg-(--paper-answered)"
                           />
                         )}
                         {q.bookmarked && (
@@ -511,8 +475,8 @@ export function ListeningPaperWorkspace({
           type="button"
           aria-label="Finish test"
           disabled={showPlayOverlay || showContinueOverlay}
-          onClick={onAttemptFinish}
-          className="flex w-[48px] shrink-0 items-center justify-center bg-[#EFEFEF] text-[#333333] hover:bg-[#E4E4E4] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#007E86] disabled:opacity-60 sm:w-[56px]"
+          onClick={actions.onAttemptFinish}
+          className="flex w-[48px] shrink-0 items-center justify-center bg-(--paper-inactive) text-[#333333] hover:bg-[#E4E4E4] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--paper-teal) disabled:opacity-60 sm:w-[56px]"
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
             <polyline points="20 6 9 17 4 12" />
@@ -538,23 +502,23 @@ export function ListeningPaperWorkspace({
               You will not be permitted to pause or rewind the audio while answering the questions.
               Click Play to start the recording.
             </p>
-            {playbackError && (
+            {playback.playbackError && (
               <p role="alert" className="rounded bg-red-900/80 px-4 py-2 text-sm text-white">
-                {playbackError}
+                {playback.playbackError}
               </p>
             )}
             <button
               ref={playButtonRef}
               type="button"
-              disabled={starting}
-              onClick={onStartPlay}
-              className="mx-auto inline-flex h-[47px] min-w-[98px] items-center justify-center gap-2 rounded-[4px] bg-[#007E86] px-5 text-base font-semibold text-white shadow-sm hover:bg-[#006970] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-60"
+              disabled={playback.starting}
+              onClick={playback.onStartPlay}
+              className="mx-auto inline-flex h-[47px] min-w-[98px] items-center justify-center gap-2 rounded-[4px] bg-(--paper-teal) px-5 text-base font-semibold text-white shadow-sm hover:bg-[#006970] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-60"
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" strokeWidth="2" />
                 <polygon points="10,8 16,12 10,16" />
               </svg>
-              <span>{starting ? "Starting…" : "Play"}</span>
+              <span>{playback.starting ? "Starting…" : "Play"}</span>
             </button>
           </div>
         </div>
@@ -576,19 +540,19 @@ export function ListeningPaperWorkspace({
             <p className="text-sm leading-6 text-white/90">
               Select Continue listening to resume the recording from your last saved position.
             </p>
-            {playbackError && (
+            {playback.playbackError && (
               <p role="alert" className="rounded bg-red-900/80 px-4 py-2 text-sm text-white">
-                {playbackError}
+                {playback.playbackError}
               </p>
             )}
             <button
               ref={continueButtonRef}
               type="button"
-              disabled={starting}
-              onClick={onContinueListening}
-              className="mx-auto inline-flex h-[47px] items-center justify-center gap-2 rounded-[4px] bg-[#007E86] px-6 text-base font-semibold text-white shadow-sm hover:bg-[#006970] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-60"
+              disabled={playback.starting}
+              onClick={playback.onContinueListening}
+              className="mx-auto inline-flex h-[47px] items-center justify-center gap-2 rounded-[4px] bg-(--paper-teal) px-6 text-base font-semibold text-white shadow-sm hover:bg-[#006970] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-60"
             >
-              <span>{starting ? "Resuming…" : "Continue listening"}</span>
+              <span>{playback.starting ? "Resuming…" : "Continue listening"}</span>
             </button>
           </div>
         </div>

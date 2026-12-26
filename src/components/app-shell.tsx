@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { AppNav, WorkspaceLocation } from "@/components/app-nav";
 import { Brand } from "@/components/brand";
+import { SignOutForm } from "@/components/sign-out-form";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
-import { signOut } from "@/lib/auth/actions";
 import { getProfile } from "@/lib/auth/get-profile";
 import { requireAuth } from "@/lib/auth/require-auth";
 import { getRoleHome } from "@/lib/auth/workspace-home";
@@ -29,11 +29,11 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
           <Link href={homeHref} className="min-w-0">
             <Brand />
           </Link>
-          <form action={signOut} className="lg:hidden">
+          <SignOutForm className="lg:hidden">
             <Button type="submit" variant="ghost" size="sm" className="min-h-11">
               Sign out
             </Button>
-          </form>
+          </SignOutForm>
         </div>
         <AppNav role={role} userId={user.id} />
         <div className="mt-auto hidden border-t pt-5 lg:block">
@@ -56,12 +56,12 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
           <p className="mt-3 truncate text-xs text-muted-foreground" title={user.email}>
             {user.email}
           </p>
-          <form action={signOut} className="mt-3">
+          <SignOutForm className="mt-3">
             <Button type="submit" variant="ghost" className="w-full justify-start gap-3">
               <Icon name="logout" className="size-4" />
               Sign out
             </Button>
-          </form>
+          </SignOutForm>
         </div>
       </aside>
       <div className="min-w-0">

@@ -1,3 +1,4 @@
+import { isSlugEnabledByAllowlist } from "@/features/exercises/test-runner/slug-rollout";
 import { getServerEnv } from "@/lib/env";
 
 /**
@@ -8,13 +9,5 @@ import { getServerEnv } from "@/lib/env";
  * Active digital attempts keep resuming in the digital workspace on rollback.
  */
 export function isDigitalListeningEnabled(slug: string): boolean {
-  const raw = getServerEnv().DIGITAL_LISTENING_SLUGS?.trim();
-  if (!raw) return false;
-  if (raw.toLowerCase() === "none" || raw.toLowerCase() === "false") return false;
-  if (raw === "*") return true;
-  return raw
-    .split(",")
-    .map((entry) => entry.trim())
-    .filter(Boolean)
-    .includes(slug);
+  return isSlugEnabledByAllowlist(getServerEnv().DIGITAL_LISTENING_SLUGS, slug);
 }

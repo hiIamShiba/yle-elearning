@@ -596,14 +596,26 @@ describe.skipIf(!runIntegration)("digital Listening checkpoints, lock, RLS, and 
         attempt: { digitalListening: true, listeningCheckpoint: { phase: "locked" } },
       });
 
-      // Explicit submission ignores replacement responses and returns 7/6/6/6 + /25.
-      const finalized = await finalizeTimedAttempt(
+      // Non-empty replacement payloads are rejected on digital Listening finalization.
+      const tamperedFinalize = await finalizeTimedAttempt(
         admin,
         {
           attemptId,
           userId: studentAId,
           reason: "manual",
           responses: [{ exerciseItemId: q14Id, text: "tampered" }],
+        },
+        new Date(past30.getTime() + 28_000),
+      );
+      expect(tamperedFinalize.ok).toBe(false);
+
+      // Explicit submission without replacement payloads grades from the locked snapshot (7/6/6/6 + /25).
+      const finalized = await finalizeTimedAttempt(
+        admin,
+        {
+          attemptId,
+          userId: studentAId,
+          reason: "manual",
         },
         new Date(past30.getTime() + 30_000),
       );

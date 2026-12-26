@@ -10,6 +10,7 @@ Follow the [digital test lifecycle](../specs/digital-test-lifecycle.md) and impl
 - [Reading plan](../specs/reading-exercises/digital-implementation-plan.md) — Configure timing before entry, open at Q1 and confirm the timed expiry behavior before rollout.
 - [Listening plan](../specs/listening-exercises/digital-implementation-plan.md) — Verify the audio joins and closing instructions, implement automatic checkpoints and test recovery through the end of playback.
 - Check the legacy launcher's **Start a new test** flow. Remounting the launch panel resets the previous timing choice and can repeat the initial setup notice.
+- **SQL cleanup for digital Listening checkpoints (deferred non-blocking):** In a future forward migration (do not modify `20261226010000_digital_listening_checkpoints.sql` in place), convert `listening_attempt_checkpoints.media_sequence` from comma-delimited `text` to `uuid[]` with a length/element constraint (matching `bookmarked_item_ids`), and extract a shared SQL helper function for the repeated `attempt_answers` JSON aggregation subquery.
 
 ## Security
 

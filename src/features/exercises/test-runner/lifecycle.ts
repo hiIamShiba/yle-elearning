@@ -2,20 +2,25 @@ import { z } from "zod";
 import { itemAnswerKeySchema } from "@/features/exercises/contracts/schemas";
 import { gradeStructuredSubmission } from "@/features/exercises/grading/grade-item";
 import {
-  parseListeningCheckpoint,
   resolveDigitalListeningStartConfig,
   type ResolvedDigitalListeningConfig,
-} from "@/features/exercises/listening/lifecycle";
-import type { PartScoreSummary } from "@/features/exercises/listening/types";
+} from "@/features/exercises/listening/start-config";
 import { loadStructuredReviewContexts, reviewItemColumns } from "@/features/learning/review-context-loader";
 import {
   resolveMaxDurationMinutes,
   validateTestDurationMinutes,
 } from "@/features/exercises/test-runner/constants";
+import {
+  mapRpcAnswers,
+  parseListeningCheckpoint,
+  readFinalizedReceipt,
+  toRpcAnswerEntries,
+} from "@/features/exercises/test-runner/rpc-helpers";
 import type {
   ActiveTimedAttempt,
   FinalizedTimedTestResult,
   FinalizeTimedTestResult,
+  PartScoreSummary,
   SaveTimedAnswersResult,
   SavedTestResponse,
   StartTimedTestResult,
@@ -32,26 +37,6 @@ const unavailableAttempt = {
   superseded: true,
   error: "Attempt unavailable. Reloading the current test.",
 } as const;
-
-const rpcAnswersSchema = z.array(
-  z.object({
-    exerciseItemId: z.string(),
-    response: z.object({
-      optionId: z.string().optional(),
-      text: z.string().optional(),
-    }),
-  }),
-);
-
-function mapRpcAnswers(raw: unknown): Record<string, SavedTestResponse> {
-  const parsed = rpcAnswersSchema.safeParse(raw);
-  if (!parsed.success) return {};
-  const mapped: Record<string, SavedTestResponse> = {};
-  for (const entry of parsed.data) {
-    mapped[entry.exerciseItemId] = entry.response;
-  }
-  return mapped;
-}
 
 function hasCommittedResponse(response: SavedTestResponse | undefined): boolean {
   return Boolean(response?.optionId?.trim() || response?.text?.trim());
@@ -79,27 +64,6 @@ function readActiveAttempt(payload: Record<string, unknown>, attemptId: string, 
         : null,
     answers: mapRpcAnswers(payload.answers),
   };
-}
-
-async function readFinalizedReceipt(
-  admin: AdminClient,
-  attemptId: string,
-  userId: string,
-): Promise<FinalizedTimedTestResult | null> {
-  const { data, error } = await admin
-    .from("exercise_submission_receipts")
-    .select("result")
-    .eq("submission_id", attemptId)
-    .eq("user_id", userId)
-    .maybeSingle();
-  if (error || !data) return null;
-  const { data: attempt } = await admin
-    .from("attempts")
-    .select("review_unlocked")
-    .eq("id", attemptId)
-    .maybeSingle();
-  if (!attempt?.review_unlocked) return null;
-  return data.result as unknown as FinalizedTimedTestResult;
 }
 
 // Publication can race the initial paper read or the start RPC. Check the
@@ -329,13 +293,7 @@ export async function saveTimedAttemptAnswers(
   },
   nowOverride?: Date,
 ): Promise<SaveTimedAnswersResult> {
-  const payloadAnswers = args.responses.map((entry) => ({
-    exerciseItemId: entry.exerciseItemId,
-    response: {
-      ...(entry.optionId !== undefined ? { optionId: entry.optionId } : {}),
-      ...(entry.text !== undefined ? { text: entry.text } : {}),
-    },
-  }));
+  const payloadAnswers = toRpcAnswerEntries(args.responses);
 
   const nowIso = nowOverride?.toISOString() ?? null;
   const { data, error } = await admin.rpc("save_timed_attempt_answers", {
@@ -485,7 +443,14 @@ export async function finalizeTimedAttempt(
 
   let effectiveReason: "manual" | "expired" = isActuallyExpired ? "expired" : "manual";
 
-  // Digital Listening grades strictly from the locked DB snapshot; ignore client replacement responses.
+  if (isDigitalListening && args.responses && args.responses.length > 0) {
+    return {
+      ok: false,
+      error: "Listening answers are locked and cannot be replaced during submission.",
+    };
+  }
+
+  // Digital Listening grades strictly from the locked DB snapshot; replacement payloads are rejected above.
   if (!isDigitalListening && args.responses?.length && effectiveReason === "manual") {
     const saveRes = await saveTimedAttemptAnswers(
       admin,

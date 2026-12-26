@@ -153,12 +153,15 @@ describe("B1 Preliminary Reading Papers R01-R06", () => {
     expect(resolveReadingRollout(payload)).toEqual({ layout: "digital", startMode: "generic" });
     expect(resolveReadingRollout({ ...payload, items: [] })).toEqual({ layout: "invalid", startMode: "invalid" });
 
-    vi.mocked(getServerEnv).mockReturnValue({ ...env, DIGITAL_READING: "pilot" });
+    vi.mocked(getServerEnv).mockReturnValue({ ...env, DIGITAL_READING_SLUGS: "none" });
+    expect(resolveReadingRollout(payload)).toEqual({ layout: "digital", startMode: "generic" });
+
+    vi.mocked(getServerEnv).mockReturnValue({ ...env, DIGITAL_READING_SLUGS: "reading-test-01,reading-test-05" });
     expect(resolveReadingRollout(payload)).toEqual({ layout: "digital", startMode: "digital" });
     const otherPaper = { ...payload, slug: "reading-test-02" };
     expect(resolveReadingRollout(otherPaper)).toEqual({ layout: "digital", startMode: "generic" });
 
-    vi.mocked(getServerEnv).mockReturnValue({ ...env, DIGITAL_READING: "all" });
+    vi.mocked(getServerEnv).mockReturnValue({ ...env, DIGITAL_READING_SLUGS: "*" });
     expect(resolveReadingRollout(otherPaper)).toEqual({ layout: "digital", startMode: "digital" });
     expect(resolveReadingRollout({ ...payload, settings: { readingLayout: "generic" } })).toEqual({
       layout: "generic", startMode: "generic",

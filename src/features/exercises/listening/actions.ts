@@ -14,7 +14,6 @@ import {
 import { startTimedAttempt } from "@/features/exercises/test-runner/lifecycle";
 import type { StartTimedTestResult } from "@/features/exercises/test-runner/types";
 import { requireAuth } from "@/lib/auth/require-auth";
-import { createPlaybackUrl } from "@/lib/media/actions";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 
 const responseEntrySchema = z.object({
@@ -178,12 +177,4 @@ export async function lockListeningAttemptAction(
     ...parsed.data,
     userId: user.id,
   });
-}
-
-export async function renewListeningMediaUrlAction(
-  mediaAssetId: string,
-): Promise<{ ok: true; url: string; expiresAt: string } | { ok: false; error: string }> {
-  const res = await createPlaybackUrl(mediaAssetId);
-  if (!res.ok) return res;
-  return { ok: true, url: res.url, expiresAt: res.expiresAt };
 }

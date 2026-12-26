@@ -91,6 +91,26 @@ export function clearLocalListeningRecovery(userId: string, attemptId: string): 
   }
 }
 
+export function clearAllLocalListeningRecovery(): void {
+  const storage = getSafeStorage();
+  if (!storage) return;
+  try {
+    const prefix = `${STORAGE_PREFIX}:`;
+    const keysToRemove: string[] = [];
+    for (let i = 0; i < storage.length; i += 1) {
+      const key = storage.key(i);
+      if (key && key.startsWith(prefix)) {
+        keysToRemove.push(key);
+      }
+    }
+    for (const key of keysToRemove) {
+      storage.removeItem(key);
+    }
+  } catch {
+    // Ignore storage cleanup errors.
+  }
+}
+
 export type ReconciledListeningState = {
   phase: ListeningCheckpoint["phase"];
   trackIndex: number;

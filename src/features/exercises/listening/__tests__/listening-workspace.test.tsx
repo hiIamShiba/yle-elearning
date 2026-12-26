@@ -10,6 +10,9 @@ import type {
 import {
   LISTENING_EARLY_FINISH_MESSAGE,
   ListeningPaperWorkspace,
+  type ListeningWorkspaceActionsProps,
+  type ListeningWorkspacePlaybackProps,
+  type ListeningWorkspaceSessionProps,
 } from "@/features/exercises/listening/ListeningPaperWorkspace";
 import {
   buildListeningPaperModel,
@@ -94,6 +97,44 @@ describe("ListeningPaperWorkspace, PaperConfirmation, and PaperResult rendering"
   const model = makeModel("listening-test-01.json");
   const noop = () => undefined;
 
+  const basePlayback: ListeningWorkspacePlaybackProps = {
+    phase: "waiting_play",
+    statusLabel: "Ready to play",
+    volume: 1,
+    muted: false,
+    starting: false,
+    stalled: false,
+    needsContinueGesture: false,
+    offline: false,
+    playbackError: null,
+    onStartPlay: noop,
+    onContinueListening: noop,
+    onRetryAudio: noop,
+    onVolumeChange: noop,
+    onToggleMute: noop,
+  };
+
+  const baseSession: ListeningWorkspaceSessionProps = {
+    saveStatus: "idle",
+    staleOwnerNotice: false,
+    waitNotice: null,
+    onReloadLatest: noop,
+    onTakeOverTab: noop,
+  };
+
+  const baseActions: ListeningWorkspaceActionsProps = {
+    focusRequestSeq: 0,
+    scrollRequestSeq: 0,
+    onSelectQuestion: noop,
+    onSelectPart: noop,
+    onPrevious: noop,
+    onNext: noop,
+    onAttemptFinish: noop,
+    onUpdateAnswer: noop,
+    onToggleBookmark: noop,
+    onFocusItem: noop,
+  };
+
   it("renders the Play overlay over Q1 without pause, stop, seek, rewind, or speed controls", () => {
     const nav = buildPaperNavigation(model.parts, "item-1", {}, [], {}, isListeningItemAnswered);
     const html = renderToStaticMarkup(
@@ -102,35 +143,9 @@ describe("ListeningPaperWorkspace, PaperConfirmation, and PaperResult rendering"
         learnerLabel="Student One"
         navigation={nav}
         responses={{}}
-        phase="waiting_play"
-        statusLabel="Ready to play"
-        volume={1}
-        muted={false}
-        starting={false}
-        stalled={false}
-        needsContinueGesture={false}
-        offline={false}
-        saveStatus="idle"
-        playbackError={null}
-        staleOwnerNotice={false}
-        waitNotice={null}
-        focusRequestSeq={0}
-        scrollRequestSeq={0}
-        onStartPlay={noop}
-        onContinueListening={noop}
-        onRetryAudio={noop}
-        onVolumeChange={noop}
-        onToggleMute={noop}
-        onSelectQuestion={noop}
-        onSelectPart={noop}
-        onPrevious={noop}
-        onNext={noop}
-        onAttemptFinish={noop}
-        onUpdateAnswer={noop}
-        onToggleBookmark={noop}
-        onFocusItem={noop}
-        onReloadLatest={noop}
-        onTakeOverTab={noop}
+        playback={basePlayback}
+        session={baseSession}
+        actions={baseActions}
       />,
     );
 
@@ -142,6 +157,46 @@ describe("ListeningPaperWorkspace, PaperConfirmation, and PaperResult rendering"
     // No manual Pause/Stop/Rewind/Seek/Speed buttons.
     expect(html).not.toMatch(/>Pause</i);
     expect(html).not.toMatch(/>Stop</i);
+  });
+
+  it("keeps the answered non-color indicator visible on the current question", () => {
+    const unansweredNav = buildPaperNavigation(model.parts, "item-1", {}, [], {}, isListeningItemAnswered);
+    const unansweredHtml = renderToStaticMarkup(
+      <ListeningPaperWorkspace
+        model={model}
+        learnerLabel="Student One"
+        navigation={unansweredNav}
+        responses={{}}
+        playback={{ ...basePlayback, phase: "playing", statusLabel: "Audio is Playing" }}
+        session={baseSession}
+        actions={baseActions}
+      />,
+    );
+    expect(unansweredHtml).toContain('aria-label="Question 1, current, unanswered"');
+    expect(unansweredHtml).not.toContain('data-testid="answered-indicator-1"');
+
+    const answeredNav = buildPaperNavigation(
+      model.parts,
+      "item-1",
+      {},
+      ["item-1"],
+      { "item-1": { optionId: "opt-a" } },
+      isListeningItemAnswered,
+    );
+    const answeredHtml = renderToStaticMarkup(
+      <ListeningPaperWorkspace
+        model={model}
+        learnerLabel="Student One"
+        navigation={answeredNav}
+        responses={{ "item-1": { optionId: "opt-a" } }}
+        playback={{ ...basePlayback, phase: "playing", statusLabel: "Audio is Playing" }}
+        session={baseSession}
+        actions={baseActions}
+      />,
+    );
+    expect(answeredHtml).toContain('aria-current="step"');
+    expect(answeredHtml).toContain('aria-label="Question 1, current, answered, bookmarked"');
+    expect(answeredHtml).toContain('data-testid="answered-indicator-1"');
   });
 
   it("renders Part 3 inline inputs with visual-only gap numbers and never stores gap numbers as input values", () => {
@@ -159,42 +214,16 @@ describe("ListeningPaperWorkspace, PaperConfirmation, and PaperResult rendering"
         learnerLabel="Student One"
         navigation={nav}
         responses={{ "item-15": { text: "insects" } }}
-        phase="playing"
-        statusLabel="Audio is Playing"
-        volume={1}
-        muted={false}
-        starting={false}
-        stalled={false}
-        needsContinueGesture={false}
-        offline={false}
-        saveStatus="saved"
-        playbackError={null}
-        staleOwnerNotice={false}
-        waitNotice={LISTENING_EARLY_FINISH_MESSAGE}
-        focusRequestSeq={0}
-        scrollRequestSeq={0}
-        onStartPlay={noop}
-        onContinueListening={noop}
-        onRetryAudio={noop}
-        onVolumeChange={noop}
-        onToggleMute={noop}
-        onSelectQuestion={noop}
-        onSelectPart={noop}
-        onPrevious={noop}
-        onNext={noop}
-        onAttemptFinish={noop}
-        onUpdateAnswer={noop}
-        onToggleBookmark={noop}
-        onFocusItem={noop}
-        onReloadLatest={noop}
-        onTakeOverTab={noop}
+        playback={{ ...basePlayback, phase: "playing", statusLabel: "Audio is Playing" }}
+        session={{ ...baseSession, saveStatus: "saved", waitNotice: LISTENING_EARLY_FINISH_MESSAGE }}
+        actions={baseActions}
       />,
     );
 
     expect(html).toContain(LISTENING_EARLY_FINISH_MESSAGE);
     expect(html).toContain("Video game review");
-    expect(html).toContain("data-testid=\"gap-input-14\"");
-    expect(html).toContain("data-testid=\"gap-input-19\"");
+    expect(html).toContain('data-testid="gap-input-14"');
+    expect(html).toContain('data-testid="gap-input-19"');
     expect(html).toContain("www.");
     expect(html).toContain(".com");
     expect(html).toContain('value="insects"');
@@ -210,35 +239,9 @@ describe("ListeningPaperWorkspace, PaperConfirmation, and PaperResult rendering"
         learnerLabel="Student One"
         navigation={nav}
         responses={{}}
-        phase="playing"
-        statusLabel="Audio is Playing"
-        volume={1}
-        muted={false}
-        starting={false}
-        stalled={false}
-        needsContinueGesture={false}
-        offline={false}
-        saveStatus="idle"
-        playbackError={null}
-        staleOwnerNotice={false}
-        waitNotice={null}
-        focusRequestSeq={0}
-        scrollRequestSeq={0}
-        onStartPlay={noop}
-        onContinueListening={noop}
-        onRetryAudio={noop}
-        onVolumeChange={noop}
-        onToggleMute={noop}
-        onSelectQuestion={noop}
-        onSelectPart={noop}
-        onPrevious={noop}
-        onNext={noop}
-        onAttemptFinish={noop}
-        onUpdateAnswer={noop}
-        onToggleBookmark={noop}
-        onFocusItem={noop}
-        onReloadLatest={noop}
-        onTakeOverTab={noop}
+        playback={{ ...basePlayback, phase: "playing", statusLabel: "Audio is Playing" }}
+        session={baseSession}
+        actions={baseActions}
       />,
     );
     expect((p4Html.match(/data-testid="part4-group-/g) ?? []).length).toBe(6);

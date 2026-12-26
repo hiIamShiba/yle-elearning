@@ -1,10 +1,15 @@
 import type { ResolvedMediaAsset } from "@/features/exercises/contracts/types";
-import type { SavedTestResponse } from "@/features/exercises/test-runner/types";
+import type {
+  ListeningCheckpoint,
+  ListeningPhase,
+  PartScoreSummary,
+  SavedTestResponse,
+} from "@/features/exercises/test-runner/types";
+
+export type { ListeningCheckpoint, ListeningPhase, PartScoreSummary };
 
 export const LISTENING_PART_COUNTS = [7, 6, 6, 6] as const;
 export const LISTENING_TOTAL_QUESTIONS = 25;
-
-export type ListeningPhase = "waiting_play" | "playing" | "interrupted" | "locked";
 
 export type ListeningTrack = {
   trackIndex: 0 | 1 | 2 | 3;
@@ -130,33 +135,6 @@ export type ListeningPaperModel = {
   tracks: [ListeningTrack, ListeningTrack, ListeningTrack, ListeningTrack];
   mediaSequence: string;
   itemOrder: string[];
-};
-
-export type ListeningCheckpoint = {
-  attemptId: string;
-  paperRevision: number;
-  mediaSequence: string;
-  checkpointRevision: number;
-  phase: ListeningPhase;
-  trackIndex: number;
-  mediaAssetId: string;
-  offsetMs: number;
-  currentItemId: string | null;
-  bookmarkedItemIds: string[];
-  volume: number;
-  activeOwnerId: string | null;
-  lastAnswerRevision: number;
-  lockedAt: string | null;
-  updatedAt: string;
-};
-
-export type PartScoreSummary = {
-  partId: string;
-  partKey: string;
-  position: number;
-  title: string;
-  correct: number;
-  total: number;
 };
 
 export type ListeningClassification = "digital" | "generic" | "missing_audio" | "invalid";

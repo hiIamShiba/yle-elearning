@@ -5,15 +5,17 @@ import type { PaperNavigation } from "@/features/exercises/test-runner/paper-nav
 
 function PaperFooter({
   navigation,
+  navLabel = "Reading parts",
   onNavigate,
   onConfirm,
 }: {
   navigation: PaperNavigation;
+  navLabel?: string;
   onNavigate: (questionNumber: number) => void;
   onConfirm: () => void;
 }) {
   return (
-    <nav aria-label="Reading parts" className="grid shrink-0 grid-cols-3 border-t bg-card text-sm sm:grid-cols-6 lg:grid-cols-[repeat(6,minmax(max-content,1fr))_77px]">
+    <nav aria-label={navLabel} className="grid shrink-0 grid-cols-3 border-t bg-card text-sm sm:grid-cols-6 lg:grid-cols-[repeat(6,minmax(max-content,1fr))_77px]">
       {navigation.sections.map((section) => {
         const count = `${section.answered} of ${section.questions.length}`;
         return (
@@ -72,6 +74,7 @@ export function DigitalPaperShell({
   remainingMs,
   status,
   navigation,
+  navLabel,
   instructions,
   onNavigate,
   onConfirm,
@@ -82,6 +85,7 @@ export function DigitalPaperShell({
   remainingMs: number | null;
   status: ReactNode;
   navigation: PaperNavigation | null;
+  navLabel?: string;
   instructions: ReactNode;
   onNavigate: (questionNumber: number) => void;
   onConfirm: () => void;
@@ -135,7 +139,7 @@ export function DigitalPaperShell({
           </div>
         )}
       </div>
-      {navigation && <PaperFooter navigation={navigation} onNavigate={onNavigate} onConfirm={onConfirm} />}
+      {navigation && <PaperFooter navigation={navigation} navLabel={navLabel} onNavigate={onNavigate} onConfirm={onConfirm} />}
     </div>
   );
 }

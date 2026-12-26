@@ -1,5 +1,33 @@
 import type { GradedStructuredItem } from "@/features/exercises/grading/grade-item";
-import type { ListeningCheckpoint, PartScoreSummary } from "@/features/exercises/listening/types";
+
+export type ListeningPhase = "waiting_play" | "playing" | "interrupted" | "locked";
+
+export type ListeningCheckpoint = {
+  attemptId: string;
+  paperRevision: number;
+  mediaSequence: string;
+  checkpointRevision: number;
+  phase: ListeningPhase;
+  trackIndex: number;
+  mediaAssetId: string;
+  offsetMs: number;
+  currentItemId: string | null;
+  bookmarkedItemIds: string[];
+  volume: number;
+  activeOwnerId: string | null;
+  lastAnswerRevision: number;
+  lockedAt: string | null;
+  updatedAt: string;
+};
+
+export type PartScoreSummary = {
+  partId: string;
+  partKey: string;
+  position: number;
+  title: string;
+  correct: number;
+  total: number;
+};
 
 export type SavedTestResponse = {
   optionId?: string;

@@ -7,7 +7,7 @@ import { importExerciseDraft } from "@/features/content/import-exercise";
 import { publishExercise } from "@/features/content/publish-exercise";
 import type { StructuredExerciseImport } from "@/features/exercises/contracts/types";
 import { isDigitalListeningEnabled } from "@/features/exercises/listening/rollout";
-import { getServerEnv } from "@/lib/env";
+import { isDigitalReadingEnabled } from "@/features/exercises/reading/rollout";
 
 const RUN = process.env.E2E_AUTH === "1";
 const PASSWORD = "e2e-rollout-password-1";
@@ -54,6 +54,7 @@ test.describe("B1 Preliminary full rollout acceptance and isolation", () => {
   const learnTitle = `Rollout Grammar Learn ${shortStamp}`;
   const bankTitle = `Rollout Grammar Bank ${shortStamp}`;
   const readingTitle = `Rollout Reading ${shortStamp}`;
+  const readingSlug = `e2e-rollout-reading-${stamp}`;
   const listeningTitle = `Rollout Listening ${shortStamp}`;
   const listeningSlug = `e2e-rollout-listening-${stamp}`;
   const dictationAudioKey = `courses/${courseSlug}/LISTENING/e2e-rollout-dictation-${stamp}/audio/${randomUUID()}.wav`;
@@ -181,7 +182,7 @@ test.describe("B1 Preliminary full rollout acceptance and isolation", () => {
       readFileSync(join(contentRoot, "reading", "reading-test-01.json"), "utf8"),
     ) as StructuredExerciseImport;
     reading.courseSlug = courseSlug;
-    reading.slug = `e2e-rollout-reading-${stamp}`;
+    reading.slug = readingSlug;
     reading.title = readingTitle;
     readingId = (await importExerciseDraft(db, reading, { id: teacherId, role: "teacher" })).exerciseId;
     await publishExercise(db, readingId, { id: teacherId, role: "teacher" });
@@ -441,7 +442,7 @@ test.describe("B1 Preliminary full rollout acceptance and isolation", () => {
     // 5. Reading: answer Q1, submit explicitly and record Learner A's attempt URL.
     await page.goto(`/learn/exercises/${readingId}`);
     await page.getByLabel(/Duration in minutes/).fill("30");
-    const digital = getServerEnv().DIGITAL_READING === "all";
+    const digital = isDigitalReadingEnabled(readingSlug);
     await page.getByRole("button", { name: digital ? "Open paper" : "Start test" }).click();
     if (!digital) await page.getByRole("button", { name: /Start part/ }).click();
     await page.getByRole(digital ? "radio" : "button", { name: /Anton has to check his sister knows about the arrangements for getting home\./ }).click();

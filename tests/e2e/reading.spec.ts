@@ -6,10 +6,14 @@ import { expect, test, type Page } from "@playwright/test";
 import { importExerciseDraft } from "@/features/content/import-exercise";
 import { publishExercise } from "@/features/content/publish-exercise";
 import type { StructuredExerciseImport } from "@/features/exercises/contracts/types";
-import { getServerEnv } from "@/lib/env";
+import { isDigitalReadingEnabled } from "@/features/exercises/reading/rollout";
 
 const RUN = process.env.E2E_AUTH === "1";
-const DIGITAL = RUN && getServerEnv().DIGITAL_READING === "all";
+const DIGITAL =
+  RUN &&
+  ["reading-test-01", "reading-test-02", "reading-test-05", "reading-test-06"].every((slug) =>
+    isDigitalReadingEnabled(slug),
+  );
 const CAPTURE_DIGITAL_READING = process.env.E2E_READING_SCREENSHOTS === "1";
 const PASSWORD = "e2e-reading-password-1";
 

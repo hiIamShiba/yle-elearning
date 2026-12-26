@@ -1,53 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import { ListeningBookmarkButton } from "@/features/exercises/listening/ListeningSharedParts";
 import type { ListeningPictureQuestion } from "@/features/exercises/listening/types";
 import type { SavedTestResponse } from "@/features/exercises/test-runner/types";
 
 type RenewImageUrlFn = (
   mediaAssetId: string,
 ) => Promise<{ ok: true; url: string; expiresAt: string } | { ok: false; error: string }>;
-
-function BookmarkButton({
-  questionNumber,
-  bookmarked,
-  disabled,
-  onToggle,
-}: {
-  questionNumber: number;
-  bookmarked: boolean;
-  disabled: boolean;
-  onToggle: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      disabled={disabled}
-      aria-pressed={bookmarked}
-      aria-label={bookmarked ? `Remove bookmark for question ${questionNumber}` : `Bookmark question ${questionNumber}`}
-      onClick={onToggle}
-      className={`inline-flex min-h-10 min-w-10 shrink-0 items-center justify-center rounded border px-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007E86] ${
-        bookmarked
-          ? "border-[#B45309] bg-[#FEF3C7] text-[#92400E]"
-          : "border-transparent text-[#666666] hover:border-[#D5D5D5] hover:bg-white"
-      }`}
-    >
-      <svg
-        width="18"
-        height="18"
-        viewBox="0 0 24 24"
-        fill={bookmarked ? "currentColor" : "none"}
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z" />
-      </svg>
-    </button>
-  );
-}
 
 function PictureTileImage({
   mediaAssetId,
@@ -135,7 +95,7 @@ export function ListeningPartOne({
             {question.stem}
           </h2>
         </div>
-        <BookmarkButton
+        <ListeningBookmarkButton
           questionNumber={question.questionNumber}
           bookmarked={bookmarked}
           disabled={disabled}

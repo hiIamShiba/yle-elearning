@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { renewListeningMediaUrlAction } from "@/features/exercises/listening/actions";
+import { renewPartMediaUrlAction } from "@/features/exercises/test-runner/actions";
 import {
   CHECKPOINT_INTERVAL_MS,
   STALL_SUSPEND_THRESHOLD_MS,
@@ -212,7 +212,7 @@ export function useListeningPlayback(args: UseListeningPlaybackArgs): ListeningP
     }
     renewalInFlightRef.current.add(mediaAssetId);
     try {
-      const refreshed = await renewListeningMediaUrlAction(mediaAssetId);
+      const refreshed = await renewPartMediaUrlAction(mediaAssetId);
       if (!refreshed.ok) {
         return null;
       }

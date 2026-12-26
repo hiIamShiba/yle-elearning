@@ -31,6 +31,7 @@ import {
   saveTimedTestAnswersAction,
   startTimedTestAction,
 } from "@/features/exercises/test-runner/actions";
+import { toResponsePayload } from "@/features/exercises/test-runner/response-payload";
 import {
   createTimedSyncCoordinator,
   type TimedSaveStatus,
@@ -60,24 +61,6 @@ type RunnerViewState =
 
 function readServerClockMs(clockOffsetMs: number) {
   return Date.now() + clockOffsetMs;
-}
-
-function toResponsePayload(
-  responses: Record<string, SavedTestResponse>,
-  touchedItemIds?: ReadonlySet<string>,
-) {
-  return Object.entries(responses)
-    .filter(
-      ([itemId, value]) =>
-        value.optionId !== undefined ||
-        value.text !== undefined ||
-        Boolean(touchedItemIds?.has(itemId)),
-    )
-    .map(([exerciseItemId, value]) => ({
-      exerciseItemId,
-      ...(value.optionId !== undefined ? { optionId: value.optionId } : {}),
-      ...(value.text !== undefined ? { text: value.text } : {}),
-    }));
 }
 
 function PartStimulusView({ part }: { part: StructuredExercisePartPayload }) {

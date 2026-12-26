@@ -3,13 +3,11 @@
 import { useEffect, useRef } from "react";
 import { PendingLink as Link } from "@/components/pending-link";
 import { Button } from "@/components/ui/button";
-import type { PartScoreSummary } from "@/features/exercises/listening/types";
 import type { FinalizedTimedTestResult } from "@/features/exercises/test-runner/types";
 
 export function PaperResult({
   title,
   rows,
-  partScores,
   result,
   previousReviewHref,
   backHref = "/dashboard",
@@ -17,7 +15,6 @@ export function PaperResult({
 }: {
   title?: string;
   rows?: readonly { part: number; correct: number; total: number }[] | null;
-  partScores?: readonly PartScoreSummary[];
   result: FinalizedTimedTestResult;
   previousReviewHref?: string;
   backHref?: string;
@@ -32,7 +29,7 @@ export function PaperResult({
   const normalizedRows =
     rows !== undefined
       ? rows
-      : (partScores ?? result.partScores ?? []).map((part) => ({
+      : (result.partScores ?? []).map((part) => ({
           part: part.position,
           correct: part.correct,
           total: part.total,
