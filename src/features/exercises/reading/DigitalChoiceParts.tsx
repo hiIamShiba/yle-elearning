@@ -11,6 +11,7 @@ type ChoiceProps = DigitalPartProps<ReadingPart1Model | ReadingPart3Model>;
 function ChoiceQuestions({
   part,
   questionNumber,
+  bookmark,
   focusSeq,
   responses,
   onSelectQuestion,
@@ -35,17 +36,20 @@ function ChoiceQuestions({
             className="min-w-0"
             onFocus={() => onSelectQuestion(number)}
           >
-            <h3
-              id={`question-${number}`}
-              ref={(el) => { headings.current[number] = el; }}
-              tabIndex={-1}
-              className="mb-2 flex items-baseline gap-3 font-bold"
-            >
-              <span className={`shrink-0 rounded border-2 px-2 py-1 ${number === questionNumber ? "border-[#418ec8]" : "border-transparent"}`}>
-                <span className="sr-only">Question </span>{number}
-              </span>
-              {prompt}
-            </h3>
+            <div className="mb-2 flex min-h-11 items-start gap-2">
+              <h3
+                id={`question-${number}`}
+                ref={(el) => { headings.current[number] = el; }}
+                tabIndex={-1}
+                className="flex min-w-0 flex-1 items-baseline gap-3 font-bold"
+              >
+                <span className={`shrink-0 rounded border-2 px-2 py-1 ${number === questionNumber ? "border-(--paper-highlight)" : "border-transparent"}`}>
+                  <span className="sr-only">Question </span>{number}
+                </span>
+                {prompt}
+              </h3>
+              <span className="w-11 shrink-0">{number === questionNumber && bookmark}</span>
+            </div>
             <div className="divide-y rounded border bg-card">
               {item.options.map((option) => (
                 <label
@@ -57,7 +61,7 @@ function ChoiceQuestions({
                     name={`question-${number}`}
                     checked={selected === option.id}
                     value={option.id}
-                    className="size-4 shrink-0 self-center accent-[#007e86]"
+                    className="size-4 shrink-0 self-center accent-(--paper-teal)"
                     onChange={() => onUpdateAnswer(item.itemId, { optionId: option.id })}
                   />
                   <strong>{option.label}</strong>

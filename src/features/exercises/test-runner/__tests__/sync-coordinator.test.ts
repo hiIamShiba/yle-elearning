@@ -114,6 +114,53 @@ describe("createTimedSyncCoordinator", () => {
     expect(finalizeMock).not.toHaveBeenCalled();
   });
 
+  it("checks the cutoff after an in-flight save without replaying edits queued behind it", async () => {
+    const onLocked = vi.fn();
+    const { coordinator, saveMock, finalizeMock, setEditRevision } = setupCoordinator({ onLocked });
+    const pending = createDeferred<SaveTimedAnswersResult>();
+    const accepted = { "item-1": { optionId: "opt-a" } };
+    saveMock.mockReturnValueOnce(pending.promise)
+      .mockResolvedValueOnce({ ok: true, status: "expired", answers: accepted });
+
+    const saving = coordinator.persist("att-1");
+    setEditRevision(2);
+    const deadline = coordinator.checkDeadline("att-1");
+    expect(saveMock).toHaveBeenCalledTimes(1);
+    pending.resolve({ ok: true, status: "saved", savedAt: "2026-12-12T00:00:00.000Z" });
+    await Promise.all([saving, deadline]);
+
+    expect(saveMock).toHaveBeenCalledTimes(2);
+    expect(saveMock).toHaveBeenLastCalledWith({ attemptId: "att-1", responses: [] });
+    expect(onLocked).toHaveBeenCalledWith(accepted);
+    expect(finalizeMock).not.toHaveBeenCalled();
+  });
+
+  it("keeps probe retries separate from answer saves and submits the locked snapshot only", async () => {
+    const onDeadlineCheckError = vi.fn();
+    const onLocked = vi.fn();
+    const { coordinator, saveMock, saveStatuses, finalizeMock } = setupCoordinator({ onDeadlineCheckError, onLocked });
+    saveMock.mockRejectedValueOnce(new Error("Offline"))
+      .mockResolvedValueOnce({ ok: true, status: "saved", savedAt: "2026-12-12T00:00:00.000Z" })
+      .mockResolvedValueOnce({ ok: true, status: "expired", answers: {} });
+
+    await coordinator.checkDeadline("att-1");
+    expect(onDeadlineCheckError).toHaveBeenLastCalledWith(true);
+    await coordinator.checkDeadline("att-1");
+    expect(onDeadlineCheckError).toHaveBeenLastCalledWith(false);
+    expect(onLocked).not.toHaveBeenCalled();
+    expect(saveStatuses).toEqual([]);
+    await coordinator.persist("att-1");
+    await coordinator.finalize("att-1", "manual");
+    expect(saveMock).toHaveBeenCalledTimes(2);
+    expect(finalizeMock).not.toHaveBeenCalled();
+
+    await coordinator.checkDeadline("att-1");
+    expect(onLocked).toHaveBeenCalledWith({});
+    await coordinator.finalize("att-1", "manual");
+    expect(finalizeMock).toHaveBeenCalledWith({ attemptId: "att-1", reason: "manual", responses: undefined });
+    expect(saveMock.mock.calls).toEqual(Array.from({ length: 3 }, () => [{ attemptId: "att-1", responses: [] }]));
+  });
+
   it("retries a correction made while an older matching choice was rejected", async () => {
     const harness = setupCoordinator();
     const pending = createDeferred<SaveTimedAnswersResult>();

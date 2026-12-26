@@ -6,6 +6,7 @@ import { expect, test } from "@playwright/test";
 import { importExerciseDraft } from "@/features/content/import-exercise";
 import { publishExercise } from "@/features/content/publish-exercise";
 import type { StructuredExerciseImport } from "@/features/exercises/contracts/types";
+import { getServerEnv } from "@/lib/env";
 
 const RUN = process.env.E2E_AUTH === "1";
 const PASSWORD = "e2e-rollout-password-1";
@@ -439,7 +440,7 @@ test.describe("B1 Preliminary full rollout acceptance and isolation", () => {
     // 5. Reading: answer Q1, submit explicitly and record Learner A's attempt URL.
     await page.goto(`/learn/exercises/${readingId}`);
     await page.getByLabel(/Duration in minutes/).fill("30");
-    const digital = process.env.DIGITAL_READING === "all";
+    const digital = getServerEnv().DIGITAL_READING === "all";
     await page.getByRole("button", { name: digital ? "Open paper" : "Start test" }).click();
     if (!digital) await page.getByRole("button", { name: /Start part/ }).click();
     await page.getByRole(digital ? "radio" : "button", { name: /Anton has to check his sister knows about the arrangements for getting home\./ }).click();

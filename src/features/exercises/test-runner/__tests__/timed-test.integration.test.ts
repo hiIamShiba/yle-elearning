@@ -695,9 +695,15 @@ describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
 
       expect(await saveTimedAttemptAnswers(admin, {
         ...owner, responses: [{ exerciseItemId: q1Id, optionId: "opt-a" }],
-      }, deadline)).toMatchObject({ ok: true, status: "saved" });
+      }, new Date(deadline.getTime() - 1))).toMatchObject({ ok: true, status: "saved" });
       const answers = { [q1Id]: { optionId: "opt-a" } };
       const lateResponses = [{ exerciseItemId: q1Id, optionId: "opt-b" }];
+      expect(await saveTimedAttemptAnswers(admin, {
+        ...owner, responses: [],
+      }, deadline)).toEqual({ ok: true, status: "expired", answers });
+      expect(await saveTimedAttemptAnswers(admin, {
+        ...owner, responses: lateResponses,
+      }, deadline)).toEqual({ ok: true, status: "expired", answers });
       expect(await saveTimedAttemptAnswers(admin, {
         ...owner, responses: lateResponses,
       }, late)).toEqual({ ok: true, status: "expired", answers });
@@ -705,14 +711,14 @@ describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
         ...owner, reason: "expired",
       }, late)).toMatchObject({ ok: false });
 
-      const locked = await loadActiveTimedAttempt(admin, launch, late);
+      const locked = await loadActiveTimedAttempt(admin, launch, deadline);
       expect(locked).toMatchObject({
         status: "active",
         attempt: { attemptId: digitalId, digitalReading: true, expired: true, answers },
       });
       const afterRollback = await startTimedAttempt(admin, {
         ...launch, resolveReadingMode: async () => "generic", durationMinutes: null,
-      }, late);
+      }, deadline);
       expect(afterRollback).toEqual({ ok: true, state: locked });
       const { data: pending } = await admin.from("attempts")
         .select("submitted_at, score, review_unlocked").eq("id", digitalId).single();
@@ -720,7 +726,7 @@ describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
 
       const submit = () => finalizeTimedAttempt(admin, {
         ...owner, reason: "manual", responses: lateResponses,
-      }, late);
+      }, deadline);
       const [result, retry] = await Promise.all([submit(), submit()]);
       expect(result).toMatchObject({
         ok: true, digitalReading: true, finalizationReason: "expired",
@@ -734,6 +740,9 @@ describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
         ...launch, resolveReadingMode: async () => "generic",
       }, t0);
       expect(prior).toMatchObject({ ok: true, state: { attempt: { digitalReading: false } } });
+      expect(await startTimedAttempt(admin, launch, deadline)).toMatchObject({
+        ok: true, state: { status: "active", attempt: { expired: false, digitalReading: false } },
+      });
       expect(await startTimedAttempt(admin, launch, late)).toMatchObject({
         ok: true, state: { status: "expired_finalized", result: { finalizationReason: "expired" } },
       });

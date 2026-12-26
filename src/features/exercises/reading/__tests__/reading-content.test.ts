@@ -1,11 +1,15 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { structuredExerciseImportSchema } from "@/features/exercises/contracts/schemas";
 import { gradeStructuredSubmission } from "@/features/exercises/grading/grade-item";
 import { importToPayload } from "@/features/exercises/reading/__tests__/reading-test-helpers";
 import { classifyDigitalReading } from "@/features/exercises/reading/digital-paper";
 import { buildReadingPaperModel, validateReadingPaperPresentation } from "@/features/exercises/reading/presentation";
+import { resolveReadingRollout } from "@/features/exercises/reading/rollout";
+import { getServerEnv } from "@/lib/env";
+
+vi.mock("@/lib/env", () => ({ getServerEnv: vi.fn() }));
 
 const READING_DIR = join(process.cwd(), "content", "b1-preliminary", "reading");
 const EXAMPLE_READING_PATH = join(
@@ -130,6 +134,35 @@ describe("B1 Preliminary Reading Papers R01-R06", () => {
     const payload = importToPayload(paper);
     expect(classifyDigitalReading({ ...payload, settings: { readingLayout: "generic" } })).toBe("generic");
     expect(classifyDigitalReading({ ...payload, exerciseType: "listening_test" })).toBe("generic");
+  });
+
+  it("applies rollout to new starts while retaining the validated layout for existing attempts", () => {
+    const paper = structuredExerciseImportSchema.parse(
+      JSON.parse(readFileSync(join(READING_DIR, "reading-test-01.json"), "utf8")),
+    );
+    const payload = importToPayload(paper);
+    const env = {
+      SUPABASE_SERVICE_ROLE_KEY: "test",
+      R2_ACCOUNT_ID: "test",
+      R2_ACCESS_KEY_ID: "test",
+      R2_SECRET_ACCESS_KEY: "test",
+      R2_BUCKET_NAME: "test",
+    };
+
+    vi.mocked(getServerEnv).mockReturnValue(env);
+    expect(resolveReadingRollout(payload)).toEqual({ layout: "digital", startMode: "generic" });
+    expect(resolveReadingRollout({ ...payload, items: [] })).toEqual({ layout: "invalid", startMode: "invalid" });
+
+    vi.mocked(getServerEnv).mockReturnValue({ ...env, DIGITAL_READING: "pilot" });
+    expect(resolveReadingRollout(payload)).toEqual({ layout: "digital", startMode: "digital" });
+    const otherPaper = { ...payload, slug: "reading-test-02" };
+    expect(resolveReadingRollout(otherPaper)).toEqual({ layout: "digital", startMode: "generic" });
+
+    vi.mocked(getServerEnv).mockReturnValue({ ...env, DIGITAL_READING: "all" });
+    expect(resolveReadingRollout(otherPaper)).toEqual({ layout: "digital", startMode: "digital" });
+    expect(resolveReadingRollout({ ...payload, settings: { readingLayout: "generic" } })).toEqual({
+      layout: "generic", startMode: "generic",
+    });
   });
 
   it("blocks incomplete papers and unmatched, duplicated or misnumbered questions before launch", () => {

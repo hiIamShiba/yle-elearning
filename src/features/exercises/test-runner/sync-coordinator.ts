@@ -31,6 +31,7 @@ export type TimedSyncCoordinatorDeps = {
   onActionError: (error: string | null) => void;
   onConflict: (answers: Record<string, SavedTestResponse>, error: string) => void;
   onSuperseded: () => void;
+  onDeadlineCheckError?: (failed: boolean) => void;
   onLocked?: (answers: Record<string, SavedTestResponse>) => void;
   onResult: (result: FinalizedTimedTestResult) => void;
 };
@@ -45,6 +46,8 @@ export function createTimedSyncCoordinator(initialDeps?: TimedSyncCoordinatorDep
   let finalizing = false;
   let saveInFlight = false;
   let savePromise: Promise<void> | null = null;
+  let deadlineCheck: Promise<void> | null = null;
+  let deadlineState: "editable" | "checking" | "locked" = "editable";
   let lastSavedRevision: number | null = initialDeps ? initialDeps.getEditRevision() : null;
 
   function requireDeps(): TimedSyncCoordinatorDeps {
@@ -66,11 +69,22 @@ export function createTimedSyncCoordinator(initialDeps?: TimedSyncCoordinatorDep
     finalizing = false;
     saveInFlight = false;
     savePromise = null;
+    deadlineCheck = null;
+    deadlineState = "editable";
     lastSavedRevision = currentDeps ? currentDeps.getEditRevision() : null;
   }
 
+  function lockAnswers(answers: Record<string, SavedTestResponse>) {
+    deadlineState = "locked";
+    const deps = requireDeps();
+    deps.clearAutosaveTimer();
+    deps.onSaveStatus("idle");
+    deps.onDeadlineCheckError?.(false);
+    deps.onLocked?.(answers);
+  }
+
   async function finalize(attemptId: string, reason: "manual" | "expired"): Promise<void> {
-    if (finalizing) return;
+    if (finalizing || deadlineState === "checking") return;
     const deps = requireDeps();
     const activeSession = sessionId;
     finalizing = true;
@@ -99,7 +113,9 @@ export function createTimedSyncCoordinator(initialDeps?: TimedSyncCoordinatorDep
       const res = await activeDeps.finalize({
         attemptId,
         reason,
-        responses: reason === "manual" ? activeDeps.getPayloadEntries() : undefined,
+        responses: reason === "manual" && deadlineState === "editable"
+          ? activeDeps.getPayloadEntries()
+          : undefined,
       });
 
       if (sessionId !== activeSession) {
@@ -131,15 +147,15 @@ export function createTimedSyncCoordinator(initialDeps?: TimedSyncCoordinatorDep
     }
   }
 
-  async function persist(attemptId: string, checkDeadline = false): Promise<void> {
-    if (finalizing) return;
+  async function persist(attemptId: string): Promise<void> {
+    if (finalizing || deadlineState !== "editable") return;
     if (saveInFlight) {
       requireDeps().onSaveStatus("pending");
       return;
     }
 
     const initialRevision = requireDeps().getEditRevision();
-    if (!checkDeadline && lastSavedRevision !== null && initialRevision === lastSavedRevision) {
+    if (lastSavedRevision !== null && initialRevision === lastSavedRevision) {
       return;
     }
 
@@ -150,16 +166,14 @@ export function createTimedSyncCoordinator(initialDeps?: TimedSyncCoordinatorDep
     const run = (async () => {
       try {
         while (true) {
-          if (finalizing || sessionId !== activeSession) {
+          if (finalizing || sessionId !== activeSession || deadlineState !== "editable") {
             return;
           }
 
           const deps = requireDeps();
           const snapshotRevision = deps.getEditRevision();
-          // A zero-entry save takes the same attempt lock as the last in-flight write.
-          // After the cutoff it returns the server snapshot without resending local edits.
-          const entries = checkDeadline ? [] : deps.getPayloadEntries();
-          if (!checkDeadline && !entries.length) {
+          const entries = deps.getPayloadEntries();
+          if (!entries.length) {
             return;
           }
 
@@ -177,6 +191,8 @@ export function createTimedSyncCoordinator(initialDeps?: TimedSyncCoordinatorDep
             if (saved.superseded) {
               bumpSession();
               postDeps.onSuperseded();
+            } else if (deadlineState !== "editable") {
+              return;
             } else if (saved.conflict) {
               // A correction made during this request may already resolve the conflict.
               if (postDeps.getEditRevision() !== snapshotRevision) continue;
@@ -194,18 +210,17 @@ export function createTimedSyncCoordinator(initialDeps?: TimedSyncCoordinatorDep
           }
 
           if (saved.status === "expired") {
-            postDeps.onSaveStatus("idle");
             if (saved.answers !== undefined) {
-              deps.clearAutosaveTimer();
-              postDeps.onLocked?.(saved.answers);
+              lockAnswers(saved.answers);
             } else {
+              postDeps.onSaveStatus("idle");
               shouldFinalizeExpired = true;
             }
             return;
           }
 
-          if (checkDeadline) return;
           lastSavedRevision = snapshotRevision;
+          if (deadlineState !== "editable") return;
           if (postDeps.getEditRevision() === snapshotRevision) {
             postDeps.onSaveStatus("saved");
             return;
@@ -213,7 +228,7 @@ export function createTimedSyncCoordinator(initialDeps?: TimedSyncCoordinatorDep
           postDeps.onSaveStatus("pending");
         }
       } catch {
-        if (!finalizing && sessionId === activeSession) {
+        if (!finalizing && sessionId === activeSession && deadlineState === "editable") {
           requireDeps().onSaveStatus("error");
         }
       } finally {
@@ -237,11 +252,51 @@ export function createTimedSyncCoordinator(initialDeps?: TimedSyncCoordinatorDep
     }
   }
 
+  async function checkDeadline(attemptId: string): Promise<void> {
+    if (finalizing || deadlineState === "locked") return;
+    if (deadlineCheck) return deadlineCheck;
+
+    const activeSession = sessionId;
+    deadlineState = "checking";
+    requireDeps().clearAutosaveTimer();
+    const run = (async () => {
+      try {
+        if (savePromise) await savePromise;
+        if (sessionId !== activeSession || deadlineState !== "checking") return;
+
+        // An empty request serializes with writes from other tabs and cannot save queued edits.
+        const result = await requireDeps().save({ attemptId, responses: [] });
+        if (sessionId !== activeSession) return;
+
+        const deps = requireDeps();
+        if (!result.ok && result.superseded) {
+          bumpSession();
+          deps.onSuperseded();
+        } else if (result.ok && result.status === "already_finalized") {
+          bumpSession();
+          deps.onResult(result.result);
+        } else if (result.ok && result.status === "expired" && result.answers !== undefined) {
+          lockAnswers(result.answers);
+        } else {
+          deps.onDeadlineCheckError?.(!result.ok || result.status !== "saved");
+        }
+      } catch {
+        if (sessionId === activeSession) requireDeps().onDeadlineCheckError?.(true);
+      }
+    })();
+    deadlineCheck = run;
+    try {
+      await run;
+    } finally {
+      if (deadlineCheck === run) deadlineCheck = null;
+    }
+  }
+
   return {
     setDeps,
     bumpSession,
-    persist: (attemptId: string) => persist(attemptId),
-    checkDeadline: (attemptId: string) => persist(attemptId, true),
+    persist,
+    checkDeadline,
     finalize,
   };
 }

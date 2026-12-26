@@ -6,11 +6,15 @@ type PaperPart = {
   items: readonly { itemId: string; questionNumber: number }[];
 };
 
+type PaperPosition = {
+  currentId: string;
+  lastByPart: Record<string, string>;
+  bookmarks: readonly string[];
+};
+
 export function paperNavigation(
   parts: readonly PaperPart[],
-  currentId: string,
-  lastByPart: Record<string, string>,
-  bookmarks: readonly string[],
+  { currentId, lastByPart, bookmarks }: PaperPosition,
   responses: Record<string, SavedTestResponse>,
   isAnswered: (response: SavedTestResponse | undefined) => boolean,
 ) {
@@ -21,13 +25,14 @@ export function paperNavigation(
       answered: isAnswered(responses[item.itemId]),
       bookmarked: bookmarks.includes(item.itemId),
     }));
+    const current = questions.find((question) => question.current);
     return {
       partId: part.partId,
       position: part.position,
-      active: questions.some((question) => question.current),
+      active: !!current,
       answered: questions.filter((question) => question.answered).length,
       questions,
-      target: questions.find((question) => question.itemId === lastByPart[part.partId]) ?? questions[0]!,
+      target: current ?? questions.find((question) => question.itemId === lastByPart[part.partId]) ?? questions[0]!,
     };
   });
   const questions = sections.flatMap((section) => section.questions);

@@ -4,7 +4,14 @@ import {
   type ReadingPaperModel,
 } from "@/features/exercises/reading/presentation";
 import type { SavedTestResponse } from "@/features/exercises/test-runner/types";
-import type { DigitalReadingView } from "@/features/exercises/reading/digital-view-state";
+
+export const digitalViewSchema = z.object({
+  version: z.literal(1),
+  currentId: z.string(),
+  lastByPart: z.record(z.string(), z.string()),
+  bookmarks: z.array(z.string()),
+});
+export type DigitalReadingView = z.infer<typeof digitalViewSchema>;
 
 const pendingReviewTargetSchema = z.object({
   partIndex: z.number().int().min(0).max(5),

@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { Icon } from "@/components/ui/icon";
-import styles from "@/features/exercises/test-runner/DigitalPaperShell.module.css";
 import { formatRemainingTime } from "@/features/exercises/test-runner/constants";
 import type { PaperNavigation } from "@/features/exercises/test-runner/paper-navigation";
 
@@ -89,7 +88,7 @@ export function DigitalPaperShell({
   children: ReactNode;
 }) {
   return (
-    <div className={`${styles.paper} fixed inset-0 z-50 flex h-dvh flex-col overflow-clip bg-(--paper-area) text-foreground`}>
+    <div className="digital-paper fixed inset-0 z-50 flex h-dvh flex-col overflow-clip bg-(--paper-area) text-foreground">
       <a href="#paper-content" className="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:bg-card focus:p-3">
         Skip to test
       </a>

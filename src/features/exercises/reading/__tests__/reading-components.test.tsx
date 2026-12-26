@@ -5,11 +5,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { structuredExerciseImportSchema } from "@/features/exercises/contracts/schemas";
 import type { StructuredExerciseImport } from "@/features/exercises/contracts/types";
 import { DigitalReadingWorkspace } from "@/features/exercises/reading/DigitalReadingWorkspace";
-import {
-  clearDigitalReadingView,
-  loadDigitalReadingView,
-  saveDigitalReadingView,
-} from "@/features/exercises/reading/digital-view-state";
+import { loadDigitalReadingView } from "@/features/exercises/reading/digital-view-state";
 import { PartFiveMcCloze } from "@/features/exercises/reading/PartFiveMcCloze";
 import { PartFourGappedText } from "@/features/exercises/reading/PartFourGappedText";
 import { PartOneNotices } from "@/features/exercises/reading/PartOneNotices";
@@ -19,11 +15,10 @@ import { PartTwoMatching } from "@/features/exercises/reading/PartTwoMatching";
 import { ReadingPaperWorkspace } from "@/features/exercises/reading/ReadingPaperWorkspace";
 import { importToPayload } from "@/features/exercises/reading/__tests__/reading-test-helpers";
 import { buildReadingPaperModel, isItemAnswered } from "@/features/exercises/reading/presentation";
+import { groupReadingScores } from "@/features/exercises/reading/score-grouping";
 import { saveReadingViewState } from "@/features/exercises/reading/view-state";
 import { paperNavigation } from "@/features/exercises/test-runner/paper-navigation";
-import { groupReadingScores } from "@/features/exercises/test-runner/PaperResult";
-import type { FinalizedTimedTestResult } from "@/features/exercises/test-runner/types";
-import type { SavedTestResponse } from "@/features/exercises/test-runner/types";
+import type { FinalizedTimedTestResult, SavedTestResponse } from "@/features/exercises/test-runner/types";
 
 function loadR01Model() {
   const raw = JSON.parse(
@@ -109,16 +104,19 @@ describe("digital Reading workspace", () => {
 
   it("tracks adjacent targets, last visits, bookmarks and nonblank answers independently", () => {
     const responses = { "item-5": { optionId: "opt-a" }, "item-27": { text: "  " } };
-    const navigation = paperNavigation(
-      model.parts, "item-5", { "part-2": "item-9" }, ["item-5", "item-27"], responses, isItemAnswered,
-    );
+    const view = {
+      currentId: "item-5",
+      lastByPart: { "part-2": "item-9" },
+      bookmarks: ["item-5", "item-27"],
+    };
+    const navigation = paperNavigation(model.parts, view, responses, isItemAnswered);
     expect(navigation.current).toMatchObject({ current: true, answered: true, bookmarked: true });
     expect(navigation.sections[5]!.questions[0]).toMatchObject({ answered: false, bookmarked: true });
     expect(navigation.sections[1]!.target.questionNumber).toBe(9);
     expect(navigation.unanswered).toBe(31);
     for (const last of [5, 10, 15, 20, 26]) {
-      const before = paperNavigation(model.parts, `item-${last}`, {}, [], {}, isItemAnswered);
-      const after = paperNavigation(model.parts, `item-${last + 1}`, {}, [], {}, isItemAnswered);
+      const before = paperNavigation(model.parts, { ...view, currentId: `item-${last}` }, {}, isItemAnswered);
+      const after = paperNavigation(model.parts, { ...view, currentId: `item-${last + 1}` }, {}, isItemAnswered);
       expect(before.next.questionNumber).toBe(last + 1);
       expect(after.previous.questionNumber).toBe(last);
     }
@@ -126,7 +124,7 @@ describe("digital Reading workspace", () => {
 
   it("restores valid positions and bookmarks only for the same attempt and clears them on completion", () => {
     vi.stubGlobal("window", { name: "" });
-    saveDigitalReadingView("digital", {
+    saveReadingViewState("digital", {
       version: 1,
       currentId: "item-9",
       lastByPart: { "part-1": "item-6", "part-2": "item-9" },
@@ -138,7 +136,7 @@ describe("digital Reading workspace", () => {
       bookmarks: ["item-2"],
     });
     expect(loadDigitalReadingView("other", model, {}).currentId).toBe("item-1");
-    clearDigitalReadingView("digital");
+    saveReadingViewState("digital", null);
     expect(loadDigitalReadingView("digital", model, {}).currentId).toBe("item-1");
   });
 

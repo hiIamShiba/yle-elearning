@@ -57,7 +57,7 @@ function WordPicker({ item, selected, onClose, onChoose }: {
           (choices[(index + step + choices.length) % choices.length] as HTMLButtonElement).focus();
         }
       }}
-      className="fixed z-20 flex w-max max-w-[calc(100vw-16px)] flex-wrap overflow-auto rounded border-2 border-[#418ec8] bg-[#404040] text-base leading-normal text-white shadow-md max-h-[50dvh] [&_button]:min-h-9 [&_button]:px-3 [&_button:hover]:bg-[#2a6c96] [&_button:focus]:bg-[#2a6c96]"
+      className="fixed z-20 flex w-max max-w-[calc(100vw-16px)] flex-wrap overflow-auto rounded border-2 border-(--paper-highlight) bg-[#404040] text-base leading-normal text-white shadow-md max-h-[50dvh] [&_button]:min-h-9 [&_button]:px-3 [&_button:hover]:bg-[#2a6c96] [&_button:focus]:bg-[#2a6c96]"
     >
       {item.options.map((option) => (
         <button key={option.id} type="button" aria-pressed={option.id === selected}
@@ -72,7 +72,7 @@ function WordPicker({ item, selected, onClose, onChoose }: {
 }
 
 export function DigitalCloze({
-  part, questionNumber, focusSeq, responses, onUpdateAnswer, onSelectQuestion,
+  part, questionNumber, bookmark, focusSeq, responses, onUpdateAnswer, onSelectQuestion,
 }: DigitalPartProps<ReadingPart5Model | ReadingPart6Model>) {
   const targets = useRef<Record<number, HTMLInputElement | HTMLButtonElement | null>>({});
   useReadingFocusTarget({ questionNumber, seq: focusSeq }, targets);
@@ -96,19 +96,23 @@ export function DigitalCloze({
             const { itemId, questionNumber: number } = segment;
             const response = responses[itemId];
             const active = questionNumber === number;
-            const field = `mx-1 max-w-full rounded-sm border px-2 py-1 text-center align-middle leading-normal ${active ? "border-[#418ec8] ring-1 ring-[#418ec8]" : "border-neutral-500"}`;
+            const field = `mx-1 min-w-0 rounded-sm border px-2 py-1 text-center align-middle leading-normal ${active ? "border-(--paper-highlight) ring-1 ring-(--paper-highlight)" : "border-neutral-500"}`;
+            const marker = <span className="w-11 shrink-0">{active && bookmark}</span>;
             if (part.position === 6) {
               const value = response?.text ?? "";
               const invalid = hasMultiWordEntry(value);
               return (
-                <input key={itemId} ref={(element) => { targets.current[number] = element; }}
-                  className={`${field} w-[213px] bg-card placeholder:font-bold placeholder:text-foreground`}
-                  aria-label={`Word for gap ${number}`} placeholder={String(number)}
-                  aria-invalid={invalid || undefined} aria-describedby={invalid ? "word-warning" : undefined}
-                  autoComplete="off" spellCheck={false} maxLength={48} value={value}
-                  onFocus={() => onSelectQuestion(number)}
-                  onChange={(event) => onUpdateAnswer(itemId, { text: event.target.value })}
-                />
+                <span key={itemId} className="inline-flex max-w-full items-center align-middle">
+                  <input ref={(element) => { targets.current[number] = element; }}
+                    className={`${field} w-[213px] bg-card placeholder:font-bold placeholder:text-foreground`}
+                    aria-label={`Word for gap ${number}`} placeholder={String(number)}
+                    aria-invalid={invalid || undefined} aria-describedby={invalid ? "word-warning" : undefined}
+                    autoComplete="off" spellCheck={false} maxLength={48} value={value}
+                    onFocus={() => onSelectQuestion(number)}
+                    onChange={(event) => onUpdateAnswer(itemId, { text: event.target.value })}
+                  />
+                  {marker}
+                </span>
               );
             }
             const item = part.items.find((entry) => entry.itemId === itemId)!;
@@ -119,7 +123,7 @@ export function DigitalCloze({
               targets.current[number]?.focus({ preventScroll: true });
             }
             return (
-              <span key={itemId} onBlur={(event) => {
+              <span key={itemId} className="inline-flex max-w-full items-center align-middle" onBlur={(event) => {
                 if (open && !event.currentTarget.contains(event.relatedTarget)) setOpenId(null);
               }}>
                 <button type="button" ref={(element) => { targets.current[number] = element; }}
@@ -137,6 +141,7 @@ export function DigitalCloze({
                     onUpdateAnswer(itemId, optionId ? { optionId } : {});
                     close();
                   }} />}
+                {marker}
               </span>
             );
           })}

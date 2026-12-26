@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { matchingPlacement } from "@/features/exercises/reading/digital-paper";
+import { matchingLabels, matchingPlacement } from "@/features/exercises/reading/digital-paper";
 import type { DigitalPartProps } from "@/features/exercises/reading/digital-part-props";
 import { getOtherOptionOwner } from "@/features/exercises/reading/presentation";
 import type { ReadingPart2Model, ReadingPart4Model } from "@/features/exercises/reading/types";
@@ -13,6 +13,7 @@ type Target = Pick<MatchingPart["items"][number], "itemId" | "questionNumber">;
 export function DigitalMatching({
   part,
   questionNumber,
+  bookmark,
   focusSeq,
   responses,
   onUpdateAnswer,
@@ -24,8 +25,7 @@ export function DigitalMatching({
   useReadingFocusTarget({ questionNumber, seq: focusSeq }, targets);
 
   const current = part.items.find((item) => item.questionNumber === questionNumber);
-  const targetName = part.role === "matching_people" ? "Question" : "Gap";
-  const optionName = part.role === "matching_people" ? "Option" : "Sentence";
+  const { targetName, optionName } = matchingLabels[part.role];
 
   function place(target: Target, optionId: string) {
     const result = matchingPlacement(part, responses, target.itemId, optionId);
@@ -59,8 +59,8 @@ export function DigitalMatching({
             dragging.current = null;
             if (optionId) place(target, optionId);
           }}
-          className={`min-h-10 w-[300px] max-w-full rounded-sm border-2 border-dashed bg-card px-2 py-1 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-primary ${
-            active ? "border-[#418ec8]" : "border-muted-foreground/60"
+          className={`min-h-10 w-[300px] min-w-0 max-w-full rounded-sm border-2 border-dashed bg-card px-2 py-1 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-primary ${
+            active ? "border-(--paper-highlight)" : "border-muted-foreground/60"
           }`}
         >
           {number}
@@ -84,6 +84,7 @@ export function DigitalMatching({
             ×
           </button>
         )}
+        <span className="w-11 shrink-0">{active && bookmark}</span>
       </span>
     );
   }
@@ -124,9 +125,9 @@ export function DigitalMatching({
               }}
               onDragEnd={() => { dragging.current = null; }}
               onClick={() => { if (current) place(current, option.id); }}
-              className={`block max-w-full cursor-grab rounded-sm border bg-card px-3 py-2 text-left whitespace-pre-wrap wrap-anywhere hover:border-[#418ec8] hover:shadow-sm focus-visible:outline-2 focus-visible:outline-primary ${
+              className={`block max-w-full cursor-grab rounded-sm border bg-card px-3 py-2 text-left whitespace-pre-wrap wrap-anywhere hover:border-(--paper-highlight) hover:shadow-sm focus-visible:outline-2 focus-visible:outline-primary ${
                 part.role === "matching_people" ? "w-full" : "w-fit"
-              } ${selected ? "border-[#007e86]" : "border-border"}`}
+              } ${selected ? "border-(--paper-teal)" : "border-border"}`}
             >
               <span className="sr-only">{optionName} </span>
               <strong>{option.label} </strong>

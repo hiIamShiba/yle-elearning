@@ -18,13 +18,16 @@ const expired = {
   digitalReading: true,
 };
 
-function mockAdmin(exerciseType = "reading_test") {
+function mockAdmin(exerciseType = "reading_test", digitalReading = true) {
   const rows: Record<string, unknown> = {
     exercises: {
       id: "paper", course_id: "course", exercise_type: exerciseType, content_revision: 1, is_published: true,
     },
     enrollments: { id: "enrollment" },
-    attempts: { exercise_version: 1, metadata: { runner: "timed_test", digitalReading: true } },
+    attempts: {
+      exercise_id: launch.exerciseId, exercise_version: 1, expires_at: expired.expiresAt,
+      metadata: { runner: "timed_test", digitalReading },
+    },
     exercise_submission_receipts: null,
   };
   const rpc = vi.fn(async () => ({ data: expired, error: null }));
@@ -32,6 +35,7 @@ function mockAdmin(exerciseType = "reading_test") {
     const query = {
       select: () => query,
       eq: () => query,
+      order: () => query,
       maybeSingle: async () => ({ data: rows[table], error: null }),
     };
     return query;
@@ -84,5 +88,17 @@ describe("digital Reading deadlines", () => {
     await startTimedAttempt(listening.admin, { ...launch, resolveReadingMode }, now);
     expect(resolveReadingMode).not.toHaveBeenCalled();
     expect(listening.rpc).toHaveBeenCalledWith("start_timed_attempt", expect.objectContaining({ p_digital_reading: false }));
+  });
+
+  it.each([true, false])("only accepts incoming manual answers at the cutoff on a legacy attempt (digital = %s)", async (digitalReading) => {
+    const { admin, rpc } = mockAdmin("reading_test", digitalReading);
+    rpc.mockResolvedValueOnce({ data: { ...expired, status: "saved" }, error: null });
+    await finalizeTimedAttempt(admin, {
+      attemptId: expired.attemptId,
+      userId: launch.userId,
+      reason: "manual",
+      responses: [{ exerciseItemId: "q1", optionId: "opt-b" }],
+    }, new Date(expired.expiresAt));
+    expect(rpc).toHaveBeenCalledTimes(digitalReading ? 0 : 1);
   });
 });

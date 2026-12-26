@@ -1,15 +1,11 @@
 import { isItemAnswered, type ReadingPaperModel } from "@/features/exercises/reading/presentation";
-import { loadSavedReadingViewState, readReadingPosition, saveReadingViewState } from "@/features/exercises/reading/view-state";
-import { z } from "zod";
+import {
+  digitalViewSchema,
+  loadSavedReadingViewState,
+  readReadingPosition,
+  type DigitalReadingView,
+} from "@/features/exercises/reading/view-state";
 import type { SavedTestResponse } from "@/features/exercises/test-runner/types";
-
-const digitalViewSchema = z.object({
-  version: z.literal(1),
-  currentId: z.string(),
-  lastByPart: z.record(z.string(), z.string()),
-  bookmarks: z.array(z.string()),
-});
-export type DigitalReadingView = z.infer<typeof digitalViewSchema>;
 
 export function loadDigitalReadingView(
   attemptId: string | null,
@@ -41,12 +37,4 @@ export function loadDigitalReadingView(
     lastByPart,
     bookmarks: [...new Set(saved?.bookmarks.filter((id) => validIds.has(id)))],
   };
-}
-
-export function saveDigitalReadingView(attemptId: string, view: DigitalReadingView) {
-  saveReadingViewState(attemptId, view);
-}
-
-export function clearDigitalReadingView(attemptId: string) {
-  saveReadingViewState(attemptId, null);
 }

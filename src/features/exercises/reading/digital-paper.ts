@@ -66,6 +66,11 @@ export function classifyDigitalReading(exercise: StructuredExercisePayload): "di
   return "digital";
 }
 
+export const matchingLabels = {
+  matching_people: { targetName: "Question", optionName: "Option" },
+  missing_sentences: { targetName: "Gap", optionName: "Sentence" },
+} as const;
+
 export function matchingPlacement(
   part: ReadingPart2Model | ReadingPart4Model,
   responses: Record<string, SavedTestResponse>,
@@ -75,8 +80,7 @@ export function matchingPlacement(
   const target = part.items.find((item) => item.itemId === itemId);
   const option = part.bank.find((entry) => entry.id === optionId);
   if (!target || !option) return null;
-  const targetName = part.role === "matching_people" ? "Question" : "Gap";
-  const optionName = part.role === "matching_people" ? "Option" : "Sentence";
+  const { targetName, optionName } = matchingLabels[part.role];
   const owner = getOtherOptionOwner(optionId, itemId, part.items, responses);
   if (owner !== null) {
     return { message: `${optionName} ${option.label} is already used in ${targetName} ${owner}.` };

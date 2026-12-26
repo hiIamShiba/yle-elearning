@@ -397,7 +397,8 @@ export async function finalizeTimedAttempt(
   }
 
   const nowMs = nowOverride ? nowOverride.getTime() : Date.now();
-  const isActuallyExpired = Boolean(attemptRow.expires_at && nowMs > Date.parse(attemptRow.expires_at));
+  const deadlineMs = attemptRow.expires_at ? Date.parse(attemptRow.expires_at) : NaN;
+  const isActuallyExpired = meta.digitalReading === true ? nowMs >= deadlineMs : nowMs > deadlineMs;
   if (args.reason === "expired" && !isActuallyExpired) {
     return { ok: false, error: "Only an elapsed timed deadline can trigger expiry." };
   }

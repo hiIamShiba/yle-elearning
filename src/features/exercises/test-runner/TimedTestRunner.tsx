@@ -15,7 +15,8 @@ import {
 } from "@/features/exercises/test-runner/constants";
 import { ReadingPaperWorkspace } from "@/features/exercises/reading/ReadingPaperWorkspace";
 import { DigitalReadingWorkspace } from "@/features/exercises/reading/DigitalReadingWorkspace";
-import { clearDigitalReadingView } from "@/features/exercises/reading/digital-view-state";
+import { groupReadingScores } from "@/features/exercises/reading/score-grouping";
+import { saveReadingViewState } from "@/features/exercises/reading/view-state";
 import { TestLaunchPanel } from "@/features/exercises/test-runner/TestLaunchPanel";
 import { PaperResult } from "@/features/exercises/test-runner/PaperResult";
 import {
@@ -56,6 +57,10 @@ type RunnerViewState =
   | { view: "setup" }
   | { view: "active"; attempt: ActiveTimedAttempt }
   | { view: "result"; result: FinalizedTimedTestResult };
+
+function readServerClockMs(clockOffsetMs: number) {
+  return Date.now() + clockOffsetMs;
+}
 
 function toResponsePayload(
   responses: Record<string, SavedTestResponse>,
@@ -177,6 +182,7 @@ export function TimedTestRunner({
   const [saveStatus, setSaveStatus] = useState<TimedSaveStatus>("idle");
   const [actionError, setActionError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [deadlineCheckFailed, setDeadlineCheckFailed] = useState(false);
 
   const [nowMs, setNowMs] = useState<number>(() =>
     initialState.status === "active" ? Date.parse(initialState.attempt.serverNow) : 0,
@@ -269,6 +275,7 @@ export function TimedTestRunner({
       setResponses({});
       setSaveStatus("idle");
       setActionError(null);
+      setDeadlineCheckFailed(false);
       setViewState({ view: "setup" });
     },
     [clearAutosaveTimer, syncCoordinator],
@@ -292,6 +299,7 @@ export function TimedTestRunner({
       onActionError: setActionError,
       onConflict: applyConflictRecovery,
       onSuperseded: reloadPaper,
+      onDeadlineCheckError: setDeadlineCheckFailed,
       onLocked: (answers) => {
         touchedItemIdsRef.current = new Set(Object.keys(answers));
         responsesRef.current = answers;
@@ -303,7 +311,7 @@ export function TimedTestRunner({
           : state);
       },
       onResult: (result) => {
-        if (result.digitalReading) clearDigitalReadingView(result.attemptId);
+        if (result.digitalReading) saveReadingViewState(result.attemptId, null);
         setViewState({ view: "result", result });
       },
     });
@@ -317,16 +325,18 @@ export function TimedTestRunner({
 
     clockOffsetMsRef.current = computeServerClockOffsetMs(activeAttempt.serverNow, Date.now());
 
-    let lastDeadlineCheck = 0;
+    let lastDeadlineCheck = -Infinity;
+    let timer: number | undefined;
     const tick = () => {
-      const current = Date.now() + clockOffsetMsRef.current;
+      window.clearTimeout(timer);
+      const current = readServerClockMs(clockOffsetMsRef.current);
       setNowMs(current);
       const remainingSec = Math.ceil((deadlineMs - current) / 1000);
       const milestone = resolveTimerMilestoneAnnouncement(remainingSec);
       if (milestone && milestone.milestone !== announcedMilestoneRef.current) {
         announcedMilestoneRef.current = milestone.milestone;
         setAnnouncement(activeAttempt.digitalReading && milestone.milestone === "expired"
-          ? "Time is up. Checking saved answers."
+          ? null
           : milestone.message);
       }
       if (current >= deadlineMs) {
@@ -340,10 +350,12 @@ export function TimedTestRunner({
           void syncCoordinator.finalize(activeAttempt.attemptId, "expired");
         }
       }
+      const untilDeadline = deadlineMs - current;
+      const delay = activeAttempt.digitalReading && untilDeadline > 0 ? Math.min(500, untilDeadline) : 500;
+      timer = window.setTimeout(tick, delay);
     };
 
     tick();
-    const interval = window.setInterval(tick, 500);
     const onVisibility = () => {
       if (document.visibilityState === "visible") {
         tick();
@@ -351,7 +363,7 @@ export function TimedTestRunner({
     };
     document.addEventListener("visibilitychange", onVisibility);
     return () => {
-      window.clearInterval(interval);
+      window.clearTimeout(timer);
       document.removeEventListener("visibilitychange", onVisibility);
     };
   }, [activeAttempt, clearAutosaveTimer, syncCoordinator]);
@@ -368,13 +380,23 @@ export function TimedTestRunner({
       window.clearTimeout(autosaveTimerRef.current);
     }
     autosaveTimerRef.current = window.setTimeout(() => {
-      void syncCoordinator.persist(attemptId);
+      flushAutosave(attemptId);
     }, 350);
   }
 
+  function checkDigitalCutoff() {
+    if (!activeAttempt?.digitalReading) return false;
+    if (activeAttempt.expired) return true;
+    if (!activeAttempt.expiresAt) return false;
+    const current = readServerClockMs(clockOffsetMsRef.current);
+    if (!(current >= Date.parse(activeAttempt.expiresAt))) return false;
+    setNowMs(current);
+    void syncCoordinator.checkDeadline(activeAttempt.attemptId);
+    return true;
+  }
+
   function updateAnswer(itemId: string, nextValue: SavedTestResponse) {
-    if (activeAttempt?.digitalReading && (activeAttempt.expired ||
-      (activeAttempt.expiresAt && nowMs >= Date.parse(activeAttempt.expiresAt)))) return;
+    if (checkDigitalCutoff()) return;
     editRevisionRef.current += 1;
     touchedItemIdsRef.current.add(itemId);
     setActionError(null);
@@ -390,10 +412,8 @@ export function TimedTestRunner({
   }
 
   function flushAutosave(attemptId: string) {
-    if (autosaveTimerRef.current !== null) {
-      window.clearTimeout(autosaveTimerRef.current);
-      autosaveTimerRef.current = null;
-    }
+    clearAutosaveTimer();
+    if (checkDigitalCutoff()) return;
     void syncCoordinator.persist(attemptId);
   }
 
@@ -410,6 +430,7 @@ export function TimedTestRunner({
     announcedMilestoneRef.current = null;
     setAnnouncement(null);
     setActionError(null);
+    setDeadlineCheckFailed(false);
     const started = await startTimedTestAction({
       expectedRevision: paperRevision,
       exerciseId: payload.exerciseId,
@@ -463,7 +484,7 @@ export function TimedTestRunner({
   if (viewState.view === "result") {
     const { result } = viewState;
     if (result.digitalReading && readingModel) {
-      return <PaperResult model={readingModel} result={result} onRetry={resetToSetup} />;
+      return <PaperResult title={readingModel.title} rows={groupReadingScores(readingModel, result)} result={result} onRetry={resetToSetup} />;
     }
     const itemById = new Map(gradableItems.map((item, idx) => [item.id, { item, num: idx + 1 }]));
 
@@ -577,34 +598,35 @@ export function TimedTestRunner({
     : null;
 
   if (exerciseType === "reading_test" && readingModel !== null && activeAttempt) {
-    const checkingDeadline = activeAttempt.digitalReading && remainingMs === 0 && !activeAttempt.expired;
-    if (checkingDeadline) {
-      return (
-        <p role="status">
-          {saveStatus === "error"
-            ? "Time is up. Could not load saved answers. Retrying…"
-            : "Time is up. Checking saved answers…"}
-        </p>
-      );
-    }
-    const Workspace = activeAttempt.digitalReading ? DigitalReadingWorkspace : ReadingPaperWorkspace;
+    const attemptId = activeAttempt.attemptId;
+    const workspaceProps = {
+      attemptId,
+      model: readingModel,
+      responses,
+      saveStatus,
+      actionError,
+      announcement,
+      remainingMs: activeAttempt.expired ? 0 : remainingMs,
+      submitting,
+      onUpdateAnswer: updateAnswer,
+      onFlushSave: () => flushAutosave(attemptId),
+      onRetrySave: () => flushAutosave(attemptId),
+      onSubmit: () => {
+        if (activeAttempt.expired || !checkDigitalCutoff()) {
+          void syncCoordinator.finalize(attemptId, "manual");
+        }
+      },
+    };
+    if (!activeAttempt.digitalReading) return <ReadingPaperWorkspace key={attemptId} {...workspaceProps} />;
     return (
-      <Workspace
+      <DigitalReadingWorkspace
+        key={attemptId}
+        {...workspaceProps}
         learnerName={learnerName}
         expired={Boolean(activeAttempt.expired)}
-        key={activeAttempt.attemptId}
-        attemptId={activeAttempt.attemptId}
-        model={readingModel}
-        responses={responses}
-        saveStatus={saveStatus}
-        actionError={actionError}
-        announcement={announcement}
-        remainingMs={activeAttempt.expired ? 0 : remainingMs}
-        submitting={submitting}
-        onUpdateAnswer={updateAnswer}
-        onFlushSave={() => flushAutosave(activeAttempt.attemptId)}
-        onRetrySave={() => flushAutosave(activeAttempt.attemptId)}
-        onSubmit={() => void syncCoordinator.finalize(activeAttempt.attemptId, "manual")}
+        checkingDeadline={remainingMs === 0 && !activeAttempt.expired}
+        deadlineCheckFailed={deadlineCheckFailed}
+        onRetryDeadlineCheck={() => void syncCoordinator.checkDeadline(attemptId)}
       />
     );
   }

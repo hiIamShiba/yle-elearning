@@ -9,23 +9,35 @@ import {
   type StructuredDraftState,
 } from "@/features/exercises/grammar/GrammarBankWorkspace";
 import { GrammarLearnWorkspace } from "@/features/exercises/grammar/GrammarLearnWorkspace";
+import { resolveReadingRollout } from "@/features/exercises/reading/rollout";
 import { StructuredExerciseRunner } from "@/features/exercises/structured/StructuredExerciseRunner";
 import {
   loadStructuredExercise,
   loadVocabWorkspaceMeta,
 } from "@/features/exercises/structured/loader";
-import { TimedTestRunner } from "@/features/exercises/test-runner/TimedTestRunner";
-import { classifyDigitalReading } from "@/features/exercises/reading/digital-paper";
-import { isDigitalReadingEnabled } from "@/features/exercises/reading/rollout";
-import { getProfile } from "@/lib/auth/get-profile";
 import { loadActiveTimedAttempt } from "@/features/exercises/test-runner/lifecycle";
+import { TimedTestRunner } from "@/features/exercises/test-runner/TimedTestRunner";
 import { VocabDeckWorkspace, type VocabMode } from "@/features/exercises/vocab/VocabDeckWorkspace";
+import { getProfile } from "@/lib/auth/get-profile";
+import { getUser } from "@/lib/auth/get-user";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 
 function parseVocabMode(raw: string | undefined): VocabMode {
   if (raw === "choose-meaning" || raw === "type-word") return raw;
   return "flashcards";
+}
+
+const uuidPattern = /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i;
+
+async function loadLearnerName(): Promise<string> {
+  const profile = await getProfile();
+  const displayName = profile?.display_name?.trim();
+  if (displayName && !uuidPattern.test(displayName)) return displayName;
+
+  const user = await getUser();
+  const emailName = user?.email?.split("@", 1)[0]?.trim();
+  return emailName && !uuidPattern.test(emailName) ? emailName : "Student";
 }
 
 async function resolveSiblingExerciseId(
@@ -148,18 +160,18 @@ export async function renderExerciseRunner(args: {
       exerciseId: exercise.id,
       assignmentId: args.assignmentId ?? null,
     });
-    const layout = classifyDigitalReading(payload);
-    const digitalStart = layout === "digital" && isDigitalReadingEnabled(payload.slug);
+    const { layout, startMode } = resolveReadingRollout(payload);
+    const digitalStart = startMode === "digital";
     const digitalResume = initialState.status === "active" && initialState.attempt.digitalReading;
     if ((initialState.status === "setup" && layout === "invalid") ||
         (digitalResume && layout !== "digital")) {
       return <p role="alert">This Reading paper is incomplete. Please ask your teacher to check it.</p>;
     }
-    const profile = digitalStart || digitalResume ? await getProfile() : null;
+    const learnerName = digitalStart || digitalResume ? await loadLearnerName() : undefined;
     return (
       <TimedTestRunner
         digitalStart={digitalStart}
-        learnerName={profile?.display_name ?? undefined}
+        learnerName={learnerName}
         paperRevision={exercise.content_revision}
         payload={payload}
         initialState={initialState}
