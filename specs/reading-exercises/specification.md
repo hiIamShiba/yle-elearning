@@ -1,5 +1,7 @@
 # B1 Reading papers and learner experience
 
+For the future digital test, follow the [shared lifecycle](../digital-test-lifecycle.md) and [Reading interface reference](interface-reference.md). This earlier practice specification describes the current introductions, question layouts and review flow.
+
 Students taking any of the six B1 Reading papers should be able to read the relevant source, answer in context, and find a previous response before submitting. Add Tests 5 and 6 to the four existing papers. Each new paper contains 32 questions across six parts. The page references below are one-based pages of each ten-page file in `data/raw/reading/`.
 
 See the [wireframe guide](wireframe.md) for the interactive reference and screen layouts.

@@ -3,6 +3,14 @@
 Live list of outstanding work. Items removed as they land. Phase outcomes are recorded in
 `notes/phase-XX-completion.md`.
 
+## B1 practice papers
+
+Follow the [digital test lifecycle](../specs/digital-test-lifecycle.md) and implement the papers independently.
+
+- [Reading plan](../specs/reading-exercises/digital-implementation-plan.md) — Configure timing before entry, open at Q1 and confirm the timed expiry behavior before rollout.
+- [Listening plan](../specs/listening-exercises/digital-implementation-plan.md) — Verify the audio joins and closing instructions, implement automatic checkpoints and test recovery through the end of playback.
+- Check the legacy launcher's **Start a new test** flow. Remounting the launch panel resets the previous timing choice and can repeat the initial setup notice.
+
 ## Security
 
 - **Leaked-password screening is Pro-gated.** The toggle in Supabase Auth → Email refuses to
