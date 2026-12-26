@@ -4,7 +4,8 @@ import { describe, expect, it } from "vitest";
 import { structuredExerciseImportSchema } from "@/features/exercises/contracts/schemas";
 import { gradeStructuredSubmission } from "@/features/exercises/grading/grade-item";
 import { importToPayload } from "@/features/exercises/reading/__tests__/reading-test-helpers";
-import { buildReadingPaperModel } from "@/features/exercises/reading/presentation";
+import { classifyDigitalReading } from "@/features/exercises/reading/digital-paper";
+import { buildReadingPaperModel, validateReadingPaperPresentation } from "@/features/exercises/reading/presentation";
 
 const READING_DIR = join(process.cwd(), "content", "b1-preliminary", "reading");
 const EXAMPLE_READING_PATH = join(
@@ -68,8 +69,39 @@ describe("B1 Preliminary Reading Papers R01-R06", () => {
         expect(new Set(partKeys).size).toBe(5);
       }
 
-      const model = buildReadingPaperModel(importToPayload(data));
+      const payload = importToPayload(data);
+      expect(validateReadingPaperPresentation(data)).toEqual([]);
+      expect(classifyDigitalReading(payload)).toBe("digital");
+      const model = buildReadingPaperModel(payload);
       expect(model, `buildReadingPaperModel failed for ${file}`).not.toBeNull();
+      if (!model) return;
+      expect(model.parts.map((part) => part.items.length)).toEqual([5, 5, 5, 5, 6, 6]);
+      const questions = model.parts.flatMap((part) =>
+        part.items.map(({ itemId, questionNumber }) => ({ itemId, questionNumber })),
+      );
+      expect(questions).toEqual(payload.items.map((item, index) => ({
+        itemId: item.id,
+        questionNumber: index + 1,
+      })));
+      const [notices, matching, comprehension, sentences, cloze, openCloze] = model.parts;
+      expect(notices.items.map((item) => item.notice.id)).toEqual(
+        ["notice-1", "notice-2", "notice-3", "notice-4", "notice-5"],
+      );
+      const bankIds = ["opt-a", "opt-b", "opt-c", "opt-d", "opt-e", "opt-f", "opt-g", "opt-h"];
+      for (const part of [matching, sentences]) {
+        expect(part.bank.map((option) => option.id)).toEqual(bankIds);
+      }
+      for (const part of [notices, comprehension, cloze]) {
+        for (const item of part.items) {
+          expect(item.options.map((option) => option.id)).toEqual(bankIds.slice(0, part.position === 1 ? 3 : 4));
+        }
+      }
+      for (const part of [sentences, cloze, openCloze]) {
+        const gaps = part.paragraphs.flat().filter((segment) => segment.kind === "gap");
+        expect(gaps).toEqual(part.items.map(({ itemId, questionNumber }) => ({
+          kind: "gap", itemId, questionNumber,
+        })));
+      }
       expect(model?.totalQuestions).toBe(32);
       expect(model?.parts[0].items.every((item) => item.options.length === 3)).toBe(true);
       expect(model?.parts[1].bank).toHaveLength(8);
@@ -88,6 +120,51 @@ describe("B1 Preliminary Reading Papers R01-R06", () => {
     const raw = JSON.parse(readFileSync(EXAMPLE_READING_PATH, "utf8")) as unknown;
     const parsed = structuredExerciseImportSchema.parse(raw);
     expect(buildReadingPaperModel(importToPayload(parsed))).toBeNull();
+    expect(classifyDigitalReading(importToPayload(parsed))).toBe("generic");
+  });
+
+  it("respects the generic layout override and leaves Listening alone", () => {
+    const paper = structuredExerciseImportSchema.parse(
+      JSON.parse(readFileSync(join(READING_DIR, "reading-test-01.json"), "utf8")),
+    );
+    const payload = importToPayload(paper);
+    expect(classifyDigitalReading({ ...payload, settings: { readingLayout: "generic" } })).toBe("generic");
+    expect(classifyDigitalReading({ ...payload, exerciseType: "listening_test" })).toBe("generic");
+  });
+
+  it("blocks incomplete papers and unmatched, duplicated or misnumbered questions before launch", () => {
+    const paper = structuredExerciseImportSchema.parse(
+      JSON.parse(readFileSync(join(READING_DIR, "reading-test-01.json"), "utf8")),
+    );
+    const payload = importToPayload(paper);
+    expect(classifyDigitalReading({ ...payload, parts: payload.parts.slice(0, 5) })).toBe("invalid");
+    expect(classifyDigitalReading({ ...payload, items: payload.items.slice(1) })).toBe("invalid");
+    const orphan = { ...payload.items[0], id: "unknown", partId: null };
+    expect(classifyDigitalReading({ ...payload, items: [...payload.items, orphan] })).toBe("invalid");
+    payload.items[1].id = payload.items[0].id;
+    expect(classifyDigitalReading(payload)).toBe("invalid");
+
+    const misnumbered = importToPayload(paper);
+    misnumbered.items[10].sourceRef!.questionNumber = 12;
+    expect(classifyDigitalReading(misnumbered)).toBe("invalid");
+  });
+
+  it("blocks duplicate notices, invalid banks and unresolved gaps before launch", () => {
+    const paper = structuredExerciseImportSchema.parse(
+      JSON.parse(readFileSync(join(READING_DIR, "reading-test-01.json"), "utf8")),
+    );
+    const payload = importToPayload(paper);
+    const [notices, bank, , passage] = payload.parts;
+    if (notices.stimulus.kind !== "notices" || bank.stimulus.kind !== "option_bank" ||
+        passage.stimulus.kind !== "passage") throw new Error("Unexpected paper format");
+    notices.stimulus.cards[1].id = notices.stimulus.cards[0].id;
+    expect(classifyDigitalReading(payload)).toBe("invalid");
+    notices.stimulus.cards[1].id = "notice-2";
+    const [lastOption] = bank.stimulus.options.splice(-1);
+    expect(classifyDigitalReading(payload)).toBe("invalid");
+    bank.stimulus.options.push(lastOption);
+    passage.stimulus.paragraphs.push("[99]");
+    expect(classifyDigitalReading(payload)).toBe("invalid");
   });
 
   it("grades representative legacy answers including open-cloze variants", () => {

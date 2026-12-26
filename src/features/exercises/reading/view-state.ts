@@ -4,6 +4,7 @@ import {
   type ReadingPaperModel,
 } from "@/features/exercises/reading/presentation";
 import type { SavedTestResponse } from "@/features/exercises/test-runner/types";
+import type { DigitalReadingView } from "@/features/exercises/reading/digital-view-state";
 
 const pendingReviewTargetSchema = z.object({
   partIndex: z.number().int().min(0).max(5),
@@ -54,11 +55,17 @@ export function loadSavedReadingViewState(attemptId: string): ReadingViewState |
   }
 }
 
-export function saveReadingViewState(attemptId: string, state: ReadingViewState): void {
+export function readReadingPosition(attemptId: string): unknown {
+  return readEnvelope()?.[attemptId];
+}
+
+export function saveReadingViewState(attemptId: string, state: ReadingViewState | DigitalReadingView | null): void {
   if (typeof window === "undefined") return;
   try {
     const existing = readEnvelope() ?? {};
-    const nextEntries = Object.entries({ ...existing, [attemptId]: state }).slice(-10);
+    delete existing[attemptId];
+    if (state) existing[attemptId] = state;
+    const nextEntries = Object.entries(existing).slice(-10);
     window.name = JSON.stringify({
       __readingView: Object.fromEntries(nextEntries),
     });

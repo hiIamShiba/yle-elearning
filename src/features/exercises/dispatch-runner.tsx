@@ -15,6 +15,9 @@ import {
   loadVocabWorkspaceMeta,
 } from "@/features/exercises/structured/loader";
 import { TimedTestRunner } from "@/features/exercises/test-runner/TimedTestRunner";
+import { classifyDigitalReading } from "@/features/exercises/reading/digital-paper";
+import { isDigitalReadingEnabled } from "@/features/exercises/reading/rollout";
+import { getProfile } from "@/lib/auth/get-profile";
 import { loadActiveTimedAttempt } from "@/features/exercises/test-runner/lifecycle";
 import { VocabDeckWorkspace, type VocabMode } from "@/features/exercises/vocab/VocabDeckWorkspace";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
@@ -145,8 +148,18 @@ export async function renderExerciseRunner(args: {
       exerciseId: exercise.id,
       assignmentId: args.assignmentId ?? null,
     });
+    const layout = classifyDigitalReading(payload);
+    const digitalStart = layout === "digital" && isDigitalReadingEnabled(payload.slug);
+    const digitalResume = initialState.status === "active" && initialState.attempt.digitalReading;
+    if ((initialState.status === "setup" && layout === "invalid") ||
+        (digitalResume && layout !== "digital")) {
+      return <p role="alert">This Reading paper is incomplete. Please ask your teacher to check it.</p>;
+    }
+    const profile = digitalStart || digitalResume ? await getProfile() : null;
     return (
       <TimedTestRunner
+        digitalStart={digitalStart}
+        learnerName={profile?.display_name ?? undefined}
         paperRevision={exercise.content_revision}
         payload={payload}
         initialState={initialState}

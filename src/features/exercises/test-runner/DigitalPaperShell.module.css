@@ -1,0 +1,31 @@
+:global(body):has(.paper) {
+  overflow: hidden;
+}
+
+:global(#main-content):has(.paper) :not(:has(.paper), .paper, .paper *),
+:global(body):has(.paper) :global(.workspace-sidebar),
+:global(body):has(.paper) :global(.workspace-sidebar) ~ div > header,
+:global(body):has(.paper) a[href="#main-content"] {
+  display: none;
+}
+
+.paper :is(button, a, input, [tabindex]):focus-visible {
+  outline: 3px solid var(--foreground);
+  outline-offset: -3px;
+}
+
+.paper {
+  --paper-teal: #007e86;
+  --paper-current: #d9f1f2;
+  --paper-answered: #176940;
+  --paper-area: #f7fafa;
+  --paper-inactive: #efefef;
+}
+
+:global(.dark) .paper {
+  --paper-teal: #00757d;
+  --paper-current: #184e52;
+  --paper-answered: #96dfaf;
+  --paper-area: var(--background);
+  --paper-inactive: var(--muted);
+}

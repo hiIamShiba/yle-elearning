@@ -51,6 +51,19 @@ function hasCommittedResponse(response: SavedTestResponse | undefined): boolean 
   return Boolean(response?.optionId?.trim() || response?.text?.trim());
 }
 
+function readActiveAttempt(payload: Record<string, unknown>, attemptId: string, nowOverride?: Date): ActiveTimedAttempt {
+  return {
+    attemptId,
+    digitalReading: payload.digitalReading === true,
+    expired: payload.status === "expired_pending",
+    startedAt: String(payload.startedAt),
+    serverNow: (nowOverride ?? new Date()).toISOString(),
+    expiresAt: payload.expiresAt ? String(payload.expiresAt) : null,
+    durationMinutes: typeof payload.durationMinutes === "number" ? payload.durationMinutes : null,
+    answers: mapRpcAnswers(payload.answers),
+  };
+}
+
 async function readFinalizedReceipt(
   admin: AdminClient,
   attemptId: string,
@@ -111,7 +124,7 @@ export async function loadActiveTimedAttempt(
   }
 
   const attemptId = String(payload.attemptId ?? "");
-  if (payload.status === "expired_pending" && attemptId) {
+  if (payload.status === "expired_pending" && attemptId && payload.digitalReading !== true) {
     const finalized = await finalizeTimedAttempt(
       admin,
       {
@@ -127,21 +140,13 @@ export async function loadActiveTimedAttempt(
     return { status: "setup" };
   }
 
-  if (payload.status === "active" && attemptId) {
+  if ((payload.status === "active" || payload.status === "expired_pending") && attemptId) {
     const revision = await checkAttemptRevision(admin, attemptId, args.userId, args.expectedRevision);
     if (revision === "error") return { status: "setup", notice: "Could not resume the test. Please try again." };
     if (revision === "superseded") {
       return { status: "setup", notice: "This test has changed. Start again to load the latest questions." };
     }
-    const attempt: ActiveTimedAttempt = {
-      attemptId,
-      startedAt: String(payload.startedAt),
-      serverNow: (nowOverride ?? new Date()).toISOString(),
-      expiresAt: payload.expiresAt ? String(payload.expiresAt) : null,
-      durationMinutes: typeof payload.durationMinutes === "number" ? payload.durationMinutes : null,
-      answers: mapRpcAnswers(payload.answers),
-    };
-    return { status: "active", attempt };
+    return { status: "active", attempt: readActiveAttempt(payload, attemptId, nowOverride) };
   }
 
   return { status: "setup" };
@@ -155,6 +160,7 @@ export async function startTimedAttempt(
     assignmentId?: string | null;
     durationMinutes: number | null;
     expectedRevision: number;
+    resolveReadingMode?: (exerciseId: string) => Promise<"digital" | "generic" | "invalid">;
   },
   nowOverride?: Date,
 ): Promise<StartTimedTestResult> {
@@ -201,8 +207,16 @@ export async function startTimedAttempt(
     }
   }
 
+  const mode = exercise.exercise_type === "reading_test" && args.resolveReadingMode
+    ? await args.resolveReadingMode(exercise.id)
+    : "generic";
+  if (mode === "invalid") {
+    return { ok: false, error: "This Reading paper is incomplete. Please notify your teacher." };
+  }
+
   const nowIso = nowOverride?.toISOString() ?? null;
   const { data, error } = await admin.rpc("start_timed_attempt", {
+    p_digital_reading: mode === "digital",
     p_expected_revision: args.expectedRevision,
     p_user_id: args.userId,
     p_exercise_id: args.exerciseId,
@@ -230,7 +244,7 @@ export async function startTimedAttempt(
     return { ok: false, superseded: true, error: EXERCISE_UPDATED_NOTICE };
   }
 
-  if (payload.status === "expired_pending") {
+  if (payload.status === "expired_pending" && payload.digitalReading !== true) {
     const finalized = await finalizeTimedAttempt(
       admin,
       { attemptId, userId: args.userId, reason: "expired" },
@@ -244,14 +258,7 @@ export async function startTimedAttempt(
     ok: true,
     state: {
       status: "active",
-      attempt: {
-        attemptId,
-        startedAt: String(payload.startedAt),
-        serverNow: (nowOverride ?? new Date()).toISOString(),
-        expiresAt: payload.expiresAt ? String(payload.expiresAt) : null,
-        durationMinutes: typeof payload.durationMinutes === "number" ? payload.durationMinutes : null,
-        answers: mapRpcAnswers(payload.answers),
-      },
+      attempt: readActiveAttempt(payload, attemptId, nowOverride),
     },
   };
 }
@@ -304,6 +311,9 @@ export async function saveTimedAttemptAnswers(
   }
 
   if (result.status === "expired") {
+    if (result.digitalReading === true) {
+      return { ok: true, status: "expired", answers: mapRpcAnswers(result.answers) };
+    }
     return { ok: true, status: "expired" };
   }
 
@@ -357,6 +367,9 @@ export async function finalizeTimedAttempt(
       : {};
   if (meta.runner !== "timed_test") {
     return { ok: false, error: "Attempt unavailable." };
+  }
+  if (meta.digitalReading === true && args.reason === "expired") {
+    return { ok: false, error: "Submit the test to finish your Reading attempt." };
   }
 
   const { data: exMeta } = await admin
@@ -508,6 +521,7 @@ export async function finalizeTimedAttempt(
 
     const resultPayload: FinalizedTimedTestResult = {
       ok: true,
+      ...(meta.digitalReading === true ? { digitalReading: true } : {}),
       attemptId: args.attemptId,
       finalizationReason: effectiveReason,
       score: graded.score,
@@ -544,7 +558,7 @@ export async function finalizeTimedAttempt(
       p_score: graded.score,
       p_max_score: graded.maxScore,
       p_result: resultPayload as Json,
-      p_finalization_reason: effectiveReason,
+      p_finalization_reason: args.reason,
       ...(expectedLatestSave ? { p_expected_latest_save: expectedLatestSave } : {}),
       ...(nowIso ? { p_now: nowIso } : {}),
     });

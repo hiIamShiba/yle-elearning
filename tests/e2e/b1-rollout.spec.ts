@@ -436,13 +436,14 @@ test.describe("B1 Preliminary full rollout acceptance and isolation", () => {
     await page.getByRole("link", { name: /Open full Exercise bank/ }).first().click();
     await expect(page).toHaveURL(new RegExp(`/learn/exercises/${grammarBankId}$`));
 
-    // 5. Reading: timed test -> start Part 1 -> answer Q1 -> review & manual submit -> record Learner A attempt URL.
+    // 5. Reading: answer Q1, submit explicitly and record Learner A's attempt URL.
     await page.goto(`/learn/exercises/${readingId}`);
     await page.getByLabel(/Duration in minutes/).fill("30");
-    await page.getByRole("button", { name: "Start test" }).click();
-    await page.getByRole("button", { name: /Start part/ }).click();
-    await page.getByRole("button", { name: /Anton has to check his sister knows about the arrangements for getting home\./ }).click();
-    await page.getByRole("button", { name: /Review & submit/ }).click();
+    const digital = process.env.DIGITAL_READING === "all";
+    await page.getByRole("button", { name: digital ? "Open paper" : "Start test" }).click();
+    if (!digital) await page.getByRole("button", { name: /Start part/ }).click();
+    await page.getByRole(digital ? "radio" : "button", { name: /Anton has to check his sister knows about the arrangements for getting home\./ }).click();
+    await page.getByRole("button", { name: /Review (and|&) submit/ }).click();
     await page.getByRole("button", { name: "Submit test" }).click();
     await page.getByRole("link", { name: "View latest result" }).click();
     await expect(page).toHaveURL(/\/history\/[a-f0-9-]+$/);

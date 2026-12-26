@@ -2,6 +2,9 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
+import { classifyDigitalReading } from "@/features/exercises/reading/digital-paper";
+import { isDigitalReadingEnabled } from "@/features/exercises/reading/rollout";
+import { loadStructuredExercise } from "@/features/exercises/structured/loader";
 import {
   finalizeTimedAttempt,
   saveTimedAttemptAnswers,
@@ -54,6 +57,11 @@ export async function startTimedTestAction(input: unknown): Promise<StartTimedTe
     exerciseId: parsed.data.exerciseId,
     assignmentId: parsed.data.assignmentId ?? null,
     durationMinutes: parsed.data.durationMinutes,
+    async resolveReadingMode(exerciseId) {
+      const paper = await loadStructuredExercise(exerciseId);
+      const mode = classifyDigitalReading(paper);
+      return mode === "digital" && !isDigitalReadingEnabled(paper.slug) ? "generic" : mode;
+    },
   });
   return result;
 }

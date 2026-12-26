@@ -31,6 +31,7 @@ export type TimedSyncCoordinatorDeps = {
   onActionError: (error: string | null) => void;
   onConflict: (answers: Record<string, SavedTestResponse>, error: string) => void;
   onSuperseded: () => void;
+  onLocked?: (answers: Record<string, SavedTestResponse>) => void;
   onResult: (result: FinalizedTimedTestResult) => void;
 };
 
@@ -130,7 +131,7 @@ export function createTimedSyncCoordinator(initialDeps?: TimedSyncCoordinatorDep
     }
   }
 
-  async function persist(attemptId: string): Promise<void> {
+  async function persist(attemptId: string, checkDeadline = false): Promise<void> {
     if (finalizing) return;
     if (saveInFlight) {
       requireDeps().onSaveStatus("pending");
@@ -138,7 +139,7 @@ export function createTimedSyncCoordinator(initialDeps?: TimedSyncCoordinatorDep
     }
 
     const initialRevision = requireDeps().getEditRevision();
-    if (lastSavedRevision !== null && initialRevision === lastSavedRevision) {
+    if (!checkDeadline && lastSavedRevision !== null && initialRevision === lastSavedRevision) {
       return;
     }
 
@@ -155,8 +156,10 @@ export function createTimedSyncCoordinator(initialDeps?: TimedSyncCoordinatorDep
 
           const deps = requireDeps();
           const snapshotRevision = deps.getEditRevision();
-          const entries = deps.getPayloadEntries();
-          if (!entries.length) {
+          // A zero-entry save takes the same attempt lock as the last in-flight write.
+          // After the cutoff it returns the server snapshot without resending local edits.
+          const entries = checkDeadline ? [] : deps.getPayloadEntries();
+          if (!checkDeadline && !entries.length) {
             return;
           }
 
@@ -192,10 +195,16 @@ export function createTimedSyncCoordinator(initialDeps?: TimedSyncCoordinatorDep
 
           if (saved.status === "expired") {
             postDeps.onSaveStatus("idle");
-            shouldFinalizeExpired = true;
+            if (saved.answers !== undefined) {
+              deps.clearAutosaveTimer();
+              postDeps.onLocked?.(saved.answers);
+            } else {
+              shouldFinalizeExpired = true;
+            }
             return;
           }
 
+          if (checkDeadline) return;
           lastSavedRevision = snapshotRevision;
           if (postDeps.getEditRevision() === snapshotRevision) {
             postDeps.onSaveStatus("saved");
@@ -231,7 +240,8 @@ export function createTimedSyncCoordinator(initialDeps?: TimedSyncCoordinatorDep
   return {
     setDeps,
     bumpSession,
-    persist,
+    persist: (attemptId: string) => persist(attemptId),
+    checkDeadline: (attemptId: string) => persist(attemptId, true),
     finalize,
   };
 }

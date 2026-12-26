@@ -6,6 +6,7 @@ const publicEnvSchema = z.object({
 });
 
 const serverEnvSchema = z.object({
+  DIGITAL_READING: z.enum(["off", "pilot", "all"]).optional(),
   SUPABASE_SERVICE_ROLE_KEY: z.string().min(1),
   R2_ACCOUNT_ID: z.string().min(1),
   R2_ACCESS_KEY_ID: z.string().min(1),
@@ -47,6 +48,7 @@ export function getServerEnv(): ServerEnv {
     throw new Error("getServerEnv() must only be called on the server");
   }
   return parseOrThrow(serverEnvSchema, {
+    DIGITAL_READING: process.env.DIGITAL_READING,
     SUPABASE_SERVICE_ROLE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY,
     R2_ACCOUNT_ID: process.env.R2_ACCOUNT_ID,
     R2_ACCESS_KEY_ID: process.env.R2_ACCESS_KEY_ID,

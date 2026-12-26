@@ -1829,6 +1829,7 @@ export type Database = {
       start_timed_attempt: {
         Args: {
           p_assignment_id: string
+          p_digital_reading?: boolean
           p_duration_minutes: number
           p_exercise_id: string
           p_expected_revision?: number

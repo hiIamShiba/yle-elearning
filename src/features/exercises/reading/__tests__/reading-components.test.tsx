@@ -1,9 +1,15 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { structuredExerciseImportSchema } from "@/features/exercises/contracts/schemas";
 import type { StructuredExerciseImport } from "@/features/exercises/contracts/types";
+import { DigitalReadingWorkspace } from "@/features/exercises/reading/DigitalReadingWorkspace";
+import {
+  clearDigitalReadingView,
+  loadDigitalReadingView,
+  saveDigitalReadingView,
+} from "@/features/exercises/reading/digital-view-state";
 import { PartFiveMcCloze } from "@/features/exercises/reading/PartFiveMcCloze";
 import { PartFourGappedText } from "@/features/exercises/reading/PartFourGappedText";
 import { PartOneNotices } from "@/features/exercises/reading/PartOneNotices";
@@ -12,7 +18,12 @@ import { PartThreeComprehension } from "@/features/exercises/reading/PartThreeCo
 import { PartTwoMatching } from "@/features/exercises/reading/PartTwoMatching";
 import { ReadingPaperWorkspace } from "@/features/exercises/reading/ReadingPaperWorkspace";
 import { importToPayload } from "@/features/exercises/reading/__tests__/reading-test-helpers";
-import { buildReadingPaperModel } from "@/features/exercises/reading/presentation";
+import { buildReadingPaperModel, isItemAnswered } from "@/features/exercises/reading/presentation";
+import { saveReadingViewState } from "@/features/exercises/reading/view-state";
+import { paperNavigation } from "@/features/exercises/test-runner/paper-navigation";
+import { groupReadingScores } from "@/features/exercises/test-runner/PaperResult";
+import type { FinalizedTimedTestResult } from "@/features/exercises/test-runner/types";
+import type { SavedTestResponse } from "@/features/exercises/test-runner/types";
 
 function loadR01Model() {
   const raw = JSON.parse(
@@ -23,6 +34,148 @@ function loadR01Model() {
   if (!model) throw new Error("Expected R01 model");
   return model;
 }
+
+describe("digital Reading workspace", () => {
+  const model = loadR01Model();
+  const noop = vi.fn();
+
+  afterEach(() => vi.unstubAllGlobals());
+
+  function render(responses: Record<string, SavedTestResponse> = {}, expired = false) {
+    return renderToStaticMarkup(
+      <DigitalReadingWorkspace
+        attemptId="digital"
+        model={model}
+        responses={responses}
+        saveStatus="idle"
+        actionError={null}
+        announcement={null}
+        remainingMs={expired ? 0 : null}
+        submitting={false}
+        expired={expired}
+        onUpdateAnswer={noop}
+        onFlushSave={noop}
+        onRetrySave={noop}
+        onSubmit={noop}
+      />,
+    );
+  }
+
+  it("opens the first notice directly with three choices and one set of navigation controls", () => {
+    const html = render();
+    expect(html).toContain("From: Mum · To: Anton");
+    expect(html).not.toContain("From: Nicola · To: Tina");
+    expect(html).not.toContain("Start part");
+    expect(html.match(/type="radio"/g)).toHaveLength(3);
+    expect(html.match(/Questions 1–5/g)).toHaveLength(1);
+    expect(html).toContain('aria-label="Question 1, unanswered"');
+    expect(html).toContain('aria-label="Part 6, 0 of 6 answered"');
+    expect(html).not.toContain("Time remaining");
+  });
+
+  it("resumes at the first unanswered notice with its sentence starter", () => {
+    const html = render({ "item-1": { optionId: "opt-a" } });
+    expect(html).toContain("This film is");
+    expect(html).not.toContain("Question 2 — This film is");
+    expect(html).toContain("Film notice");
+    expect(html).toContain('aria-label="Part 1, 1 of 5 answered"');
+  });
+
+  it("renders one article and all 20 radio choices in Part 3", () => {
+    const responses = Object.fromEntries(model.parts.slice(0, 2).flatMap((part) =>
+      part.items.map((item) => [item.itemId, { optionId: "opt-a" }]),
+    ));
+    const html = render(responses);
+    expect(html.match(/Our Great Ocean Road adventure/g)).toHaveLength(1);
+    expect(html.match(/type="radio"/g)).toHaveLength(20);
+    expect(html).toContain('role="separator"');
+    expect(html).toContain('aria-valuenow="54"');
+  });
+
+  it("shows only submission after expiry, with singular and plural warnings when needed", () => {
+    const responses = Object.fromEntries(model.parts.flatMap((part) =>
+      part.items.map((item) => [item.itemId, { text: "answer" }]),
+    ));
+    const complete = render(responses, true);
+    expect(complete).toContain("Time is up");
+    expect(complete).toContain("Submit test");
+    expect(complete).not.toContain("Return to test");
+    expect(complete).not.toContain("unanswered");
+    expect(complete).not.toContain("Previous question");
+    expect(render({ ...responses, "item-32": { text: " " } }, true)).toContain("1 unanswered question.");
+    expect(render({}, true)).toContain("32 unanswered questions.");
+    expect(noop).not.toHaveBeenCalled();
+  });
+
+  it("tracks adjacent targets, last visits, bookmarks and nonblank answers independently", () => {
+    const responses = { "item-5": { optionId: "opt-a" }, "item-27": { text: "  " } };
+    const navigation = paperNavigation(
+      model.parts, "item-5", { "part-2": "item-9" }, ["item-5", "item-27"], responses, isItemAnswered,
+    );
+    expect(navigation.current).toMatchObject({ current: true, answered: true, bookmarked: true });
+    expect(navigation.sections[5]!.questions[0]).toMatchObject({ answered: false, bookmarked: true });
+    expect(navigation.sections[1]!.target.questionNumber).toBe(9);
+    expect(navigation.unanswered).toBe(31);
+    for (const last of [5, 10, 15, 20, 26]) {
+      const before = paperNavigation(model.parts, `item-${last}`, {}, [], {}, isItemAnswered);
+      const after = paperNavigation(model.parts, `item-${last + 1}`, {}, [], {}, isItemAnswered);
+      expect(before.next.questionNumber).toBe(last + 1);
+      expect(after.previous.questionNumber).toBe(last);
+    }
+  });
+
+  it("restores valid positions and bookmarks only for the same attempt and clears them on completion", () => {
+    vi.stubGlobal("window", { name: "" });
+    saveDigitalReadingView("digital", {
+      version: 1,
+      currentId: "item-9",
+      lastByPart: { "part-1": "item-6", "part-2": "item-9" },
+      bookmarks: ["item-2", "stale", "item-2"],
+    });
+    expect(loadDigitalReadingView("digital", model, {})).toMatchObject({
+      currentId: "item-9",
+      lastByPart: { "part-2": "item-9" },
+      bookmarks: ["item-2"],
+    });
+    expect(loadDigitalReadingView("other", model, {}).currentId).toBe("item-1");
+    clearDigitalReadingView("digital");
+    expect(loadDigitalReadingView("digital", model, {}).currentId).toBe("item-1");
+  });
+
+  it("maps a legacy gap position to its stable item ID", () => {
+    vi.stubGlobal("window", { name: "" });
+    saveReadingViewState("legacy", {
+      activePartIndex: 3,
+      cursors: [1, 2, 3, 0, 0, 0],
+      startedParts: [true, true, true, true, false, false],
+      part4ActiveGap: 18,
+      showingFinalReview: false,
+    });
+    expect(loadDigitalReadingView("legacy", model, {}).currentId).toBe("item-18");
+  });
+
+  it("groups grades by item ID, preserving all denominators and rejecting stale results", () => {
+    const correct = new Set([1, 5, 6, 12, 19, 26, 31, 32]);
+    const result: FinalizedTimedTestResult = {
+      ok: true, attemptId: "reading", finalizationReason: "manual",
+      score: 8, maxScore: 32, answeredCount: 8, unansweredCount: 24,
+      items: Array.from({ length: 32 }, (_, i) => ({
+        exerciseItemId: `item-${32 - i}`,
+        itemKind: "question",
+        score: Number(correct.has(32 - i)),
+        isCorrect: correct.has(32 - i),
+        feedback: { mode: "normalized_text", acceptedAnswers: [], responseText: "", explanation: null },
+      })),
+    };
+    const scores = groupReadingScores(model, result);
+    expect(scores?.map(({ correct, total }) => [correct, total])).toEqual([
+      [2, 5], [1, 5], [1, 5], [1, 5], [1, 6], [2, 6],
+    ]);
+    expect(groupReadingScores(model, { ...result, score: 9 })).toBeNull();
+    result.items[0].exerciseItemId = "older-item";
+    expect(groupReadingScores(model, result)).toBeNull();
+  });
+});
 
 describe("reading part components", () => {
   const model = loadR01Model();

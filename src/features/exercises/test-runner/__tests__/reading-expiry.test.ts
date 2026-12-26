@@ -1,0 +1,88 @@
+import { describe, expect, it, vi } from "vitest";
+import {
+  finalizeTimedAttempt,
+  loadActiveTimedAttempt,
+  saveTimedAttemptAnswers,
+  startTimedAttempt,
+} from "@/features/exercises/test-runner/lifecycle";
+
+const launch = { exerciseId: "paper", userId: "student", expectedRevision: 1, durationMinutes: 5 };
+const now = new Date("2026-12-25T12:05:01Z");
+const expired = {
+  status: "expired_pending",
+  attemptId: "attempt",
+  startedAt: "2026-12-25T12:00:00Z",
+  expiresAt: "2026-12-25T12:05:00Z",
+  durationMinutes: 5,
+  answers: [{ exerciseItemId: "q1", response: { optionId: "opt-a" } }],
+  digitalReading: true,
+};
+
+function mockAdmin(exerciseType = "reading_test") {
+  const rows: Record<string, unknown> = {
+    exercises: {
+      id: "paper", course_id: "course", exercise_type: exerciseType, content_revision: 1, is_published: true,
+    },
+    enrollments: { id: "enrollment" },
+    attempts: { exercise_version: 1, metadata: { runner: "timed_test", digitalReading: true } },
+    exercise_submission_receipts: null,
+  };
+  const rpc = vi.fn(async () => ({ data: expired, error: null }));
+  const from = vi.fn((table: string) => {
+    const query = {
+      select: () => query,
+      eq: () => query,
+      maybeSingle: async () => ({ data: rows[table], error: null }),
+    };
+    return query;
+  });
+  return { admin: { from, rpc } as unknown as Parameters<typeof startTimedAttempt>[0], from, rpc };
+}
+
+describe("digital Reading deadlines", () => {
+  it("restores locked answers on reload and a second launch after rollback", async () => {
+    const { admin, from, rpc } = mockAdmin();
+    const locked = await loadActiveTimedAttempt(admin, launch, now);
+    expect(locked).toMatchObject({
+      status: "active",
+      attempt: {
+        digitalReading: true, expired: true, expiresAt: expired.expiresAt,
+        answers: { q1: { optionId: "opt-a" } },
+      },
+    });
+    const resumed = await startTimedAttempt(admin, {
+      ...launch, durationMinutes: null, resolveReadingMode: async () => "generic",
+    }, now);
+    expect(resumed).toEqual({ ok: true, state: locked });
+    expect(rpc).toHaveBeenLastCalledWith("start_timed_attempt", expect.objectContaining({ p_digital_reading: false }));
+    expect(from).not.toHaveBeenCalledWith("answer_keys");
+    expect(from).not.toHaveBeenCalledWith("exercise_submission_receipts");
+  });
+
+  it("returns the accepted snapshot on a late save and rejects automatic grading", async () => {
+    const { admin, from, rpc } = mockAdmin();
+    rpc.mockResolvedValueOnce({ data: { ...expired, status: "expired" }, error: null });
+    const owner = { userId: launch.userId, attemptId: expired.attemptId };
+    expect(await saveTimedAttemptAnswers(admin, {
+      ...owner, responses: [{ exerciseItemId: "q1", optionId: "opt-b" }],
+    }, now)).toEqual({ ok: true, status: "expired", answers: { q1: { optionId: "opt-a" } } });
+    expect(await finalizeTimedAttempt(admin, { ...owner, reason: "expired" }, now)).toMatchObject({ ok: false });
+    expect(from).not.toHaveBeenCalledWith("answer_keys");
+    expect(rpc).toHaveBeenCalledTimes(1);
+  });
+
+  it("blocks invalid papers before launch and never applies Reading mode to Listening", async () => {
+    const { admin, rpc } = mockAdmin();
+    expect(await startTimedAttempt(admin, {
+      ...launch, resolveReadingMode: async () => "invalid",
+    }, now)).toMatchObject({ ok: false });
+    expect(rpc).not.toHaveBeenCalled();
+
+    const listening = mockAdmin("listening_test");
+    listening.rpc.mockResolvedValueOnce({ data: { ...expired, status: "started", digitalReading: false }, error: null });
+    const resolveReadingMode = vi.fn(async () => "digital" as const);
+    await startTimedAttempt(listening.admin, { ...launch, resolveReadingMode }, now);
+    expect(resolveReadingMode).not.toHaveBeenCalled();
+    expect(listening.rpc).toHaveBeenCalledWith("start_timed_attempt", expect.objectContaining({ p_digital_reading: false }));
+  });
+});

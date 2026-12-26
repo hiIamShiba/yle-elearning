@@ -7,6 +7,8 @@ export type SavedTestResponse = {
 
 export type ActiveTimedAttempt = {
   attemptId: string;
+  digitalReading?: boolean;
+  expired?: boolean;
   startedAt: string;
   serverNow: string;
   expiresAt: string | null;
@@ -16,6 +18,7 @@ export type ActiveTimedAttempt = {
 
 export type FinalizedTimedTestResult = {
   ok: true;
+  digitalReading?: boolean;
   attemptId: string;
   finalizationReason: "manual" | "expired";
   score: number;
@@ -41,7 +44,7 @@ type TimedAnswerFailure =
 
 export type SaveTimedAnswersResult =
   | { ok: true; status: "saved"; savedAt: string }
-  | { ok: true; status: "expired" }
+  | { ok: true; status: "expired"; answers?: Record<string, SavedTestResponse> }
   | { ok: true; status: "already_finalized"; result: FinalizedTimedTestResult }
   | TimedAnswerFailure;
 

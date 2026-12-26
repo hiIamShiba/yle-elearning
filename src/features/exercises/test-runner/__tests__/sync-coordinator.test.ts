@@ -94,6 +94,26 @@ function setupCoordinator(overrides: Partial<TimedSyncCoordinatorDeps> = {}) {
 }
 
 describe("createTimedSyncCoordinator", () => {
+  it("locks digital Reading on the accepted snapshot without submitting or replaying a late edit", async () => {
+    const onLocked = vi.fn();
+    const { coordinator, saveMock, finalizeMock } = setupCoordinator({ onLocked });
+    const answers = { "item-1": { optionId: "opt-b" } };
+    saveMock.mockResolvedValueOnce({ ok: true, status: "expired", answers });
+    await coordinator.checkDeadline("att-1");
+    expect(saveMock).toHaveBeenCalledWith({ attemptId: "att-1", responses: [] });
+    expect(onLocked).toHaveBeenCalledWith(answers);
+    expect(finalizeMock).not.toHaveBeenCalled();
+  });
+
+  it("does not auto-submit when the server reports expiry during an ordinary digital save", async () => {
+    const onLocked = vi.fn();
+    const { coordinator, saveMock, finalizeMock } = setupCoordinator({ onLocked });
+    saveMock.mockResolvedValueOnce({ ok: true, status: "expired", answers: {} });
+    await coordinator.persist("att-1");
+    expect(onLocked).toHaveBeenCalledWith({});
+    expect(finalizeMock).not.toHaveBeenCalled();
+  });
+
   it("retries a correction made while an older matching choice was rejected", async () => {
     const harness = setupCoordinator();
     const pending = createDeferred<SaveTimedAnswersResult>();
