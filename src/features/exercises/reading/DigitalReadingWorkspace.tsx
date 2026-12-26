@@ -8,7 +8,7 @@ import { isItemAnswered } from "@/features/exercises/reading/presentation";
 import { saveReadingViewState, type DigitalReadingView } from "@/features/exercises/reading/view-state";
 import { DigitalPaperShell } from "@/features/exercises/test-runner/DigitalPaperShell";
 import { PaperConfirmation } from "@/features/exercises/test-runner/PaperConfirmation";
-import { paperNavigation } from "@/features/exercises/test-runner/paper-navigation";
+import { buildPaperNavigation } from "@/features/exercises/test-runner/paper-navigation";
 
 const subscribe = () => () => {};
 
@@ -47,7 +47,7 @@ export function DigitalReadingWorkspace({
     [attemptId, model, initialResponses, hydrated],
   );
   const view = localView ?? initialView;
-  const navigation = paperNavigation(model.parts, view, responses, isItemAnswered);
+  const navigation = buildPaperNavigation(model.parts, view.currentId, view.lastByPart, view.bookmarks, responses, isItemAnswered);
   const { current } = navigation;
   const part = model.parts.find((entry) => entry.items.some((item) => item.itemId === current.itemId))!;
 
@@ -131,8 +131,8 @@ export function DigitalReadingWorkspace({
     >
       {showConfirmation ? (
         <PaperConfirmation
+          mode={expired || checkingDeadline ? "reading_expired" : "reading_editable"}
           unanswered={navigation.unanswered}
-          expired={expired}
           checkingDeadline={checkingDeadline}
           status={status}
           submitting={submitting}

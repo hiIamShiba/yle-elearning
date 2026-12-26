@@ -735,6 +735,18 @@ describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
       expect(retry).toEqual(result);
       expect(await submit()).toEqual(result);
 
+      // Unified start_timed_attempt must reject enabling both digital modes simultaneously.
+      const mutuallyExclusive = await admin.rpc("start_timed_attempt", {
+        p_user_id: studentAId,
+        p_exercise_id: r01ExerciseId,
+        p_assignment_id: null as unknown as string,
+        p_duration_minutes: 5,
+        p_expected_revision: await paperRevision(r01ExerciseId),
+        p_digital_reading: true,
+        p_digital_listening: true,
+      });
+      expect(mutuallyExclusive.error?.message).toContain("cannot enable both digital Reading and digital Listening");
+
       // A rollout must not upgrade an existing generic attempt on the same paper.
       const prior = await startTimedAttempt(admin, {
         ...launch, resolveReadingMode: async () => "generic",

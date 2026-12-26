@@ -119,7 +119,7 @@ export function DigitalPaperShell({
               type="button"
               aria-label="Previous question"
               disabled={!navigation.previous}
-              onClick={() => onNavigate(navigation.previous.questionNumber)}
+              onClick={() => navigation.previous && onNavigate(navigation.previous.questionNumber)}
               className="grid size-11 place-items-center bg-[#666] text-white disabled:bg-[#ddd] disabled:text-[#666] lg:size-14"
             >
               <Icon name="arrow" className="size-7 rotate-180" />

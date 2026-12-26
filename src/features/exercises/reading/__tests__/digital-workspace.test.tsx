@@ -6,7 +6,7 @@ import { DigitalReadingWorkspace } from "@/features/exercises/reading/DigitalRea
 import { importToPayload } from "@/features/exercises/reading/__tests__/reading-test-helpers";
 import { loadDigitalReadingView } from "@/features/exercises/reading/digital-view-state";
 import { buildReadingPaperModel, isItemAnswered } from "@/features/exercises/reading/presentation";
-import { paperNavigation } from "@/features/exercises/test-runner/paper-navigation";
+import { buildPaperNavigation } from "@/features/exercises/test-runner/paper-navigation";
 
 const paper = structuredExerciseImportSchema.parse(
   JSON.parse(readFileSync("content/b1-preliminary/reading/reading-test-01.json", "utf8")),
@@ -33,7 +33,7 @@ it("keeps the active part on the first unanswered question after a fresh resume"
   const answers = { "item-1": { optionId: "opt-a" }, "item-2": { optionId: "opt-b" } };
   const view = loadDigitalReadingView(null, model, answers);
   expect(view.currentId).toBe("item-3");
-  const navigation = paperNavigation(model.parts, view, answers, isItemAnswered);
+  const navigation = buildPaperNavigation(model.parts, view.currentId, view.lastByPart, view.bookmarks, answers, isItemAnswered);
   expect(navigation.sections[0].target.questionNumber).toBe(3);
   expect(navigation.sections[1].target.questionNumber).toBe(6);
 });

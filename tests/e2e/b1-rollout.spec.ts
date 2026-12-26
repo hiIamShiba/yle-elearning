@@ -6,6 +6,7 @@ import { expect, test } from "@playwright/test";
 import { importExerciseDraft } from "@/features/content/import-exercise";
 import { publishExercise } from "@/features/content/publish-exercise";
 import type { StructuredExerciseImport } from "@/features/exercises/contracts/types";
+import { isDigitalListeningEnabled } from "@/features/exercises/listening/rollout";
 import { getServerEnv } from "@/lib/env";
 
 const RUN = process.env.E2E_AUTH === "1";
@@ -457,21 +458,33 @@ test.describe("B1 Preliminary full rollout acceptance and isolation", () => {
     const learnerAReadingHistoryUrl = page.url();
     const learnerAReadingAttemptId = learnerAReadingHistoryUrl.split("/").pop()!;
 
-    // 6. Listening (mobile width 375x812): part switch + Stop/Play + Part 3 gap variant + Legacy Dictation visible.
+    // 6. Listening (mobile width 375x812): digital or legacy flow + Legacy Dictation visible.
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto(`/learn/courses/${courseSlug}/LISTENING`);
     await expect(page.getByText("Legacy Dictation Exercise")).toBeVisible();
     await expect(page.getByText(listeningTitle)).toBeVisible();
 
     await page.goto(`/learn/exercises/${listeningId}`);
-    await page.getByLabel(/Untimed practice/).check();
-    await page.getByRole("button", { name: "Start test" }).click();
-    await page.getByRole("button", { name: "Play" }).click();
-    await page.getByRole("button", { name: "Stop" }).click();
-    await page.getByRole("button", { name: /Part 3: Questions 14–19/ }).click();
-    await page.getByLabel(/Maximum number of players/).fill("six");
-    await page.getByRole("button", { name: "Submit test" }).first().click();
-    await expect(page.getByText("1 / 25")).toBeVisible();
+    if (isDigitalListeningEnabled(listeningSlug)) {
+      await page.getByRole("button", { name: "Play" }).click();
+      await page.getByRole("button", { name: /^Part 3/ }).click();
+      await page.getByTestId("gap-input-18").fill("six");
+      await expect(page.getByTestId("gap-input-18")).toHaveValue("six");
+      await expect(page.getByRole("heading", { name: "The recording has ended" })).toBeVisible({
+        timeout: 35_000,
+      });
+      await page.getByRole("button", { name: "Submit test" }).click();
+      await expect(page.getByTestId("paper-total-score")).toContainText("1 / 25");
+    } else {
+      await page.getByLabel(/Untimed practice/).check();
+      await page.getByRole("button", { name: "Start test" }).click();
+      await page.getByRole("button", { name: "Play" }).click();
+      await page.getByRole("button", { name: "Stop" }).click();
+      await page.getByRole("button", { name: /Part 3: Questions 14–19/ }).click();
+      await page.getByLabel(/Maximum number of players/).fill("six");
+      await page.getByRole("button", { name: "Submit test" }).first().click();
+      await expect(page.getByText("1 / 25")).toBeVisible();
+    }
 
     // Check /history lists both Legacy Dictation attempt and new attempts.
     await page.goto("/history");

@@ -686,9 +686,17 @@ test.describe("B1 Reading six-part experience end-to-end", () => {
       await expect(page.getByText(/Answers saved/)).toBeVisible();
       const { data: attempt, error } = await attempts().single();
       expect(error).toBeNull();
-      // Shorten only this fixture's deadline, then let the actual countdown elapse.
+      // Shorten only this fixture's deadline relative to the database clock so local host skew cannot delay expiry.
+      const { data: savedRow } = await db
+        .from("attempt_answers")
+        .select("answered_at")
+        .eq("attempt_id", attempt!.id)
+        .order("answered_at", { ascending: false })
+        .limit(1)
+        .single();
+      const dbNowMs = savedRow?.answered_at ? Date.parse(savedRow.answered_at) : Date.now();
       const update = await db.from("attempts").update({
-        expires_at: new Date(Date.now() + 4000).toISOString(),
+        expires_at: new Date(dbNowMs + 4000).toISOString(),
       }).eq("id", attempt!.id);
       expect(update.error).toBeNull();
       let releaseSnapshot!: () => void;
@@ -709,7 +717,7 @@ test.describe("B1 Reading six-part experience end-to-end", () => {
       } finally {
         releaseSnapshot();
       }
-      await expect(page.getByText(/31 unanswered questions/)).toBeVisible();
+      await expect(page.getByText(/31 unanswered questions/)).toBeVisible({ timeout: 10_000 });
       await expect(button(page, "Submit test")).toBeEnabled();
       await page.reload();
       await expect(button(page, "Submit test")).toBeVisible();

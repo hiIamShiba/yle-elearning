@@ -2,7 +2,32 @@
 
 **Goal** — Deliver the [four sample layouts and Play overlay](interface-reference.md) for all four B1 Listening papers. Follow the [digital test lifecycle](../digital-test-lifecycle.md). One Play action starts continuous audio. Navigation is independent, interruptions recover from automatic checkpoints, and only the end of the full recording locks the answers and opens confirmation.
 
-**Delivery order** — Start L1 and L2 together. Prove L3–L4 with four short test tracks before integrating the L5 question views. L6 handles the cutoff and submission. Complete L7 before enabling the new flow. Listening has its own release decision. Share the frame, navigation, confirmation and score components described in [Reading step R2](../reading-exercises/digital-implementation-plan.md). Keep playback and Reading timing independent.
+**Delivery order** — Start L1 and L2 together. Prove L3–L4 with four short test tracks before integrating the L5 question views. L6 handles the cutoff and submission. Complete L7 before enabling the new flow. Listening has its own release decision. Share the frame, navigation, confirmation and score components described in [Reading step R2](../reading-exercises/digital-implementation-plan.md) (`src/features/exercises/test-runner/paper-navigation.ts`, `PaperConfirmation.tsx` and `PaperResult.tsx`). Keep playback and Reading timing independent.
+
+## Confirmed Implementation Decisions
+
+These decisions settle the open Listening choices in the shared lifecycle, interface reference and implementation stages below. They apply to new digital Listening attempts only.
+
+| Interaction | Decision |
+| --- | --- |
+| Checkpoint cadence | Persist playback checkpoints every 5 seconds while playing (coalesced; never on every `timeupdate` tick), plus immediate durable updates on Play start, track transitions, question navigation, bookmark changes, loss of visibility (`hidden`), interruption/stall and final audio end. |
+| Sustained stall editing | Keep answers editable with a save warning while buffered audio continues offline. During a sustained playback stall, suspend answer editing and show a recoverable stall state with a retry action (never opening confirmation). Resume editing once playback recovers. |
+| Navigation states & part selection | Mirror digital Reading — teal `#007E86` / `#D9F1F2` for the current question, and distinct accessible colors plus non-color indicators and labels for answered, unanswered and bookmarked states (independent and composable). Clicking a part returns to the last question visited in that part, or its first question on the first visit; clicking a question number jumps directly there. Navigation never alters audio, and audio never changes the visible question. |
+| Server-side timing, lock & progress guards | Digital Listening attempts set `durationMinutes = null` and `expires_at = null`, disabling the 30-minute deadline. The server rejects direct early finalization before lock and rejects post-lock answer writes or replacement finalization payloads. The lock transaction validates the final track identity against the paper's ordered media sequence and checks plausible progress bounds (acknowledging that playback reports are client evidence). |
+| Part-score receipts | Store a server-computed per-part score summary (`7 / 6 / 6 / 6`, total `25`) in the submission receipt mapped by item ID in the same paper revision, while preserving backward compatibility for legacy receipts and existing history and review-release checks. |
+| Rollout & manual audio audit gate | Gate new digital Listening starts behind a server-checked slug allowlist (`DIGITAL_LISTENING_SLUGS`) so each paper is enabled only after its four tracks pass human listening audit. Rollback disables new digital starts while keeping checkpoint resume, locked confirmation and receipts working for attempts already underway. |
+
+## Definition of Done
+
+Each stage includes passing tests for its acceptance checks. Release all four papers only when the following evidence is recorded.
+
+- [ ] **Content, media audit & entry** — All 100 items, 84 pictures and 16 recordings map completely across the four papers. Missing required audio blocks Play. The legacy two-part fixture and prior practice attempts keep the generic runner. Each paper has a signed-off human listening audit across joins and endings before its slug is enabled.
+- [ ] **Continuous playback & checkpoints** — One Play gesture starts a four-track sequence with speaker volume control only and no pause, seek, replay, speed or track controls. Navigation never alters audio. Checkpoints persist on the 5-second cadence plus immediate events, with a single active tab owner and stale-tab/duplicate-start rejection.
+- [ ] **Recovery & resilience** — Mid-track reload, reconnect after offline edits or stalls, expired URL renewal / simulated 403 recovery, locked-attempt resume and offline final-end lock retry all recover without restarting or grading early.
+- [ ] **Four question layouts (L5)** — Desktop layouts match `1920 × 1080` and the Play overlay matches `1919 × 910`. Late Part 1 image URL renewal works. Part 2 respects authored breaks. Part 3 renders inline numbered gaps with the centered number never stored, preserving Paper 3's non-gap line and Papers 1–2 website/email fragments. Part 4 scrolls targets into view clear of the footer and arrows. Both early finish controls show the wait notice.
+- [ ] **Atomic cutoff, lock & submission (L6)** — Final track end synchronously captures the latest response snapshot including pending edits and cleared fields, disables editing immediately, commits the lock idempotently in one transaction, rejects early/post-lock mutations, displays omissions only when unanswered > 0, and grades once on explicit **Submit test** with part scores (`7/6/6/6`) and total out of `25`.
+- [ ] **Access, RLS & compatibility** — Checkpoint reads are owner-only and writes are server-managed, enforcing ownership, enrollment, assignment scope, revision and media bounds. Answer keys remain private before grading. RLS is tested as `anon` and `authenticated`. Saves past minute 30 succeed while playing. Generic timed tests and Reading retain their behavior.
+- [ ] **Automated evidence, accessibility & rollout** — Verify desktop, `375 px`, `320 px`, `200%` zoom, keyboard, touch, visible focus and screen-reader notices. Pass `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`, `pnpm test:integration` and `pnpm test:e2e` on Node 22 and pnpm 12.6.0 with an isolated configured project and `E2E_AUTH=1`. Record collected, passed and skipped counts. Pilot one verified paper and verify rollback before expanding to all four.
 
 ## L1 · Audit the recordings and question model
 
@@ -80,6 +105,8 @@ Build a proposed `ListeningPaperWorkspace.tsx` under [listening](../../src/featu
 | 4 · Q20–25 | Render the interview introduction once above six three-choice groups. Scroll a numbered target into view with sufficient space above footer and arrows. | Reach Q25 by keyboard, verify early finish is blocked, return to Q20 and preserve both selections. |
 
 Use the same response counts, focus rules and independent bookmark styling as Reading. Previous is disabled at Q1. Test Q7/8, Q13/14 and Q19/20 in both directions. The player remains mounted throughout.
+
+**Exit check** — Traverse Q7↔Q8, Q13↔Q14 and Q19↔Q20 in both directions without interrupting audio or changing the active track. Verify all 24 Part 3 fields never persist their centered gap number, test late Part 1 image URL renewal, and verify Part 4 Q25 scrolls clear of the footer and arrows on desktop, `375 px` and `320 px`.
 
 ## L6 · Lock the last answer, then submit
 

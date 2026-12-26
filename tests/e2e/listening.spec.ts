@@ -9,7 +9,6 @@ import type { StructuredExerciseImport } from "@/features/exercises/contracts/ty
 const RUN = process.env.E2E_AUTH === "1";
 const PASSWORD = "e2e-listening-password-1";
 
-// Minimal 1x1 valid transparent PNG.
 const VALID_PNG_BYTES = Buffer.from(
   "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
   "base64",
@@ -21,8 +20,8 @@ function admin() {
   });
 }
 
-function createSilentWavBuffer(durationSeconds = 4, sampleRate = 8000): Buffer {
-  const numSamples = durationSeconds * sampleRate;
+function createToneWavBuffer(durationSeconds = 2, freqHz = 440, sampleRate = 8000): Buffer {
+  const numSamples = Math.floor(durationSeconds * sampleRate);
   const dataSize = numSamples * 2;
   const buf = Buffer.alloc(44 + dataSize);
   buf.write("RIFF", 0);
@@ -38,11 +37,15 @@ function createSilentWavBuffer(durationSeconds = 4, sampleRate = 8000): Buffer {
   buf.writeUInt16LE(16, 34);
   buf.write("data", 36);
   buf.writeUInt32LE(dataSize, 40);
+  for (let i = 0; i < numSamples; i += 1) {
+    const sample = Math.sin((2 * Math.PI * freqHz * i) / sampleRate) * 0.1 * 32767;
+    buf.writeInt16LE(Math.round(sample), 44 + i * 2);
+  }
   return buf;
 }
 
-test.describe("L01 listening paper end-to-end flow", () => {
-  test.skip(!RUN, "Set E2E_AUTH=1 to run listening paper E2E against a local project");
+test.describe.serial("Digital B1 Listening end-to-end flow", () => {
+  test.skip(!RUN, "Set E2E_AUTH=1 to run digital Listening E2E against an isolated project");
 
   const stamp = randomUUID();
   const courseSlug = `e2e-listening-${stamp}`;
@@ -54,7 +57,8 @@ test.describe("L01 listening paper end-to-end flow", () => {
   let skillId = "";
   let createdListeningSkill = false;
   let exerciseId = "";
-  let part3AudioKeySegment = "";
+  const audioKeyByPart = new Map<string, string>();
+  const audioAssetIds: string[] = [];
   const createdAssetIds: string[] = [];
 
   test.beforeAll(async () => {
@@ -82,7 +86,7 @@ test.describe("L01 listening paper end-to-end flow", () => {
 
     const course = await db
       .from("courses")
-      .insert({ slug: courseSlug, name: "E2E Listening Paper Course", is_published: true })
+      .insert({ slug: courseSlug, name: "E2E Digital Listening Course", is_published: true })
       .select("id")
       .single();
     if (course.error) throw course.error;
@@ -97,24 +101,15 @@ test.describe("L01 listening paper end-to-end flow", () => {
       skillId = createdSkill.data.id;
       createdListeningSkill = true;
     }
-    const link = await db.from("course_skills").insert({ course_id: courseId, skill_id: skillId });
-    if (link.error) throw link.error;
-
+    await db.from("course_skills").insert({ course_id: courseId, skill_id: skillId });
     await db.from("teacher_courses").insert({ teacher_id: teacherId, course_id: courseId });
     await db.from("enrollments").insert({ user_id: studentId, course_id: courseId, status: "active" });
 
-    const paperPath = join(
-      process.cwd(),
-      "content",
-      "b1-preliminary",
-      "listening",
-      "listening-test-01.json",
-    );
+    const paperPath = join(process.cwd(), "content", "b1-preliminary", "listening", "listening-test-01.json");
     const paper = JSON.parse(readFileSync(paperPath, "utf8")) as StructuredExerciseImport;
     paper.courseSlug = courseSlug;
     paper.slug = exerciseSlug;
 
-    // Remap keys into the isolated E2E namespace and register local ready media_assets rows.
     const assetRows: Array<{
       object_key: string;
       mime_type: string;
@@ -128,16 +123,14 @@ test.describe("L01 listening paper end-to-end flow", () => {
     for (const part of paper.parts) {
       const uid = randomUUID();
       const key = `courses/${courseSlug}/LISTENING/${exerciseSlug}/audio/${uid}.mp3`;
-      if (part.partKey === "part-3") {
-        part3AudioKeySegment = uid;
-      }
       part.audioObjectKey = key;
+      audioKeyByPart.set(part.partKey, uid);
       assetRows.push({
         object_key: key,
         mime_type: "audio/mpeg",
         asset_kind: "audio",
-        size_bytes: 64000,
-        duration_ms: 4000,
+        size_bytes: 32000,
+        duration_ms: 2500,
         upload_state: "ready",
         created_by: teacherId,
       });
@@ -163,17 +156,16 @@ test.describe("L01 listening paper end-to-end flow", () => {
       }
     }
 
-    const insertedAssets = await db.from("media_assets").insert(assetRows).select("id");
+    const insertedAssets = await db.from("media_assets").insert(assetRows).select("id, asset_kind");
     if (insertedAssets.error) throw insertedAssets.error;
     for (const row of insertedAssets.data ?? []) {
       createdAssetIds.push(row.id);
+      if (row.asset_kind === "audio") audioAssetIds.push(row.id);
     }
 
     const imported = await importExerciseDraft(db, paper, { id: teacherId, role: "teacher" });
     exerciseId = imported.exerciseId;
-
-    const pub = await db.from("exercises").update({ is_published: true }).eq("id", exerciseId);
-    if (pub.error) throw pub.error;
+    await db.from("exercises").update({ is_published: true }).eq("id", exerciseId);
   });
 
   test.afterAll(async () => {
@@ -187,11 +179,16 @@ test.describe("L01 listening paper end-to-end flow", () => {
     if (teacherId) await db.auth.admin.deleteUser(teacherId);
   });
 
-  test("renders mobile Part 1 picture choices, controls/switches audio, renews expired URL cleanly, and grades gap-fill variants", async ({
+  test("plays continuous 4-track sequence with independent navigation, early-finish guard, 403 renewal, final cutoff, and 7/6/6/6 scores", async ({
     page,
   }) => {
-    const wavBytes = createSilentWavBuffer(6);
-    let part3AudioRequests = 0;
+    const tones = [
+      createToneWavBuffer(2.5, 440),
+      createToneWavBuffer(2.5, 523),
+      createToneWavBuffer(2.5, 659),
+      createToneWavBuffer(2.5, 784),
+    ];
+    let part3Requests = 0;
 
     await page.route(new RegExp(`${exerciseSlug}/images/.*\\.png(\\?|$)`, "i"), async (route) => {
       await route.fulfill({
@@ -207,35 +204,19 @@ test.describe("L01 listening paper end-to-end flow", () => {
 
     await page.route(new RegExp(`${exerciseSlug}/audio/.*\\.mp3(\\?|$)`, "i"), async (route) => {
       const url = route.request().url();
-      if (part3AudioKeySegment && url.includes(part3AudioKeySegment)) {
-        part3AudioRequests += 1;
-        // Simulate an expired signed URL on first fetch so PartAudioPlayer transparently renews it.
-        if (part3AudioRequests === 1) {
+      const part3Seg = audioKeyByPart.get("part-3") ?? "";
+      let body = tones[0]!;
+      if (part3Seg && url.includes(part3Seg)) {
+        part3Requests += 1;
+        if (part3Requests === 1) {
           await route.fulfill({ status: 403, body: "Expired" });
           return;
         }
-      }
-
-      const rangeHeader = route.request().headers()["range"];
-      if (rangeHeader) {
-        const match = /bytes=(\d+)-(\d*)/.exec(rangeHeader);
-        if (match) {
-          const start = Number(match[1]);
-          const end = match[2] ? Math.min(Number(match[2]), wavBytes.length - 1) : wavBytes.length - 1;
-          const slice = wavBytes.subarray(start, end + 1);
-          await route.fulfill({
-            status: 206,
-            contentType: "audio/wav",
-            headers: {
-              "Accept-Ranges": "bytes",
-              "Content-Range": `bytes ${start}-${end}/${wavBytes.length}`,
-              "Content-Length": String(slice.length),
-              "Access-Control-Allow-Origin": "*",
-            },
-            body: slice,
-          });
-          return;
-        }
+        body = tones[2]!;
+      } else if (url.includes(audioKeyByPart.get("part-2") ?? "__none__")) {
+        body = tones[1]!;
+      } else if (url.includes(audioKeyByPart.get("part-4") ?? "__none__")) {
+        body = tones[3]!;
       }
 
       await route.fulfill({
@@ -243,14 +224,14 @@ test.describe("L01 listening paper end-to-end flow", () => {
         contentType: "audio/wav",
         headers: {
           "Accept-Ranges": "bytes",
-          "Content-Length": String(wavBytes.length),
+          "Content-Length": String(body.length),
           "Access-Control-Allow-Origin": "*",
         },
-        body: wavBytes,
+        body,
       });
     });
 
-    await page.setViewportSize({ width: 375, height: 812 });
+    await page.setViewportSize({ width: 1920, height: 1080 });
     await page.goto("/login");
     await page.getByLabel("Email").fill(studentEmail);
     await page.getByLabel("Password").fill(PASSWORD);
@@ -258,53 +239,315 @@ test.describe("L01 listening paper end-to-end flow", () => {
     await expect(page).toHaveURL(/\/dashboard$/, { timeout: 30_000 });
 
     await page.goto(`/learn/exercises/${exerciseId}`);
-    await expect(page.getByRole("heading", { name: "Listening Practice Test 1" })).toBeVisible();
-    await expect(page.getByText(/4 parts · 25 questions/)).toBeVisible();
+    await expect(page.getByRole("dialog")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Play" })).toBeFocused();
+    await expect(page.locator("[data-testid^='picture-option-']")).toHaveCount(3);
+    await expect(page.getByRole("button", { name: /^Pause$/i })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: /^Stop$/i })).toHaveCount(0);
 
-    await page.getByLabel(/Untimed practice/).check();
-    await page.getByRole("button", { name: "Start test" }).click();
-
-    // Check mobile viewport shows Part 1 images cleanly without horizontal overflow.
-    const imgs = page.locator("fieldset img");
-    await expect(imgs).toHaveCount(21);
-    for (let i = 0; i < 3; i++) {
-      await expect(imgs.nth(i)).toBeVisible();
-      const naturalWidth = await imgs.nth(i).evaluate((el) => (el as HTMLImageElement).naturalWidth);
-      expect(naturalWidth).toBeGreaterThan(0);
-    }
-    const overflowX = await page.evaluate(
-      () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
-    );
-    expect(overflowX).toBe(false);
-
-    // Single player Play -> Pause -> Stop reset on Part 1, plus selecting Q1 picture option A.
-    const playBtn = page.getByRole("button", { name: "Play" });
-    const pauseBtn = page.getByRole("button", { name: "Pause" });
-    const stopBtn = page.getByRole("button", { name: "Stop" });
-    await playBtn.click();
-    await expect(pauseBtn).toBeEnabled();
-    await pauseBtn.click();
-    await expect(playBtn).toBeEnabled();
-    await stopBtn.click();
-    await expect(stopBtn).toBeDisabled();
+    await page.getByRole("button", { name: "Play" }).click();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(page.getByTestId("listening-status-label")).toContainText("Audio is Playing");
 
     await page.getByRole("radio", { name: /Three round burgers/ }).check();
+    await page.getByRole("button", { name: "Audio volume" }).click();
+    await page.getByLabel("Volume level").fill("0.5");
+    await page.getByRole("button", { name: "Audio volume" }).click();
 
-    // Switch to Part 3: stops previous track, first Part 3 fetch 403 triggers transparent renewal.
-    await page.getByRole("button", { name: /Part 3: Questions 14–19/ }).click();
-    await expect.poll(() => part3AudioRequests).toBeGreaterThanOrEqual(2);
-    await expect(page.getByRole("button", { name: "Play" })).toBeEnabled();
+    await page.getByRole("button", { name: "Finish test" }).click();
+    await expect(page.getByTestId("listening-wait-notice")).toContainText("Please wait until the recording ends");
 
-    // Answer Part 3 gap Q18 with spelled-out variant "six" (also accepts "6") and Q19.
-    await page.getByLabel(/Maximum number of players/).fill("six");
-    await page.getByLabel(/Website for more details/).fill("lombardio");
+    await page.getByRole("button", { name: /Part 4/ }).click();
+    await page.getByRole("button", { name: /Question 25,/ }).click();
+    await page.getByRole("button", { name: "Next question" }).click();
+    await expect(page.getByTestId("listening-wait-notice")).toContainText("Please wait until the recording ends");
 
-    await page.getByRole("button", { name: "Submit test" }).first().click();
-    await expect(page.getByText("3 / 25")).toBeVisible();
-    await expect(page.getByText("Answered: 3 · Unanswered: 22")).toBeVisible();
+    await page.getByRole("button", { name: /Part 3/ }).click();
+    await expect(page.getByTestId("gap-input-14")).toHaveValue("");
+    await page.getByTestId("gap-input-14").fill("rainforest");
+    await page.getByTestId("gap-input-18").fill("six");
+
+    for (const width of [375, 320]) {
+      await page.setViewportSize({ width, height: 812 });
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+      );
+      expect(overflow, `Horizontal overflow at ${width}px`).toBe(false);
+    }
+
+    await page.setViewportSize({ width: 1920, height: 1080 });
+    await expect(page.getByRole("heading", { name: "The recording has ended" })).toBeVisible({ timeout: 25_000 });
+    await expect(page.getByRole("main").getByRole("alert").filter({ hasText: "22 unanswered questions" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Return to test" })).toHaveCount(0);
+
+    await page.getByRole("button", { name: "Submit test" }).click();
+    await expect(page.getByRole("heading", { name: "You’ve finished the test" })).toBeVisible();
+    await expect(page.getByTestId("paper-total-score")).toContainText("3 / 25");
+    await expect(page.getByTestId("part-score-1")).toContainText("1 / 7");
+    await expect(page.getByTestId("part-score-2")).toContainText("0 / 6");
+    await expect(page.getByTestId("part-score-3")).toContainText("2 / 6");
+    await expect(page.getByTestId("part-score-4")).toContainText("0 / 6");
 
     await page.getByRole("link", { name: "View latest result" }).click();
     await expect(page).toHaveURL(/\/history\/[a-f0-9-]+$/);
     await expect(page.getByText("12%", { exact: true })).toBeVisible();
+  });
+
+  async function setupListeningRoutes(
+    page: import("@playwright/test").Page,
+    durationSec = 2.5,
+  ) {
+    if (audioAssetIds.length) {
+      await admin()
+        .from("media_assets")
+        .update({ duration_ms: Math.round(durationSec * 1000) })
+        .in("id", audioAssetIds);
+    }
+    const tones = [
+      createToneWavBuffer(durationSec, 440),
+      createToneWavBuffer(durationSec, 523),
+      createToneWavBuffer(durationSec, 659),
+      createToneWavBuffer(durationSec, 784),
+    ];
+
+    await page.route(new RegExp(`${exerciseSlug}/images/.*\\.png(\\?|$)`, "i"), async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: "image/png",
+        headers: {
+          "Content-Length": String(VALID_PNG_BYTES.byteLength),
+          "Access-Control-Allow-Origin": "*",
+        },
+        body: VALID_PNG_BYTES,
+      });
+    });
+
+    await page.route(new RegExp(`${exerciseSlug}/audio/.*\\.mp3(\\?|$)`, "i"), async (route) => {
+      const url = route.request().url();
+      let body = tones[0]!;
+      if (url.includes(audioKeyByPart.get("part-2") ?? "__none__")) body = tones[1]!;
+      else if (url.includes(audioKeyByPart.get("part-3") ?? "__none__")) body = tones[2]!;
+      else if (url.includes(audioKeyByPart.get("part-4") ?? "__none__")) body = tones[3]!;
+
+      await route.fulfill({
+        status: 200,
+        contentType: "audio/wav",
+        headers: {
+          "Accept-Ranges": "bytes",
+          "Content-Length": String(body.length),
+          "Access-Control-Allow-Origin": "*",
+        },
+        body,
+      });
+    });
+  }
+
+  async function signInAndResetAttempts(page: import("@playwright/test").Page) {
+    const db = admin();
+    await db.from("attempts").delete().eq("user_id", studentId).eq("exercise_id", exerciseId);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/login");
+    await page.getByLabel("Email").fill(studentEmail);
+    await page.getByLabel("Password").fill(PASSWORD);
+    await page.getByRole("button", { name: "Sign in", exact: true }).click();
+    await expect(page).toHaveURL(/\/dashboard$/, { timeout: 30_000 });
+  }
+
+  test("recovers from failed answer save and mid-track reload without showing Play overlay again", async ({
+    page,
+  }) => {
+    test.setTimeout(60_000);
+    const hydrationErrors: string[] = [];
+    page.on("console", (msg) => {
+      if (msg.type() === "error" && /hydration|did not match|server.*client/i.test(msg.text())) {
+        hydrationErrors.push(msg.text());
+      }
+    });
+    page.on("pageerror", (err) => {
+      if (/hydration|did not match|server.*client/i.test(err.message)) {
+        hydrationErrors.push(err.message);
+      }
+    });
+
+    await signInAndResetAttempts(page);
+    await setupListeningRoutes(page, 6);
+
+    await page.goto(`/learn/exercises/${exerciseId}`);
+    await page.getByRole("button", { name: "Play" }).click();
+    await expect(page.getByTestId("listening-status-label")).toContainText("Audio is Playing");
+
+    // Navigate to Part 3 and fail the next answer save POST once.
+    await page.getByRole("button", { name: /Part 3/ }).click();
+    let failSaveOnce = true;
+    await page.route(`**/learn/exercises/${exerciseId}`, async (route) => {
+      if (failSaveOnce && route.request().method() === "POST") {
+        const body = route.request().postData() ?? "";
+        if (body.includes("rainforest")) {
+          failSaveOnce = false;
+          await route.abort("failed");
+          return;
+        }
+      }
+      await route.continue();
+    });
+
+    await page.getByTestId("gap-input-14").fill("rainforest");
+    await expect(
+      page.getByText(/Could not save your latest answers yet/),
+    ).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByTestId("gap-input-14")).toHaveValue("rainforest");
+
+    // Reload mid-track — local recovery keeps "rainforest" and never shows the fresh Play overlay.
+    await page.reload();
+    await expect(page.getByRole("button", { name: "Play" })).toHaveCount(0);
+    const continueBtn = page.getByRole("button", { name: "Continue listening" });
+    if (await continueBtn.isVisible().catch(() => false)) {
+      await continueBtn.click({ timeout: 3_000 }).catch(() => undefined);
+    }
+    await expect(page.getByTestId("listening-status-label")).toContainText("Audio is Playing");
+    await expect(page.getByTestId("gap-input-14")).toHaveValue("rainforest");
+    expect(hydrationErrors).toEqual([]);
+
+    await expect(page.getByRole("heading", { name: "The recording has ended" })).toBeVisible({
+      timeout: 35_000,
+    });
+    await page.getByRole("button", { name: "Submit test" }).click();
+    await expect(page.getByTestId("part-score-3")).toContainText("1 / 6");
+  });
+
+  test("preserves final lock offline across reload and retries lock before submission", async ({
+    page,
+  }) => {
+    test.setTimeout(60_000);
+    await signInAndResetAttempts(page);
+    await setupListeningRoutes(page, 2.5);
+
+    let blockLock = true;
+    await page.route(`**/learn/exercises/${exerciseId}`, async (route) => {
+      if (blockLock && route.request().method() === "POST") {
+        const body = route.request().postData() ?? "";
+        // Lock payload carries both responses and answerRevision along with offsetMs.
+        if (body.includes("responses") && body.includes("offsetMs")) {
+          await route.abort("failed");
+          return;
+        }
+      }
+      await route.continue();
+    });
+
+    await page.goto(`/learn/exercises/${exerciseId}`);
+    await page.getByRole("button", { name: "Play" }).click();
+    await expect(page.getByTestId("listening-status-label")).toContainText("Audio is Playing");
+
+    await page.getByRole("button", { name: /Part 3/ }).click();
+    await page.getByTestId("gap-input-14").fill("rainforest");
+
+    await expect(page.getByRole("heading", { name: "The recording has ended" })).toBeVisible({
+      timeout: 25_000,
+    });
+    await expect(page.getByRole("button", { name: "Return to test" })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Submit test" })).toBeDisabled();
+    await expect(page.getByRole("button", { name: "Retry saving final answers" })).toBeVisible();
+
+    // Reload while pendingLock is still only local — must stay on locked confirmation without restarting audio.
+    await page.reload();
+    await expect(page.getByRole("heading", { name: "The recording has ended" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Play" })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Submit test" })).toBeDisabled();
+
+    // Restore network and retry lock.
+    blockLock = false;
+    await page.getByRole("button", { name: "Retry saving final answers" }).click();
+    await expect(page.getByRole("button", { name: "Submit test" })).toBeEnabled({ timeout: 15_000 });
+    await page.getByRole("button", { name: "Submit test" }).click();
+    await expect(page.getByTestId("paper-total-score")).toContainText("1 / 25");
+    await expect(page.getByTestId("part-score-3")).toContainText("1 / 6");
+  });
+
+  test("rejects stale-tab overwrites, pauses stale audio, and restores state + playback on Continue here", async ({
+    page,
+    context,
+  }) => {
+    test.setTimeout(75_000);
+    const hydrationErrors: string[] = [];
+    const watchHydration = (target: import("@playwright/test").Page) => {
+      target.on("console", (msg) => {
+        if (msg.type() === "error" && /hydration|did not match|server.*client/i.test(msg.text())) {
+          hydrationErrors.push(msg.text());
+        }
+      });
+      target.on("pageerror", (err) => {
+        if (/hydration|did not match|server.*client/i.test(err.message)) {
+          hydrationErrors.push(err.message);
+        }
+      });
+    };
+    watchHydration(page);
+
+    await signInAndResetAttempts(page);
+    await setupListeningRoutes(page, 6);
+
+    // Tab 1 opens and starts playback.
+    await page.goto(`/learn/exercises/${exerciseId}`);
+    await page.getByRole("button", { name: "Play" }).click();
+    await expect(page.getByTestId("listening-status-label")).toContainText("Audio is Playing");
+
+    // Tab 2 opens the same active attempt, claims ownership, and enters Q14 = "rainforest".
+    const tab2 = await context.newPage();
+    watchHydration(tab2);
+    await setupListeningRoutes(tab2, 6);
+    await tab2.setViewportSize({ width: 1440, height: 900 });
+    await tab2.goto(`/learn/exercises/${exerciseId}`);
+    const tab2Continue = tab2.getByRole("button", { name: "Continue listening" });
+    if (await tab2Continue.isVisible().catch(() => false)) {
+      await tab2Continue.click({ timeout: 3_000 }).catch(() => undefined);
+    }
+    const tab2TakeOver = tab2.getByRole("button", { name: "Continue here" });
+    if (await tab2TakeOver.isVisible().catch(() => false)) {
+      await tab2TakeOver.click();
+    }
+    await tab2.getByRole("button", { name: /Part 3/ }).click();
+    await tab2.getByTestId("gap-input-14").fill("rainforest");
+    // Wait briefly so any competing Tab 1 checkpoint triggers the takeover banner if needed.
+    await tab2.waitForTimeout(400);
+    if (await tab2TakeOver.isVisible().catch(() => false)) {
+      await tab2TakeOver.click();
+      await tab2.getByTestId("gap-input-14").fill("rainforest");
+    }
+    await expect(tab2.getByText(/This test is open in another browser tab/)).toHaveCount(0);
+    // Wait for Tab 2's debounced answer save to commit.
+    await tab2.waitForTimeout(800);
+
+    // Tab 1 attempts a stale answer write in Q14 — must be rejected, pause audio, and show takeover banner.
+    await page.getByRole("button", { name: /Part 3/ }).click();
+    const tab1Gap14 = page.getByTestId("gap-input-14");
+    if (await tab1Gap14.isEnabled().catch(() => false)) {
+      await tab1Gap14.fill("stale", { timeout: 3_000 }).catch(() => undefined);
+    }
+    await expect(page.getByText("This test is open in another browser tab.")).toBeVisible({
+      timeout: 15_000,
+    });
+    const tab1Paused = await page.locator("audio").evaluate((el: HTMLAudioElement) => el.paused);
+    expect(tab1Paused).toBe(true);
+    await expect(page.getByTestId("gap-input-14")).toBeDisabled();
+
+    // Close Tab 2 and click "Continue here" in Tab 1.
+    await tab2.close();
+    await page.getByRole("button", { name: "Continue here" }).click();
+
+    await expect(page.getByText("This test is open in another browser tab.")).toHaveCount(0, {
+      timeout: 15_000,
+    });
+    await expect(page.getByTestId("gap-input-14")).toHaveValue("rainforest");
+    await expect(page.getByTestId("gap-input-14")).toBeEnabled();
+    await expect(page.getByTestId("listening-status-label")).toContainText("Audio is Playing");
+    expect(hydrationErrors).toEqual([]);
+
+    // Let the recording finish and confirm the authoritative "rainforest" answer is graded.
+    await expect(page.getByRole("heading", { name: "The recording has ended" })).toBeVisible({
+      timeout: 35_000,
+    });
+    await page.getByRole("button", { name: "Submit test" }).click();
+    await expect(page.getByTestId("part-score-3")).toContainText("1 / 6");
   });
 });

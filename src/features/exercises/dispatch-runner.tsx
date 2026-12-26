@@ -15,6 +15,10 @@ import {
   loadStructuredExercise,
   loadVocabWorkspaceMeta,
 } from "@/features/exercises/structured/loader";
+import { DigitalListeningRunner } from "@/features/exercises/listening/DigitalListeningRunner";
+import { buildListeningPaperModel } from "@/features/exercises/listening/presentation";
+import { isDigitalListeningEnabled } from "@/features/exercises/listening/rollout";
+import { selectListeningRunnerBranch } from "@/features/exercises/listening/runner-routing";
 import { loadActiveTimedAttempt } from "@/features/exercises/test-runner/lifecycle";
 import { TimedTestRunner } from "@/features/exercises/test-runner/TimedTestRunner";
 import { VocabDeckWorkspace, type VocabMode } from "@/features/exercises/vocab/VocabDeckWorkspace";
@@ -160,6 +164,48 @@ export async function renderExerciseRunner(args: {
       exerciseId: exercise.id,
       assignmentId: args.assignmentId ?? null,
     });
+    if (exercise.exercise_type === "listening_test") {
+      const route = selectListeningRunnerBranch({
+        initialState,
+        enabled: isDigitalListeningEnabled(payload.slug),
+        built: buildListeningPaperModel(payload),
+      });
+
+      if (route.kind === "missing_audio") {
+        return (
+          <section className="mx-auto my-8 max-w-xl space-y-3 rounded-lg border border-destructive/40 bg-card p-6">
+            <h1 className="text-xl font-bold">{payload.title}</h1>
+            <p role="alert" className="text-sm text-destructive">
+              {route.message}
+            </p>
+          </section>
+        );
+      }
+
+      if (route.kind === "digital") {
+        return (
+          <DigitalListeningRunner
+            userId={args.userId}
+            learnerLabel={await loadLearnerName()}
+            paperRevision={exercise.content_revision}
+            model={route.model}
+            initialAttempt={route.initialAttempt}
+            assignmentId={args.assignmentId ?? null}
+          />
+        );
+      }
+
+      return (
+        <TimedTestRunner
+          paperRevision={exercise.content_revision}
+          payload={payload}
+          initialState={initialState}
+          assignmentId={args.assignmentId ?? null}
+          previousReviewAttemptId={previousReviewAttemptId}
+        />
+      );
+    }
+
     const { layout, startMode } = resolveReadingRollout(payload);
     const digitalStart = startMode === "digital";
     const digitalResume = initialState.status === "active" && initialState.attempt.digitalReading;

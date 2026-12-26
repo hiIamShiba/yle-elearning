@@ -17,7 +17,7 @@ import { importToPayload } from "@/features/exercises/reading/__tests__/reading-
 import { buildReadingPaperModel, isItemAnswered } from "@/features/exercises/reading/presentation";
 import { groupReadingScores } from "@/features/exercises/reading/score-grouping";
 import { saveReadingViewState } from "@/features/exercises/reading/view-state";
-import { paperNavigation } from "@/features/exercises/test-runner/paper-navigation";
+import { buildPaperNavigation } from "@/features/exercises/test-runner/paper-navigation";
 import type { FinalizedTimedTestResult, SavedTestResponse } from "@/features/exercises/test-runner/types";
 
 function loadR01Model() {
@@ -109,16 +109,16 @@ describe("digital Reading workspace", () => {
       lastByPart: { "part-2": "item-9" },
       bookmarks: ["item-5", "item-27"],
     };
-    const navigation = paperNavigation(model.parts, view, responses, isItemAnswered);
+    const navigation = buildPaperNavigation(model.parts, view.currentId, view.lastByPart, view.bookmarks, responses, isItemAnswered);
     expect(navigation.current).toMatchObject({ current: true, answered: true, bookmarked: true });
     expect(navigation.sections[5]!.questions[0]).toMatchObject({ answered: false, bookmarked: true });
     expect(navigation.sections[1]!.target.questionNumber).toBe(9);
     expect(navigation.unanswered).toBe(31);
     for (const last of [5, 10, 15, 20, 26]) {
-      const before = paperNavigation(model.parts, { ...view, currentId: `item-${last}` }, {}, isItemAnswered);
-      const after = paperNavigation(model.parts, { ...view, currentId: `item-${last + 1}` }, {}, isItemAnswered);
-      expect(before.next.questionNumber).toBe(last + 1);
-      expect(after.previous.questionNumber).toBe(last);
+      const before = buildPaperNavigation(model.parts, `item-${last}`, view.lastByPart, view.bookmarks, {}, isItemAnswered);
+      const after = buildPaperNavigation(model.parts, `item-${last + 1}`, view.lastByPart, view.bookmarks, {}, isItemAnswered);
+      expect(before.next!.questionNumber).toBe(last + 1);
+      expect(after.previous!.questionNumber).toBe(last);
     }
   });
 

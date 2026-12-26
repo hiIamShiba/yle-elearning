@@ -30,7 +30,7 @@ function mockAdmin(exerciseType = "reading_test", digitalReading = true) {
     },
     exercise_submission_receipts: null,
   };
-  const rpc = vi.fn(async () => ({ data: expired, error: null }));
+  const rpc = vi.fn<() => Promise<{ data: Record<string, unknown>; error: null }>>(async () => ({ data: expired, error: null }));
   const from = vi.fn((table: string) => {
     const query = {
       select: () => query,
@@ -85,9 +85,24 @@ describe("digital Reading deadlines", () => {
     const listening = mockAdmin("listening_test");
     listening.rpc.mockResolvedValueOnce({ data: { ...expired, status: "started", digitalReading: false }, error: null });
     const resolveReadingMode = vi.fn(async () => "digital" as const);
-    await startTimedAttempt(listening.admin, { ...launch, resolveReadingMode }, now);
+    const resolveDigitalListening = vi.fn(async () => ({ enabled: false as const }));
+    await startTimedAttempt(listening.admin, { ...launch, resolveReadingMode, resolveDigitalListening }, now);
     expect(resolveReadingMode).not.toHaveBeenCalled();
+    expect(resolveDigitalListening).toHaveBeenCalledWith(launch.exerciseId);
     expect(listening.rpc).toHaveBeenCalledWith("start_timed_attempt", expect.objectContaining({ p_digital_reading: false }));
+    expect(listening.rpc).not.toHaveBeenCalledWith("start_timed_attempt", expect.objectContaining({ p_digital_listening: true }));
+
+    const reading = mockAdmin("reading_test");
+    reading.rpc.mockResolvedValueOnce({ data: { ...expired, status: "started", digitalReading: true, digitalListening: false }, error: null });
+    const readingListeningResolver = vi.fn(async () => ({ enabled: false as const }));
+    await startTimedAttempt(reading.admin, {
+      ...launch,
+      resolveReadingMode: async () => "digital" as const,
+      resolveDigitalListening: readingListeningResolver,
+    }, now);
+    expect(readingListeningResolver).not.toHaveBeenCalled();
+    expect(reading.rpc).toHaveBeenCalledWith("start_timed_attempt", expect.objectContaining({ p_digital_reading: true }));
+    expect(reading.rpc).not.toHaveBeenCalledWith("start_timed_attempt", expect.objectContaining({ p_digital_listening: true }));
   });
 
   it.each([true, false])("only accepts incoming manual answers at the cutoff on a legacy attempt (digital = %s)", async (digitalReading) => {
