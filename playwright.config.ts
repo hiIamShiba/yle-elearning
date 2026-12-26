@@ -29,8 +29,21 @@ function loadLocalEnvIntoProcessEnv(): void {
   loadEnvFile(envFile);
 }
 
+// Capture shell overrides before .env.local supplies the application's rollout setting.
+const readingRolloutOverride = process.env.DIGITAL_READING_SLUGS;
+const listeningRolloutOverride = process.env.DIGITAL_LISTENING_SLUGS;
+
 // Loaded at config time, before any test file is imported, because the import is what needs it.
 loadLocalEnvIntoProcessEnv();
+
+const ownAuthenticatedServer = process.env.E2E_AUTH === "1" && !process.env.PLAYWRIGHT_BASE_URL;
+if (ownAuthenticatedServer) {
+  // Cover digital Reading and Listening by default on the test server. Set DIGITAL_READING_SLUGS=none
+  // or DIGITAL_LISTENING_SLUGS=none in the shell for legacy runs. When using PLAYWRIGHT_BASE_URL,
+  // match both env vars to that server.
+  process.env.DIGITAL_READING_SLUGS = readingRolloutOverride ?? "*";
+  process.env.DIGITAL_LISTENING_SLUGS = listeningRolloutOverride ?? "*";
+}
 
 const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? "http://localhost:3000";
 
@@ -56,7 +69,7 @@ export default defineConfig({
     : {
         command: "pnpm dev",
         url: baseURL,
-        reuseExistingServer: !process.env.CI,
+        reuseExistingServer: !process.env.CI && !ownAuthenticatedServer,
         timeout: 120_000,
       },
 });

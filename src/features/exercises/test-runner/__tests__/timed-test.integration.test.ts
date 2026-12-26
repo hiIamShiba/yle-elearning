@@ -664,6 +664,100 @@ describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
         new Date(t0.getTime() + 100_000),
       );
       expect(finalized).toMatchObject({ ok: true });
+
+      const launch = {
+        userId: studentAId,
+        exerciseId: r01ExerciseId,
+        expectedRevision: await paperRevision(r01ExerciseId),
+        durationMinutes: 1,
+        resolveReadingMode: async () => "digital" as const,
+      };
+      const [digital, otherTab] = await Promise.all([
+        startTimedAttempt(admin, launch, t0),
+        startTimedAttempt(admin, launch, t0),
+      ]);
+      expect(otherTab).toEqual(digital);
+      if (!digital.ok || digital.state.status !== "active") throw new Error("Expected digital attempt");
+      const digitalId = digital.state.attempt.attemptId;
+      const deadline = new Date(t0.getTime() + 60_000);
+      const late = new Date(deadline.getTime() + 1);
+      const owner = { attemptId: digitalId, userId: studentAId };
+      expect(digital.state.attempt).toMatchObject({
+        digitalReading: true, expired: false, expiresAt: expect.any(String),
+      });
+      expect(Date.parse(digital.state.attempt.expiresAt!)).toBe(deadline.getTime());
+      const { data: stored } = await admin.from("attempts").select("metadata").eq("id", digitalId).single();
+      expect(stored?.metadata).toMatchObject({ runner: "timed_test", digitalReading: true });
+      const { data: tampered } = await studentClient.from("attempts")
+        .update({ metadata: { runner: "timed_test", digitalReading: false } })
+        .eq("id", digitalId).select("id");
+      expect(tampered ?? []).toHaveLength(0);
+
+      expect(await saveTimedAttemptAnswers(admin, {
+        ...owner, responses: [{ exerciseItemId: q1Id, optionId: "opt-a" }],
+      }, new Date(deadline.getTime() - 1))).toMatchObject({ ok: true, status: "saved" });
+      const answers = { [q1Id]: { optionId: "opt-a" } };
+      const lateResponses = [{ exerciseItemId: q1Id, optionId: "opt-b" }];
+      expect(await saveTimedAttemptAnswers(admin, {
+        ...owner, responses: [],
+      }, deadline)).toEqual({ ok: true, status: "expired", answers });
+      expect(await saveTimedAttemptAnswers(admin, {
+        ...owner, responses: lateResponses,
+      }, deadline)).toEqual({ ok: true, status: "expired", answers });
+      expect(await saveTimedAttemptAnswers(admin, {
+        ...owner, responses: lateResponses,
+      }, late)).toEqual({ ok: true, status: "expired", answers });
+      expect(await finalizeTimedAttempt(admin, {
+        ...owner, reason: "expired",
+      }, late)).toMatchObject({ ok: false });
+
+      const locked = await loadActiveTimedAttempt(admin, launch, deadline);
+      expect(locked).toMatchObject({
+        status: "active",
+        attempt: { attemptId: digitalId, digitalReading: true, expired: true, answers },
+      });
+      const afterRollback = await startTimedAttempt(admin, {
+        ...launch, resolveReadingMode: async () => "generic", durationMinutes: null,
+      }, deadline);
+      expect(afterRollback).toEqual({ ok: true, state: locked });
+      const { data: pending } = await admin.from("attempts")
+        .select("submitted_at, score, review_unlocked").eq("id", digitalId).single();
+      expect(pending).toEqual({ submitted_at: null, score: null, review_unlocked: false });
+
+      const submit = () => finalizeTimedAttempt(admin, {
+        ...owner, reason: "manual", responses: lateResponses,
+      }, deadline);
+      const [result, retry] = await Promise.all([submit(), submit()]);
+      expect(result).toMatchObject({
+        ok: true, digitalReading: true, finalizationReason: "expired",
+        answeredCount: 1, unansweredCount: 31, score: 1, maxScore: 32,
+      });
+      expect(retry).toEqual(result);
+      expect(await submit()).toEqual(result);
+
+      // Unified start_timed_attempt must reject enabling both digital modes simultaneously.
+      const mutuallyExclusive = await admin.rpc("start_timed_attempt", {
+        p_user_id: studentAId,
+        p_exercise_id: r01ExerciseId,
+        p_assignment_id: null as unknown as string,
+        p_duration_minutes: 5,
+        p_expected_revision: await paperRevision(r01ExerciseId),
+        p_digital_reading: true,
+        p_digital_listening: true,
+      });
+      expect(mutuallyExclusive.error?.message).toContain("cannot enable both digital Reading and digital Listening");
+
+      // A rollout must not upgrade an existing generic attempt on the same paper.
+      const prior = await startTimedAttempt(admin, {
+        ...launch, resolveReadingMode: async () => "generic",
+      }, t0);
+      expect(prior).toMatchObject({ ok: true, state: { attempt: { digitalReading: false } } });
+      expect(await startTimedAttempt(admin, launch, deadline)).toMatchObject({
+        ok: true, state: { status: "active", attempt: { expired: false, digitalReading: false } },
+      });
+      expect(await startTimedAttempt(admin, launch, late)).toMatchObject({
+        ok: true, state: { status: "expired_finalized", result: { finalizationReason: "expired" } },
+      });
     } finally {
       await admin.from("exercises").delete().eq("id", r01ExerciseId);
     }

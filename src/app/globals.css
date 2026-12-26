@@ -855,6 +855,33 @@ textarea, input, select { max-width: 100%; }
 input, textarea { caret-color: var(--primary); }
 .workspace-content { overflow-wrap: anywhere; }
 
+/* Only the active paper owns the viewport and keyboard navigation. */
+body:has(.digital-paper) { overflow: hidden; }
+body:has(.digital-paper) [data-workspace-chrome] { display: none; }
+
+.digital-paper :is(button, a, input, [tabindex]):focus-visible {
+  outline: 3px solid var(--foreground);
+  outline-offset: -3px;
+}
+
+.digital-paper {
+  --paper-teal: #007e86;
+  --paper-highlight: #418ec8;
+  --paper-current: #d9f1f2;
+  --paper-answered: #176940;
+  --paper-area: #f7fafa;
+  --paper-inactive: #efefef;
+}
+
+.dark .digital-paper {
+  --paper-teal: #00757d;
+  --paper-highlight: #75b9ec;
+  --paper-current: #184e52;
+  --paper-answered: #96dfaf;
+  --paper-area: var(--background);
+  --paper-inactive: var(--muted);
+}
+
 @media (min-width: 640px) {
   .next-practice { padding: 2rem; }
   .exercise-row { flex-wrap: nowrap; }

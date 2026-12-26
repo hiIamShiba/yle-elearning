@@ -131,5 +131,18 @@ describe("B1 Preliminary Listening Papers L01-L04", () => {
         entry.assetKind === "audio" ? MAX_UPLOAD_BYTES : MAX_IMAGE_UPLOAD_BYTES,
       );
     }
+
+    // All four papers exceed the legacy 30-minute default duration.
+    const sumsBySlug = new Map<string, number>();
+    for (const entry of manifest.assets) {
+      if (entry.assetKind !== "audio") continue;
+      const slug = (entry as { exerciseSlug?: string }).exerciseSlug ?? "";
+      const dur = (entry as { durationMs?: number | null }).durationMs ?? 0;
+      sumsBySlug.set(slug, (sumsBySlug.get(slug) ?? 0) + dur);
+    }
+    expect(sumsBySlug.size).toBe(4);
+    for (const [, totalMs] of sumsBySlug) {
+      expect(totalMs).toBeGreaterThan(30 * 60_000);
+    }
   });
 });

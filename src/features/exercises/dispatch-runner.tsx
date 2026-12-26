@@ -9,20 +9,39 @@ import {
   type StructuredDraftState,
 } from "@/features/exercises/grammar/GrammarBankWorkspace";
 import { GrammarLearnWorkspace } from "@/features/exercises/grammar/GrammarLearnWorkspace";
+import { resolveReadingRollout } from "@/features/exercises/reading/rollout";
 import { StructuredExerciseRunner } from "@/features/exercises/structured/StructuredExerciseRunner";
 import {
   loadStructuredExercise,
   loadVocabWorkspaceMeta,
 } from "@/features/exercises/structured/loader";
-import { TimedTestRunner } from "@/features/exercises/test-runner/TimedTestRunner";
+import { DigitalListeningRunner } from "@/features/exercises/listening/DigitalListeningRunner";
+import { buildListeningPaperModel } from "@/features/exercises/listening/presentation";
+import { isDigitalListeningEnabled } from "@/features/exercises/listening/rollout";
+import { selectListeningRunnerBranch } from "@/features/exercises/listening/runner-routing";
 import { loadActiveTimedAttempt } from "@/features/exercises/test-runner/lifecycle";
+import { TimedTestRunner } from "@/features/exercises/test-runner/TimedTestRunner";
 import { VocabDeckWorkspace, type VocabMode } from "@/features/exercises/vocab/VocabDeckWorkspace";
+import { getProfile } from "@/lib/auth/get-profile";
+import { getUser } from "@/lib/auth/get-user";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 
 function parseVocabMode(raw: string | undefined): VocabMode {
   if (raw === "choose-meaning" || raw === "type-word") return raw;
   return "flashcards";
+}
+
+const uuidPattern = /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i;
+
+async function loadLearnerName(): Promise<string> {
+  const profile = await getProfile();
+  const displayName = profile?.display_name?.trim();
+  if (displayName && !uuidPattern.test(displayName)) return displayName;
+
+  const user = await getUser();
+  const emailName = user?.email?.split("@", 1)[0]?.trim();
+  return emailName && !uuidPattern.test(emailName) ? emailName : "Student";
 }
 
 async function resolveSiblingExerciseId(
@@ -145,8 +164,60 @@ export async function renderExerciseRunner(args: {
       exerciseId: exercise.id,
       assignmentId: args.assignmentId ?? null,
     });
+    if (exercise.exercise_type === "listening_test") {
+      const route = selectListeningRunnerBranch({
+        initialState,
+        enabled: isDigitalListeningEnabled(payload.slug),
+        built: buildListeningPaperModel(payload),
+      });
+
+      if (route.kind === "missing_audio") {
+        return (
+          <section className="mx-auto my-8 max-w-xl space-y-3 rounded-lg border border-destructive/40 bg-card p-6">
+            <h1 className="text-xl font-bold">{payload.title}</h1>
+            <p role="alert" className="text-sm text-destructive">
+              {route.message}
+            </p>
+          </section>
+        );
+      }
+
+      if (route.kind === "digital") {
+        return (
+          <DigitalListeningRunner
+            userId={args.userId}
+            learnerLabel={await loadLearnerName()}
+            paperRevision={exercise.content_revision}
+            model={route.model}
+            initialAttempt={route.initialAttempt}
+            assignmentId={args.assignmentId ?? null}
+          />
+        );
+      }
+
+      return (
+        <TimedTestRunner
+          paperRevision={exercise.content_revision}
+          payload={payload}
+          initialState={initialState}
+          assignmentId={args.assignmentId ?? null}
+          previousReviewAttemptId={previousReviewAttemptId}
+        />
+      );
+    }
+
+    const { layout, startMode } = resolveReadingRollout(payload);
+    const digitalStart = startMode === "digital";
+    const digitalResume = initialState.status === "active" && initialState.attempt.digitalReading;
+    if ((initialState.status === "setup" && layout === "invalid") ||
+        (digitalResume && layout !== "digital")) {
+      return <p role="alert">This Reading paper is incomplete. Please ask your teacher to check it.</p>;
+    }
+    const learnerName = digitalStart || digitalResume ? await loadLearnerName() : undefined;
     return (
       <TimedTestRunner
+        digitalStart={digitalStart}
+        learnerName={learnerName}
         paperRevision={exercise.content_revision}
         payload={payload}
         initialState={initialState}

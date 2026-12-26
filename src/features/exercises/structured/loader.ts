@@ -2,11 +2,12 @@ import "server-only";
 
 import { notFound } from "next/navigation";
 import { z } from "zod";
-import { itemContentSchema, partStimulusSchema, sourceRefSchema } from "@/features/exercises/contracts/schemas";
+import { itemContentSchema } from "@/features/exercises/contracts/schemas";
+import {
+  assembleStructuredPartsAndItems,
+  type ResolvedStructuredMediaLink,
+} from "@/features/exercises/structured/assemble";
 import type {
-  ResolvedMediaAsset,
-  StructuredExerciseItemPayload,
-  StructuredExercisePartPayload,
   StructuredExercisePayload,
 } from "@/features/exercises/contracts/types";
 import { isKnownExerciseType, type StructuredExerciseType } from "@/features/exercises/registry";
@@ -143,11 +144,7 @@ export async function loadStructuredExercise(exerciseId: string): Promise<Struct
   const resolvedUrls = await loadVisibleMediaPlayback(rawLinks.map((link) => link.media_asset_id))
     .catch(() => notFound());
 
-  const resolvedLinks: Array<{
-    partId: string | null;
-    itemId: string | null;
-    asset: ResolvedMediaAsset;
-  }> = rawLinks.map((link) => {
+  const resolvedLinks: ResolvedStructuredMediaLink[] = rawLinks.map((link) => {
     const urlInfo = resolvedUrls.get(link.media_asset_id);
     if (!urlInfo) notFound();
     const role =
@@ -169,61 +166,12 @@ export async function loadStructuredExercise(exerciseId: string): Promise<Struct
     };
   });
 
-  const parts: StructuredExercisePartPayload[] = rawParts.map((part) => {
-    const parsedStimulus = partStimulusSchema.safeParse(part.stimulus);
-    const stimulus = parsedStimulus.success ? parsedStimulus.data : { kind: "none" as const };
-    const metadata =
-      part.metadata && typeof part.metadata === "object" && !Array.isArray(part.metadata)
-        ? (part.metadata as Record<string, unknown>)
-        : {};
-    const audio =
-      resolvedLinks.find((link) => link.partId === part.id && link.asset.role === "part_audio")?.asset ?? null;
-    const stimulusImage =
-      resolvedLinks.find((link) => link.partId === part.id && link.asset.role === "stimulus_image")?.asset ?? null;
-    return {
-      id: part.id,
-      partKey: part.part_key,
-      position: part.position,
-      title: part.title,
-      instructions: part.instructions,
-      stimulus,
-      metadata,
-      audio,
-      stimulusImage,
-    };
+  const assembled = assembleStructuredPartsAndItems({
+    rawParts,
+    rawItems,
+    resolvedLinks,
   });
-
-  const items: StructuredExerciseItemPayload[] = rawItems.map((item) => {
-    const parsedContent = itemContentSchema.safeParse(item.content);
-    if (!parsedContent.success) notFound();
-    const parsedRef = item.source_ref ? sourceRefSchema.safeParse(item.source_ref) : null;
-    const itemKind =
-      item.item_kind === "question" ||
-      item.item_kind === "study_card" ||
-      item.item_kind === "theory_block" ||
-      item.item_kind === "self_check"
-        ? item.item_kind
-        : notFound();
-
-    const optionImages: Record<string, ResolvedMediaAsset> = {};
-    for (const link of resolvedLinks) {
-      if (link.itemId === item.id && link.asset.role === "option_image") {
-        optionImages[link.asset.slotKey] = link.asset;
-      }
-    }
-
-    return {
-      id: item.id,
-      partId: item.part_id,
-      stableKey: item.stable_key,
-      position: item.position,
-      itemKind,
-      prompt: item.prompt,
-      content: parsedContent.data,
-      sourceRef: parsedRef?.success ? parsedRef.data : null,
-      optionImages,
-    };
-  });
+  if (!assembled.ok) notFound();
 
   const settings =
     exercise.settings && typeof exercise.settings === "object" && !Array.isArray(exercise.settings)
@@ -238,7 +186,7 @@ export async function loadStructuredExercise(exerciseId: string): Promise<Struct
     instructions: exercise.instructions,
     difficulty: exercise.difficulty,
     settings,
-    parts,
-    items,
+    parts: assembled.parts,
+    items: assembled.items,
   };
 }

@@ -10,14 +10,15 @@ import type {
 import {
   computeServerClockOffsetMs,
   formatRemainingTime,
-  MIN_TEST_DURATION_MINUTES,
-  resolveDefaultDurationMinutes,
-  resolveMaxDurationMinutes,
   resolveTimerMilestoneAnnouncement,
-  validateTestDurationMinutes,
   type TimerMilestone,
 } from "@/features/exercises/test-runner/constants";
 import { ReadingPaperWorkspace } from "@/features/exercises/reading/ReadingPaperWorkspace";
+import { DigitalReadingWorkspace } from "@/features/exercises/reading/DigitalReadingWorkspace";
+import { groupReadingScores } from "@/features/exercises/reading/score-grouping";
+import { saveReadingViewState } from "@/features/exercises/reading/view-state";
+import { TestLaunchPanel } from "@/features/exercises/test-runner/TestLaunchPanel";
+import { PaperResult } from "@/features/exercises/test-runner/PaperResult";
 import {
   buildReadingPaperModel,
   getOtherOptionOwner,
@@ -30,6 +31,7 @@ import {
   saveTimedTestAnswersAction,
   startTimedTestAction,
 } from "@/features/exercises/test-runner/actions";
+import { toResponsePayload } from "@/features/exercises/test-runner/response-payload";
 import {
   createTimedSyncCoordinator,
   type TimedSaveStatus,
@@ -43,6 +45,8 @@ import type {
 
 type TimedTestRunnerProps = {
   paperRevision: number;
+  learnerName?: string;
+  digitalStart?: boolean;
   payload: StructuredExercisePayload;
   initialState: TimedTestInitialState;
   assignmentId?: string | null;
@@ -55,22 +59,8 @@ type RunnerViewState =
   | { view: "active"; attempt: ActiveTimedAttempt }
   | { view: "result"; result: FinalizedTimedTestResult };
 
-function toResponsePayload(
-  responses: Record<string, SavedTestResponse>,
-  touchedItemIds?: ReadonlySet<string>,
-) {
-  return Object.entries(responses)
-    .filter(
-      ([itemId, value]) =>
-        value.optionId !== undefined ||
-        value.text !== undefined ||
-        Boolean(touchedItemIds?.has(itemId)),
-    )
-    .map(([exerciseItemId, value]) => ({
-      exerciseItemId,
-      ...(value.optionId !== undefined ? { optionId: value.optionId } : {}),
-      ...(value.text !== undefined ? { text: value.text } : {}),
-    }));
+function readServerClockMs(clockOffsetMs: number) {
+  return Date.now() + clockOffsetMs;
 }
 
 function PartStimulusView({ part }: { part: StructuredExercisePartPayload }) {
@@ -148,6 +138,8 @@ function PartStimulusView({ part }: { part: StructuredExercisePartPayload }) {
 
 export function TimedTestRunner({
   paperRevision,
+  learnerName,
+  digitalStart = false,
   payload,
   initialState,
   assignmentId = null,
@@ -155,8 +147,6 @@ export function TimedTestRunner({
 }: TimedTestRunnerProps) {
   const exerciseType =
     payload.exerciseType === "listening_test" ? "listening_test" : "reading_test";
-  const maxDurationMinutes = resolveMaxDurationMinutes(payload.settings);
-  const defaultDurationMinutes = resolveDefaultDurationMinutes(exerciseType, payload.settings);
 
   const [viewState, setViewState] = useState<RunnerViewState>(() => {
     if (initialState.status === "active") {
@@ -168,14 +158,6 @@ export function TimedTestRunner({
     return { view: "setup" };
   });
 
-  const [timingMode, setTimingMode] = useState<"timed" | "untimed">("timed");
-  const [durationInput, setDurationInput] = useState<string>(String(defaultDurationMinutes));
-  const [setupError, setSetupError] = useState<string | null>(null);
-  const [setupNotice, setSetupNotice] = useState<string | null>(() =>
-    initialState.status === "setup" ? (initialState.notice ?? null) : null,
-  );
-  const [starting, setStarting] = useState(false);
-
   const [activePartId, setActivePartId] = useState<string>(payload.parts[0]?.id ?? "");
   const [responses, setResponses] = useState<Record<string, SavedTestResponse>>(() =>
     initialState.status === "active" ? initialState.attempt.answers : {},
@@ -183,6 +165,7 @@ export function TimedTestRunner({
   const [saveStatus, setSaveStatus] = useState<TimedSaveStatus>("idle");
   const [actionError, setActionError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [deadlineCheckFailed, setDeadlineCheckFailed] = useState(false);
 
   const [nowMs, setNowMs] = useState<number>(() =>
     initialState.status === "active" ? Date.parse(initialState.attempt.serverNow) : 0,
@@ -275,8 +258,7 @@ export function TimedTestRunner({
       setResponses({});
       setSaveStatus("idle");
       setActionError(null);
-      setSetupError(null);
-      setSetupNotice(null);
+      setDeadlineCheckFailed(false);
       setViewState({ view: "setup" });
     },
     [clearAutosaveTimer, syncCoordinator],
@@ -300,34 +282,63 @@ export function TimedTestRunner({
       onActionError: setActionError,
       onConflict: applyConflictRecovery,
       onSuperseded: reloadPaper,
-      onResult: (result) => setViewState({ view: "result", result }),
+      onDeadlineCheckError: setDeadlineCheckFailed,
+      onLocked: (answers) => {
+        touchedItemIdsRef.current = new Set(Object.keys(answers));
+        responsesRef.current = answers;
+        setResponses(answers);
+        setAnnouncement(null);
+        setActionError(null);
+        setViewState((state) => state.view === "active"
+          ? { view: "active", attempt: { ...state.attempt, expired: true, answers } }
+          : state);
+      },
+      onResult: (result) => {
+        if (result.digitalReading) saveReadingViewState(result.attemptId, null);
+        setViewState({ view: "result", result });
+      },
     });
   }, [applyConflictRecovery, clearAutosaveTimer, reloadPaper, syncCoordinator]);
 
   // Sync remaining timer against server deadline across reloads, background tabs, and client clock skew.
   useEffect(() => {
-    if (!activeAttempt?.expiresAt) return;
+    if (!activeAttempt?.expiresAt || activeAttempt.expired) return;
     const deadlineMs = Date.parse(activeAttempt.expiresAt);
     if (Number.isNaN(deadlineMs)) return;
 
     clockOffsetMsRef.current = computeServerClockOffsetMs(activeAttempt.serverNow, Date.now());
 
+    let lastDeadlineCheck = -Infinity;
+    let timer: number | undefined;
     const tick = () => {
-      const current = Date.now() + clockOffsetMsRef.current;
+      window.clearTimeout(timer);
+      const current = readServerClockMs(clockOffsetMsRef.current);
       setNowMs(current);
       const remainingSec = Math.ceil((deadlineMs - current) / 1000);
       const milestone = resolveTimerMilestoneAnnouncement(remainingSec);
       if (milestone && milestone.milestone !== announcedMilestoneRef.current) {
         announcedMilestoneRef.current = milestone.milestone;
-        setAnnouncement(milestone.message);
+        setAnnouncement(activeAttempt.digitalReading && milestone.milestone === "expired"
+          ? null
+          : milestone.message);
       }
       if (current >= deadlineMs) {
-        void syncCoordinator.finalize(activeAttempt.attemptId, "expired");
+        if (activeAttempt.digitalReading) {
+          clearAutosaveTimer();
+          if (current - lastDeadlineCheck >= 3000) {
+            lastDeadlineCheck = current;
+            void syncCoordinator.checkDeadline(activeAttempt.attemptId);
+          }
+        } else {
+          void syncCoordinator.finalize(activeAttempt.attemptId, "expired");
+        }
       }
+      const untilDeadline = deadlineMs - current;
+      const delay = activeAttempt.digitalReading && untilDeadline > 0 ? Math.min(500, untilDeadline) : 500;
+      timer = window.setTimeout(tick, delay);
     };
 
     tick();
-    const interval = window.setInterval(tick, 500);
     const onVisibility = () => {
       if (document.visibilityState === "visible") {
         tick();
@@ -335,10 +346,10 @@ export function TimedTestRunner({
     };
     document.addEventListener("visibilitychange", onVisibility);
     return () => {
-      window.clearInterval(interval);
+      window.clearTimeout(timer);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [activeAttempt?.attemptId, activeAttempt?.expiresAt, activeAttempt?.serverNow, syncCoordinator]);
+  }, [activeAttempt, clearAutosaveTimer, syncCoordinator]);
 
   useEffect(() => {
     return () => {
@@ -352,11 +363,23 @@ export function TimedTestRunner({
       window.clearTimeout(autosaveTimerRef.current);
     }
     autosaveTimerRef.current = window.setTimeout(() => {
-      void syncCoordinator.persist(attemptId);
+      flushAutosave(attemptId);
     }, 350);
   }
 
+  function checkDigitalCutoff() {
+    if (!activeAttempt?.digitalReading) return false;
+    if (activeAttempt.expired) return true;
+    if (!activeAttempt.expiresAt) return false;
+    const current = readServerClockMs(clockOffsetMsRef.current);
+    if (!(current >= Date.parse(activeAttempt.expiresAt))) return false;
+    setNowMs(current);
+    void syncCoordinator.checkDeadline(activeAttempt.attemptId);
+    return true;
+  }
+
   function updateAnswer(itemId: string, nextValue: SavedTestResponse) {
+    if (checkDigitalCutoff()) return;
     editRevisionRef.current += 1;
     touchedItemIdsRef.current.add(itemId);
     setActionError(null);
@@ -372,10 +395,8 @@ export function TimedTestRunner({
   }
 
   function flushAutosave(attemptId: string) {
-    if (autosaveTimerRef.current !== null) {
-      window.clearTimeout(autosaveTimerRef.current);
-      autosaveTimerRef.current = null;
-    }
+    clearAutosaveTimer();
+    if (checkDigitalCutoff()) return;
     void syncCoordinator.persist(attemptId);
   }
 
@@ -387,64 +408,43 @@ export function TimedTestRunner({
     }
   }
 
-  async function handleStartTest(event: React.FormEvent) {
-    event.preventDefault();
-    setSetupError(null);
-    setSetupNotice(null);
-
-    let chosenDuration: number | null = null;
-    if (timingMode === "timed") {
-      const numeric = Number(durationInput.trim());
-      if (!durationInput.trim() || !/^\d+$/.test(durationInput.trim())) {
-        setSetupError("Enter a whole number of minutes.");
-        return;
-      }
-      const checked = validateTestDurationMinutes(numeric, maxDurationMinutes);
-      if (!checked.ok) {
-        setSetupError(checked.error);
-        return;
-      }
-      chosenDuration = checked.durationMinutes;
-    }
-
-    setStarting(true);
+  async function handleStartTest(chosenDuration: number | null) {
     syncCoordinator.bumpSession();
     announcedMilestoneRef.current = null;
     setAnnouncement(null);
     setActionError(null);
-    try {
-      const started = await startTimedTestAction({
-        expectedRevision: paperRevision,
-        exerciseId: payload.exerciseId,
-        assignmentId,
-        durationMinutes: chosenDuration,
-      });
-      if (!started.ok) {
-        if (started.superseded) return reloadPaper();
-        setSetupError(started.error);
+    setDeadlineCheckFailed(false);
+    const started = await startTimedTestAction({
+      expectedRevision: paperRevision,
+      exerciseId: payload.exerciseId,
+      assignmentId,
+      durationMinutes: chosenDuration,
+    });
+    if (!started.ok) {
+      if (started.superseded) {
+        reloadPaper();
         return;
       }
-      if (started.state.status === "expired_finalized") {
-        syncCoordinator.bumpSession();
-        setViewState({ view: "result", result: started.state.result });
-        return;
-      }
-      if (started.state.status === "active") {
-        syncCoordinator.bumpSession();
-        clockOffsetMsRef.current = computeServerClockOffsetMs(
-          started.state.attempt.serverNow,
-          Date.now(),
-        );
-        touchedItemIdsRef.current = new Set(Object.keys(started.state.attempt.answers));
-        setResponses(started.state.attempt.answers);
-        responsesRef.current = started.state.attempt.answers;
-        setActivePartId(payload.parts[0]?.id ?? "");
-        setSaveStatus("idle");
-        setNowMs(Date.parse(started.state.attempt.serverNow));
-        setViewState({ view: "active", attempt: started.state.attempt });
-      }
-    } finally {
-      setStarting(false);
+      return started.error;
+    }
+    if (started.state.status === "expired_finalized") {
+      syncCoordinator.bumpSession();
+      setViewState({ view: "result", result: started.state.result });
+      return;
+    }
+    if (started.state.status === "active") {
+      syncCoordinator.bumpSession();
+      clockOffsetMsRef.current = computeServerClockOffsetMs(
+        started.state.attempt.serverNow,
+        Date.now(),
+      );
+      touchedItemIdsRef.current = new Set(Object.keys(started.state.attempt.answers));
+      setResponses(started.state.attempt.answers);
+      responsesRef.current = started.state.attempt.answers;
+      setActivePartId(payload.parts[0]?.id ?? "");
+      setSaveStatus("idle");
+      setNowMs(Date.parse(started.state.attempt.serverNow));
+      setViewState({ view: "active", attempt: started.state.attempt });
     }
   }
 
@@ -454,125 +454,21 @@ export function TimedTestRunner({
 
   if (viewState.view === "setup") {
     return (
-      <div className="mx-auto max-w-3xl space-y-6">
-        <Link href="/learn" className="text-sm text-primary hover:underline">
-          ← Back to courses
-        </Link>
-
-        <section className="rounded-xl border bg-card p-6 space-y-5">
-          <div className="space-y-2">
-            <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-              {exerciseType === "listening_test" ? "Listening paper" : "Reading paper"}
-            </p>
-            <h1 className="text-3xl font-semibold tracking-tight">{payload.title}</h1>
-            {payload.instructions && (
-              <p className="text-sm text-muted-foreground">{payload.instructions}</p>
-            )}
-            {previousReviewAttemptId && (
-              <Link
-                href={`/history/${previousReviewAttemptId}`}
-                className="inline-block text-xs font-medium text-primary underline underline-offset-4"
-              >
-                View latest result
-              </Link>
-            )}
-          </div>
-
-          <div className="rounded-lg border bg-background p-4 space-y-2">
-            <p className="text-sm font-semibold">
-              Paper overview · {payload.parts.length} parts · {gradableItems.length} questions
-            </p>
-            <ul className="space-y-1 text-sm text-muted-foreground">
-              {payload.parts.map((part) => {
-                const count = gradableItems.filter((item) => item.partId === part.id).length;
-                return (
-                  <li key={part.id} className="flex items-center justify-between gap-4">
-                    <span>{part.title}</span>
-                    <span className="tabular-nums">{count} Qs</span>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-
-          <form onSubmit={handleStartTest} noValidate className="space-y-4">
-            <fieldset className="space-y-3 rounded-lg border bg-background p-4">
-              <legend className="px-1 text-sm font-semibold">Timer settings</legend>
-
-              <label className="flex items-center gap-3 text-sm cursor-pointer">
-                <input
-                  type="radio"
-                  name="timing-mode"
-                  checked={timingMode === "timed"}
-                  onChange={() => {
-                    setTimingMode("timed");
-                    setSetupError(null);
-                  }}
-                />
-                <span>Timed test (clock starts when you click Start test)</span>
-              </label>
-
-              {timingMode === "timed" && (
-                <div className="pl-7 space-y-1">
-                  <label htmlFor="duration-minutes" className="block text-xs font-medium text-muted-foreground">
-                    Duration in minutes ({MIN_TEST_DURATION_MINUTES}–{maxDurationMinutes})
-                  </label>
-                  <input
-                    id="duration-minutes"
-                    type="number"
-                    min={MIN_TEST_DURATION_MINUTES}
-                    max={maxDurationMinutes}
-                    step={1}
-                    value={durationInput}
-                    onChange={(event) => {
-                      setDurationInput(event.target.value);
-                      setSetupError(null);
-                    }}
-                    className="w-36 rounded-lg border border-input bg-card px-3 py-2 text-sm tabular-nums"
-                  />
-                </div>
-              )}
-
-              <label className="flex items-center gap-3 text-sm cursor-pointer">
-                <input
-                  type="radio"
-                  name="timing-mode"
-                  checked={timingMode === "untimed"}
-                  onChange={() => {
-                    setTimingMode("untimed");
-                    setSetupError(null);
-                  }}
-                />
-                <span>Untimed practice (no countdown; submit whenever you are ready)</span>
-              </label>
-            </fieldset>
-
-            {setupNotice && (
-              <p
-                role="status"
-                className="rounded-lg border border-primary/40 bg-primary/10 p-3 text-sm text-foreground"
-              >
-                {setupNotice}
-              </p>
-            )}
-
-            {setupError && (
-              <p role="alert" className="rounded-lg bg-destructive/10 p-3 text-sm text-destructive">
-                {setupError}
-              </p>
-            )}
-
-            <Button type="submit" disabled={starting}>
-              {starting ? "Starting…" : "Start test"}
-            </Button>
-          </form>
-        </section>
-      </div>
+      <TestLaunchPanel
+        payload={payload}
+        initialNotice={initialState.status === "setup" ? initialState.notice : undefined}
+        previousReviewAttemptId={previousReviewAttemptId}
+        digitalStart={digitalStart}
+        onStart={handleStartTest}
+      />
     );
   }
 
   if (viewState.view === "result") {
     const { result } = viewState;
+    if (result.digitalReading && readingModel) {
+      return <PaperResult title={readingModel.title} rows={groupReadingScores(readingModel, result)} result={result} onRetry={resetToSetup} />;
+    }
     const itemById = new Map(gradableItems.map((item, idx) => [item.id, { item, num: idx + 1 }]));
 
     return (
@@ -685,21 +581,35 @@ export function TimedTestRunner({
     : null;
 
   if (exerciseType === "reading_test" && readingModel !== null && activeAttempt) {
+    const attemptId = activeAttempt.attemptId;
+    const workspaceProps = {
+      attemptId,
+      model: readingModel,
+      responses,
+      saveStatus,
+      actionError,
+      announcement,
+      remainingMs: activeAttempt.expired ? 0 : remainingMs,
+      submitting,
+      onUpdateAnswer: updateAnswer,
+      onFlushSave: () => flushAutosave(attemptId),
+      onRetrySave: () => flushAutosave(attemptId),
+      onSubmit: () => {
+        if (activeAttempt.expired || !checkDigitalCutoff()) {
+          void syncCoordinator.finalize(attemptId, "manual");
+        }
+      },
+    };
+    if (!activeAttempt.digitalReading) return <ReadingPaperWorkspace key={attemptId} {...workspaceProps} />;
     return (
-      <ReadingPaperWorkspace
-        key={activeAttempt.attemptId}
-        attemptId={activeAttempt.attemptId}
-        model={readingModel}
-        responses={responses}
-        saveStatus={saveStatus}
-        actionError={actionError}
-        announcement={announcement}
-        remainingMs={remainingMs}
-        submitting={submitting}
-        onUpdateAnswer={updateAnswer}
-        onFlushSave={() => flushAutosave(activeAttempt.attemptId)}
-        onRetrySave={() => flushAutosave(activeAttempt.attemptId)}
-        onSubmit={() => void syncCoordinator.finalize(activeAttempt.attemptId, "manual")}
+      <DigitalReadingWorkspace
+        key={attemptId}
+        {...workspaceProps}
+        learnerName={learnerName}
+        expired={Boolean(activeAttempt.expired)}
+        checkingDeadline={remainingMs === 0 && !activeAttempt.expired}
+        deadlineCheckFailed={deadlineCheckFailed}
+        onRetryDeadlineCheck={() => void syncCoordinator.checkDeadline(attemptId)}
       />
     );
   }

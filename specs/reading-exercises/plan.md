@@ -1,5 +1,7 @@
 # Implementation plan
 
+For the Cambridge Digital Sample Test update, use the [digital Reading implementation plan](digital-implementation-plan.md). The plan below covers the earlier practice experience.
+
 The [learner specification](specification.md) and [wireframe guide](wireframe.md) define the six working screens. Open the [interactive reference](wireframe.html) to inspect them. Deliver the content and runner through the existing B1 Reading catalog, import pipeline and timed-test entry point.
 
 ## 1. Register and prepare the two papers

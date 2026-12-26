@@ -1,15 +1,26 @@
 import { z } from "zod";
 import { itemAnswerKeySchema } from "@/features/exercises/contracts/schemas";
 import { gradeStructuredSubmission } from "@/features/exercises/grading/grade-item";
+import {
+  resolveDigitalListeningStartConfig,
+  type ResolvedDigitalListeningConfig,
+} from "@/features/exercises/listening/start-config";
 import { loadStructuredReviewContexts, reviewItemColumns } from "@/features/learning/review-context-loader";
 import {
   resolveMaxDurationMinutes,
   validateTestDurationMinutes,
 } from "@/features/exercises/test-runner/constants";
+import {
+  mapRpcAnswers,
+  parseListeningCheckpoint,
+  readFinalizedReceipt,
+  toRpcAnswerEntries,
+} from "@/features/exercises/test-runner/rpc-helpers";
 import type {
   ActiveTimedAttempt,
   FinalizedTimedTestResult,
   FinalizeTimedTestResult,
+  PartScoreSummary,
   SaveTimedAnswersResult,
   SavedTestResponse,
   StartTimedTestResult,
@@ -27,49 +38,32 @@ const unavailableAttempt = {
   error: "Attempt unavailable. Reloading the current test.",
 } as const;
 
-const rpcAnswersSchema = z.array(
-  z.object({
-    exerciseItemId: z.string(),
-    response: z.object({
-      optionId: z.string().optional(),
-      text: z.string().optional(),
-    }),
-  }),
-);
-
-function mapRpcAnswers(raw: unknown): Record<string, SavedTestResponse> {
-  const parsed = rpcAnswersSchema.safeParse(raw);
-  if (!parsed.success) return {};
-  const mapped: Record<string, SavedTestResponse> = {};
-  for (const entry of parsed.data) {
-    mapped[entry.exerciseItemId] = entry.response;
-  }
-  return mapped;
-}
-
 function hasCommittedResponse(response: SavedTestResponse | undefined): boolean {
   return Boolean(response?.optionId?.trim() || response?.text?.trim());
 }
 
-async function readFinalizedReceipt(
-  admin: AdminClient,
-  attemptId: string,
-  userId: string,
-): Promise<FinalizedTimedTestResult | null> {
-  const { data, error } = await admin
-    .from("exercise_submission_receipts")
-    .select("result")
-    .eq("submission_id", attemptId)
-    .eq("user_id", userId)
-    .maybeSingle();
-  if (error || !data) return null;
-  const { data: attempt } = await admin
-    .from("attempts")
-    .select("review_unlocked")
-    .eq("id", attemptId)
-    .maybeSingle();
-  if (!attempt?.review_unlocked) return null;
-  return data.result as unknown as FinalizedTimedTestResult;
+function readActiveAttempt(payload: Record<string, unknown>, attemptId: string, nowOverride?: Date): ActiveTimedAttempt {
+  const isDigitalListening = payload.digitalListening === true;
+  return {
+    attemptId,
+    digitalReading: payload.digitalReading === true,
+    expired: !isDigitalListening && payload.status === "expired_pending",
+    ...(isDigitalListening
+      ? {
+          digitalListening: true,
+          listeningCheckpoint: parseListeningCheckpoint(payload.checkpoint),
+        }
+      : {}),
+    startedAt: String(payload.startedAt),
+    serverNow: (nowOverride ?? new Date()).toISOString(),
+    expiresAt: isDigitalListening ? null : payload.expiresAt ? String(payload.expiresAt) : null,
+    durationMinutes: isDigitalListening
+      ? null
+      : typeof payload.durationMinutes === "number"
+        ? payload.durationMinutes
+        : null,
+    answers: mapRpcAnswers(payload.answers),
+  };
 }
 
 // Publication can race the initial paper read or the start RPC. Check the
@@ -111,7 +105,7 @@ export async function loadActiveTimedAttempt(
   }
 
   const attemptId = String(payload.attemptId ?? "");
-  if (payload.status === "expired_pending" && attemptId) {
+  if (payload.status === "expired_pending" && attemptId && payload.digitalReading !== true && payload.digitalListening !== true) {
     const finalized = await finalizeTimedAttempt(
       admin,
       {
@@ -127,25 +121,19 @@ export async function loadActiveTimedAttempt(
     return { status: "setup" };
   }
 
-  if (payload.status === "active" && attemptId) {
+  if ((payload.status === "active" || payload.status === "expired_pending") && attemptId) {
     const revision = await checkAttemptRevision(admin, attemptId, args.userId, args.expectedRevision);
     if (revision === "error") return { status: "setup", notice: "Could not resume the test. Please try again." };
     if (revision === "superseded") {
       return { status: "setup", notice: "This test has changed. Start again to load the latest questions." };
     }
-    const attempt: ActiveTimedAttempt = {
-      attemptId,
-      startedAt: String(payload.startedAt),
-      serverNow: (nowOverride ?? new Date()).toISOString(),
-      expiresAt: payload.expiresAt ? String(payload.expiresAt) : null,
-      durationMinutes: typeof payload.durationMinutes === "number" ? payload.durationMinutes : null,
-      answers: mapRpcAnswers(payload.answers),
-    };
-    return { status: "active", attempt };
+    return { status: "active", attempt: readActiveAttempt(payload, attemptId, nowOverride) };
   }
 
   return { status: "setup" };
 }
+
+export type DigitalListeningStartConfig = ResolvedDigitalListeningConfig;
 
 export async function startTimedAttempt(
   admin: AdminClient,
@@ -155,12 +143,16 @@ export async function startTimedAttempt(
     assignmentId?: string | null;
     durationMinutes: number | null;
     expectedRevision: number;
+    resolveReadingMode?: (exerciseId: string) => Promise<"digital" | "generic" | "invalid">;
+    ownerId?: string | null;
+    legacyOnly?: boolean;
+    resolveDigitalListening?: (exerciseId: string) => Promise<DigitalListeningStartConfig>;
   },
   nowOverride?: Date,
 ): Promise<StartTimedTestResult> {
   const { data: exercise, error: exerciseError } = await admin
     .from("exercises")
-    .select("id, course_id, exercise_type, settings, is_published, content_revision")
+    .select("id, slug, title, instructions, difficulty, course_id, exercise_type, settings, is_published, content_revision")
     .eq("id", args.exerciseId)
     .maybeSingle();
 
@@ -189,11 +181,37 @@ export async function startTimedAttempt(
     return { ok: false, superseded: true, error: EXERCISE_UPDATED_NOTICE };
   }
 
-  if (args.durationMinutes !== null) {
-    const settings =
-      exercise.settings && typeof exercise.settings === "object" && !Array.isArray(exercise.settings)
-        ? (exercise.settings as Record<string, unknown>)
-        : {};
+  const settings =
+    exercise.settings && typeof exercise.settings === "object" && !Array.isArray(exercise.settings)
+      ? (exercise.settings as Record<string, unknown>)
+      : {};
+
+  let digitalConfig: DigitalListeningStartConfig = { enabled: false };
+  if (exercise.exercise_type === "listening_test") {
+    digitalConfig = args.resolveDigitalListening
+      ? await args.resolveDigitalListening(args.exerciseId)
+      : await resolveDigitalListeningStartConfig(admin, {
+          exerciseId: exercise.id,
+          slug: exercise.slug,
+          title: exercise.title,
+          instructions: exercise.instructions,
+          difficulty: exercise.difficulty,
+          settings,
+          ownerId: args.ownerId ?? null,
+        });
+    if (!digitalConfig.enabled && digitalConfig.error) {
+      return { ok: false, error: digitalConfig.error };
+    }
+    if (digitalConfig.enabled && args.legacyOnly) {
+      return {
+        ok: false,
+        superseded: true,
+        error: "This listening paper uses the digital Listening workspace. Reloading the test.",
+      };
+    }
+  }
+
+  if (!digitalConfig.enabled && args.durationMinutes !== null) {
     const maxAllowed = resolveMaxDurationMinutes(settings);
     const valid = validateTestDurationMinutes(args.durationMinutes, maxAllowed);
     if (!valid.ok) {
@@ -201,13 +219,30 @@ export async function startTimedAttempt(
     }
   }
 
+  const mode = exercise.exercise_type === "reading_test" && args.resolveReadingMode
+    ? await args.resolveReadingMode(exercise.id)
+    : "generic";
+  if (mode === "invalid") {
+    return { ok: false, error: "This Reading paper is incomplete. Please notify your teacher." };
+  }
+
   const nowIso = nowOverride?.toISOString() ?? null;
   const { data, error } = await admin.rpc("start_timed_attempt", {
+    p_digital_reading: mode === "digital",
     p_expected_revision: args.expectedRevision,
     p_user_id: args.userId,
     p_exercise_id: args.exerciseId,
     p_assignment_id: args.assignmentId ?? (null as unknown as string),
-    p_duration_minutes: args.durationMinutes ?? (null as unknown as number),
+    p_duration_minutes: (digitalConfig.enabled ? null : args.durationMinutes) ?? (null as unknown as number),
+    ...(digitalConfig.enabled
+      ? {
+          p_digital_listening: true,
+          p_media_sequence: digitalConfig.mediaSequence,
+          p_initial_media_asset_id: digitalConfig.initialMediaAssetId,
+          p_initial_item_id: digitalConfig.initialItemId ?? (null as unknown as string),
+          p_owner_id: digitalConfig.ownerId ?? (null as unknown as string),
+        }
+      : {}),
     ...(nowIso ? { p_now: nowIso } : {}),
   });
 
@@ -230,7 +265,7 @@ export async function startTimedAttempt(
     return { ok: false, superseded: true, error: EXERCISE_UPDATED_NOTICE };
   }
 
-  if (payload.status === "expired_pending") {
+  if (payload.status === "expired_pending" && payload.digitalReading !== true && payload.digitalListening !== true) {
     const finalized = await finalizeTimedAttempt(
       admin,
       { attemptId, userId: args.userId, reason: "expired" },
@@ -244,14 +279,7 @@ export async function startTimedAttempt(
     ok: true,
     state: {
       status: "active",
-      attempt: {
-        attemptId,
-        startedAt: String(payload.startedAt),
-        serverNow: (nowOverride ?? new Date()).toISOString(),
-        expiresAt: payload.expiresAt ? String(payload.expiresAt) : null,
-        durationMinutes: typeof payload.durationMinutes === "number" ? payload.durationMinutes : null,
-        answers: mapRpcAnswers(payload.answers),
-      },
+      attempt: readActiveAttempt(payload, attemptId, nowOverride),
     },
   };
 }
@@ -265,13 +293,7 @@ export async function saveTimedAttemptAnswers(
   },
   nowOverride?: Date,
 ): Promise<SaveTimedAnswersResult> {
-  const payloadAnswers = args.responses.map((entry) => ({
-    exerciseItemId: entry.exerciseItemId,
-    response: {
-      ...(entry.optionId !== undefined ? { optionId: entry.optionId } : {}),
-      ...(entry.text !== undefined ? { text: entry.text } : {}),
-    },
-  }));
+  const payloadAnswers = toRpcAnswerEntries(args.responses);
 
   const nowIso = nowOverride?.toISOString() ?? null;
   const { data, error } = await admin.rpc("save_timed_attempt_answers", {
@@ -304,7 +326,19 @@ export async function saveTimedAttemptAnswers(
   }
 
   if (result.status === "expired") {
+    if (result.digitalReading === true) {
+      return { ok: true, status: "expired", answers: mapRpcAnswers(result.answers) };
+    }
     return { ok: true, status: "expired" };
+  }
+
+  if (result.status === "locked") {
+    return {
+      ok: true,
+      status: "locked",
+      lockedAt: String(result.lockedAt ?? new Date().toISOString()),
+      answers: mapRpcAnswers(result.answers),
+    };
   }
 
   if (result.status === "superseded") {
@@ -358,6 +392,9 @@ export async function finalizeTimedAttempt(
   if (meta.runner !== "timed_test") {
     return { ok: false, error: "Attempt unavailable." };
   }
+  if (meta.digitalReading === true && args.reason === "expired") {
+    return { ok: false, error: "Submit the test to finish your Reading attempt." };
+  }
 
   const { data: exMeta } = await admin
     .from("exercises")
@@ -383,16 +420,38 @@ export async function finalizeTimedAttempt(
     return { ok: false, error: "Course enrollment is no longer active." };
   }
 
+  const isDigitalListening = meta.digitalListening === true;
+  if (isDigitalListening) {
+    const { data: checkpoint } = await admin
+      .from("listening_attempt_checkpoints")
+      .select("phase, locked_at")
+      .eq("attempt_id", args.attemptId)
+      .maybeSingle();
+    if (!checkpoint || checkpoint.phase !== "locked" || !checkpoint.locked_at) {
+      return { ok: false, error: "Please wait until the recording ends before submitting." };
+    }
+  }
+
   const nowMs = nowOverride ? nowOverride.getTime() : Date.now();
-  const isActuallyExpired = Boolean(attemptRow.expires_at && nowMs > Date.parse(attemptRow.expires_at));
+  const deadlineMs = attemptRow.expires_at ? Date.parse(attemptRow.expires_at) : NaN;
+  const isActuallyExpired =
+    !isDigitalListening &&
+    Boolean(attemptRow.expires_at && (meta.digitalReading === true ? nowMs >= deadlineMs : nowMs > deadlineMs));
   if (args.reason === "expired" && !isActuallyExpired) {
     return { ok: false, error: "Only an elapsed timed deadline can trigger expiry." };
   }
 
   let effectiveReason: "manual" | "expired" = isActuallyExpired ? "expired" : "manual";
 
-  // Only persist incoming manual answers when before the server deadline.
-  if (args.responses?.length && effectiveReason === "manual") {
+  if (isDigitalListening && args.responses && args.responses.length > 0) {
+    return {
+      ok: false,
+      error: "Listening answers are locked and cannot be replaced during submission.",
+    };
+  }
+
+  // Digital Listening grades strictly from the locked DB snapshot; replacement payloads are rejected above.
+  if (!isDigitalListening && args.responses?.length && effectiveReason === "manual") {
     const saveRes = await saveTimedAttemptAnswers(
       admin,
       {
@@ -506,8 +565,41 @@ export async function finalizeTimedAttempt(
       responses: structuredResponses,
     });
 
+    let partScores: PartScoreSummary[] | undefined;
+    if (isDigitalListening) {
+      const { data: partRows } = await admin
+        .from("exercise_parts")
+        .select("id, part_key, position, title")
+        .eq("exercise_id", attemptRow.exercise_id)
+        .order("position");
+      if (partRows?.length) {
+        const partByItemId = new Map(items.map((item) => [item.id, item.part_id]));
+        const correctByPart = new Map<string, number>();
+        const totalByPart = new Map<string, number>();
+        for (const gradedItem of graded.items) {
+          const partId = partByItemId.get(gradedItem.exerciseItemId);
+          if (!partId) continue;
+          totalByPart.set(partId, (totalByPart.get(partId) ?? 0) + 1);
+          if (gradedItem.isCorrect) {
+            correctByPart.set(partId, (correctByPart.get(partId) ?? 0) + 1);
+          }
+        }
+        partScores = partRows.map((part) => ({
+          partId: part.id,
+          partKey: part.part_key,
+          position: part.position,
+          title: part.title,
+          correct: correctByPart.get(part.id) ?? 0,
+          total: totalByPart.get(part.id) ?? 0,
+        }));
+      }
+    }
+
     const resultPayload: FinalizedTimedTestResult = {
       ok: true,
+      ...(meta.digitalReading === true ? { digitalReading: true } : {}),
+      ...(isDigitalListening ? { digitalListening: true } : {}),
+      ...(partScores ? { partScores } : {}),
       attemptId: args.attemptId,
       finalizationReason: effectiveReason,
       score: graded.score,
@@ -544,7 +636,7 @@ export async function finalizeTimedAttempt(
       p_score: graded.score,
       p_max_score: graded.maxScore,
       p_result: resultPayload as Json,
-      p_finalization_reason: effectiveReason,
+      p_finalization_reason: args.reason,
       ...(expectedLatestSave ? { p_expected_latest_save: expectedLatestSave } : {}),
       ...(nowIso ? { p_now: nowIso } : {}),
     });

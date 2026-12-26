@@ -6,6 +6,8 @@ import { expect, test } from "@playwright/test";
 import { importExerciseDraft } from "@/features/content/import-exercise";
 import { publishExercise } from "@/features/content/publish-exercise";
 import type { StructuredExerciseImport } from "@/features/exercises/contracts/types";
+import { isDigitalListeningEnabled } from "@/features/exercises/listening/rollout";
+import { isDigitalReadingEnabled } from "@/features/exercises/reading/rollout";
 
 const RUN = process.env.E2E_AUTH === "1";
 const PASSWORD = "e2e-rollout-password-1";
@@ -52,6 +54,7 @@ test.describe("B1 Preliminary full rollout acceptance and isolation", () => {
   const learnTitle = `Rollout Grammar Learn ${shortStamp}`;
   const bankTitle = `Rollout Grammar Bank ${shortStamp}`;
   const readingTitle = `Rollout Reading ${shortStamp}`;
+  const readingSlug = `e2e-rollout-reading-${stamp}`;
   const listeningTitle = `Rollout Listening ${shortStamp}`;
   const listeningSlug = `e2e-rollout-listening-${stamp}`;
   const dictationAudioKey = `courses/${courseSlug}/LISTENING/e2e-rollout-dictation-${stamp}/audio/${randomUUID()}.wav`;
@@ -179,7 +182,7 @@ test.describe("B1 Preliminary full rollout acceptance and isolation", () => {
       readFileSync(join(contentRoot, "reading", "reading-test-01.json"), "utf8"),
     ) as StructuredExerciseImport;
     reading.courseSlug = courseSlug;
-    reading.slug = `e2e-rollout-reading-${stamp}`;
+    reading.slug = readingSlug;
     reading.title = readingTitle;
     readingId = (await importExerciseDraft(db, reading, { id: teacherId, role: "teacher" })).exerciseId;
     await publishExercise(db, readingId, { id: teacherId, role: "teacher" });
@@ -436,13 +439,14 @@ test.describe("B1 Preliminary full rollout acceptance and isolation", () => {
     await page.getByRole("link", { name: /Open full Exercise bank/ }).first().click();
     await expect(page).toHaveURL(new RegExp(`/learn/exercises/${grammarBankId}$`));
 
-    // 5. Reading: timed test -> start Part 1 -> answer Q1 -> review & manual submit -> record Learner A attempt URL.
+    // 5. Reading: answer Q1, submit explicitly and record Learner A's attempt URL.
     await page.goto(`/learn/exercises/${readingId}`);
     await page.getByLabel(/Duration in minutes/).fill("30");
-    await page.getByRole("button", { name: "Start test" }).click();
-    await page.getByRole("button", { name: /Start part/ }).click();
-    await page.getByRole("button", { name: /Anton has to check his sister knows about the arrangements for getting home\./ }).click();
-    await page.getByRole("button", { name: /Review & submit/ }).click();
+    const digital = isDigitalReadingEnabled(readingSlug);
+    await page.getByRole("button", { name: digital ? "Open paper" : "Start test" }).click();
+    if (!digital) await page.getByRole("button", { name: /Start part/ }).click();
+    await page.getByRole(digital ? "radio" : "button", { name: /Anton has to check his sister knows about the arrangements for getting home\./ }).click();
+    await page.getByRole("button", { name: /Review (and|&) submit/ }).click();
     await page.getByRole("button", { name: "Submit test" }).click();
     await page.getByRole("link", { name: "View latest result" }).click();
     await expect(page).toHaveURL(/\/history\/[a-f0-9-]+$/);
@@ -455,21 +459,33 @@ test.describe("B1 Preliminary full rollout acceptance and isolation", () => {
     const learnerAReadingHistoryUrl = page.url();
     const learnerAReadingAttemptId = learnerAReadingHistoryUrl.split("/").pop()!;
 
-    // 6. Listening (mobile width 375x812): part switch + Stop/Play + Part 3 gap variant + Legacy Dictation visible.
+    // 6. Listening (mobile width 375x812): digital or legacy flow + Legacy Dictation visible.
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto(`/learn/courses/${courseSlug}/LISTENING`);
     await expect(page.getByText("Legacy Dictation Exercise")).toBeVisible();
     await expect(page.getByText(listeningTitle)).toBeVisible();
 
     await page.goto(`/learn/exercises/${listeningId}`);
-    await page.getByLabel(/Untimed practice/).check();
-    await page.getByRole("button", { name: "Start test" }).click();
-    await page.getByRole("button", { name: "Play" }).click();
-    await page.getByRole("button", { name: "Stop" }).click();
-    await page.getByRole("button", { name: /Part 3: Questions 14–19/ }).click();
-    await page.getByLabel(/Maximum number of players/).fill("six");
-    await page.getByRole("button", { name: "Submit test" }).first().click();
-    await expect(page.getByText("1 / 25")).toBeVisible();
+    if (isDigitalListeningEnabled(listeningSlug)) {
+      await page.getByRole("button", { name: "Play" }).click();
+      await page.getByRole("button", { name: /^Part 3/ }).click();
+      await page.getByTestId("gap-input-18").fill("six");
+      await expect(page.getByTestId("gap-input-18")).toHaveValue("six");
+      await expect(page.getByRole("heading", { name: "The recording has ended" })).toBeVisible({
+        timeout: 35_000,
+      });
+      await page.getByRole("button", { name: "Submit test" }).click();
+      await expect(page.getByTestId("paper-total-score")).toContainText("1 / 25");
+    } else {
+      await page.getByLabel(/Untimed practice/).check();
+      await page.getByRole("button", { name: "Start test" }).click();
+      await page.getByRole("button", { name: "Play" }).click();
+      await page.getByRole("button", { name: "Stop" }).click();
+      await page.getByRole("button", { name: /Part 3: Questions 14–19/ }).click();
+      await page.getByLabel(/Maximum number of players/).fill("six");
+      await page.getByRole("button", { name: "Submit test" }).first().click();
+      await expect(page.getByText("1 / 25")).toBeVisible();
+    }
 
     // Check /history lists both Legacy Dictation attempt and new attempts.
     await page.goto("/history");
