@@ -10,6 +10,20 @@ Start with **Test 1, Part 1** in a controlled pilot. Approve it before producing
 
 Use the [operator guide](pet-listening-operations.md) to verify each revision. The private release register holds the evidence for the [release criteria](#6-release-criteria) and [definition of done](#7-definition-of-done). The pilot uses a 30-minute classroom budget per section.
 
+### Isolated catalogue as of 29 December 2026
+
+The course owner requested direct publication of Tests 2–4 in the isolated project, skipping the review pages. All 16 lessons and their study transcripts are enabled there. The new lessons received audio and coverage checks by Codex and GPT-6.2 Sol High agents. No teacher sign-off is implied for those checks. The final classroom trial, physical device evidence and production release remain separate milestones.
+
+| Test | Part 1 | Part 2 | Part 3 | Part 4 | Total clips |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | 64 | 60 | 32 | 49 | 205 |
+| 2 | 70 | 69 | 26 | 46 | 211 |
+| 3 | 66 | 61 | 28 | 43 | 198 |
+| 4 | 63 | 63 | 31 | 46 | 203 |
+| All tests | 263 | 253 | 117 | 184 | 817 |
+
+The private register links each revision to its source and test evidence. Keep the recording, answer keys, timing sheets and student data outside Git.
+
 ## 1. Inventory and scope
 
 The four definitions in `content/b1-preliminary/listening/` each have 25 questions and four part audio keys. All 16 keys match entries in the local `data/working/listening/media-manifest.json` and the referenced files match the recorded sizes. The manifest totals about 135 minutes including any instructions and repeats. This check does not establish remote availability or transcript accuracy.

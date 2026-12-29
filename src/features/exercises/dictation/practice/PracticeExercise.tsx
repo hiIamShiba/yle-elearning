@@ -143,7 +143,7 @@ function PracticeWorkspaceView({ initial, previousReviewAttemptId, onRepeat }: {
   }, [run, sessionId, tab, transcriptRetry]);
 
   async function perform(action: () => Promise<void>, fallback: string) {
-    if (busyRef.current) return;
+    if (busyRef.current || leaving) return;
     busyRef.current = true;
     setBusy(true);
     setError(null);
@@ -164,7 +164,7 @@ function PracticeWorkspaceView({ initial, previousReviewAttemptId, onRepeat }: {
   }
 
   function switchTab(next: PracticeWorkspace["activeTab"]) {
-    if (next === tab || busyRef.current) return;
+    if (next === tab || busyRef.current || leaving) return;
     activePlayerRef.current?.cancel();
     void perform(async () => {
       if (next === "transcript") {
@@ -263,8 +263,8 @@ function PracticeWorkspaceView({ initial, previousReviewAttemptId, onRepeat }: {
   }
 
   function leave(href: string) {
-    activePlayerRef.current?.cancel();
     void perform(async () => {
+      activePlayerRef.current?.cancel();
       if (await flush()) startLeaving(() => router.push(href));
     }, "Could not save your progress before leaving. Please try again.");
   }
@@ -312,7 +312,7 @@ function PracticeWorkspaceView({ initial, previousReviewAttemptId, onRepeat }: {
               <button key={name} ref={name === "transcript" ? transcriptTab : dictationTab} type="button" role="tab"
                 id={`practice-tab-${name}`} aria-selected={tab === name} aria-controls={`practice-panel-${name}`}
                 tabIndex={(focusedTab ?? tab) === name ? 0 : -1} onFocus={() => setFocusedTab(name)}
-                onClick={() => switchTab(name)} aria-disabled={busy}
+                onClick={() => switchTab(name)} aria-disabled={busy} disabled={leaving}
                 className="min-h-11 border-b-2 border-transparent px-2 text-sm font-medium text-muted-foreground hover:text-foreground aria-selected:border-primary aria-selected:text-primary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring">
                 {name === "transcript" ? "Full transcript" : "Dictation"}
               </button>

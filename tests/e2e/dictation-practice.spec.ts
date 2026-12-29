@@ -34,20 +34,29 @@ test("shared Listening recording: practice recovery, missed lines, access and as
       answers: required(await db.from("attempt_answers").select("*").eq("attempt_id", paperAttemptId)),
     });
     await test.step("Save a paper answer and checkpoint on the shared asset", async () => {
+      // Keep checkpoint requests running through navigation so their writes can settle before the baseline read.
+      await page.route(url => url.pathname === paperUrl, async route => {
+        if (!route.request().postData()?.includes('"expectedCheckpointRevision"')) return route.fallback();
+        const response = await route.fetch();
+        await route.fulfill({ response });
+      });
       await page.goto(paperUrl);
       await button("Play").click();
       await expect(page.getByTestId("listening-status-label")).toContainText("Audio is Playing");
-      await page.getByRole("button", { name: /Part 3/ }).click();
-      await page.getByTestId("gap-input-14").fill("Market");
-      const checkpoint = required(await db.from("listening_attempt_checkpoints").select("attempt_id,media_asset_id")
-        .eq("user_id", student.id).eq("exercise_id", paperId).single());
+      const readCheckpoint = () => db.from("listening_attempt_checkpoints").select("attempt_id,media_asset_id,phase")
+        .eq("user_id", student.id).eq("exercise_id", paperId).maybeSingle().throwOnError();
+      await expect.poll(async () => (await readCheckpoint()).data?.phase, { timeout: 15_000 }).toBe("playing");
+      const checkpoint = required(await readCheckpoint());
       expect(checkpoint.media_asset_id).toBe(sharedAssetId);
       paperAttemptId = checkpoint.attempt_id;
+      await page.getByRole("button", { name: /Part 3/ }).click();
+      await page.getByTestId("gap-input-14").fill("Market");
       await expect.poll(async () => {
         const { checkpoint, answers } = await paperState();
         return checkpoint.offset_ms > 0 && answers.length === 1;
       }, { timeout: 15_000 }).toBe(true);
       await page.goto(fixture.catalog);
+      await page.unrouteAll({ behavior: "wait" });
     });
     const beforePractice = await paperState();
     expect(beforePractice.attempts).toHaveLength(1);
@@ -166,10 +175,17 @@ test("shared Listening recording: practice recovery, missed lines, access and as
       await play(6);
       await check(sentences[1]);
       await button("Next sentence").click();
+      await expect(page.getByRole("heading", { name: "Sentence 3 of 4" })).toBeVisible();
     });
-    const transcript = action(session.id);
     const other = await browser.newPage({ baseURL });
     cleanup.push(() => other.close());
+    const transcript = page.waitForResponse(response => {
+      const request = response.request();
+      return !!request.headers()["next-action"] && request.postData() === JSON.stringify([{ sessionId: session.id }]);
+    }).then(async response => {
+      expect(await response.text()).toContain(sentences[0]);
+      return response.request();
+    });
     await test.step("Open the transcript after checking and enforce session ownership", async () => {
       await page.getByRole("tab", { name: "Full transcript" }).click();
       await expect(button("Play all")).toBeVisible();
@@ -308,7 +324,9 @@ test("shared Listening recording: practice recovery, missed lines, access and as
   }
 });
 
-async function withPracticeStudent(page: Page, run: (sample: { id: string; title: string }, userId: string) => Promise<void>) {
+async function withPracticeStudent(page: Page, run: (
+  sample: { id: string; title: string }, userId: string, signInStudent: (page: Page) => Promise<void>,
+) => Promise<void>) {
   const db = getSupabaseAdminClient();
   const prefix = process.env.E2E_EMAIL_PREFIX ?? "e2e-";
   if (prefix.length < 4 || !/[-_.+]$/.test(prefix)) throw new Error("Unsafe E2E_EMAIL_PREFIX");
@@ -319,17 +337,20 @@ async function withPracticeStudent(page: Page, run: (sample: { id: string; title
   const sample = await db.from("exercises").select("id,title").eq("course_id", course.data.id)
     .eq("exercise_type", "dictation").eq("slug", "listening-dictation-001").single();
   if (sample.error) throw sample.error;
+  const signInStudent = async (target: Page) => {
+    await target.goto("/login");
+    await target.getByLabel("Email").fill(email);
+    await target.getByLabel("Password").fill(password);
+    await target.getByRole("button", { name: "Sign in" }).click();
+    await expect(target).toHaveURL(/\/dashboard$/, { timeout: 30_000 });
+  };
   const user = await db.auth.admin.createUser({ email, password, email_confirm: true });
   if (user.error) throw user.error;
   try {
     const enrollment = await db.from("enrollments").insert({ course_id: course.data.id, user_id: user.data.user.id, status: "active" });
     if (enrollment.error) throw enrollment.error;
-    await page.goto("/login");
-    await page.getByLabel("Email").fill(email);
-    await page.getByLabel("Password").fill(password);
-    await page.getByRole("button", { name: "Sign in" }).click();
-    await expect(page).toHaveURL(/\/dashboard$/, { timeout: 30_000 });
-    await run(sample.data, user.data.user.id);
+    await signInStudent(page);
+    await run(sample.data, user.data.user.id, signInStudent);
   } finally {
     const deleted = await db.auth.admin.deleteUser(user.data.user.id);
     if (deleted.error) throw deleted.error;
@@ -339,15 +360,18 @@ async function withPracticeStudent(page: Page, run: (sample: { id: string; title
 test.describe("Sentence dictation practice", () => {
   test.skip(process.env.E2E_DICTATION !== "1", "Requires the published B1 study pilot and audio");
 
-  test("save and exit keeps the last edit and resumes the same unfinished sentence", async ({ page }) => {
+  test("save and exit stops audio and resumes the same sentence after a new login", async ({ page, browser }) => {
     test.setTimeout(120_000);
-    await withPracticeStudent(page, async (sample, userId) => {
+    await withPracticeStudent(page, async (sample, userId, signInStudent) => {
       const db = getSupabaseAdminClient();
       const catalog = "/learn/courses/b1-preliminary/LISTENING";
       const answer = page.getByRole("textbox", { name: "Your answer" });
       const exit = page.getByRole("button", { name: "Save and exit" });
-      const resume = page.getByRole("article").filter({ hasText: sample.title })
+      const resume = (target: Page) => target.getByRole("article").filter({ hasText: sample.title })
         .getByRole("link", { name: "Resume dictation" });
+      const { media_segments: segment } = required(await db.from("exercise_items")
+        .select("media_segments(start_ms,end_ms)").eq("exercise_id", sample.id).eq("position", 2).single());
+      if (!segment) throw new Error("Missing recording segment for sentence 2");
       await page.setViewportSize({ width: 360, height: 800 });
       await page.goto(`/learn/exercises/${sample.id}?mode=dictation`);
       await page.getByRole("button", { name: "Skip for now" }).click();
@@ -365,17 +389,54 @@ test.describe("Sentence dictation practice", () => {
       await expect(answer).toHaveValue(draft);
       offline = false;
       await answer.fill(draft + " sentence");
-      await exit.click();
+      const navigation = Promise.withResolvers<void>();
+      const releaseNavigation = Promise.withResolvers<void>();
+      await page.route(url => url.pathname === catalog, async route => {
+        navigation.resolve();
+        await releaseNavigation.promise;
+        await route.continue();
+      });
+      const audio = page.locator("audio");
+      // Capture the media clock before the player can rewind at the natural endpoint.
+      await audio.evaluate((element: HTMLAudioElement) => {
+        const pause = element.pause.bind(element);
+        element.pause = () => {
+          if (!element.paused) element.dataset.exitPauseMs = String(element.currentTime * 1000);
+          pause();
+        };
+      });
+      await page.getByLabel("Speed").selectOption("0.75");
+      await page.getByRole("button", { name: "Play sentence" }).click();
+      await expect.poll(() => audio.evaluate((element: HTMLAudioElement) => element.paused)).toBe(false);
+      try {
+        await exit.click();
+        await navigation.promise;
+        await expect.poll(() => audio.evaluate((element: HTMLAudioElement) => element.paused)).toBe(true);
+        const pausedAtMs = await audio.evaluate(element => Number(element.dataset.exitPauseMs));
+        expect(pausedAtMs).toBeGreaterThanOrEqual(segment.start_ms);
+        expect(pausedAtMs).toBeLessThan(segment.end_ms);
+        const transcript = page.getByRole("tab", { name: "Full transcript" });
+        await expect(transcript).toHaveAttribute("disabled", "");
+      } finally {
+        releaseNavigation.resolve();
+      }
       await expect(page).toHaveURL(new RegExp(`${catalog}#exercise-${sample.id}$`));
-      await expect(resume).toBeVisible();
-      const sessions = required(await db.from("dictation_practice_sessions").select("id,finished_at,result_id")
+      await expect(resume(page)).toBeVisible();
+      const sessions = required(await db.from("dictation_practice_sessions").select("id,finished_at,result_id,active_tab")
         .eq("user_id", userId).eq("exercise_id", sample.id));
-      expect(sessions).toEqual([{ id: expect.any(String), finished_at: null, result_id: null }]);
+      expect(sessions).toEqual([{ id: expect.any(String), finished_at: null, result_id: null, active_tab: "dictation" }]);
       expect(required(await db.from("attempts").select("id").eq("user_id", userId))).toEqual([]);
-      await page.goto(catalog);
-      await resume.click();
-      await expect(page.getByRole("heading", { name: /^Sentence 2 of/ })).toBeVisible();
-      await expect(answer).toHaveValue(draft + " sentence");
+      const context = await browser.newContext();
+      try {
+        const freshPage = await context.newPage();
+        await signInStudent(freshPage);
+        await freshPage.goto(catalog);
+        await resume(freshPage).click();
+        await expect(freshPage.getByRole("heading", { name: /^Sentence 2 of/ })).toBeVisible();
+        await expect(freshPage.getByRole("textbox", { name: "Your answer" })).toHaveValue(draft + " sentence");
+      } finally {
+        await context.close();
+      }
     });
   });
 
