@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 
 import { PendingLink } from "@/components/pending-link";
 import { Button } from "@/components/ui/button";
@@ -111,7 +111,9 @@ function PracticeWorkspaceView({ initial, previousReviewAttemptId, onRepeat }: {
   const [reveals, setReveals] = useState<Record<string, StudyLine>>({});
   const [confirmFinish, setConfirmFinish] = useState(false);
   const [result, setResult] = useState<PracticeResult | null>(null);
-  const [busy, setBusy] = useState(false);
+  const [saving, setBusy] = useState(false);
+  const [leaving, startLeaving] = useTransition();
+  const busy = saving || leaving;
   const [error, setError] = useState<string | null>(null);
 
   const index = items.findIndex((item) => item.id === activeItemId);
@@ -263,7 +265,7 @@ function PracticeWorkspaceView({ initial, previousReviewAttemptId, onRepeat }: {
   function leave(href: string) {
     activePlayerRef.current?.cancel();
     void perform(async () => {
-      if (await flush()) router.push(href);
+      if (await flush()) startLeaving(() => router.push(href));
     }, "Could not save your progress before leaving. Please try again.");
   }
 
@@ -278,6 +280,11 @@ function PracticeWorkspaceView({ initial, previousReviewAttemptId, onRepeat }: {
         {previousReviewAttemptId && !result ? <PendingLink href={`/history/${previousReviewAttemptId}`}
           onNavigate={(event) => { event.preventDefault(); leave(`/history/${previousReviewAttemptId}`); }}
           className="inline-flex min-h-11 items-center text-sm font-medium text-primary hover:underline">View latest result</PendingLink> : null}
+        {!result && (
+          <Button type="button" variant="outline" disabled={busy} onClick={() => leave(initial.exitHref)}>
+            Save and exit
+          </Button>
+        )}
       </div>
       <header className="space-y-2">
         <h1 className="text-3xl font-semibold tracking-tight">{initial.title}</h1>

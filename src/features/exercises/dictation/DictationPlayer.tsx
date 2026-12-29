@@ -72,7 +72,9 @@ export function useDictationAudio(initialItem: Item | undefined, activePlayerRef
     // Cancel even a player still waiting for renewal or metadata, not just audible audio.
     activePlayerRef.current?.cancel();
     const controller = new AbortController();
+    let boundaryTimer: number | undefined;
     const current: Playback = { item, seeking: true, onEnd, cancel: () => {
+      window.clearTimeout(boundaryTimer);
       controller.abort();
       audio.pause();
       if (operation.current === current) operation.current = null;
@@ -111,9 +113,22 @@ export function useDictationAudio(initialItem: Item | undefined, activePlayerRef
       current.seeking = false;
       await audio.play();
       if (controller.signal.aborted) return;
+      // Adjacent sentences share a recording. A timeupdate can arrive well into
+      // the next sentence, so also schedule a stop against the media clock.
+      const checkBoundary = () => {
+        if (operation.current !== current) return;
+        const remaining = item.endMs - audio.currentTime * 1000;
+        if (remaining <= 0) {
+          finishSegment(audio);
+          return;
+        }
+        // A buffering pause can leave media time behind the original deadline.
+        boundaryTimer = window.setTimeout(checkBoundary, Math.max(5, remaining / audio.playbackRate));
+      };
       setPlayed(true);
       setPlayingItemId(item.id);
       onStart?.();
+      checkBoundary();
     } catch {
       if (!controller.signal.aborted) {
         needsReload.current = true;

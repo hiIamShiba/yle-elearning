@@ -2,9 +2,22 @@ import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createClient } from "@supabase/supabase-js";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { importDictation } from "@/features/content/import-dictation";
 import { importExerciseDraft } from "@/features/content/import-exercise";
 import type { StructuredExerciseImport } from "@/features/exercises/contracts/types";
+import { submitDictation } from "@/features/exercises/dictation/actions";
+import { loadDictationExercise } from "@/features/exercises/dictation/loader";
+import {
+  checkPracticeSentence,
+  finishPractice,
+  loadPracticeTranscript,
+  revealPracticeSentence,
+  savePracticeDraft,
+  savePracticePosition,
+  startPractice,
+} from "@/features/exercises/dictation/practice/actions";
+import { loadPracticeResult } from "@/features/exercises/dictation/practice/loader";
 import {
   claimListeningOwnership,
   lockListeningAttempt,
@@ -17,7 +30,29 @@ import {
   saveTimedAttemptAnswers,
   startTimedAttempt,
 } from "@/features/exercises/test-runner/lifecycle";
+import { loadStructuredExercise } from "@/features/exercises/structured/loader";
+import { createPlaybackUrl } from "@/lib/media/actions";
 import type { Database } from "@/lib/supabase/database.types";
+
+vi.mock("server-only", () => ({}));
+vi.mock("next/navigation", () => ({
+  redirect: (target: string) => { throw new Error(`NEXT_REDIRECT:${target}`); },
+  notFound: () => { throw new Error("NEXT_NOT_FOUND"); },
+}));
+const { getUser, getSupabaseServerClient, presignDownloadUrl } = vi.hoisted(() => ({
+  getUser: vi.fn(),
+  getSupabaseServerClient: vi.fn(),
+  presignDownloadUrl: vi.fn(),
+}));
+vi.mock("@/lib/auth/get-user", () => ({ getUser }));
+vi.mock("@/lib/supabase/server", () => ({ getSupabaseServerClient }));
+vi.mock("@/lib/media/storage", () => ({ presignDownloadUrl }));
+
+function required<T>(result: { data: T; error: unknown }): NonNullable<T> {
+  if (result.error) throw result.error;
+  if (result.data == null) throw new Error("Expected a database response");
+  return result.data;
+}
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const anonKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
@@ -41,8 +76,7 @@ describe.skipIf(!runIntegration)("digital Listening checkpoints, lock, RLS, and 
   let teacherId = "";
   let studentAId = "";
   let studentBId = "";
-  let studentAEmail = "";
-  let studentBEmail = "";
+  let unenrolledId = "";
   let courseId = "";
   let skillId = "";
   let createdSkill = false;
@@ -51,34 +85,72 @@ describe.skipIf(!runIntegration)("digital Listening checkpoints, lock, RLS, and 
   const mediaAssetIds: string[] = [];
   const createdAllAssetIds: string[] = [];
   const itemIdsByKey = new Map<string, string>();
+  let sharedKey = "";
+  let groupId = "";
+  let assignmentId = "";
+  const clients = new Map<string, ReturnType<typeof createClient<Database>>>();
+  const anon = createClient<Database>(url!, anonKey!, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+
+  async function createAccount(suffix: string) {
+    const email = `e2e-int-${suffix}-${stamp}@example.com`;
+    const created = await admin.auth.admin.createUser({ email, password, email_confirm: true });
+    if (created.error) throw created.error;
+    const id = created.data.user.id;
+    const client = createClient<Database>(url!, anonKey!, {
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
+    clients.set(id, client);
+    const signed = await client.auth.signInWithPassword({ email, password });
+    if (signed.error) throw signed.error;
+    expect(signed.data.user?.id).toBe(id);
+    return id;
+  }
+
+  function asLearner(id: string) {
+    const client = clients.get(id)!;
+    getUser.mockResolvedValue({ id });
+    getSupabaseServerClient.mockResolvedValue(client);
+    return client;
+  }
+
+  async function createLesson(suffix: string) {
+    const lines = [
+      { position: 1, study_text: "Our train leaves tomorrow." },
+      { position: 2, study_text: "Please bring your umbrella." },
+    ];
+    const lessonId = await importDictation(admin, {
+      courseSlug, skillCode: "LISTENING", exerciseType: "dictation",
+      slug: `int-dictation-${suffix}-${stamp}`, title: "Shared recording",
+      instructions: "Type what you hear.",
+      source: { provider: "original", sourceUrl: null, permissionStatus: "owned" },
+      audio: { objectKey: sharedKey },
+      items: lines.map(({ position, study_text }) => ({
+        position, transcript: study_text, startMs: position * 5000, endMs: position * 5000 + 3000,
+        scoring: { mode: "word_accuracy", ignoreCase: true, ignorePunctuation: true },
+      })),
+    }, { id: teacherId, role: "teacher" });
+    const publish = async () => required(await admin.from("exercises").update({ is_published: true })
+      .eq("id", lessonId).select("content_revision").single()).content_revision;
+    const study = async (contentRevision: number, enabled = true) => {
+      const { error } = await admin.rpc("publish_dictation_study", {
+        p_exercise_id: lessonId, p_content_revision: contentRevision, p_lines: enabled ? lines : [], p_enabled: enabled,
+      });
+      if (error) throw error;
+    };
+    return { lessonId, lines, publish, study };
+  }
 
   beforeAll(async () => {
-    const tRes = await admin.auth.admin.createUser({
-      email: `e2e-int-lt-${stamp}@example.com`,
-      password,
-      email_confirm: true,
+    teacherId = await createAccount("lt");
+    expect((await admin.from("profiles").update({ role: "teacher" }).eq("id", teacherId)).error).toBeNull();
+    studentAId = await createAccount("la");
+    studentBId = await createAccount("lb");
+    unenrolledId = await createAccount("outside");
+    presignDownloadUrl.mockResolvedValue({
+      url: "https://example.test/signed", expiresAt: "2026-12-26T11:00:00Z",
     });
-    if (tRes.error || !tRes.data.user) throw tRes.error ?? new Error("No teacher");
-    teacherId = tRes.data.user.id;
-    await admin.from("profiles").update({ role: "teacher" }).eq("id", teacherId);
-
-    studentAEmail = `e2e-int-la-${stamp}@example.com`;
-    const aRes = await admin.auth.admin.createUser({
-      email: studentAEmail,
-      password,
-      email_confirm: true,
-    });
-    if (aRes.error || !aRes.data.user) throw aRes.error ?? new Error("No student A");
-    studentAId = aRes.data.user.id;
-
-    studentBEmail = `e2e-int-lb-${stamp}@example.com`;
-    const bRes = await admin.auth.admin.createUser({
-      email: studentBEmail,
-      password,
-      email_confirm: true,
-    });
-    if (bRes.error || !bRes.data.user) throw bRes.error ?? new Error("No student B");
-    studentBId = bRes.data.user.id;
 
     const course = await admin
       .from("courses")
@@ -156,6 +228,7 @@ describe.skipIf(!runIntegration)("digital Listening checkpoints, lock, RLS, and 
       }
     }
 
+    sharedKey = audioKeys[0];
     const inserted = await admin.from("media_assets").insert(assetRows).select("id, object_key");
     if (inserted.error) throw inserted.error;
     for (const row of inserted.data ?? []) {
@@ -180,19 +253,165 @@ describe.skipIf(!runIntegration)("digital Listening checkpoints, lock, RLS, and 
     for (const item of items ?? []) {
       if (item.stable_key) itemIdsByKey.set(item.stable_key, item.id);
     }
-  });
+  }, 60_000);
 
   afterAll(async () => {
     for (const uid of [studentAId, studentBId].filter(Boolean)) {
       await admin.from("attempts").delete().eq("user_id", uid);
     }
-    if (exerciseId) await admin.from("exercises").delete().eq("id", exerciseId);
+    if (assignmentId) await admin.from("classroom_assignments").delete().eq("id", assignmentId);
+    if (groupId) await admin.from("classroom_groups").delete().eq("id", groupId);
+    if (courseId) await admin.from("exercises").delete().eq("course_id", courseId);
     if (createdAllAssetIds.length) await admin.from("media_assets").delete().in("id", createdAllAssetIds);
     if (courseId) await admin.from("courses").delete().eq("id", courseId);
     if (createdSkill && skillId) await admin.from("skills").delete().eq("id", skillId);
-    for (const uid of [studentAId, studentBId, teacherId].filter(Boolean)) {
+    for (const uid of clients.keys()) {
       await admin.auth.admin.deleteUser(uid);
     }
+  });
+
+  it("P3 keeps study text private and preserves paper playback and owner history across pause and revision", async () => {
+    const { lessonId, lines, publish, study } = await createLesson("access");
+    const contentRevision = await publish();
+    const start = () => startPractice({ exerciseId: lessonId, startWithoutPreview: true });
+    const assetId = mediaAssetIds[0];
+    const learner = asLearner(studentBId);
+    expect(await start()).toMatchObject({ ok: false });
+    expect((await learner.from("media_assets").select("object_key").eq("id", assetId)).error).toBeTruthy();
+    expect((await learner.from("dictation_study_lines").select("study_text").eq("exercise_id", lessonId)).error).toBeTruthy();
+    await study(contentRevision);
+    const outsider = asLearner(unenrolledId);
+    presignDownloadUrl.mockClear();
+    expect(required(await outsider.from("media_assets").select("id").eq("id", assetId))).toEqual([]);
+    expect(await createPlaybackUrl(assetId)).toMatchObject({ ok: false });
+    expect(await start()).toMatchObject({ ok: false });
+    expect(presignDownloadUrl).not.toHaveBeenCalled();
+    asLearner(studentBId);
+    const started = await start();
+    if (!started.ok) throw new Error(started.error);
+    const { sessionId } = started.workspace;
+    expect(started.workspace).toMatchObject({
+      activeTab: "dictation", transcriptOpenedAt: null,
+      items: [
+        { mediaAssetId: assetId, startMs: 5000, endMs: 8000, audioUrl: "" },
+        { mediaAssetId: assetId, startMs: 10000, endMs: 13000, audioUrl: "" },
+      ],
+    });
+    expect(JSON.stringify(started)).not.toContain(sharedKey);
+    expect(JSON.stringify(started)).not.toContain(lines[0].study_text);
+    expect(await revealPracticeSentence({ sessionId, itemId: started.workspace.activeItemId })).toMatchObject({ ok: false });
+    expect(await createPlaybackUrl(assetId)).toMatchObject({ ok: true, durationMs: 500_000 });
+    expect(presignDownloadUrl).toHaveBeenCalledWith(sharedKey);
+
+    asLearner(studentAId);
+    expect(await loadPracticeTranscript({ sessionId })).toMatchObject({ ok: false });
+    expect(await finishPractice({ sessionId, confirmUnresolved: true })).toMatchObject({ ok: false });
+    asLearner(studentBId);
+    const finished = await finishPractice({ sessionId, confirmUnresolved: true });
+    if (!finished.ok) throw new Error(finished.error);
+    const open = await start();
+    if (!open.ok) throw new Error(open.error);
+    const transcript = () => loadPracticeTranscript({ sessionId: open.workspace.sessionId });
+
+    const enrollment = { user_id: studentBId, course_id: courseId, status: "active" };
+    const revoke = () => admin.from("enrollments").delete().eq("user_id", studentBId).eq("course_id", courseId);
+    expect((await revoke()).error).toBeNull();
+    try {
+      presignDownloadUrl.mockClear();
+      expect(await createPlaybackUrl(assetId)).toMatchObject({ ok: false });
+      expect(await transcript()).toMatchObject({ ok: false });
+      expect(await start()).toMatchObject({ ok: false });
+      expect(await loadPracticeResult(sessionId)).toEqual(finished.result);
+      asLearner(studentAId);
+      expect(await loadPracticeResult(sessionId)).toBeNull();
+      getUser.mockResolvedValue(null);
+      getSupabaseServerClient.mockResolvedValue(anon);
+      expect((await anon.from("media_assets").select("id").eq("id", assetId)).error).toBeTruthy();
+      expect((await anon.from("dictation_practice_results").select("id").eq("id", sessionId)).error).toBeTruthy();
+      await expect(createPlaybackUrl(assetId)).rejects.toThrow("NEXT_REDIRECT:/login");
+      expect(await start()).toMatchObject({ ok: false });
+      expect(await loadPracticeResult(sessionId)).toBeNull();
+      expect(presignDownloadUrl).not.toHaveBeenCalled();
+    } finally {
+      expect((await admin.from("enrollments").insert(enrollment)).error).toBeNull();
+    }
+    asLearner(studentBId);
+    expect(await transcript()).toMatchObject({ ok: true, lines: [{ text: lines[0].study_text }, { text: lines[1].study_text }] });
+    await study(contentRevision, false);
+    expect(await start()).toMatchObject({ ok: false });
+    expect(await transcript()).toMatchObject({ ok: false });
+    const paper = await loadStructuredExercise(exerciseId);
+    expect(paper.parts[0].audio).toMatchObject({ mediaAssetId: assetId, url: "https://example.test/signed" });
+    expect(JSON.stringify(paper)).not.toContain(sharedKey);
+    expect((await admin.from("exercises").update({ is_published: false }).eq("id", lessonId)).error).toBeNull();
+    expect((await admin.from("exercise_items").update({ prompt: "Edited" }).eq("exercise_id", lessonId)).error).toBeNull();
+    const nextRevision = await publish();
+    expect(nextRevision).toBeGreaterThan(contentRevision);
+    expect(await start()).toMatchObject({ ok: false });
+    await study(nextRevision);
+    expect(await transcript()).toMatchObject({ ok: false });
+    expect(await start()).toMatchObject({ ok: true, workspace: { transcriptOpenedAt: null } });
+    expect(await loadPracticeResult(sessionId)).toEqual(finished.result);
+    expect(await loadStructuredExercise(exerciseId)).toEqual(paper);
+  }, 60_000);
+
+  it("P4 preserves the timed paper deadline through independent practice", async () => {
+    asLearner(studentBId);
+    const { lessonId, publish, study } = await createLesson("timed");
+    await study(await publish());
+    const args = { userId: studentBId, exerciseId, expectedRevision: revision };
+    const now = new Date("2026-12-26T10:00:00.000Z");
+    const timed = await startTimedAttempt(admin, {
+      ...args, durationMinutes: 30, resolveDigitalListening: async () => ({ enabled: false }),
+    }, now);
+    if (!timed.ok || timed.state.status !== "active") throw new Error("Expected a timed Listening attempt");
+    const { attempt } = timed.state;
+    expect(attempt.expiresAt).toBeTruthy();
+    try {
+      const practice = await startPractice({ exerciseId: lessonId, startWithoutPreview: true });
+      if (!practice.ok) throw new Error(practice.error);
+      expect(await finishPractice({ sessionId: practice.workspace.sessionId, confirmUnresolved: true }))
+        .toMatchObject({ ok: true });
+      const later = new Date(now.getTime() + 60_000);
+      expect(await loadActiveTimedAttempt(admin, args, later)).toEqual({
+        status: "active", attempt: { ...attempt, serverNow: later.toISOString() },
+      });
+    } finally {
+      expect((await admin.from("attempts").delete().eq("id", attempt.attemptId)).error).toBeNull();
+    }
+  });
+
+  it("P4 releases assignment reviews only on completion and reports word accuracy to the teacher", async () => {
+    const { lessonId, lines, publish, study } = await createLesson("assignment");
+    await study(await publish());
+    groupId = required(await admin.from("classroom_groups").insert({
+      teacher_id: teacherId, course_id: courseId, name: "Shared recording class",
+    }).select("id").single()).id;
+    expect((await admin.from("classroom_members").insert({ group_id: groupId, student_id: studentAId })).error).toBeNull();
+    assignmentId = required(await admin.from("classroom_assignments").insert({
+      group_id: groupId, exercise_id: lessonId,
+    }).select("id").single()).id;
+    const learner = asLearner(studentAId);
+    const payload = await loadDictationExercise(lessonId);
+    expect(JSON.stringify(payload)).not.toContain(lines[0].study_text);
+    expect(JSON.stringify(payload)).not.toContain(sharedKey);
+    const answers = [
+      { exerciseItemId: payload.items[0].id, response: "Our train leaves" },
+      { exerciseItemId: payload.items[1].id, response: "Please bring your" },
+    ];
+    const input = { exerciseId: lessonId, assignmentId, submissionId: randomUUID() };
+    const reviews = () => learner.from("attempt_item_reviews").select("feedback").eq("attempt_id", input.submissionId);
+    const incomplete = await submitDictation({ ...input, answers: answers.slice(0, 1) });
+    expect(incomplete).toMatchObject({ ok: false });
+    expect(JSON.stringify(incomplete)).not.toContain(lines[0].study_text);
+    expect(required(await reviews())).toEqual([]);
+    expect(await submitDictation({ ...input, answers })).toMatchObject({ ok: true, score: 0.75, maxScore: 1 });
+    expect(required(await reviews())).toHaveLength(2);
+    const teacher = clients.get(teacherId)!;
+    const results = required(await teacher.rpc("classroom_course_results", { p_course_id: courseId, p_group_id: groupId }));
+    expect(results).toContainEqual(expect.objectContaining({
+      assignment_id: assignmentId, score: 0.75, max_score: 1, review_unlocked: true,
+    }));
   });
 
   it("enforces checkpoint RLS, tab ownership, plausible progress, post-30-minute saves, atomic lock, central eligibility, and 7/6/6/6 grading", async () => {
@@ -264,18 +483,10 @@ describe.skipIf(!runIntegration)("digital Listening checkpoints, lock, RLS, and 
       const attemptId = s1.state.attempt.attemptId;
 
       // RLS: anon sees nothing and cannot write; student B sees nothing and cannot write; student A can read only own.
-      const anonClient = createClient<Database>(url!, anonKey!, {
-        auth: { persistSession: false, autoRefreshToken: false },
-      });
-      const anonRead = await anonClient.from("listening_attempt_checkpoints").select("*");
+      const anonRead = await anon.from("listening_attempt_checkpoints").select("*");
       expect(anonRead.error).not.toBeNull();
 
-      const studentAClient = createClient<Database>(url!, anonKey!, {
-        auth: { persistSession: false, autoRefreshToken: false },
-      });
-      const signInA = await studentAClient.auth.signInWithPassword({ email: studentAEmail, password });
-      expect(signInA.error).toBeNull();
-      expect(signInA.data.user?.id).toBe(studentAId);
+      const studentAClient = asLearner(studentAId);
       const aRead = await studentAClient
         .from("listening_attempt_checkpoints")
         .select("attempt_id, phase")
@@ -289,12 +500,7 @@ describe.skipIf(!runIntegration)("digital Listening checkpoints, lock, RLS, and 
         .eq("attempt_id", attemptId);
       expect(aDirectUpdate.error).not.toBeNull();
 
-      const studentBClient = createClient<Database>(url!, anonKey!, {
-        auth: { persistSession: false, autoRefreshToken: false },
-      });
-      const signInB = await studentBClient.auth.signInWithPassword({ email: studentBEmail, password });
-      expect(signInB.error).toBeNull();
-      expect(signInB.data.user?.id).toBe(studentBId);
+      const studentBClient = clients.get(studentBId)!;
       const bRead = await studentBClient
         .from("listening_attempt_checkpoints")
         .select("attempt_id")
@@ -339,6 +545,49 @@ describe.skipIf(!runIntegration)("digital Listening checkpoints, lock, RLS, and 
         new Date(t0.getTime() + 120_000),
       );
       expect(cp1).toMatchObject({ ok: true, status: "saved", checkpoint: { checkpointRevision: 2, phase: "playing" } });
+
+      // P2/P4: round-trip a draft and lost responses while the shared paper has a live checkpoint.
+      const readPaper = (elapsed: number) => loadActiveTimedAttempt(
+        admin, startConfig, new Date(t0.getTime() + elapsed),
+      );
+      const paperBefore = await readPaper(120_000);
+      expect(paperBefore).toMatchObject({
+        status: "active", attempt: {
+          attemptId, answers: { [q1Id]: { optionId: "a" } },
+          listeningCheckpoint: { offsetMs: 120_000, checkpointRevision: 2 },
+        },
+      });
+      const { lessonId, publish, study } = await createLesson("checkpoint");
+      await study(await publish());
+      const begin = () => startPractice({ exerciseId: lessonId, startWithoutPreview: true });
+      const started = await begin();
+      if (!started.ok) throw new Error(started.error);
+      const { sessionId, revision: initialRevision, items } = started.workspace;
+      const item = { sessionId, itemId: items[1].itemId };
+      const moved = await savePracticePosition({ ...item, expectedRevision: initialRevision });
+      if (!moved.ok) throw new Error(moved.error);
+      const draft = "Please bring";
+      expect(await savePracticeDraft({ ...item, expectedRevision: moved.revision, draft })).toMatchObject({ ok: true });
+      presignDownloadUrl.mockRejectedValueOnce(new Error("Simulated signing interruption"));
+      expect(await createPlaybackUrl(items[1].mediaAssetId)).toMatchObject({ ok: false });
+      expect(await createPlaybackUrl(items[1].mediaAssetId)).toMatchObject({ ok: true });
+      expect(await begin()).toMatchObject({
+        ok: true, workspace: { sessionId, activeItemId: item.itemId, items: [{}, { draft }] },
+      });
+      const check = { ...item, response: draft, requestId: randomUUID() };
+      const checked = await checkPracticeSentence(check);
+      expect(checked).toMatchObject({ ok: true, item: { checkCount: 1 }, feedback: { exact: false } });
+      expect(await checkPracticeSentence(check)).toEqual(checked);
+      const finish = { sessionId, confirmUnresolved: true };
+      const completed = await finishPractice(finish);
+      expect(completed).toMatchObject({ ok: true, result: { attemptId: sessionId } });
+      expect(await finishPractice(finish)).toEqual(completed);
+      expect(required(await studentAClient.from("attempts").select("id").eq("exercise_id", lessonId))).toEqual([{ id: sessionId }]);
+      expect(required(await studentAClient.from("attempts").select("id").eq("exercise_id", exerciseId))).toEqual([{ id: attemptId }]);
+      if (paperBefore.status !== "active") throw new Error("Expected an active Listening paper");
+      expect(await readPaper(121_000)).toEqual({
+        status: "active", attempt: { ...paperBefore.attempt, serverNow: new Date(t0.getTime() + 121_000).toISOString() },
+      });
 
       // Implausibly early completion is rejected (offset 0 and full offset immediately after starting).
       const earlyLockZero = await lockListeningAttempt(
@@ -637,5 +886,5 @@ describe.skipIf(!runIntegration)("digital Listening checkpoints, lock, RLS, and 
       if (prevAllowlist === undefined) delete process.env.DIGITAL_LISTENING_SLUGS;
       else process.env.DIGITAL_LISTENING_SLUGS = prevAllowlist;
     }
-  });
+  }, 90_000);
 });

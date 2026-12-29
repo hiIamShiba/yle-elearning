@@ -164,7 +164,7 @@ describe("loadStaffExercisePreview", () => {
         },
       ],
       media_segments: [
-        { id: SEG_READY, media_asset_id: ASSET_READY, start_ms: 0, end_ms: 2500 },
+        { id: SEG_READY, media_asset_id: ASSET_READY, start_ms: 850, end_ms: 2500 },
         { id: SEG_PENDING, media_asset_id: ASSET_PENDING, start_ms: 0, end_ms: 1500 },
       ],
       media_assets: [
@@ -185,11 +185,16 @@ describe("loadStaffExercisePreview", () => {
     expect(preview.dictationItems[0]).toMatchObject({
       transcript: "First sentence.",
       audioUrl: "https://r2.example.test/signed.mp3",
+      mediaAssetId: ASSET_READY,
+      expiresAt: "2026-11-29T01:00:00Z",
+      startMs: 850,
+      endMs: 2500,
       mediaState: "ready",
     });
     expect(preview.dictationItems[1]).toMatchObject({
       transcript: "Second sentence.",
       audioUrl: null,
+      expiresAt: null,
       mediaState: "pending",
     });
     expect(reads.filter((table) => table === "media_assets")).toHaveLength(1);

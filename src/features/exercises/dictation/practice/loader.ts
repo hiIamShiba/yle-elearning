@@ -28,6 +28,25 @@ export async function getPracticeAvailability(exerciseIds: string[]): Promise<Se
   return new Set(data);
 }
 
+export async function getUnfinishedPractice(exercises: { id: string; content_revision: number }[]) {
+  const unfinished = new Set<string>();
+  if (!exercises.length) return unfinished;
+  const user = await getUser();
+  if (!user) return unfinished;
+  const revisions = new Map(exercises.map(exercise => [exercise.id, exercise.content_revision]));
+  const db = await getSupabaseServerClient();
+  // Missed-sentence reviews resume from their own result, separately from regular practice.
+  const { data, error } = await db.from("dictation_practice_sessions")
+    .select("exercise_id, content_revision")
+    .eq("user_id", user.id).in("exercise_id", [...revisions.keys()])
+    .is("finished_at", null).is("review_result_id", null);
+  if (error) throw new Error("Could not load your saved dictations.");
+  for (const session of data) {
+    if (revisions.get(session.exercise_id) === session.content_revision) unfinished.add(session.exercise_id);
+  }
+  return unfinished;
+}
+
 export async function loadPracticeResult(attemptId: string): Promise<PracticeResult | null> {
   if (!z.uuid().safeParse(attemptId).success) return null;
   const user = await getUser();
@@ -57,7 +76,7 @@ export async function startPracticeWorkspace(userId: string, input: {
 
   // The start RPC authenticates access and binds the revision before metadata can leave the server.
   const [exerciseQuery, itemQuery] = await Promise.all([
-    admin.from("exercises").select("id, title, instructions").eq("id", session.exercise_id)
+    admin.from("exercises").select("id, title, instructions, courses(slug), skills(code)").eq("id", session.exercise_id)
       .eq("content_revision", session.content_revision).eq("is_published", true).maybeSingle(),
     admin.from("exercise_items").select(dictationReviewItemColumns)
       .eq("exercise_id", session.exercise_id).order("position").limit(MAX_PRACTICE_ITEMS + 1),
@@ -88,6 +107,11 @@ export async function startPracticeWorkspace(userId: string, input: {
 
   return {
     exerciseId: exercise.id,
+    exitHref: session.review_result_id
+      ? `/history/${session.review_result_id}`
+      : exercise.courses && exercise.skills
+        ? `/learn/courses/${encodeURIComponent(exercise.courses.slug)}/${encodeURIComponent(exercise.skills.code)}#exercise-${exercise.id}`
+        : "/learn",
     title: exercise.title,
     instructions: exercise.instructions,
     sessionId: session.id,

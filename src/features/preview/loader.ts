@@ -25,6 +25,8 @@ export type PreviewDictationItem = {
   transcript: string | null;
   scoringConfig: Record<string, unknown> | null;
   audioUrl: string | null;
+  mediaAssetId: string | null;
+  expiresAt: string | null;
   startMs: number | null;
   endMs: number | null;
   mediaState: string | null;
@@ -232,6 +234,8 @@ export async function loadStaffExercisePreview(
             transcript: typeof ansObj?.transcript === "string" ? ansObj.transcript : null,
             scoringConfig: cfgObj,
             audioUrl: signed?.url ?? null,
+            mediaAssetId: segment?.media_asset_id ?? null,
+            expiresAt: signed?.expiresAt ?? null,
             startMs: segment?.start_ms ?? null,
             endMs: segment?.end_ms ?? null,
             mediaState: segment ? stateById.get(segment.media_asset_id) ?? "missing" : "unattached",

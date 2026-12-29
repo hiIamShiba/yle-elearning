@@ -1,12 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { checkPracticeSentence, loadPracticeTranscript, savePracticeDraft } from "@/features/exercises/dictation/practice/actions";
-import { getPracticeAvailability } from "@/features/exercises/dictation/practice/loader";
+import { getPracticeAvailability, getUnfinishedPractice } from "@/features/exercises/dictation/practice/loader";
 
 vi.mock("server-only", () => ({}));
 const { rpc, from, getUser } = vi.hoisted(() => ({ rpc: vi.fn(), from: vi.fn(), getUser: vi.fn() }));
 vi.mock("@/lib/auth/get-user", () => ({ getUser }));
 vi.mock("@/lib/supabase/admin", () => ({ getSupabaseAdminClient: () => ({ rpc, from }) }));
+vi.mock("@/lib/supabase/server", () => ({ getSupabaseServerClient: () => ({ from }) }));
 
 const userId = "11111111-1111-4111-8111-111111111111";
 const sessionId = "22222222-2222-4222-8222-222222222222";
@@ -109,6 +110,27 @@ describe("practice server action boundaries", () => {
 });
 
 describe("practice catalog availability", () => {
+  it("only resumes unfinished personal sessions for the current lesson revision", async () => {
+    const query = {
+      select: vi.fn().mockReturnThis(), eq: vi.fn().mockReturnThis(),
+      in: vi.fn().mockReturnThis(), is: vi.fn().mockReturnThis(),
+      data: [{ exercise_id: exerciseId, content_revision: 2 }, { exercise_id: unrelatedId, content_revision: 1 }],
+    };
+    from.mockReturnValueOnce(query);
+    const lessons = [exerciseId, unrelatedId].map(id => ({ id, content_revision: 2 }));
+    await expect(getUnfinishedPractice(lessons)).resolves.toEqual(new Set([exerciseId]));
+    expect(from).toHaveBeenCalledWith("dictation_practice_sessions");
+    expect(query.eq).toHaveBeenCalledWith("user_id", userId);
+    expect(query.is).toHaveBeenCalledWith("finished_at", null);
+    expect(query.is).toHaveBeenCalledWith("review_result_id", null);
+  });
+
+  it("does not read unfinished sessions when signed out", async () => {
+    getUser.mockResolvedValueOnce(null);
+    await expect(getUnfinishedPractice([{ id: exerciseId, content_revision: 2 }])).resolves.toEqual(new Set());
+    expect(from).not.toHaveBeenCalled();
+  });
+
   it("checks eligible candidates in one read-only call", async () => {
     rpc.mockResolvedValueOnce({ data: [exerciseId], error: null });
     await expect(getPracticeAvailability([exerciseId, unrelatedId, exerciseId])).resolves.toEqual(new Set([exerciseId]));

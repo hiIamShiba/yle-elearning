@@ -29,6 +29,7 @@ export type StudyLine = { itemId: string; text: string; speaker: string | null }
 
 export type PracticeWorkspace = {
   exerciseId: string;
+  exitHref: string;
   title: string;
   instructions: string | null;
   sessionId: string;

@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { useDictationAudio, type ActivePlayer } from "@/features/exercises/dictation/DictationPlayer";
 import { Button } from "@/components/ui/button";
 import { exerciseTypeLabel } from "@/features/exercises/registry";
 import type {
@@ -13,6 +14,9 @@ export function StaffPreviewWorkspace({ preview }: { preview: StaffExercisePrevi
   const { exercise, dictationItems, parts, items } = preview;
   const [showKey, setShowKey] = useState(false);
   const [activePartIndex, setActivePartIndex] = useState(0);
+  const activePlayer = useRef<ActivePlayer | null>(null);
+  const player = useDictationAudio(undefined, activePlayer);
+  const [selectedClip, setSelectedClip] = useState<string | null>(null);
 
   const selectedPart: PreviewStructuredPart | null = parts[activePartIndex] ?? parts[0] ?? null;
   const visibleItems: PreviewStructuredItem[] = selectedPart
@@ -65,12 +69,16 @@ export function StaffPreviewWorkspace({ preview }: { preview: StaffExercisePrevi
       {exercise.exerciseType === "dictation" ? (
         <section className="space-y-4">
           <h2 className="text-xl font-semibold">Dictation items ({dictationItems.length})</h2>
+          {player.audio}
           {dictationItems.length === 0 ? (
             <div className="rounded-xl border bg-card p-6 text-sm text-muted-foreground">
               No dictation items yet.
             </div>
           ) : (
-            dictationItems.map((item) => (
+            dictationItems.map((item) => {
+              const { id, position, prompt, audioUrl, mediaAssetId, expiresAt, startMs, endMs } = item;
+              const playing = selectedClip === id && (player.pending || player.playingItemId === id);
+              return (
               <article key={item.id} className="space-y-3 rounded-xl border bg-card p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 className="font-semibold">Item {item.position}</h3>
@@ -82,19 +90,25 @@ export function StaffPreviewWorkspace({ preview }: { preview: StaffExercisePrevi
                   </span>
                 </div>
                 {item.prompt && <p className="text-sm text-muted-foreground">{item.prompt}</p>}
-                {item.audioUrl ? (
-                  <audio
-                    controls
-                    preload="none"
-                    src={item.audioUrl}
-                    className="w-full"
-                    aria-label={`Preview audio for item ${item.position}`}
-                  />
+                {audioUrl && mediaAssetId && expiresAt && startMs !== null && endMs !== null ? (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    aria-label={`${playing ? "Stop" : "Play"} clip ${position}`}
+                    onClick={() => {
+                      if (playing) return player.stop();
+                      setSelectedClip(id);
+                      void player.play({ id, position, prompt, mediaAssetId, audioUrl, expiresAt, startMs, endMs });
+                    }}
+                  >
+                    {playing ? "Stop" : "Play clip"}
+                  </Button>
                 ) : (
                   <p className="text-xs text-muted-foreground">
                     Audio preview unavailable (not attached or not yet uploaded).
                   </p>
                 )}
+                {selectedClip === item.id && player.error && <p role="alert">{player.error}</p>}
                 {showKey && (
                   <div className="rounded-lg border bg-muted/40 p-4 text-sm">
                     <p className="text-xs font-semibold uppercase tracking-wide text-primary">
@@ -104,7 +118,8 @@ export function StaffPreviewWorkspace({ preview }: { preview: StaffExercisePrevi
                   </div>
                 )}
               </article>
-            ))
+              );
+            })
           )}
         </section>
       ) : (

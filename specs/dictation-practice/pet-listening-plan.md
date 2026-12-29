@@ -6,7 +6,9 @@ An enrolled B1 learner can find the recording from a Listening paper, practise i
 
 Start with **Test 1, Part 1** in a controlled pilot. Approve it before producing the remaining 15 parts. The proposed default is independent, untimed practice after students have tried the paper. This is a teaching recommendation, not a prerequisite enforced by the site.
 
-**Current status — planning only.** No lesson has passed the [release criteria](#6-release-criteria) or the [definition of done](#7-definition-of-done). The classroom thresholds below are proposed targets for this project.
+**Pilot accepted in the isolated test project.** Test 1 Part 1 revision 510 has 64 clips. The lesson and study transcript are enabled in the isolated test project. The course owner reported that all three B1 learners met the unaided tasks in P5 and at least two finished within 30 minutes. No blockers were reported. Desktop and phone-width browser checks passed. The course owner confirmed playback of clips 1, 32 and 64 in Chrome on a physical phone. The classroom report gives group timing thresholds. Individual completion times were unavailable.
+
+Use the [operator guide](pet-listening-operations.md) to verify each revision. The private release register holds the evidence for the [release criteria](#6-release-criteria) and [definition of done](#7-definition-of-done). The pilot uses a 30-minute classroom budget per section.
 
 ## 1. Inventory and scope
 
@@ -109,8 +111,8 @@ If discovery fails, revise grouping or labels and retest with the full planned l
 
 Use a private release register with one row per lesson revision. Record paper, part, section, exercise ID, revision, environment, build, test date, reviewer names, criterion results, evidence links and open defects. Use **Pending**, **Pass** or **Fail**. Missing evidence means Pending. Keep credentials, signed URLs and student identities out of the register.
 
-- [ ] **Ready for content work.** The course owner approves C1 and the operator verifies the exact playable asset and duration. The teacher records the class time budget and typing convention.
-- [ ] **Pilot accepted.** Test 1 Part 1 passes C1–C5 in the test environment, A1–A11, P1–P5 and the engineering checks in section 5. The teacher and engineer sign the tested revision. Record actual preparation and completion times before scaling.
+- [x] **Ready for content work.** The course owner approves C1 and the operator verifies the exact playable asset and duration. The teacher records the class time budget and typing convention.
+- [x] **Pilot accepted.** Test 1 Part 1 passes C1–C5 in the test environment, A1–A11, P1–P5 and the engineering checks in section 5. The teacher and engineer sign the tested revision. Record actual preparation and completion times before scaling.
 - [ ] **Paper accepted.** All four parts and any split sections pass C1–C5. The coverage sheet accounts for questions 1–25. The batch passes A1–A11 and P1–P5. The operator verifies that pausing a study revision blocks new study access while preserving history and source paper playback.
 - [ ] **Released.** Publish only approved revisions to the target course. Repeat C5 there and verify that an enrolled test account can save, resume and finish each lesson. Confirm the original paper still opens. Record publication dates and results. Apply the same checks if releasing the pilot separately.
 - [ ] **Project complete.** All 16 source parts across four papers are released, covering 100 question references. Any split sections are included in the register. Repeat P5 against the complete catalogue. The teacher and engineer sign the final register with no failed or pending required checks.

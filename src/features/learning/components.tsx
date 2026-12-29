@@ -129,12 +129,14 @@ export function ExerciseList({
   studyCompletions = [],
   exerciseCompletions = [],
   studyDictations,
+  unfinishedDictations,
 }: {
   exercises: LearningData["exercises"];
   attempts: LearningAttempt[];
   studyCompletions?: LearningStudyCompletion[];
   exerciseCompletions?: LearningExerciseCompletion[];
   studyDictations?: ReadonlySet<string>;
+  unfinishedDictations?: ReadonlySet<string>;
 }) {
   const progress = summarizeProgress(attempts);
   const scores = summarizeExerciseScores(attempts);
@@ -172,7 +174,7 @@ export function ExerciseList({
               ? "Review or practice"
               : "Start practice";
         return (
-          <article key={exercise.id} className="exercise-row">
+          <article key={exercise.id} id={`exercise-${exercise.id}`} className="exercise-row scroll-mt-24">
             <span
               className={`flex size-10 shrink-0 items-center justify-center rounded-full text-sm font-medium ${
                 done ? "bg-accent text-primary" : "border text-muted-foreground"
@@ -218,7 +220,9 @@ export function ExerciseList({
                 </>
               ) : studyDictations?.has(exercise.id) ? (
                 <>
-                  <Link className={actionClass} href={`/learn/exercises/${exercise.id}`}>{actionLabel}</Link>
+                  <Link className={actionClass} href={`/learn/exercises/${exercise.id}`}>
+                    {unfinishedDictations?.has(exercise.id) ? "Resume dictation" : actionLabel}
+                  </Link>
                   <Link className="inline-flex min-h-11 items-center text-sm font-medium text-primary underline underline-offset-4"
                     href={`/learn/exercises/${exercise.id}?mode=dictation`}>
                     Start without preview

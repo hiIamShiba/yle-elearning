@@ -5,43 +5,15 @@ import { createClient } from "@supabase/supabase-js";
 import { expect, test } from "@playwright/test";
 import { importExerciseDraft } from "@/features/content/import-exercise";
 import type { StructuredExerciseImport } from "@/features/exercises/contracts/types";
+import { createToneWavBuffer, VALID_PNG_BYTES } from "./listening-media";
 
 const RUN = process.env.E2E_AUTH === "1";
 const PASSWORD = "e2e-listening-password-1";
-
-const VALID_PNG_BYTES = Buffer.from(
-  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
-  "base64",
-);
 
 function admin() {
   return createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
-}
-
-function createToneWavBuffer(durationSeconds = 2, freqHz = 440, sampleRate = 8000): Buffer {
-  const numSamples = Math.floor(durationSeconds * sampleRate);
-  const dataSize = numSamples * 2;
-  const buf = Buffer.alloc(44 + dataSize);
-  buf.write("RIFF", 0);
-  buf.writeUInt32LE(36 + dataSize, 4);
-  buf.write("WAVE", 8);
-  buf.write("fmt ", 12);
-  buf.writeUInt32LE(16, 16);
-  buf.writeUInt16LE(1, 20);
-  buf.writeUInt16LE(1, 22);
-  buf.writeUInt32LE(sampleRate, 24);
-  buf.writeUInt32LE(sampleRate * 2, 28);
-  buf.writeUInt16LE(2, 32);
-  buf.writeUInt16LE(16, 34);
-  buf.write("data", 36);
-  buf.writeUInt32LE(dataSize, 40);
-  for (let i = 0; i < numSamples; i += 1) {
-    const sample = Math.sin((2 * Math.PI * freqHz * i) / sampleRate) * 0.1 * 32767;
-    buf.writeInt16LE(Math.round(sample), 44 + i * 2);
-  }
-  return buf;
 }
 
 test.describe.serial("Digital B1 Listening end-to-end flow", () => {
@@ -492,6 +464,20 @@ test.describe.serial("Digital B1 Listening end-to-end flow", () => {
     await page.getByRole("button", { name: "Play" }).click();
     await expect(page.getByTestId("listening-status-label")).toContainText("Audio is Playing");
 
+    // Audible playback can precede the first persisted checkpoint. Opening the second
+    // tab then can leave both tabs racing for the initial ownership claim.
+    const db = admin();
+    const checkpoint = async () => {
+      const { data, error } = await db.from("listening_attempt_checkpoints")
+        .select("active_owner_id,phase,last_answer_revision")
+        .eq("user_id", studentId).eq("exercise_id", exerciseId).single();
+      if (error) throw error;
+      return data;
+    };
+    await expect.poll(async () => (await checkpoint()).phase).toBe("playing");
+    const firstOwner = (await checkpoint()).active_owner_id;
+    expect(firstOwner).toBeTruthy();
+
     // Tab 2 opens the same active attempt, claims ownership, and enters Q14 = "rainforest".
     const tab2 = await context.newPage();
     watchHydration(tab2);
@@ -499,24 +485,34 @@ test.describe.serial("Digital B1 Listening end-to-end flow", () => {
     await tab2.setViewportSize({ width: 1440, height: 900 });
     await tab2.goto(`/learn/exercises/${exerciseId}`);
     const tab2Continue = tab2.getByRole("button", { name: "Continue listening" });
-    if (await tab2Continue.isVisible().catch(() => false)) {
-      await tab2Continue.click({ timeout: 3_000 }).catch(() => undefined);
-    }
     const tab2TakeOver = tab2.getByRole("button", { name: "Continue here" });
-    if (await tab2TakeOver.isVisible().catch(() => false)) {
-      await tab2TakeOver.click();
+    async function resumeIfNeeded() {
+      // Autoplay can dismiss the resume dialog between visibility and click.
+      for (const control of [tab2Continue, tab2TakeOver]) {
+        if (!await control.isVisible()) continue;
+        try {
+          await control.click({ timeout: 1500 });
+        } catch (error) {
+          if (await control.isVisible()) throw error;
+        }
+      }
     }
+    // Navigation flushes the second tab's first checkpoint even before a playback tick.
+    await resumeIfNeeded();
     await tab2.getByRole("button", { name: /Part 3/ }).click();
-    await tab2.getByTestId("gap-input-14").fill("rainforest");
-    // Wait briefly so any competing Tab 1 checkpoint triggers the takeover banner if needed.
-    await tab2.waitForTimeout(400);
-    if (await tab2TakeOver.isVisible().catch(() => false)) {
-      await tab2TakeOver.click();
-      await tab2.getByTestId("gap-input-14").fill("rainforest");
+    await expect.poll(async () => {
+      await resumeIfNeeded();
+      const owner = (await checkpoint()).active_owner_id;
+      return !!owner && owner !== firstOwner;
+    }, { timeout: 15_000 }).toBe(true);
+    const beforeAnswer = await checkpoint();
+    if (!(await tab2.getByTestId("gap-input-14").isVisible())) {
+      await tab2.getByRole("button", { name: /Part 3/ }).click();
     }
+    await tab2.getByTestId("gap-input-14").fill("rainforest");
+    await expect.poll(async () => (await checkpoint()).last_answer_revision, { timeout: 10_000 })
+      .toBeGreaterThan(beforeAnswer.last_answer_revision);
     await expect(tab2.getByText(/This test is open in another browser tab/)).toHaveCount(0);
-    // Wait for Tab 2's debounced answer save to commit.
-    await tab2.waitForTimeout(800);
 
     // Tab 1 attempts a stale answer write in Q14 — must be rejected, pause audio, and show takeover banner.
     await page.getByRole("button", { name: /Part 3/ }).click();

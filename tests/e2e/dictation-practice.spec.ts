@@ -1,6 +1,312 @@
 import { randomUUID } from "node:crypto";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page, type Request } from "@playwright/test";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
+import { createSharedRecording, lessonTitle, required, sentences, signIn } from "./shared-listening-fixture";
+
+// Reuse the action and arguments, but authenticate with the target browser's own cookies.
+async function replayAction(page: Page, request: Request) {
+  const headers = request.headers();
+  const response = await page.request.post(request.url(), {
+    headers: { "next-action": headers["next-action"], "content-type": headers["content-type"] },
+    data: request.postDataBuffer()!,
+  });
+  return response.text();
+}
+
+test("shared Listening recording: practice recovery, missed lines, access and assignment grading", async ({ page, browser, baseURL }) => {
+  test.skip(process.env.E2E_DICTATION !== "1" || process.env.E2E_AUTH !== "1",
+    "Requires an isolated project, digital Listening and both E2E_DICTATION=1 and E2E_AUTH=1");
+  test.setTimeout(240_000);
+  const cleanup: (() => Promise<void>)[] = [];
+  try {
+    const fixture = await createSharedRecording(page, cleanup);
+    const { db, student, lessonId, paperId, sharedAssetId } = fixture;
+    const paperUrl = `/learn/exercises/${paperId}`;
+    const button = (name: string) => page.getByRole("button", { name, exact: true });
+    const answer = page.getByRole("textbox", { name: "Your answer" });
+    const audio = page.locator("audio");
+    const summary = page.getByRole("region", { name: "Practice summary" });
+    let paperAttemptId = "";
+    const paperState = async () => ({
+      attempts: required(await db.from("attempts").select("*").eq("user_id", student.id).eq("exercise_id", paperId)),
+      checkpoint: required(await db.from("listening_attempt_checkpoints").select("*")
+        .eq("user_id", student.id).eq("exercise_id", paperId).single()),
+      answers: required(await db.from("attempt_answers").select("*").eq("attempt_id", paperAttemptId)),
+    });
+    await test.step("Save a paper answer and checkpoint on the shared asset", async () => {
+      await page.goto(paperUrl);
+      await button("Play").click();
+      await expect(page.getByTestId("listening-status-label")).toContainText("Audio is Playing");
+      await page.getByRole("button", { name: /Part 3/ }).click();
+      await page.getByTestId("gap-input-14").fill("Market");
+      const checkpoint = required(await db.from("listening_attempt_checkpoints").select("attempt_id,media_asset_id")
+        .eq("user_id", student.id).eq("exercise_id", paperId).single());
+      expect(checkpoint.media_asset_id).toBe(sharedAssetId);
+      paperAttemptId = checkpoint.attempt_id;
+      await expect.poll(async () => {
+        const { checkpoint, answers } = await paperState();
+        return checkpoint.offset_ms > 0 && answers.length === 1;
+      }, { timeout: 15_000 }).toBe(true);
+      await page.goto(fixture.catalog);
+    });
+    const beforePractice = await paperState();
+    expect(beforePractice.attempts).toHaveLength(1);
+    const row = page.getByRole("article").filter({ has: page.getByRole("heading", { name: lessonTitle, exact: true }) });
+    const opening = page.waitForResponse(response => !!response.request().postData()?.includes("startWithoutPreview"));
+    await row.getByRole("link", { name: "Start without preview" }).click();
+    await expect(answer).toBeVisible();
+    const workspace = await (await opening).text();
+    for (const sentence of sentences) expect(workspace).not.toContain(sentence);
+    expect(workspace).not.toContain(fixture.audioKey);
+    await expect(button("Show sentence")).toHaveCount(0);
+    await button("Check").click();
+    await expect(page.getByRole("tabpanel", { name: "Dictation" }).getByRole("alert")).toContainText("Enter the words you heard");
+    const session = required(await db.from("dictation_practice_sessions").select("id,transcript_opened_at")
+      .eq("user_id", student.id).single());
+    expect(session.transcript_opened_at).toBeNull();
+    const sessionItems = async () => required(await db.from("dictation_practice_items").select("position,check_count,draft")
+      .eq("session_id", session.id).order("position"));
+    const originalResult = async () => required(await db.from("dictation_practice_results").select("*")
+      .eq("user_id", student.id).single());
+    const action = (key: string) => page.waitForRequest(req =>
+      !!req.headers()["next-action"] && !!req.postData()?.includes(key));
+    const check = async (text: string) => {
+      await answer.fill(text);
+      await answer.press("Enter");
+      // A replay receipt, draft flush and check may queue three live server calls.
+      await expect(page.getByText(/Sentence matched/)).toBeVisible({ timeout: 15_000 });
+    };
+    const play = async (start: number) => {
+      await expect(button("Play sentence").or(button("Replay sentence"))).toBeEnabled();
+      // The player rewinds immediately on pause. Observe the media clock before that seek.
+      await audio.evaluate((element: HTMLAudioElement) => {
+        const pause = element.pause.bind(element);
+        element.pause = () => {
+          if (!element.paused) element.dataset.stoppedAt = String(element.currentTime);
+          pause();
+        };
+      });
+      await answer.press("Alt+r");
+      await expect.poll(() => audio.evaluate((a: HTMLAudioElement, offset) =>
+        !a.paused && a.currentTime >= offset && a.currentTime < offset + 1.5, start)).toBe(true);
+      await expect.poll(() => audio.evaluate((a: HTMLAudioElement, offset) =>
+        a.paused && a.currentTime === offset, start)).toBe(true);
+      const stoppedAt = await audio.evaluate(element => Number(element.dataset.stoppedAt));
+      expect(stoppedAt).toBeGreaterThanOrEqual(start + 1.5);
+      expect(stoppedAt).toBeLessThanOrEqual(start + 1.6);
+    };
+    let lostCheck = true;
+    let lostFinish = true;
+    await page.route(`**/learn/exercises/${lessonId}*`, async route => {
+      const body = route.request().postData() ?? "";
+      const checking = body.includes("requestId") && lostCheck;
+      const finishing = body.includes("confirmUnresolved") && lostFinish;
+      if (!checking && !finishing) return route.continue();
+      // Commit the request on the server and lose only the response.
+      const response = await route.fetch();
+      expect(await response.text()).toContain('"ok":true');
+      if (checking) lostCheck = false;
+      if (finishing) lostFinish = false;
+      await route.abort("failed");
+    });
+    const playback = action(sharedAssetId);
+    const firstCheck = action("requestId");
+    await test.step("Retry a committed check, resume the second draft and replay the selected clip", async () => {
+      await play(3);
+      await answer.fill(sentences[0]);
+      await answer.press("Enter");
+      await expect(page.getByRole("tabpanel", { name: "Dictation" }).getByRole("alert")).toContainText("Check again to retry");
+      await button("Check").click();
+      await expect(page.getByText(/Sentence matched/)).toBeVisible();
+      expect((await sessionItems())[0].check_count).toBe(1);
+      await button("Next sentence").click();
+      const oldSave = action('"draft"');
+      await answer.fill("Theo");
+      await expect(page.getByText("Progress saved")).toBeVisible();
+      const staleDraft = await oldSave;
+      await answer.fill("Theo carried");
+      await expect(page.getByText("Progress saved")).toBeVisible();
+      expect(await replayAction(page, staleDraft)).toContain("conflict");
+      await page.reload();
+      await expect(page.getByRole("heading", { name: "Sentence 2 of 4" })).toBeVisible();
+      await expect(answer).toHaveValue("Theo carried");
+      await expect(button("Show sentence")).toHaveCount(0);
+      const checked = page.waitForResponse(response => !!response.request().postData()?.includes("requestId"));
+      await answer.press("Enter");
+      await expect(page.getByText(/Listen again to the ending/)).toBeVisible();
+      expect(await (await checked).text()).not.toMatch(/umbrellas/i);
+      await answer.fill("Theo carried blue umbrellas today");
+      await answer.press("Enter");
+      await expect(page.getByText(/extra word/)).toBeVisible();
+      await expect(button("Next sentence")).toHaveCount(0);
+      await answer.fill("Wrong");
+      await answer.press("Enter");
+      await expect(page.getByText(/Listen again to the whole sentence/)).toBeVisible();
+      // Cancel the first URL request for this fresh player, then let its response arrive.
+      const release = Promise.withResolvers<void>();
+      let interceptRenewal = true;
+      await page.route(`**/learn/exercises/${lessonId}*`, async route => {
+        if (!interceptRenewal || !route.request().postData()?.includes(sharedAssetId)) return route.fallback();
+        interceptRenewal = false;
+        await release.promise;
+        await route.continue();
+      });
+      const renewal = action(sharedAssetId);
+      const reply = page.waitForResponse(response => !!response.request().postData()?.includes(sharedAssetId));
+      try {
+        await answer.press("Alt+r");
+        await renewal;
+        await button("Stop").click();
+      } finally {
+        release.resolve();
+      }
+      await (await reply).finished();
+      await expect(audio).toHaveJSProperty("src", "");
+      await expect(audio).toHaveJSProperty("paused", true);
+      await play(6);
+      await check(sentences[1]);
+      await button("Next sentence").click();
+    });
+    const transcript = action(session.id);
+    const other = await browser.newPage({ baseURL });
+    cleanup.push(() => other.close());
+    await test.step("Open the transcript after checking and enforce session ownership", async () => {
+      await page.getByRole("tab", { name: "Full transcript" }).click();
+      await expect(button("Play all")).toBeVisible();
+      const transcriptRequest = await transcript;
+      await page.getByRole("tab", { name: "Dictation", exact: true }).click();
+      await expect(page.getByRole("heading", { name: "Sentence 3 of 4" })).toBeVisible();
+
+      for (const request of [await playback, transcriptRequest, await firstCheck]) {
+        const denied = await replayAction(other, request);
+        expect(denied).not.toContain(fixture.audioKey);
+        expect(denied).not.toContain(sentences[1]);
+        expect(denied).not.toContain('"ok":true');
+      }
+      await signIn(other, fixture.other.email);
+      expect(await replayAction(other, await playback)).not.toContain(fixture.audioKey);
+      expect(await replayAction(other, transcriptRequest)).toContain("This practice session is unavailable");
+      await db.from("enrollments").insert({ course_id: fixture.courseId, user_id: fixture.other.id, status: "active" }).throwOnError();
+      expect(await replayAction(other, transcriptRequest)).toContain("This practice session is unavailable");
+      expect(await replayAction(other, await firstCheck)).toContain("This practice session is unavailable");
+    });
+    await test.step("Reveal, skip, revisit and retry a committed finish", async () => {
+      await answer.fill("We crossed");
+      await button("Skip for now").click();
+      await button("Back").click();
+      await expect(answer).toHaveValue("We crossed");
+      await button("I couldn't catch any words").click();
+      await button("Show sentence").click();
+      await expect(page.getByText(sentences[2], { exact: true })).toBeVisible();
+      await check(sentences[2]);
+      await button("Next sentence").click();
+      await expect(page.getByRole("heading", { name: "Sentence 4 of 4" })).toBeVisible();
+      await play(12);
+      await button("Finish").click();
+      await expect(button("Return to sentence 4")).toBeVisible();
+      await button("Finish practice").click();
+      await expect(page.getByRole("tabpanel", { name: "Dictation" }).getByRole("alert")).toContainText("Could not finish practice");
+      await button("Finish practice").click();
+      await expect(summary).toContainText("25% (1 of 4 sentences)");
+      await expect(summary).toContainText("Transcript opened after the first check");
+      for (const label of ["First-check matches", "Later corrections", "Revealed", "Unresolved"]) {
+        await expect(summary.locator("dt").filter({ hasText: label }).locator("..").locator("dd").first()).toHaveText("1");
+      }
+      await expect(summary).toContainText("1 after replay");
+      expect((await sessionItems()).map(item => item.check_count)).toEqual([1, 4, 2, 0]);
+    });
+    const original = await originalResult();
+    await test.step("Complete exactly the three missed sentences and preserve the first result", async () => {
+      const foreignHistory = await other.request.get(`/history/${original.id}`);
+      const history = await foreignHistory.text();
+      expect(history).not.toContain(sentences[0]);
+      expect(history).not.toContain("First-check sentence accuracy");
+      await page.getByRole("link", { name: "Practise these again" }).click();
+      await expect(page.getByRole("heading", { name: "Sentence 1 of 3" })).toBeVisible();
+      for (const [index, sentence] of sentences.slice(1).entries()) {
+        await expect(page.getByRole("heading", { name: `Sentence ${index + 1} of 3` })).toBeVisible();
+        await play((index + 2) * 3);
+        await check(sentence);
+        if (index < 2) await button("Next sentence").click();
+      }
+      await button("Finish").click();
+      await expect(summary).toContainText("Review complete");
+      await expect(summary).toContainText("100% (3 of 3 sentences)");
+      expect(await originalResult()).toEqual(original);
+      const attempts = required(await db.from("attempts").select("id").eq("user_id", student.id).eq("exercise_id", lessonId));
+      expect(attempts).toEqual([{ id: original.id }]);
+      expect(await paperState()).toEqual(beforePractice);
+    });
+    await test.step("Grade the same exercise as a classroom assignment", async () => {
+      const group = required(await db.from("classroom_groups").insert({
+        course_id: fixture.courseId, teacher_id: fixture.teacher.id, name: "Shared recording",
+      }).select("id").single());
+      cleanup.push(async () => {
+        await db.from("attempts").delete().eq("user_id", student.id).throwOnError();
+        await db.from("classroom_assignments").delete().eq("group_id", group.id).throwOnError();
+        await db.from("classroom_groups").delete().eq("id", group.id).throwOnError();
+      });
+      await db.from("classroom_members").insert({ group_id: group.id, student_id: student.id }).throwOnError();
+      const assignment = required(await db.from("classroom_assignments").insert({
+        group_id: group.id, exercise_id: lessonId,
+      }).select("id").single());
+      const response = await page.goto(`/assignments/${assignment.id}`);
+      const html = await response!.text();
+      for (const sentence of sentences) expect(html).not.toContain(sentence);
+      await expect(page.getByRole("tab", { name: "Full transcript" })).toHaveCount(0);
+      for (const [i, sentence] of sentences.entries()) {
+        await page.getByLabel(`Your answer for item ${i + 1}`).fill(sentence.split(" ").slice(0, 3).join(" "));
+      }
+      await button("Submit answers").click();
+      await expect(page.getByRole("status")).toContainText("Overall score: 75%");
+      const submitted = required(await db.from("attempts").select("score,max_score,review_unlocked")
+        .eq("assignment_id", assignment.id).eq("user_id", student.id).single());
+      expect(submitted).toEqual({ score: 0.75, max_score: 1, review_unlocked: true });
+      const teacher = await browser.newPage({ baseURL });
+      cleanup.push(() => teacher.close());
+      await signIn(teacher, fixture.teacher.email);
+      await teacher.goto(`/teacher/assignments/${assignment.id}`);
+      await expect(teacher.locator("tbody")).toContainText("75%");
+      expect(await paperState()).toEqual(beforePractice);
+    });
+    await test.step("Pause study, resume the paper and revoke enrollment", async () => {
+      await fixture.publishStudy(false);
+      expect(await replayAction(page, await transcript)).toContain("This practice session is unavailable");
+      await page.goto(fixture.catalog);
+      await expect(row.getByRole("link", { name: "Start without preview" })).toHaveCount(0);
+      await page.goto(paperUrl);
+      const resume = button("Continue here").or(button("Continue listening"));
+      const playing = page.getByTestId("listening-status-label").filter({ hasText: "Audio is Playing" });
+      await expect(resume.or(playing).first()).toBeVisible();
+      if (await button("Continue here").isVisible()) await button("Continue here").click();
+      await expect(button("Continue listening").or(playing).first()).toBeVisible();
+      if (await button("Continue listening").isVisible()) await button("Continue listening").click();
+      await expect(playing).toBeVisible();
+      await expect(page.getByTestId("gap-input-14")).toHaveValue("Market");
+      await page.goto("/history");
+      await db.from("enrollments").delete().eq("user_id", student.id).eq("course_id", fixture.courseId).throwOnError();
+      expect(await replayAction(page, await playback)).not.toContain(fixture.audioKey);
+      const denied = await page.request.get(`/learn/exercises/${lessonId}`);
+      expect(await denied.text()).not.toContain(fixture.audioKey);
+      await page.goto(`/history/${original.id}`);
+      await expect(summary).toContainText("25% (1 of 4 sentences)");
+    });
+  } finally {
+    const errors: unknown[] = [];
+    for (const remove of cleanup.reverse()) {
+      try {
+        await remove();
+      } catch (error) {
+        errors.push(error);
+      }
+    }
+    if (errors.length) {
+      const codes = errors.map(error => error && typeof error === "object" && "code" in error
+        ? String(error.code) : error instanceof Error ? error.name : "unknown");
+      throw new AggregateError(errors, `Failed to remove shared recording fixtures (${codes.join(", ")})`);
+    }
+  }
+});
 
 async function withPracticeStudent(page: Page, run: (sample: { id: string; title: string }, userId: string) => Promise<void>) {
   const db = getSupabaseAdminClient();
@@ -32,6 +338,46 @@ async function withPracticeStudent(page: Page, run: (sample: { id: string; title
 
 test.describe("Sentence dictation practice", () => {
   test.skip(process.env.E2E_DICTATION !== "1", "Requires the published B1 study pilot and audio");
+
+  test("save and exit keeps the last edit and resumes the same unfinished sentence", async ({ page }) => {
+    test.setTimeout(120_000);
+    await withPracticeStudent(page, async (sample, userId) => {
+      const db = getSupabaseAdminClient();
+      const catalog = "/learn/courses/b1-preliminary/LISTENING";
+      const answer = page.getByRole("textbox", { name: "Your answer" });
+      const exit = page.getByRole("button", { name: "Save and exit" });
+      const resume = page.getByRole("article").filter({ hasText: sample.title })
+        .getByRole("link", { name: "Resume dictation" });
+      await page.setViewportSize({ width: 360, height: 800 });
+      await page.goto(`/learn/exercises/${sample.id}?mode=dictation`);
+      await page.getByRole("button", { name: "Skip for now" }).click();
+      await expect(page.getByRole("heading", { name: /^Sentence 2 of/ })).toBeVisible();
+
+      const draft = "Still working on this";
+      let offline = true;
+      await page.route(`**/learn/exercises/${sample.id}*`, route => {
+        if (offline && route.request().postData()?.includes(draft)) return route.abort();
+        return route.continue();
+      });
+      await answer.fill(draft);
+      await exit.click();
+      await expect(page.getByText("Could not save your answer. Your text is still here.")).toBeVisible();
+      await expect(answer).toHaveValue(draft);
+      offline = false;
+      await answer.fill(draft + " sentence");
+      await exit.click();
+      await expect(page).toHaveURL(new RegExp(`${catalog}#exercise-${sample.id}$`));
+      await expect(resume).toBeVisible();
+      const sessions = required(await db.from("dictation_practice_sessions").select("id,finished_at,result_id")
+        .eq("user_id", userId).eq("exercise_id", sample.id));
+      expect(sessions).toEqual([{ id: expect.any(String), finished_at: null, result_id: null }]);
+      expect(required(await db.from("attempts").select("id").eq("user_id", userId))).toEqual([]);
+      await page.goto(catalog);
+      await resume.click();
+      await expect(page.getByRole("heading", { name: /^Sentence 2 of/ })).toBeVisible();
+      await expect(answer).toHaveValue(draft + " sentence");
+    });
+  });
 
   test("preview, correct after replay, reveal, review and start without preview", async ({ page }) => {
     test.setTimeout(180_000);
