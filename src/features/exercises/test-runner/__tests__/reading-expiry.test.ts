@@ -43,6 +43,28 @@ function mockAdmin(exerciseType = "reading_test", digitalReading = true) {
   return { admin: { from, rpc } as unknown as Parameters<typeof startTimedAttempt>[0], from, rpc };
 }
 
+describe("digital Listening entry", () => {
+  it("rejects Reading papers and disabled Listening before creating an attempt", async () => {
+    for (const type of ["reading_test", "listening_test"]) {
+      const { admin, rpc } = mockAdmin(type);
+      expect(await startTimedAttempt(admin, {
+        ...launch, digitalListeningOnly: true, resolveDigitalListening: async () => ({ enabled: false }),
+      })).toMatchObject({ ok: false });
+      expect(rpc).not.toHaveBeenCalled();
+    }
+  });
+
+  it.each([true, false])("rejects an attempt without a digital checkpoint (digital = %s)", async (digitalListening) => {
+    const { admin, rpc } = mockAdmin("listening_test");
+    rpc.mockResolvedValueOnce({ data: { ...expired, status: "active", digitalListening }, error: null });
+    expect(await startTimedAttempt(admin, {
+      ...launch, digitalListeningOnly: true, resolveDigitalListening: async () => ({
+        enabled: true, mediaSequence: "m", initialMediaAssetId: "m", initialItemId: null, ownerId: "tab",
+      }),
+    })).toMatchObject(digitalListening ? { ok: false } : { ok: false, superseded: true });
+  });
+});
+
 describe("digital Reading deadlines", () => {
   it("restores locked answers on reload and a second launch after rollback", async () => {
     const { admin, from, rpc } = mockAdmin();

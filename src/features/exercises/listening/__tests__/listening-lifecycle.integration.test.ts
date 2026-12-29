@@ -31,6 +31,7 @@ import {
   startTimedAttempt,
 } from "@/features/exercises/test-runner/lifecycle";
 import { loadStructuredExercise } from "@/features/exercises/structured/loader";
+import { getPublicEnv, getServerEnv } from "@/lib/env";
 import { createPlaybackUrl } from "@/lib/media/actions";
 import type { Database } from "@/lib/supabase/database.types";
 
@@ -54,17 +55,12 @@ function required<T>(result: { data: T; error: unknown }): NonNullable<T> {
   return result.data;
 }
 
-const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const anonKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-const runIntegration = process.env.RUN_INTEGRATION === "1";
-
-if (runIntegration && (!url || !anonKey || !serviceKey)) {
-  throw new Error("Integration tests require local Supabase credentials.");
-}
+const { NEXT_PUBLIC_SUPABASE_URL: url, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: anonKey } = getPublicEnv();
+const { SUPABASE_SERVICE_ROLE_KEY: serviceKey, RUN_INTEGRATION } = getServerEnv();
+const runIntegration = RUN_INTEGRATION === "1";
 
 describe.skipIf(!runIntegration)("digital Listening checkpoints, lock, RLS, and submission", () => {
-  const admin = createClient<Database>(url!, serviceKey!, {
+  const admin = createClient<Database>(url, serviceKey, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 
@@ -89,7 +85,7 @@ describe.skipIf(!runIntegration)("digital Listening checkpoints, lock, RLS, and 
   let groupId = "";
   let assignmentId = "";
   const clients = new Map<string, ReturnType<typeof createClient<Database>>>();
-  const anon = createClient<Database>(url!, anonKey!, {
+  const anon = createClient<Database>(url, anonKey, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 
@@ -98,7 +94,7 @@ describe.skipIf(!runIntegration)("digital Listening checkpoints, lock, RLS, and 
     const created = await admin.auth.admin.createUser({ email, password, email_confirm: true });
     if (created.error) throw created.error;
     const id = created.data.user.id;
-    const client = createClient<Database>(url!, anonKey!, {
+    const client = createClient<Database>(url, anonKey, {
       auth: { persistSession: false, autoRefreshToken: false },
     });
     clients.set(id, client);
@@ -419,8 +415,7 @@ describe.skipIf(!runIntegration)("digital Listening checkpoints, lock, RLS, and 
     const q14Id = itemIdsByKey.get("l01-q14")!;
     const q18Id = itemIdsByKey.get("l01-q18")!;
     const t0 = new Date("2026-12-26T10:00:00.000Z");
-    const prevAllowlist = process.env.DIGITAL_LISTENING_SLUGS;
-    process.env.DIGITAL_LISTENING_SLUGS = exerciseSlug;
+    vi.stubEnv("DIGITAL_LISTENING_SLUGS", exerciseSlug);
 
     try {
       // Legacy start without explicit resolver still enforces digital Listening when allowlisted.
@@ -756,6 +751,16 @@ describe.skipIf(!runIntegration)("digital Listening checkpoints, lock, RLS, and 
       );
       expect(staleLock).toMatchObject({ ok: false, reason: "stale_owner" });
 
+      // Even a refreshed checkpoint and inflated answer revision cannot replace a newer owner's edit.
+      const staleRetry = await lockListeningAttempt(admin, {
+        attemptId, userId: studentAId, ownerId: "tab-1", claimOwnership: true,
+        expectedCheckpointRevision: 3, mediaAssetId: mediaAssetIds[3]!, offsetMs: 495_000,
+        answerRevision: 9, responses: [{ exerciseItemId: q18Id, text: "OLDER" }],
+      }, new Date(past30.getTime() + 4_500));
+      expect(staleRetry).toMatchObject({
+        ok: false, reason: "stale_owner", answers: { [q18Id]: { text: "six" } },
+      });
+
       // Implausible final offset 0 even after elapsed duration is rejected.
       const zeroOffsetLock = await lockListeningAttempt(
         admin,
@@ -883,8 +888,7 @@ describe.skipIf(!runIntegration)("digital Listening checkpoints, lock, RLS, and 
         ],
       });
     } finally {
-      if (prevAllowlist === undefined) delete process.env.DIGITAL_LISTENING_SLUGS;
-      else process.env.DIGITAL_LISTENING_SLUGS = prevAllowlist;
+      vi.unstubAllEnvs();
     }
   }, 90_000);
 });

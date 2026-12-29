@@ -298,6 +298,15 @@ describe("Listening local recovery reconciliation", () => {
     expect(res.pendingLock?.responses["item-1"]).toEqual({ optionId: "a" });
     expect(res.pendingLock?.responses["item-14"]).toEqual({ text: "rainforest" });
     expect(res.needsCheckpointSync).toBe(true);
+
+    // A stale tab may have made many edits offline since another tab saved.
+    const recovered = reconcileListeningRecovery({
+      userId: "u1", attemptId: "att-1", paperRevision: 2, mediaSequence: "m1,m2,m3,m4",
+      serverCheckpoint: baseCheckpoint, serverAnswers: { "item-14": { text: "newer" } },
+      localCopy: { ...offlineLocal, baseAnswerRevision: 2 }, validItemIds: validItems,
+    });
+    expect(recovered.pendingLock?.responses["item-14"]).toEqual({ text: "newer" });
+    expect(recovered.answers["item-14"]).toEqual({ text: "newer" });
   });
 
   it("rejects malformed local recovery payloads without crashing and falls back to server state", () => {

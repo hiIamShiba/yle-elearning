@@ -221,6 +221,12 @@ test.describe.serial("Digital B1 Listening end-to-end flow", () => {
     await expect(page.getByRole("dialog")).toHaveCount(0);
     await expect(page.getByTestId("listening-status-label")).toContainText("Audio is Playing");
 
+    const audioElement = page.locator("audio").first();
+    await audioElement.evaluate((audio: HTMLAudioElement) => audio.pause());
+    await expect(page.getByRole("radio", { name: /Three round burgers/ })).toBeDisabled();
+    await page.getByRole("button", { name: "Continue listening" }).click();
+    await expect.poll(() => audioElement.evaluate((audio: HTMLAudioElement) => audio.paused)).toBe(false);
+    await expect(page.getByTestId("listening-status-label")).toContainText("Audio is Playing");
     await page.getByRole("radio", { name: /Three round burgers/ }).check();
     await page.getByRole("button", { name: "Audio volume" }).click();
     await page.getByLabel("Volume level").fill("0.5");

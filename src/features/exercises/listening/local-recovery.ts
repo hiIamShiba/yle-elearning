@@ -31,6 +31,7 @@ export const listeningLocalRecoverySchema = z.object({
   currentItemId: z.string().nullable(),
   bookmarkedItemIds: z.array(z.string()),
   volume: z.number().finite().min(0).max(1),
+  baseAnswerRevision: z.number().int().min(0).optional(),
   pendingAnswerRevision: z.number().int().min(0),
   pendingAnswers: z.record(z.string(), savedTestResponseSchema),
   pendingLock: pendingLockSchema.nullable(),
@@ -215,9 +216,11 @@ export function reconcileListeningRecovery(args: {
   const validPendingAnswers: Record<string, SavedTestResponse> = {};
   const hasPendingAnswers = localCopy.pendingAnswerRevision > serverCheckpoint.lastAnswerRevision;
 
+  // An offline tab can have a larger local counter despite missing a newer server save.
+  const serverChanged = localCopy.baseAnswerRevision !== serverCheckpoint.lastAnswerRevision;
   if (hasPendingAnswers) {
     for (const [itemId, value] of Object.entries(localCopy.pendingAnswers)) {
-      if (!validItemIds.has(itemId)) continue;
+      if (!validItemIds.has(itemId) || (serverChanged && serverAnswers[itemId])) continue;
       mergedAnswers[itemId] = value;
       validPendingAnswers[itemId] = value;
     }
@@ -236,9 +239,8 @@ export function reconcileListeningRecovery(args: {
     localCopy.pendingLock && localCopy.pendingLock.trackIndex === 3
       ? {
           ...localCopy.pendingLock,
-          responses: hasPendingAnswers
-            ? { ...mergedAnswers, ...localCopy.pendingLock.responses }
-            : { ...serverAnswers, ...localCopy.pendingLock.responses },
+          answerRevision: Math.max(localCopy.pendingLock.answerRevision, serverCheckpoint.lastAnswerRevision),
+          responses: { ...localCopy.pendingLock.responses, ...mergedAnswers },
         }
       : null;
 

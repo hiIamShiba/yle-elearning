@@ -118,6 +118,10 @@ export function DigitalListeningRunner({
         ownerId,
       });
       if (!res.ok) {
+        if (res.superseded) {
+          window.location.reload();
+          return;
+        }
         setInitError(res.error);
         return;
       }
@@ -170,6 +174,10 @@ export function DigitalListeningRunner({
         Preparing your listening test…
       </div>
     );
+  }
+
+  if (!attempt.digitalListening || !attempt.listeningCheckpoint) {
+    return <p role="alert">Unable to restore listening progress. Reload the test to try again.</p>;
   }
 
   return (

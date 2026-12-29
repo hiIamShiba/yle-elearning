@@ -136,6 +136,7 @@ export function ListeningPaperWorkspace({
   const editingDisabled =
     showPlayOverlay ||
     showContinueOverlay ||
+    playback.phase === "interrupted" ||
     playback.stalled ||
     session.staleOwnerNotice ||
     playback.phase === "locked";
@@ -260,7 +261,7 @@ export function ListeningPaperWorkspace({
             </p>
           )}
 
-          {playback.stalled && (
+          {(playback.stalled || (playback.phase === "interrupted" && playback.playbackError && !showContinueOverlay && !session.staleOwnerNotice)) && (
             <div
               role="alert"
               className="flex flex-wrap items-center justify-between gap-3 rounded border border-red-600 bg-red-50 px-4 py-3 text-sm text-red-900"

@@ -156,6 +156,7 @@ export type ListeningLocalRecovery = {
   currentItemId: string | null;
   bookmarkedItemIds: string[];
   volume: number;
+  baseAnswerRevision?: number;
   pendingAnswerRevision: number;
   pendingAnswers: Record<string, SavedTestResponse>;
   pendingLock: {

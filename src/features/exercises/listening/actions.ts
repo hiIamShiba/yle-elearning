@@ -22,6 +22,11 @@ const responseEntrySchema = z.object({
   text: z.string().max(5000).optional(),
 });
 
+const responsesSchema = z.array(responseEntrySchema).max(25).refine(
+  (entries) => new Set(entries.map((entry) => entry.exerciseItemId)).size === entries.length,
+  "Duplicate exercise item.",
+);
+
 const prepareSchema = z.object({
   exerciseId: z.uuid(),
   expectedRevision: z.number().int().positive(),
@@ -43,14 +48,14 @@ const saveCheckpointSchema = z.object({
   bookmarkedItemIds: z.array(z.uuid()).max(25),
   volume: z.number().min(0).max(1),
   answerRevision: z.number().int().min(0).nullable().optional(),
-  answers: z.array(responseEntrySchema).max(25).nullable().optional(),
+  answers: responsesSchema.nullable().optional(),
 });
 
 const saveAnswersSchema = z.object({
   attemptId: z.uuid(),
   ownerId: z.string().trim().min(1).max(120),
   answerRevision: z.number().int().min(0),
-  responses: z.array(responseEntrySchema).max(25),
+  responses: responsesSchema,
 });
 
 const takeOverSchema = z.object({
@@ -66,7 +71,7 @@ const lockSchema = z.object({
   mediaAssetId: z.uuid(),
   offsetMs: z.number().int().min(0).max(7_200_000),
   answerRevision: z.number().int().min(0),
-  responses: z.array(responseEntrySchema).max(25),
+  responses: responsesSchema,
 });
 
 export async function prepareDigitalListeningAttemptAction(
@@ -85,6 +90,7 @@ export async function prepareDigitalListeningAttemptAction(
     expectedRevision: parsed.data.expectedRevision,
     assignmentId: parsed.data.assignmentId ?? null,
     durationMinutes: null,
+    digitalListeningOnly: true,
     ownerId: parsed.data.ownerId,
   });
 }
@@ -96,16 +102,6 @@ export async function saveListeningCheckpointAction(
   const parsed = saveCheckpointSchema.safeParse(input);
   if (!parsed.success) {
     return { ok: false, reason: "error", error: "Invalid checkpoint payload." };
-  }
-
-  if (parsed.data.answers) {
-    const seen = new Set<string>();
-    for (const entry of parsed.data.answers) {
-      if (seen.has(entry.exerciseItemId)) {
-        return { ok: false, reason: "error", error: "Duplicate item in checkpoint payload." };
-      }
-      seen.add(entry.exerciseItemId);
-    }
   }
 
   const admin = getSupabaseAdminClient();
@@ -122,14 +118,6 @@ export async function saveListeningAnswersAction(
   const parsed = saveAnswersSchema.safeParse(input);
   if (!parsed.success) {
     return { ok: false, reason: "error", error: "Invalid answer payload." };
-  }
-
-  const seen = new Set<string>();
-  for (const entry of parsed.data.responses) {
-    if (seen.has(entry.exerciseItemId)) {
-      return { ok: false, reason: "error", error: "Duplicate item in answer payload." };
-    }
-    seen.add(entry.exerciseItemId);
   }
 
   const admin = getSupabaseAdminClient();
@@ -162,14 +150,6 @@ export async function lockListeningAttemptAction(
   const parsed = lockSchema.safeParse(input);
   if (!parsed.success) {
     return { ok: false, reason: "error", error: "Invalid lock payload." };
-  }
-
-  const seen = new Set<string>();
-  for (const entry of parsed.data.responses) {
-    if (seen.has(entry.exerciseItemId)) {
-      return { ok: false, reason: "error", error: "Duplicate item in lock payload." };
-    }
-    seen.add(entry.exerciseItemId);
   }
 
   const admin = getSupabaseAdminClient();

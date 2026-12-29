@@ -27,6 +27,10 @@ const startSchema = z.object({
 
 const responseEntrySchema = z.object({
   exerciseItemId: z.uuid(),
+  expected: z.object({
+    optionId: z.string().max(120).optional(),
+    text: z.string().max(5000).optional(),
+  }).optional(),
   optionId: z.string().max(120).optional(),
   text: z.string().max(5000).optional(),
 });
@@ -40,6 +44,7 @@ const finalizeSchema = z.object({
   attemptId: z.uuid(),
   reason: z.enum(["manual", "expired"]).default("manual"),
   responses: z.array(responseEntrySchema).max(500).optional(),
+  reviewedAnswers: z.array(responseEntrySchema).max(500).optional(),
 });
 
 export async function startTimedTestAction(input: unknown): Promise<StartTimedTestResult> {
@@ -109,6 +114,7 @@ export async function finalizeTimedTestAction(input: unknown): Promise<FinalizeT
     userId: user.id,
     responses: parsed.data.responses,
     reason: parsed.data.reason,
+    reviewedAnswers: parsed.data.reviewedAnswers,
   });
 
   if (result.ok) {

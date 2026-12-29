@@ -52,28 +52,11 @@ export function reconcileLockConflict(args: {
   const nextCheckpointRev = checkpoint.checkpointRevision;
   const nextAnswerRev = Math.max(currentPendingLock.answerRevision, checkpoint.lastAnswerRevision);
 
-  if (reason === "stale_owner") {
-    const nextResponses = { ...currentPendingLock.responses };
-    return {
-      nextPendingLock: {
-        ...currentPendingLock,
-        answerRevision: nextAnswerRev,
-        responses: nextResponses,
-      },
-      claimOwnership: true,
-      nextResponses,
-      nextCheckpointRev,
-      nextAnswerRev,
-      errorMessage:
-        "This test was opened in another browser tab. Retry saving final answers to lock from this tab, or reload to check your status.",
-    };
-  }
-
   const nextResponses = {
     ...currentPendingLock.responses,
     ...serverAnswers,
   };
-  const needsTakeover = Boolean(checkpoint.activeOwnerId && checkpoint.activeOwnerId !== ownerId);
+  const needsTakeover = reason === "stale_owner" || Boolean(checkpoint.activeOwnerId && checkpoint.activeOwnerId !== ownerId);
 
   return {
     nextPendingLock: {

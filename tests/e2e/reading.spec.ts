@@ -155,7 +155,7 @@ test.describe("B1 Reading six-part experience end-to-end", () => {
 
     const submit = page.getByRole("button", { name: "Submit test", exact: true });
     await submit.click();
-    await expect(page.getByText("Each option can only be used once in this part.")).toBeVisible();
+    await expect(page.getByText(/Another tab changed these answers/)).toBeVisible();
     await expect(page.getByRole("button", { name: /Q6 · Unanswered/ })).toBeVisible();
     await expect(page.getByRole("button", { name: /Q7 · B · Art Attack!/ })).toBeVisible();
     await expect(submit).toBeEnabled();
@@ -985,6 +985,34 @@ test.describe("B1 Reading six-part experience end-to-end", () => {
       await expect(page.getByText("44%", { exact: true })).toBeVisible();
     });
 
+    test("an older tab saves Q2 without undoing Q1 and rejects a conflicting Q1 edit", async ({ page, context }) => {
+      await login(page, r01ExerciseId);
+      await page.getByLabel(/Untimed practice/).check();
+      await button(page, "Open paper").click();
+      await page.getByRole("radio").first().check();
+      await expect(page.getByText("Answers saved")).toBeVisible();
+      const other = await context.newPage();
+      await other.goto(page.url());
+      await question(other, 1).click();
+      await expect(other.getByRole("radio").first()).toBeChecked();
+      await page.getByRole("radio").nth(1).check();
+      await expect(page.getByText("Answers saved")).toBeVisible();
+      await question(other, 2).click();
+      await other.getByRole("radio").first().check();
+      await expect(other.getByText("Answers saved")).toBeVisible();
+      await page.reload();
+      await question(page, 1).click();
+      await expect(page.getByRole("radio").nth(1)).toBeChecked();
+      await question(other, 1).click();
+      await other.getByRole("radio").last().check();
+      await expect(other.getByText(/Another tab changed these answers/)).toBeVisible();
+      await expect(other.getByRole("radio").nth(1)).toBeChecked();
+      await other.close();
+      await button(page, "Review and submit").click();
+      await button(page, "Submit test").click();
+      await expect(page.getByRole("heading", { name: "You’ve finished the test" })).toBeVisible();
+    });
+
     test("restores accepted answers after a conflicting edit in another tab", async ({ page, context }) => {
       await login(page, r01ExerciseId);
       await button(page, "Open paper").click();
@@ -1002,7 +1030,7 @@ test.describe("B1 Reading six-part experience end-to-end", () => {
       await expect(other.getByText("Answers saved")).toBeVisible();
       await other.close();
       await button(page, "Submit test").click();
-      await expect(page.locator("#paper-content").getByText(/Each option can only be used once/)).toBeVisible();
+      await expect(page.locator("#paper-content").getByText(/Another tab changed these answers/)).toBeVisible();
       await button(page, "Return to test").click();
       await expect(button(page, /Art Attack!/)).toContainText("Used in Question 7");
       await button(page, "Review and submit").click();

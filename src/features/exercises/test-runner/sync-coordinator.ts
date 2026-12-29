@@ -7,6 +7,7 @@ import type {
 
 export type ResponsePayloadEntry = {
   exerciseItemId: string;
+  expected?: SavedTestResponse;
   optionId?: string;
   text?: string;
 };
@@ -26,6 +27,7 @@ export type TimedSyncCoordinatorDeps = {
     reason: "manual" | "expired";
     responses?: ResponsePayloadEntry[];
   }) => Promise<FinalizeTimedTestResult>;
+  onSaved?: (entries: ResponsePayloadEntry[]) => void;
   onSaveStatus: (status: TimedSaveStatus) => void;
   onSubmittingChange: (submitting: boolean) => void;
   onActionError: (error: string | null) => void;
@@ -174,6 +176,8 @@ export function createTimedSyncCoordinator(initialDeps?: TimedSyncCoordinatorDep
           const snapshotRevision = deps.getEditRevision();
           const entries = deps.getPayloadEntries();
           if (!entries.length) {
+            lastSavedRevision = snapshotRevision;
+            deps.onSaveStatus("saved");
             return;
           }
 
@@ -219,6 +223,7 @@ export function createTimedSyncCoordinator(initialDeps?: TimedSyncCoordinatorDep
             return;
           }
 
+          postDeps.onSaved?.(entries);
           lastSavedRevision = snapshotRevision;
           if (deadlineState !== "editable") return;
           if (postDeps.getEditRevision() === snapshotRevision) {

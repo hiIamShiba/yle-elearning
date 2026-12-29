@@ -146,6 +146,7 @@ export async function startTimedAttempt(
     resolveReadingMode?: (exerciseId: string) => Promise<"digital" | "generic" | "invalid">;
     ownerId?: string | null;
     legacyOnly?: boolean;
+    digitalListeningOnly?: boolean;
     resolveDigitalListening?: (exerciseId: string) => Promise<DigitalListeningStartConfig>;
   },
   nowOverride?: Date,
@@ -160,6 +161,7 @@ export async function startTimedAttempt(
     exerciseError ||
     !exercise ||
     !exercise.is_published ||
+    (args.digitalListeningOnly && exercise.exercise_type !== "listening_test") ||
     !exercise.course_id ||
     (exercise.exercise_type !== "reading_test" && exercise.exercise_type !== "listening_test")
   ) {
@@ -201,6 +203,9 @@ export async function startTimedAttempt(
         });
     if (!digitalConfig.enabled && digitalConfig.error) {
       return { ok: false, error: digitalConfig.error };
+    }
+    if (args.digitalListeningOnly && !digitalConfig.enabled) {
+      return { ok: false, superseded: true, error: "Listening mode changed. Reload the test." };
     }
     if (digitalConfig.enabled && args.legacyOnly) {
       return {
@@ -265,6 +270,13 @@ export async function startTimedAttempt(
     return { ok: false, superseded: true, error: EXERCISE_UPDATED_NOTICE };
   }
 
+  if (args.digitalListeningOnly && payload.digitalListening !== true) {
+    return { ok: false, superseded: true, error: "Reload to resume the existing timed test." };
+  }
+  if (args.digitalListeningOnly && !parseListeningCheckpoint(payload.checkpoint)) {
+    return { ok: false, error: "Could not restore the Listening checkpoint. Please try again." };
+  }
+
   if (payload.status === "expired_pending" && payload.digitalReading !== true && payload.digitalListening !== true) {
     const finalized = await finalizeTimedAttempt(
       admin,
@@ -289,7 +301,7 @@ export async function saveTimedAttemptAnswers(
   args: {
     attemptId: string;
     userId: string;
-    responses: Array<{ exerciseItemId: string; optionId?: string; text?: string }>;
+    responses: Array<{ exerciseItemId: string; expected?: SavedTestResponse; optionId?: string; text?: string }>;
   },
   nowOverride?: Date,
 ): Promise<SaveTimedAnswersResult> {
@@ -365,7 +377,8 @@ export async function finalizeTimedAttempt(
   args: {
     attemptId: string;
     userId: string;
-    responses?: Array<{ exerciseItemId: string; optionId?: string; text?: string }>;
+    reviewedAnswers?: Array<{ exerciseItemId: string; optionId?: string; text?: string }>;
+    responses?: Array<{ exerciseItemId: string; expected?: SavedTestResponse; optionId?: string; text?: string }>;
     reason: "manual" | "expired";
   },
   nowOverride?: Date,
@@ -542,6 +555,23 @@ export async function finalizeTimedAttempt(
           ? (row.response as SavedTestResponse)
           : {};
       savedMap.set(row.exercise_item_id, { response: respObj, answeredAt: row.answered_at });
+    }
+
+    // A different tab can change the reviewed answers even when there is nothing left to save.
+    if (args.reviewedAnswers && effectiveReason === "manual" && !isDigitalListening) {
+      const reviewed = new Map(args.reviewedAnswers.map((entry) => [entry.exerciseItemId, entry]));
+      const changed = gradableItems.some(({ id }) => {
+        const saved = savedMap.get(id)?.response;
+        const seen = reviewed.get(id);
+        return saved?.optionId !== seen?.optionId || saved?.text !== seen?.text;
+      });
+      if (changed) {
+        return {
+          ok: false, conflict: true,
+          error: "Another tab changed these answers. Review the saved answers before trying again.",
+          answers: Object.fromEntries(Array.from(savedMap, ([id, row]) => [id, row.response])),
+        };
+      }
     }
 
     let answeredCount = 0;

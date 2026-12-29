@@ -70,6 +70,7 @@ export type ListeningPlaybackController = {
   }) => Promise<void>;
   audioEventHandlers: {
     onPlaying: () => void;
+    onPause: () => void;
     onWaiting: () => void;
     onStalled: () => void;
     onTimeUpdate: () => void;
@@ -654,6 +655,19 @@ export function useListeningPlayback(args: UseListeningPlaybackArgs): ListeningP
     setPhase("playing");
   }, [clearStallTimer]);
 
+  const handlePause = useCallback(() => {
+    const audio = audioRef.current;
+    // End-of-track, takeover, source replacement and teardown also dispatch pause.
+    if (!audio?.paused || audio.ended || lockedRef.current || switchingTrackRef.current ||
+        phaseRef.current !== "playing" || !loadAbortRef.current) return;
+    clearStallTimer();
+    handleTimeUpdate();
+    phaseRef.current = "interrupted";
+    setPhase("interrupted");
+    setNeedsContinueGesture(true);
+    emitCheckpoint("interrupted");
+  }, [audioRef, clearStallTimer, emitCheckpoint, handleTimeUpdate]);
+
   const scheduleStall = useCallback(() => {
     if (lockedRef.current || phaseRef.current === "waiting_play" || stallTimerRef.current !== null) return;
     stallTimerRef.current = window.setTimeout(() => {
@@ -691,6 +705,7 @@ export function useListeningPlayback(args: UseListeningPlaybackArgs): ListeningP
     resumeFromAuthoritativeState,
     audioEventHandlers: {
       onPlaying: handlePlaying,
+      onPause: handlePause,
       onWaiting: scheduleStall,
       onStalled: scheduleStall,
       onTimeUpdate: handleTimeUpdate,

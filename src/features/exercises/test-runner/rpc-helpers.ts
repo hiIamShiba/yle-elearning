@@ -52,10 +52,11 @@ export function mapRpcAnswers(raw: unknown): Record<string, SavedTestResponse> {
 }
 
 export function toRpcAnswerEntries(
-  responses: ReadonlyArray<{ exerciseItemId: string; optionId?: string; text?: string }>,
+  responses: ReadonlyArray<{ exerciseItemId: string; expected?: SavedTestResponse; optionId?: string; text?: string }>,
 ) {
   return responses.map((entry) => ({
     exerciseItemId: entry.exerciseItemId,
+    ...(entry.expected ? { expected: entry.expected } : {}),
     response: {
       ...(entry.optionId !== undefined ? { optionId: entry.optionId } : {}),
       ...(entry.text !== undefined ? { text: entry.text } : {}),

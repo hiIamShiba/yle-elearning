@@ -454,6 +454,18 @@ describe.skipIf(!runIntegration)("timed test attempt lifecycle and RLS", () => {
       );
       expect(saveQ6).toMatchObject({ ok: true, status: "saved" });
 
+      const staleQ6 = await saveTimedAttemptAnswers(admin, {
+        attemptId, userId: studentAId,
+        responses: [{ exerciseItemId: q6Id, optionId: "opt-c", expected: {} }],
+      }, new Date(t0.getTime() + 11_000));
+      expect(staleQ6).toMatchObject({
+        ok: false, conflict: true, answers: { [q6Id]: { optionId: "opt-b" } },
+      });
+      expect(await saveTimedAttemptAnswers(admin, {
+        attemptId, userId: studentAId,
+        responses: [{ exerciseItemId: q6Id, optionId: "opt-b", expected: {} }],
+      }, new Date(t0.getTime() + 12_000))).toMatchObject({ ok: true, status: "saved" });
+
       const conflictQ7 = await saveTimedAttemptAnswers(
         admin,
         { attemptId, userId: studentAId, responses: [{ exerciseItemId: q7Id, optionId: "opt-b" }] },

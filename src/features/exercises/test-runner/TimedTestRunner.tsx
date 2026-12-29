@@ -31,7 +31,7 @@ import {
   saveTimedTestAnswersAction,
   startTimedTestAction,
 } from "@/features/exercises/test-runner/actions";
-import { toResponsePayload } from "@/features/exercises/test-runner/response-payload";
+import { readingChanges, toResponsePayload } from "@/features/exercises/test-runner/response-payload";
 import {
   createTimedSyncCoordinator,
   type TimedSaveStatus,
@@ -178,6 +178,7 @@ export function TimedTestRunner({
   const touchedItemIdsRef = useRef<Set<string>>(
     new Set(initialState.status === "active" ? Object.keys(initialState.attempt.answers) : []),
   );
+  const savedRef = useRef({ ...responses });
   const responsesRef = useRef(responses);
   useEffect(() => {
     responsesRef.current = responses;
@@ -236,6 +237,7 @@ export function TimedTestRunner({
   const applyConflictRecovery = useCallback(
     (answers: Record<string, SavedTestResponse>, error: string) => {
       touchedItemIdsRef.current = new Set(Object.keys(answers));
+      savedRef.current = { ...answers };
       responsesRef.current = answers;
       setResponses(answers);
       setActionError(error);
@@ -252,6 +254,7 @@ export function TimedTestRunner({
       clearAutosaveTimer();
       announcedMilestoneRef.current = null;
       touchedItemIdsRef.current = new Set();
+      savedRef.current = {};
       responsesRef.current = {};
       clockOffsetMsRef.current = 0;
       setAnnouncement(null);
@@ -273,10 +276,22 @@ export function TimedTestRunner({
   useEffect(() => {
     syncCoordinator.setDeps({
       getEditRevision: () => editRevisionRef.current,
-      getPayloadEntries: () => toResponsePayload(responsesRef.current, touchedItemIdsRef.current),
+      getPayloadEntries: () => payload.exerciseType === "reading_test"
+        ? readingChanges(responsesRef.current, savedRef.current)
+        : toResponsePayload(responsesRef.current, touchedItemIdsRef.current),
+      onSaved: (entries) => {
+        for (const { exerciseItemId, optionId, text } of entries) {
+          savedRef.current[exerciseItemId] = { optionId, text };
+        }
+      },
       clearAutosaveTimer,
       save: saveTimedTestAnswersAction,
-      finalize: finalizeTimedTestAction,
+      finalize: (input) => finalizeTimedTestAction({
+        ...input,
+        reviewedAnswers: payload.exerciseType === "reading_test" && input.reason === "manual"
+          ? toResponsePayload(responsesRef.current)
+          : undefined,
+      }),
       onSaveStatus: setSaveStatus,
       onSubmittingChange: setSubmitting,
       onActionError: setActionError,
@@ -285,6 +300,7 @@ export function TimedTestRunner({
       onDeadlineCheckError: setDeadlineCheckFailed,
       onLocked: (answers) => {
         touchedItemIdsRef.current = new Set(Object.keys(answers));
+        savedRef.current = { ...answers };
         responsesRef.current = answers;
         setResponses(answers);
         setAnnouncement(null);
@@ -298,7 +314,7 @@ export function TimedTestRunner({
         setViewState({ view: "result", result });
       },
     });
-  }, [applyConflictRecovery, clearAutosaveTimer, reloadPaper, syncCoordinator]);
+  }, [applyConflictRecovery, clearAutosaveTimer, payload.exerciseType, reloadPaper, syncCoordinator]);
 
   // Sync remaining timer against server deadline across reloads, background tabs, and client clock skew.
   useEffect(() => {
@@ -440,6 +456,7 @@ export function TimedTestRunner({
       );
       touchedItemIdsRef.current = new Set(Object.keys(started.state.attempt.answers));
       setResponses(started.state.attempt.answers);
+      savedRef.current = { ...started.state.attempt.answers };
       responsesRef.current = started.state.attempt.answers;
       setActivePartId(payload.parts[0]?.id ?? "");
       setSaveStatus("idle");

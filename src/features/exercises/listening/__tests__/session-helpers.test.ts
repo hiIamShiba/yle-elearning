@@ -81,12 +81,12 @@ describe("listening session helpers", () => {
     expect(nav.sections[1]?.target.questionNumber).toBe(8);
   });
 
-  it("keeps lock retryable with takeover and refreshed revision on stale_owner", () => {
+  it("keeps newer server edits and unsaved local items when retrying a stale owner lock", () => {
     const reconciled = reconcileLockConflict({
       reason: "stale_owner",
       ownerId: "tab-this",
       checkpoint: baseCheckpoint,
-      serverAnswers: { q8: { optionId: "b" } },
+      serverAnswers: { q1: { optionId: "c" }, q8: { optionId: "b" } },
       currentPendingLock: basePendingLock,
     });
 
@@ -94,7 +94,9 @@ describe("listening session helpers", () => {
     expect(reconciled.nextCheckpointRev).toBe(9);
     expect(reconciled.nextAnswerRev).toBe(6);
     expect(reconciled.nextPendingLock.answerRevision).toBe(6);
-    expect(reconciled.nextPendingLock.responses).toEqual(basePendingLock.responses);
+    expect(reconciled.nextPendingLock.responses).toEqual({
+      q1: { optionId: "c" }, q3: { text: "captured" }, q8: { optionId: "b" },
+    });
     expect(reconciled.errorMessage.length).toBeGreaterThan(0);
   });
 

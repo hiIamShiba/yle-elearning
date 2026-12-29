@@ -24,7 +24,6 @@ import {
 } from "@/features/exercises/listening/session-helpers";
 import { useListeningPlayback } from "@/features/exercises/listening/useListeningPlayback";
 import type {
-  ListeningCheckpoint,
   ListeningPaperModel,
   ListeningPhase,
 } from "@/features/exercises/listening/types";
@@ -60,27 +59,8 @@ export function useListeningSession({
   onReloadPage: () => void;
 }) {
   const validItemIds = useMemo(() => new Set(model.itemOrder), [model.itemOrder]);
-  const initialServerCheckpoint = useMemo<ListeningCheckpoint>(
-    () =>
-      attempt.listeningCheckpoint ?? {
-        attemptId: attempt.attemptId,
-        paperRevision,
-        mediaSequence: model.mediaSequence,
-        checkpointRevision: 1,
-        phase: "waiting_play",
-        trackIndex: 0,
-        mediaAssetId: model.tracks[0].mediaAssetId,
-        offsetMs: 0,
-        currentItemId: model.itemOrder[0] ?? null,
-        bookmarkedItemIds: [],
-        volume: 1,
-        activeOwnerId: ownerId,
-        lastAnswerRevision: 0,
-        lockedAt: null,
-        updatedAt: attempt.serverNow,
-      },
-    [attempt, model, ownerId, paperRevision],
-  );
+  const initialServerCheckpoint = attempt.listeningCheckpoint;
+  if (!initialServerCheckpoint) throw new Error("Missing digital Listening checkpoint");
 
   // Use server-only state for SSR and the initial client hydration pass so markup always matches.
   // Local recovery (`localStorage`) is reconciled in the mount effect immediately after hydration.
@@ -185,6 +165,7 @@ export function useListeningSession({
         currentItemId: currentItemIdRef.current,
         bookmarkedItemIds: bookmarksRef.current,
         volume: snapshot.volume,
+        baseAnswerRevision: lastAckedAnswerRevRef.current,
         pendingAnswerRevision: answerRevRef.current,
         pendingAnswers: responsesRef.current,
         pendingLock: snapshot.pendingLock !== undefined ? snapshot.pendingLock : pendingLockRef.current,
