@@ -1,5 +1,4 @@
 import { notFound } from "next/navigation";
-import { z } from "zod";
 import { DictationExercise } from "@/features/exercises/dictation/DictationExercise";
 import { loadDictationExercise } from "@/features/exercises/dictation/loader";
 import { getPracticeAvailability } from "@/features/exercises/dictation/practice/loader";
@@ -12,6 +11,7 @@ import { GrammarLearnWorkspace } from "@/features/exercises/grammar/GrammarLearn
 import { resolveReadingRollout } from "@/features/exercises/reading/rollout";
 import { StructuredExerciseRunner } from "@/features/exercises/structured/StructuredExerciseRunner";
 import {
+  loadPublishedExercise,
   loadStructuredExercise,
   loadVocabWorkspaceMeta,
 } from "@/features/exercises/structured/loader";
@@ -71,16 +71,9 @@ export async function renderExerciseRunner(args: {
   modeParam?: string;
   reviewAttemptId?: string;
 }) {
-  if (!z.uuid().safeParse(args.exerciseId).success) notFound();
-
+  const exercise = await loadPublishedExercise(args.exerciseId);
+  if (!exercise.course_id) notFound();
   const supabase = await getSupabaseServerClient();
-  const { data: exercise, error } = await supabase
-    .from("exercises")
-    .select("id, course_id, skill_id, exercise_type, is_published, content_revision, title, instructions")
-    .eq("id", args.exerciseId)
-    .maybeSingle();
-
-  if (error || !exercise || !exercise.is_published || !exercise.course_id) notFound();
 
   const admin = getSupabaseAdminClient();
   const reviewQuery = supabase

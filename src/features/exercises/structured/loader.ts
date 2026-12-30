@@ -1,5 +1,6 @@
 import "server-only";
 
+import { cache } from "react";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { itemContentSchema } from "@/features/exercises/contracts/schemas";
@@ -17,6 +18,20 @@ import { loadVisibleMediaPlayback } from "@/lib/media/playback";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 
+// Dispatch and the runner share this RLS-checked row only within the current render.
+export const loadPublishedExercise = cache(async (exerciseId: string) => {
+  await requireAuth();
+  if (!z.uuid().safeParse(exerciseId).success) notFound();
+  const supabase = await getSupabaseServerClient();
+  const { data, error } = await supabase
+    .from("exercises")
+    .select("id, course_id, skill_id, slug, title, exercise_type, instructions, difficulty, settings, is_published, content_revision")
+    .eq("id", exerciseId)
+    .maybeSingle();
+  if (error || !data || !data.is_published) notFound();
+  return data;
+});
+
 export type VocabWorkspaceMeta = {
   exerciseId: string;
   slug: string;
@@ -33,24 +48,9 @@ export type VocabWorkspaceMeta = {
  * study_card meanings, headwords, or answer mappings to the browser.
  */
 export async function loadVocabWorkspaceMeta(exerciseId: string): Promise<VocabWorkspaceMeta> {
-  await requireAuth();
-  if (!z.uuid().safeParse(exerciseId).success) notFound();
-
+  const exercise = await loadPublishedExercise(exerciseId);
+  if (exercise.exercise_type !== "vocab_deck") notFound();
   const supabase = await getSupabaseServerClient();
-  const { data: exercise, error: exerciseError } = await supabase
-    .from("exercises")
-    .select("id, slug, title, exercise_type, instructions, difficulty, is_published")
-    .eq("id", exerciseId)
-    .maybeSingle();
-
-  if (
-    exerciseError ||
-    !exercise ||
-    !exercise.is_published ||
-    exercise.exercise_type !== "vocab_deck"
-  ) {
-    notFound();
-  }
 
   const { data: rawItems, error: itemsError } = await supabase
     .from("exercise_items")
@@ -85,25 +85,9 @@ export async function loadVocabWorkspaceMeta(exerciseId: string): Promise<VocabW
 }
 
 export async function loadStructuredExercise(exerciseId: string): Promise<StructuredExercisePayload> {
-  await requireAuth();
-  if (!z.uuid().safeParse(exerciseId).success) notFound();
-
+  const exercise = await loadPublishedExercise(exerciseId);
+  if (exercise.exercise_type === "dictation" || !isKnownExerciseType(exercise.exercise_type)) notFound();
   const supabase = await getSupabaseServerClient();
-  const { data: exercise, error: exerciseError } = await supabase
-    .from("exercises")
-    .select("id, slug, title, exercise_type, instructions, difficulty, settings, is_published")
-    .eq("id", exerciseId)
-    .maybeSingle();
-
-  if (
-    exerciseError ||
-    !exercise ||
-    !exercise.is_published ||
-    exercise.exercise_type === "dictation" ||
-    !isKnownExerciseType(exercise.exercise_type)
-  ) {
-    notFound();
-  }
 
   const [partsResult, itemsResult, linksResult] = await Promise.all([
     supabase
@@ -132,7 +116,8 @@ export async function loadStructuredExercise(exerciseId: string): Promise<Struct
   const gradedIds = rawItems
     .filter((item) => item.item_kind === "question" || item.item_kind === "self_check")
     .map((item) => item.id);
-  if (gradedIds.length > 0) {
+  async function verifyKeys() {
+    if (!gradedIds.length) return;
     const admin = getSupabaseAdminClient();
     const { data: keys, error: keyError } = await admin
       .from("answer_keys")
@@ -141,8 +126,10 @@ export async function loadStructuredExercise(exerciseId: string): Promise<Struct
     if (keyError || !keys || keys.length !== gradedIds.length) notFound();
   }
 
-  const resolvedUrls = await loadVisibleMediaPlayback(rawLinks.map((link) => link.media_asset_id))
-    .catch(() => notFound());
+  const [resolvedUrls] = await Promise.all([
+    loadVisibleMediaPlayback(rawLinks.map((link) => link.media_asset_id)).catch(() => notFound()),
+    verifyKeys(),
+  ]);
 
   const resolvedLinks: ResolvedStructuredMediaLink[] = rawLinks.map((link) => {
     const urlInfo = resolvedUrls.get(link.media_asset_id);

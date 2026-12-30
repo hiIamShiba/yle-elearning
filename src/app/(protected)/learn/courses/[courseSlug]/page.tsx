@@ -1,20 +1,18 @@
 import { PendingLink as Link } from "@/components/pending-link";
 import { notFound } from "next/navigation";
 import { EmptyState, PageHeading } from "@/features/learning/components";
-import { loadLearning } from "@/features/learning/loader";
-import { summarizeProgress } from "@/features/learning/progress";
+import { loadCourseOverview } from "@/features/learning/loader";
 import { Icon } from "@/components/ui/icon";
 
 export default async function CoursePage({ params }: PageProps<"/learn/courses/[courseSlug]">) {
   const { courseSlug } = await params;
-  const data = await loadLearning();
+  const data = await loadCourseOverview();
   const course = data.courses.find((course) => course.slug === courseSlug);
   if (!course) notFound();
   const skillIds = new Set(
     data.courseSkills.filter((link) => link.course_id === course.id).map((link) => link.skill_id),
   );
   const skills = data.skills.filter((skill) => skillIds.has(skill.id));
-  const progress = summarizeProgress(data.attempts);
   const courseExercises = data.exercises.filter((exercise) => exercise.course_id === course.id);
   const exerciseCount = courseExercises.filter((exercise) => skillIds.has(exercise.skill_id)).length;
 
@@ -54,7 +52,7 @@ export default async function CoursePage({ params }: PageProps<"/learn/courses/[
               {skills.map((skill) => {
                 const exercises = courseExercises.filter((exercise) => exercise.skill_id === skill.id);
                 const completed = exercises.filter(
-                  (exercise) => progress.byExercise.get(exercise.id)?.completed,
+                  (exercise) => data.completedIds.has(exercise.id),
                 ).length;
                 return (
                   <Link

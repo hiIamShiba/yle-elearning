@@ -84,7 +84,12 @@ test.describe("student learning and saved progress", () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await page.screenshot({ path: ".tmp/qa/student-mobile.png", fullPage: true });
     await page.setViewportSize({ width: 1280, height: 900 });
-    await page.goto(`/learn/courses/${fixture.slug}`);
+    await page.goto("/learn");
+    const course = page.locator("article").filter({ hasText: "E2E learning course" });
+    await expect(course.getByText("1 of 1 completed", { exact: true })).toBeVisible();
+    await course.getByRole("link", { name: "Open course" }).click();
+    await expect(page).toHaveURL(new RegExp(`/learn/courses/${fixture.slug}$`));
+    await expect(page.getByText("1 exercise · 1 completed", { exact: true })).toBeVisible();
     await page.getByRole("link", { name: /E2E listening skill/ }).click();
     await expect(page.getByRole("heading", { name: "E2E saved practice" })).toBeVisible();
     await expect(page.getByText("Completed · Best 80%", { exact: true })).toBeVisible();

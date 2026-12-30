@@ -18,6 +18,7 @@ export default async function DashboardPage() {
   }
   const [data, assignments] = await Promise.all([loadLearning(), studentAssignments()]);
   const progress = summarizeProgress(data.attempts);
+  const completedIds = new Set(data.exercises.filter(exercise => progress.byExercise.get(exercise.id)?.completed).map(exercise => exercise.id));
   const dictationProgress = summarizeDictationPracticeProgress(data.attempts);
   const next = data.exercises.find(exercise => !progress.byExercise.get(exercise.id)?.completed) ?? data.exercises[0];
   type Attempt = (typeof data.attempts)[number];
@@ -79,7 +80,7 @@ export default async function DashboardPage() {
         })}
       </ul>
     </section>}
-    <section><div className="mb-5 flex flex-wrap items-center justify-between gap-3"><h2 className="text-xl font-semibold tracking-tight">Your courses</h2><Link href="/learn" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary hover:underline">Browse courses<Icon name="arrow" className="size-4" /></Link></div><CourseList data={data} layout="list" /></section>
+    <section><div className="mb-5 flex flex-wrap items-center justify-between gap-3"><h2 className="text-xl font-semibold tracking-tight">Your courses</h2><Link href="/learn" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary hover:underline">Browse courses<Icon name="arrow" className="size-4" /></Link></div><CourseList data={{ ...data, completedIds }} layout="list" /></section>
     </div>
     <aside className="min-w-0 space-y-8" aria-label="Learning summary">
       <section className="rounded-xl border bg-card p-6" aria-label="Learning progress"><h2 className="mb-5 flex items-center gap-3 text-base font-semibold"><Icon name="overview" className="size-[18px] text-primary" />Your progress</h2><dl className="divide-y">{[{ label: "Exercises completed", value: progress.completed }, { label: "Average accuracy", value: progress.average === null ? "—" : `${progress.average}%` }, { label: "Submitted attempts", value: progress.submitted }].map(stat => <div key={stat.label} className="flex items-center justify-between gap-4 py-4 first:pt-0 last:pb-0"><dt className="text-sm text-muted-foreground">{stat.label}</dt><dd className="text-xl font-semibold tabular-nums">{stat.value}</dd></div>)}</dl></section>

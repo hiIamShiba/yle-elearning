@@ -15,7 +15,7 @@ import {
   type LearningExerciseCompletion,
   type LearningStudyCompletion,
 } from "@/features/learning/progress";
-import type { LearningData } from "@/features/learning/loader";
+import type { CourseOverview, LearningData } from "@/features/learning/loader";
 
 export const actionClass =
   "inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
@@ -50,7 +50,7 @@ export function CourseList({
   data,
   layout = "grid",
 }: {
-  data: LearningData;
+  data: CourseOverview;
   layout?: "grid" | "list";
 }) {
   if (!data.courses.length) {
@@ -60,7 +60,6 @@ export function CourseList({
       </EmptyState>
     );
   }
-  const progress = summarizeProgress(data.attempts);
   return (
     <div className={`grid gap-5 ${layout === "grid" ? "xl:grid-cols-2" : ""}`}>
       {data.courses.map((course) => {
@@ -71,7 +70,7 @@ export function CourseList({
           (exercise) => exercise.course_id === course.id && skillIds.has(exercise.skill_id),
         );
         const completed = exercises.filter(
-          (exercise) => progress.byExercise.get(exercise.id)?.completed,
+          (exercise) => data.completedIds.has(exercise.id),
         ).length;
         const skills = data.skills.filter((skill) => skillIds.has(skill.id));
         return (
