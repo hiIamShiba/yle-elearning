@@ -56,3 +56,11 @@ All ten reached the correct home page, retained their session after reload, pass
 Several initial browser processes exited before credential submission when launched simultaneously. Staggering startup and synchronizing the clicks preserved simultaneous sign-ins. The table covers both complete rounds. The cloud test did not repeat the earlier audio and assignment rehearsals. A cloud connection differs from a home or school connection, so this result cannot rule out the previous intermittent stalls or identify the failing component.
 
 The sandbox was removed, the temporary access credential was revoked and zero of the five accounts remained. Production was verified on iad1. This check made no production routing changes.
+
+## Production migration · 31 December 2026 (UTC+7)
+
+Promoted staged deployment `dpl_8H2dhXHf8aC1bYAyNw2HUXoEjspF` from commit `27287d5` to [production](https://yle-elearning.vercel.app). Vercel confirmed Node 22.x, region hnd1 and the expected Git revision. The public login page returned HTTP 200 through sin1 → hnd1 both immediately after promotion and after the live checks. The previous Washington deployment is `dpl_A1iro9m42pYLZvKLGPSgmdMba9xs`.
+
+The local gate passed lint, typecheck, 538 unit tests, build and 11 browser tests with 72 opt-in tests skipped. The separate live Chrome classroom run passed in 39.6 seconds of test time. A disposable teacher created a group and assigned a lesson to four learners. The run verified playback, replay, URL renewal, grading, retries, saved history and teacher results. All six sign-ins including re-login reached home in 899–2492 ms. The final rehearsal account count was zero.
+
+An existing learner reached the dashboard in 1122 ms and a teacher reached their workspace in 702 ms. Both signed out successfully. Single document completion readings were 566 ms for Dashboard, 603 ms for History, 380 ms for Learn and 1176 ms for Listening. A muted copy of the paper audio advanced 1.16 seconds. These are spot checks, not population estimates. Keep monitoring occasional connection delays independently of the region change.
