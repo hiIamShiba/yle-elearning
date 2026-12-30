@@ -41,3 +41,18 @@ The sign-in form now offers a session check after eight seconds. It sends a fres
 The [final protected Tokyo preview](https://yle-elearning-6hljju7gn-hiiamshibas-projects.vercel.app) passed two consecutive default Chrome rehearsals (54.9 and 53.2 seconds for the test bodies). Each used a fresh teacher and four students with the original 30-second login deadline. Both exercised class creation, assignment, playback and replay, grading, history, retries, sign-out and re-login. The tests did not need the manual recovery option. The separate local regression test intercepted a pending POST and verified that recovery returns to a clean form with the original destination and only one submission.
 
 The final local gate passed lint, typecheck, 538 unit tests, production build and 11 browser tests with 72 opt-in tests skipped. The temporary automation credential was revoked and the remaining rehearsal account count was zero. Production stayed in Washington (iad1). The preview results support readiness for another network check, but do not prove that intermittent delays have been resolved.
+
+## Independent network check · 30 December 2026
+
+A temporary San Francisco cloud browser reached the protected preview through sfo1 and executed the login function in hnd1. The earlier desktop runs entered through sin1. Each round used one teacher followed by four learners signing in together. The five disposable accounts had no course access. Each login used a fresh Chromium process and the original 30-second deadline.
+
+| Round | Teacher to home (ms) | Learners to home (ms, account order) | Login response (ms, teacher first) |
+| --- | ---: | --- | --- |
+| 1 | 1078 | 1104, 1027, 1046, 988 | 963, 909, 905, 993, 845 |
+| 2 | 637 | 962, 970, 894, 868 | 580, 835, 815, 782, 742 |
+
+All ten reached the correct home page, retained their session after reload, passed role checks, signed out and were redirected to login on protected navigation. Median click-to-home was 979 ms, maximum 1104 ms. Browser requestStart offsets on the final connection rounded to 0–1 ms. Vercel recorded ten HTTP 200 login invocations lasting 397–1068 ms. The four learner requests arrived within 24 ms in round one and 36 ms in round two.
+
+Several initial browser processes exited before credential submission when launched simultaneously. Staggering startup and synchronizing the clicks preserved simultaneous sign-ins. The table covers both complete rounds. The cloud test did not repeat the earlier audio and assignment rehearsals. A cloud connection differs from a home or school connection, so this result cannot rule out the previous intermittent stalls or identify the failing component.
+
+The sandbox was removed, the temporary access credential was revoked and zero of the five accounts remained. Production was verified on iad1. This check made no production routing changes.
