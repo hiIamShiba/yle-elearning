@@ -29,3 +29,32 @@ test("unknown pages offer a way back", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Let’s get you back on track" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Back to dashboard" })).toHaveAttribute("href", "/dashboard");
 });
+
+test("a stalled sign-in can check the session without sending the password twice", async ({ page }) => {
+  let submissions = 0;
+  let release!: () => void;
+  const blocked = new Promise<void>((resolve) => { release = resolve; });
+  await page.route("**/login?next=*", async (route) => {
+    if (route.request().method() !== "POST") return route.continue();
+    submissions++;
+    await blocked;
+    await route.abort();
+  });
+  try {
+    await page.goto("/login?next=%2Fhistory");
+    await page.getByLabel("Email").fill("learner@example.com");
+    await page.getByLabel("Password").fill("offline-test-password");
+    await page.getByRole("button", { name: "Sign in", exact: true }).click();
+    await expect(page.getByRole("button", { name: "Signing in…" })).toBeDisabled();
+    const check = page.getByRole("button", { name: "Check sign-in status" });
+    await expect(check).toBeHidden();
+    await expect(check).toBeVisible({ timeout: 12_000 });
+    await check.click();
+    await expect(page.getByRole("button", { name: "Sign in", exact: true })).toBeEnabled();
+    await expect(page).toHaveURL(/\/login\?next=%2Fhistory$/);
+    await expect(page.getByLabel("Password")).toHaveValue("");
+    expect(submissions).toBe(1);
+  } finally {
+    release();
+  }
+});

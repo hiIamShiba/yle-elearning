@@ -13,6 +13,19 @@ import { sanitizeReturnTo } from "@/lib/auth/workspace-home";
 
 const UNKNOWN_CREDENTIALS = "Invalid email or password.";
 
+// Emit while blocked so an invocation timeout still leaves a diagnostic.
+async function timeSignInStep<T>(step: "password" | "profile", run: () => PromiseLike<T>): Promise<T> {
+  const started = performance.now();
+  const timer = setTimeout(() => {
+    console.warn("slow_sign_in", { step, elapsedMs: Math.round(performance.now() - started) });
+  }, 3000);
+  try {
+    return await run();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 /**
  * Signs in with an existing account.
  *
@@ -33,17 +46,15 @@ export async function signIn(
   }
 
   const supabase = await getSupabaseServerClient();
-  const { data, error } = await supabase.auth.signInWithPassword(parsed.data);
+  const { data, error } = await timeSignInStep("password", () => supabase.auth.signInWithPassword(parsed.data));
 
   if (error || !data.user) {
     return { error: UNKNOWN_CREDENTIALS, notice: null };
   }
 
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("role")
-    .eq("id", data.user.id)
-    .maybeSingle();
+  const { data: profile } = await timeSignInStep("profile", () =>
+    supabase.from("profiles").select("role").eq("id", data.user.id).maybeSingle(),
+  );
 
   const rawNext = formData.get("next");
   const destination = sanitizeReturnTo(typeof rawNext === "string" ? rawNext : null, profile?.role ?? "student");
